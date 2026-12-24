@@ -1,0 +1,16 @@
+// Occhi, sopracciglia e bocca dei viaggiatori, disegnati dal vivo sopra l'immagine (stessa tela: -130 -222 260 270).
+const FACCE = (() => {
+  const I = '#2b1a1c', SOP = ['#3a2130', '#6b4630', '#a5461f', '#33201c', '#b7afa6', '#54321f', '#2b1a1c', '#8f8a84', '#262030', '#e9e2d6'];
+  const ROS = { 0: '#a52f28', 4: '#b9655c', 6: '#7d2f2a', 8: '#b8402c' };
+  const LENTI = { 4: `<g fill="#fff" fill-opacity=".16" stroke="#7b5b46" stroke-width="2.600"><circle cx="-17" cy="-112" r="14"/><circle cx="17" cy="-112" r="14"/><path d="M-3-113Q0-117 3-113M-31-114L-42-118M31-114L42-118" fill="none"/></g>`, 7: `<g fill="#fff" fill-opacity=".12" stroke="#2b1a1c" stroke-width="3.400"><rect x="-32" y="-125" width="29" height="23" rx="7"/><rect x="3" y="-125" width="29" height="23" rx="7"/><path d="M-3-116H3M-32-117L-42-120M32-117L42-120" fill="none"/></g>` };
+  const BAFFI = { 1: `<path d="M0-88C-8-94-18-92-24-84Q-32-80-36-88Q-34-70-18-74Q-6-76 0-83Q6-76 18-74Q34-70 36-88Q32-80 24-84C18-92 8-94 0-88Z" fill="#5b3a27"/><path d="M-3-86Q-12-90-20-82M3-86Q12-90 20-82" stroke="#8a5f42" stroke-width="1.600" fill="none"/>`, 5: `<path d="M0-86C-8-92-20-90-28-80Q-14-78 0-82Q14-78 28-80C20-90 8-92 0-86Z" fill="#63402a"/>`, 9: `<path d="M0-87C-8-93-22-91-32-78Q-14-76 0-82Q14-76 32-78C22-91 8-93 0-87Z" fill="#fbf6ec"/>` };
+  const CIG = { 0: 1, 2: 1, 6: 1, 8: 1 };
+  // umore: calmo, felice, beccato
+  return (i, u = 'calmo') => {
+    const r = ROS[i] || '#8f3f34', sop = u === 'beccato' ? 'M-28-138Q-18-146-8-140M28-138Q18-146 8-140' : u === 'felice' ? 'M-28-133Q-17-141-7-134M28-133Q17-141 7-134' : 'M-27-130Q-17-136-7-131M27-130Q17-136 7-131';
+    const oc = u === 'felice' ? `<path d="M-24-109Q-17-118-10-109M24-109Q17-118 10-109" stroke="${I}" stroke-width="3.400" fill="none" stroke-linecap="round"/>` : `<g class="oc">${[-17, 17].map(x => `<ellipse cx="${x}" cy="-112" rx="8" ry="${u === 'beccato' ? 10 : 7.600}" fill="#fff9ee"/>`).join('')}<g class="pu">${[-17, 17].map(x => `<circle cx="${x}" cy="-112" r="${u === 'beccato' ? 3.600 : 4.800}" fill="${I}"/><circle cx="${x - 1.500}" cy="-114" r="1.500" fill="#fff"/>`).join('')}</g><path d="M-26-114Q-17-${u === 'beccato' ? 126 : 123}-8-114M26-114Q17-${u === 'beccato' ? 126 : 123} 8-114" stroke="${I}" stroke-width="2.600" fill="none" stroke-linecap="round"/>${CIG[i] ? `<path d="M-26-114L-31-119M26-114L31-119" stroke="${I}" stroke-width="2.400" stroke-linecap="round"/>` : ''}</g>`;
+    const bo = u === 'beccato' ? `<ellipse cx="0" cy="-76" rx="7" ry="6.500" fill="#4a1c1c"/>` : u === 'felice' ? `<path d="M-14-80Q0-64 14-80Q0-76-14-80Z" fill="#fff7ea" stroke="${r}" stroke-width="2.600" stroke-linejoin="round"/>` : ROS[i] ? `<path d="M-9-78Q-4-82 0-79Q4-82 9-78Q0-71-9-78Z" fill="${r}"/>` : `<path d="M-8-77Q0-73 9-78" stroke="${r}" stroke-width="2.800" fill="none" stroke-linecap="round"/>`;
+    return `<svg class="viso" viewBox="-130 -222 260 270" aria-hidden="true">${bo}${BAFFI[i] || ''}${oc}<path class="so" d="${sop}" stroke="${SOP[i]}" stroke-width="4.200" fill="none" stroke-linecap="round"/>${LENTI[i] || ''}${u === 'beccato' ? '<path class="goc" d="M46-150Q54-138 47-133Q39-137 46-150Z" fill="#a9dbe2"/>' : ''}</svg>`;
+  };
+})();
+if (typeof module !== 'undefined') module.exports = FACCE;

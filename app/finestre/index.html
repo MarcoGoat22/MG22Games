@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Finestre</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="../../font/5daa9b570850.css">
+<link rel="stylesheet" href="css/stile.css">
+</head>
+<body data-vista="galleria">
+<main id="galleria">
+  <div class="testa">
+    <h1>Finestre</h1>
+    <p><span id="oggi-data"></span>Scegli una finestra e lasciala aperta. Ognuna cresce un po’ ogni giorno, anche quando non guardi.</p>
+    <button class="pieno" id="b-avvia">Avvia il giro di tutti</button>
+  </div>
+  <div id="filtri" role="group" aria-label="Filtra gli ambienti"></div>
+  <ul id="muro"></ul>
+</main>
+<div id="teatro">
+  <canvas id="scena" role="img" aria-label="Ambiente animato"></canvas>
+  <div id="orologio" hidden></div>
+  <div id="comandi">
+    <div class="alto">
+      <button class="ic" id="b-casa" aria-label="Tutte le finestre"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Tutte</span></button>
+      <button class="ic" id="b-musica" aria-pressed="false" aria-label="Musica" title="Musica"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path class="off" d="M3 3l18 18"/></svg></button>
+      <button class="ic" id="b-suono" aria-pressed="false" aria-label="Suoni dell'ambiente" title="Suoni dell'ambiente"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500z"/><path class="on" d="M15.500 9a4.500 4.500 0 010 6M18 6.500a8 8 0 010 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+      <button class="ic" id="b-opz" aria-label="Regola" title="Regola"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.200"/><circle cx="9" cy="17" r="2.200"/></svg></button>
+      <button class="ic" id="b-pieno" aria-label="Schermo intero" title="Schermo intero"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+    </div>
+    <div class="basso">
+      <div><h2 id="nome"></h2><p id="giorno"></p><p id="oggi"></p><p id="tocco"></p></div>
+      <button class="pieno" id="b-cura"></button>
+      <button class="ic" id="b-prima" aria-label="Finestra precedente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="ic" id="b-dopo" aria-label="Finestra successiva"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</div>
+<dialog id="pannello" aria-labelledby="tp">
+  <header><h2 id="tp">Regola</h2><button class="ic" id="b-chiudi" aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <fieldset><label class="leg" for="r-tempo">Sbircia avanti nei giorni</label><input type="range" id="r-tempo"><p class="nota"><span id="l-tempo"></span> <button class="testuale" id="b-oggi">Torna a oggi</button></p></fieldset>
+  <fieldset id="p-luce"><legend>Luce</legend><div class="scelte"><label><input type="radio" name="luce" value="vera"><span>Come fuori</span></label><label><input type="radio" name="luce" value="alba"><span>Alba</span></label><label><input type="radio" name="luce" value="giorno"><span>Giorno</span></label><label><input type="radio" name="luce" value="tramonto"><span>Tramonto</span></label><label><input type="radio" name="luce" value="notte"><span>Notte</span></label></div></fieldset>
+  <fieldset><legend>Tempo</legend><div class="scelte"><label><input type="radio" name="meteo" value="vero"><span>Cambia da solo</span></label><label><input type="radio" name="meteo" value="sereno"><span>Sereno</span></label><label><input type="radio" name="meteo" value="pioggia"><span>Pioggia</span></label><label><input type="radio" name="meteo" value="neve"><span>Neve</span></label></div></fieldset>
+  <fieldset><legend>Cambia finestra da solo</legend><div class="scelte"><label><input type="radio" name="cambio" value="0"><span>Mai</span></label><label><input type="radio" name="cambio" value="5"><span>5 min</span></label><label><input type="radio" name="cambio" value="10"><span>10 min</span></label><label><input type="radio" name="cambio" value="30"><span>30 min</span></label><label><input type="radio" name="cambio" value="60"><span>1 ora</span></label></div><p class="nota" id="nota-cambio"></p></fieldset>
+  <label class="riga" for="c-orologio"><span class="leg">Orologio</span><input type="checkbox" role="switch" id="c-orologio"></label>
+  <button class="testuale" id="b-riparti">Ricomincia da capo</button>
+</dialog>
+<div id="avviso" role="status"></div>
+<script src="js/base.js"></script>
+<script src="js/animali.js"></script>
+<script src="js/vita.js"></script>
+<!-- ambienti -->
+<script src="js/ambienti/balena.js"></script>
+<script src="js/ambienti/natale.js"></script>
+<script src="js/ambienti/foresta.js"></script>
+<script src="js/ambienti/gatti.js"></script>
+<script src="js/ambienti/cascata.js"></script>
+<script src="js/ambienti/camper.js"></script>
+<script src="js/ambienti/acquario.js"></script>
+<script src="js/ambienti/neon.js"></script>
+<script src="js/ambienti/isole.js"></script>
+<script src="js/ambienti/uccelli.js"></script>
+<script src="js/ambienti/plastico.js"></script>
+<script src="js/ambienti/formicaio.js"></script>
+<script src="js/ambienti/fuochi.js"></script>
+<script src="js/ambienti/piantina.js"></script>
+<script src="js/ambienti/treno.js"></script>
+<script src="js/ambienti/relitto.js"></script>
+<script src="js/ambienti/lunapark.js"></script>
+<script src="js/ambienti/pinguini.js"></script>
+<script src="js/ambienti/lava.js"></script>
+<script src="js/ambienti/biblioteca.js"></script>
+<script src="js/ambienti/inchiostro.js"></script>
+<script src="js/ambienti/veranda.js"></script>
+<script src="js/ambienti/pioggia.js"></script>
+<script src="js/ambienti/dinosauri.js"></script>
+<script src="js/ambienti/soffioni.js"></script>
+<script src="js/ambienti/orbita.js"></script>
+<script src="js/ambienti/stelle.js"></script>
+<script src="js/ambienti/zoo.js"></script>
+<script src="js/ambienti/faro.js"></script>
+<script src="js/ambienti/forno.js"></script>
+<script src="js/ambienti/incanto.js"></script>
+<script src="js/ambienti/caleido.js"></script>
+<script src="js/ambienti/farfalle.js"></script>
+<script src="js/ambienti/deserto.js"></script>
+<script src="js/ambienti/camino.js"></script>
+<script src="js/ambienti/aurora.js"></script>
+<script src="js/ambienti/ciliegio.js"></script>
+<script src="js/ambienti/meduse.js"></script>
+<script src="js/ambienti/alveare.js"></script>
+<script src="js/ambienti/grotta.js"></script>
+<script src="js/ambienti/luna.js"></script>
+<script src="js/ambienti/casalbero.js"></script>
+<script src="js/ambienti/bambu.js"></script>
+<script src="js/ambienti/lanterne.js"></script>
+<script src="js/ambienti/mare.js"></script>
+<script src="js/ambienti/fattoria.js"></script>
+<script src="js/ambienti/terrario.js"></script>
+<script src="js/ambienti/serra.js"></script>
+<script src="js/ambienti/scrivania.js"></script>
+<script src="js/ambienti/ingranaggi.js"></script>
+<script src="js/ambienti/koi.js"></script>
+<script src="js/ambienti/pianeti.js"></script>
+<script src="js/ambienti/giardino.js"></script>
+<script src="js/ambienti/zen.js"></script>
+<script src="js/ambienti/borgo.js"></script>
+<script src="js/ambienti/mongolfiere.js"></script>
+<script src="js/ambienti/savana.js"></script>
+<script src="js/ambienti/palla.js"></script>
+<script src="js/ambienti/nebulosa.js"></script>
+<!-- fine ambienti -->
+<script src="js/audio.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+// Una buca è una forma piana (distanza dal bordo) più un'altezza. Da qui nascono prato, sponde e isola.
+const circ = (cx, cz, r) => (x, z) => Math.hypot(x - cx, z - cz) - r;
+const box = (cx, cz, a, b, r = 0, g = 0) => { const c = Math.cos(g), s = Math.sin(g); return (x, z) => { x -= cx; z -= cz; const u = Math.abs(x * c + z * s) - a + r, v = Math.abs(-x * s + z * c) - b + r; return Math.hypot(Math.max(u, 0), Math.max(v, 0)) + Math.min(Math.max(u, v), 0) - r; }; };
+const via = (P, r) => (x, z) => { let m = 1e9; for (let i = 0; i < P.length - 1; i++) { const [a, b] = P[i], [c, d] = P[i + 1], ex = c - a, ez = d - b, t = clamp(((x - a) * ex + (z - b) * ez) / (ex * ex + ez * ez)); m = Math.min(m, Math.hypot(x - a - ex * t, z - b - ez * t)); } return m - r; };
+const uni = (...f) => (x, z) => { let m = 1e9; for (const g of f) m = Math.min(m, g(x, z)); return m; }, meno = (f, ...g) => (x, z) => { let m = f(x, z); for (const q of g) m = Math.max(m, -q(x, z)); return m; };
+const fusi = (k, a, b) => (x, z) => { const p = a(x, z), q = b(x, z), h = clamp(.5 + .5 * (q - p) / k); return mix(q, p, h) - k * h * (1 - h); };
+const cuore = (cx, cz, k) => uni(circ(cx - k * .5, cz - k * .28, k * .62), circ(cx + k * .5, cz - k * .28, k * .62), box(cx, cz + k * .12, k * .66, k * .66, .08, Math.PI / 4));
+
+// triangoli della griglia tagliati dove f<=0; dà anche il contorno
+function ritaglia(f, lim, p = .07) {
+  const [x0, z0, x1, z1] = lim, nx = Math.ceil((x1 - x0) / p), nz = Math.ceil((z1 - z0) / p), D = new Float32Array((nx + 1) * (nz + 1)), T = [], S = [];
+  for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) D[j * (nx + 1) + i] = f(x0 + i * p, z0 + j * p);
+  const tri = (a, b, c) => { const V3 = [a, b, c], d = V3.map(v => v[2]); if (d.every(v => v > 0)) return; if (d.every(v => v <= 0)) return void T.push(a, b, c); const out = [], tagli = []; for (let i = 0; i < 3; i++) { const u = V3[i], w = V3[(i + 1) % 3]; if (u[2] <= 0) out.push(u); if ((u[2] <= 0) !== (w[2] <= 0)) { const t = u[2] / (u[2] - w[2]), q = [mix(u[0], w[0], t), mix(u[1], w[1], t), 0]; out.push(q); tagli.push([q, u[2] <= 0]); } } for (let i = 1; i < out.length - 1; i++) T.push(out[0], out[i], out[i + 1]); if (tagli.length === 2) tagli[0][1] ? S.push(tagli[0][0], tagli[1][0]) : S.push(tagli[1][0], tagli[0][0]); };
+  for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const k = j * (nx + 1) + i, P = (a, b) => [x0 + (i + a) * p, z0 + (j + b) * p, D[k + a + b * (nx + 1)]], a = P(0, 0), b = P(1, 0), c = P(0, 1), d = P(1, 1); (i + j) % 2 ? (tri(a, c, b), tri(b, c, d)) : (tri(a, c, d), tri(a, d, b)); }
+  return { T, S };
+}
+const pendenza = (h, x, z, e = .02) => [(h(x + e, z) - h(x - e, z)) / (2 * e), (h(x, z + e) - h(x, z - e)) / (2 * e)];
+// superficie: h altezza, col colore o funzione (x,z,y)
+function telo(T, h, col, su = 0) { const p = [], n = [], c = [], q = tinta(typeof col === 'string' ? col : '#fff'); for (const [x, z] of T) { const y = h(x, z), [a, b] = pendenza(h, x, z), l = Math.hypot(a, 1, b); p.push(x, y + su, z); n.push(-a / l, 1 / l, -b / l); if (typeof col !== 'string') q.set(col(x, z, y)); c.push(q.r, q.g, q.b); } return geo(p, n, c); }
+// pareti verticali lungo un contorno, da alto(x,z) a basso(x,z); f serve per la normale
+function pareti(S, alto, basso, f, col, col2, segno = 1) { const p = [], n = [], c = [], A = tinta(col), B = tinta(col2 || col); for (let i = 0; i < S.length; i += 2) { const a = S[i], b = S[i + 1], q = [a, b].map(([x, z]) => { const [u, v] = pendenza(f, x, z, .03), l = Math.hypot(u, v) || 1; return [u / l * segno, v / l * segno]; }), ya = alto(a[0], a[1]), yb = alto(b[0], b[1]), za = basso(a[0], a[1]), zb = basso(b[0], b[1]); if (ya - za < 1e-4 && yb - zb < 1e-4) continue; const V_ = [[a, ya, 0, A], [a, za, 0, B], [b, yb, 1, A], [b, yb, 1, A], [a, za, 0, B], [b, zb, 1, B]]; if (segno < 0) V_.reverse(); for (const [v, y, k, t] of V_) { p.push(v[0], y, v[1]); n.push(q[k][0], 0, q[k][1]); c.push(t.r, t.g, t.b); } } return geo(p, n, c); }
+function geo(p, n, c) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); return g; }
+
+/* ---------- arredi: liste di pezzi [forma, colore, posto, giro, scala] ---------- */
+const sposta = (L, x, y, z, k = 1, g = 0) => { const c = Math.cos(g), s = Math.sin(g); return L.map(([f, col, p = [0, 0, 0], r = [0, 0, 0], q = 1]) => { const m = new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), g).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(...r))), e = new THREE.Euler().setFromQuaternion(m); return [f, col, [x + (p[0] * c + p[2] * s) * k, y + p[1] * k, z + (-p[0] * s + p[2] * c) * k], [e.x, e.y, e.z], Array.isArray(q) ? q.map(v => v * k) : q * k]; }); };
+const cono = (r, h, n = 9) => new THREE.ConeGeometry(r, h, n), sasso = r => new THREE.IcosahedronGeometry(r, 0);
+const A_ = {
+  pino: (c = '#2f8f78', c2 = '#56b08f') => [[tubo(.07, .1, .9, 7), '#a8614e', [0, .45, 0]], [sfera(.62, 9, 6), c, [0, 1.1, 0], [0, 0, 0], [1, .5, 1]], [sfera(.42, 8, 6), c2, [.12, 1.32, .06], [0, 0, 0], [1, .5, 1]]],
+  abete: (c = '#2f7f86', c2 = '#49a29b') => [[tubo(.07, .08, .3, 7), '#8a5560', [0, .15, 0]], [cono(.5, .75, 8), c, [0, .6, 0]], [cono(.4, .65, 8), c2, [0, .98, 0]], [cono(.27, .5, 8), '#fff4ee', [0, 1.32, 0]]],
+  palma: () => [[tubo(.05, .09, 1.5, 7), '#c98a63', [.06, .75, 0], [0, 0, -.08]], ...[0, 1, 2, 3, 4, 5, 6].map(i => [sfera(.42, 8, 5), i % 2 ? '#2f9f84' : '#58bd93', [.12 + Math.cos(i * .9) * .34, 1.45, Math.sin(i * .9) * .34], [0, -i * .9, -.45], [1, .13, .34]]), [sfera(.08, 7, 5), '#ffb74d', [.14, 1.36, .08]]],
+  ombrellone: (a = '#ff6f61', b = '#fff4e6') => [[tubo(.03, .03, 1.1, 6), '#fff', [0, .55, 0]], ...[0, 1, 2, 3, 4, 5, 6, 7].map(i => [new THREE.ConeGeometry(.55, .28, 2, 1, true, i * .7854, .7854), i % 2 ? a : b, [0, 1.14, 0]]), [sfera(.05, 7, 5), '#fff', [0, 1.3, 0]]],
+  sdraio: (c = '#3fb6c8') => [[cubo(.34, .05, .7), c, [0, .16, 0]], [cubo(.34, .05, .36), c, [0, .28, -.42], [.9, 0, 0]], ...[-1, 1].flatMap(k => [[cubo(.04, .16, .04), '#fff', [k * .14, .08, .28]], [cubo(.04, .16, .04), '#fff', [k * .14, .08, -.25]]])],
+  casa: (c = '#ffd9b8', t = '#e2695b', h = 1) => [[cubo(.9, h, .8), c, [0, h / 2, 0]], [cono(.78, .42, 4), t, [0, h + .21, 0], [0, .7854, 0], [1, 1, .92]], [cubo(.2, .34, .04), '#5b4a86', [0, .17, .41]], ...[-1, 1].flatMap(k => h > .8 ? [[cubo(.16, .2, .04), '#5b4a86', [k * .26, h * .68, .41]]] : [])],
+  pecora: () => [[sfera(.22, 9, 7), '#fffaf3', [0, .3, 0], [0, 0, 0], [1.35, 1, 1]], [sfera(.11, 8, 6), '#5b4a86', [.31, .36, 0]], ...[[-.15, -.1], [.15, -.1], [-.15, .1], [.15, .1]].map(([x, z]) => [tubo(.025, .025, .18, 5), '#5b4a86', [x, .09, z]])],
+  barca: (c = '#ff6f61') => [[loft([[0, .16, .42, 0, 0, 2.2], [.2, .27, .6, 0, 0, 2.2], [.22, .23, .55, 0, 0, 2.2]], 14, 1), c], [tubo(.025, .025, 1.1, 5), '#fff', [0, .75, 0]], [new THREE.BufferGeometry().copy(vela(.5, .85)), '#fff8ee', [0, .4, .04]]],
+  monte: (h, r, c = '#8f86c9', n = '#fffaf6') => [[cono(r, h, 6), c, [0, h / 2, 0]], [cono(r * .42, h * .42, 6), n, [0, h * .795, 0]]],
+  sassi: (c = '#b9a9dc') => [[sasso(.26), c, [0, .1, 0]], [sasso(.16), '#d2c6ec', [.3, .07, .12]]],
+  fiore: c => [...[0, 1, 2, 3, 4].map(i => [sfera(.09, 7, 5), c, [Math.cos(i * 1.257) * .11, .3, Math.sin(i * 1.257) * .11], [0, 0, 0], [1, .5, 1]]), [sfera(.07, 7, 5), '#ffcf4d', [0, .33, 0]], [tubo(.018, .018, .3, 5), '#2f9f84', [0, .15, 0]]],
+  capanno: (a = '#3fb6c8', b = '#fff4e6') => [...[0, 1, 2, 3].map(i => [cubo(.16, .8, .6), i % 2 ? a : b, [-.24 + i * .16, .4, 0]]), [cubo(.42, .06, .72), '#ff6f61', [-.17, .9, 0], [0, 0, .5]], [cubo(.42, .06, .72), '#ff6f61', [.17, .9, 0], [0, 0, -.5]]],
+  bandierine: (x0, z0, x1, z1, y = 1.5) => { const L = [[tubo(.03, .03, y, 6), '#fff', [x0, y / 2, z0]], [tubo(.03, .03, y, 6), '#fff', [x1, y / 2, z1]]], n = 9, C = ['#ff6f61', '#ffcf4d', '#3fb6c8', '#fff']; for (let i = 0; i < n; i++) { const u = (i + .5) / n; L.push([cono(.09, .2, 3), C[i % 4], [mix(x0, x1, u), y - .1 - Math.sin(u * 3.14) * .28, mix(z0, z1, u)], [Math.PI, 0, 0], [1, 1, .25]]); } return L; }
+};
+function vela(w, h) { const s = new THREE.Shape(); s.moveTo(.04, 0); s.lineTo(w, .06); s.quadraticCurveTo(w * .5, h * .4, .04, h); return new THREE.ExtrudeGeometry(s, { depth: .02, bevelEnabled: false }); }

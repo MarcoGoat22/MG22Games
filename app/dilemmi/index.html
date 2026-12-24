@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dilemmi</title>
+<link rel="stylesheet" href="../../font/0fdf2e26e8ac.css">
+<style>
+/* Base comune delle app: antracite, Playfair Display per i titoli, DM Sans per il resto.
+   Ogni app cambia solo --acc (il suo colore) e aggiunge le sue parti. */
+:root{color-scheme:dark;--bg:#161718;--panel:#1f2022;--up:#27282b;--line:#2f3034;--ink:#ecece9;--mut:#9a9ca2;--acc:#d9d9d6;--bad:#e58a7b;--ok:#93bf9d;
+--serif:"Playfair Display","Didot","Bodoni 72",Georgia,serif;--sans:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--e:cubic-bezier(.2,0,0,1);--navh:64px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100dvh}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1,h2,h3,p{margin:0;font-weight:400}
+h2{font-family:var(--serif);font-size:22px;line-height:1.2;letter-spacing:-.01em}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.num{font-family:var(--serif);font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum","tnum"}
+.mut{color:var(--mut)}.sm{font-size:14px}.row{display:flex;align-items:center;gap:12px}.grow{flex:1}.wrap{flex-wrap:wrap}
+
+/* testata */
+.top{max-width:1120px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.top h1{font-family:var(--serif);font-size:23px;line-height:1.2;letter-spacing:-.01em}
+.tabs{display:flex;gap:4px;margin-left:18px}
+.tabs button{border:0;background:none;color:var(--mut);padding:0 14px;height:44px;border-radius:12px;display:flex;align-items:center;gap:8px;font-size:15px;transition:color .15s,background .15s}
+.tabs svg.i{width:19px;height:19px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-current=page]{color:var(--ink);background:var(--panel)}
+main{max-width:1120px;margin:0 auto;padding:14px 20px 72px;display:block;outline:none}
+main.entra{animation:entra .28s var(--e)}
+@keyframes entra{from{opacity:.2;transform:translateY(6px)}}
+.sec{margin-top:40px}
+.sech{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;min-height:44px}
+.cols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:56px;align-items:start}
+
+/* pulsanti */
+.btn,.ghost{border-radius:12px;min-height:44px;padding:0 18px;font-size:15px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,border-color .15s,color .15s,transform .12s,opacity .15s;white-space:nowrap}
+.btn{border:0;background:var(--acc);color:#161718}
+.btn:hover{opacity:.9}.btn:active,.ghost:active{transform:scale(.97)}
+.btn:disabled{opacity:.4;cursor:default}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink);font-weight:400}
+.ghost:hover{border-color:var(--mut)}
+.ghost.bad{color:var(--bad)}
+.ico{width:44px;height:44px;border:0;background:none;border-radius:50%;display:grid;place-items:center;color:var(--mut);flex:none;transition:color .15s,background .15s}
+.ico:hover{color:var(--ink);background:var(--panel)}
+.link{border:0;background:none;color:var(--mut);padding:0;min-height:44px;font-size:15px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.link:hover{color:var(--ink)}
+.wide{width:100%}
+
+/* campi */
+.f{display:block;margin-top:18px}
+.f>span,.lab{display:block;color:var(--mut);font-size:14px;margin-bottom:7px}
+.in{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:0 14px;font-size:16px;outline:none;transition:border-color .15s;appearance:none}
+textarea.in{padding:12px 14px;min-height:92px;resize:vertical;line-height:1.5}
+select.in{background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(-45deg,transparent 50%,var(--mut) 50%);background-size:6px 6px;background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px;background-repeat:no-repeat;padding-right:38px}
+.in:focus{border-color:var(--acc)}
+.in::placeholder{color:#75777d}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:none;border-radius:99px;min-height:44px;padding:0 16px;font-size:15px;display:inline-flex;align-items:center;gap:8px;transition:background .15s,border-color .15s,color .15s}
+.chip:hover{border-color:var(--mut)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#161718}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1 1 auto;border:0;background:none;color:var(--mut);min-height:40px;border-radius:9px;font-size:15px;padding:0 12px;transition:background .15s,color .15s}
+.seg button[aria-pressed=true]{background:var(--up);color:var(--ink)}
+.sw{appearance:none;width:50px;height:30px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;flex:none;margin:0;transition:background .2s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:var(--ink);transition:transform .2s var(--e)}
+.sw:checked{background:var(--acc)}.sw:checked::after{transform:translateX(20px);background:#161718}
+
+/* righe di elenco */
+.li{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
+button.li:hover .t{color:var(--acc)}
+.li .t{flex:1;overflow-wrap:anywhere;transition:color .15s}
+.li .t small{display:block;color:var(--mut);font-size:14px;line-height:1.35}
+.nil{color:var(--mut);padding:14px 0;max-width:46ch}
+.bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--acc);transition:width .5s var(--e)}
+
+/* finestra: dal basso sul telefono, al centro sul computer */
+dialog{border:0;padding:0;background:var(--panel);color:var(--ink);border-radius:22px;width:min(480px,calc(100vw - 32px));max-height:min(88dvh,820px);overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 70px rgba(0,0,0,.5);outline:none}
+dialog:focus-visible{outline:none}
+dialog[open]{animation:pop .26s var(--e)}
+@keyframes pop{from{opacity:0;transform:translateY(18px)}}
+dialog::backdrop{background:rgba(8,8,9,.62)}
+.shh{position:sticky;top:0;background:var(--panel);z-index:2;display:flex;align-items:center;justify-content:space-between;padding:14px 12px 6px 24px}
+.shb{padding:0 24px 24px}
+.shf{display:flex;gap:10px;margin-top:26px}
+.shf .btn{flex:1}
+
+#toast{position:fixed;left:50%;bottom:26px;translate:-50% 0;z-index:60;background:var(--ink);color:#161718;border-radius:14px;padding:4px 6px 4px 18px;min-height:48px;display:flex;align-items:center;gap:10px;font-size:15px;max-width:calc(100vw - 32px);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .25s var(--e);inset-block-start:auto;margin:0;border:0;width:max-content}
+#toast.on{opacity:1;transform:none;pointer-events:auto}
+#toast button{border:0;background:none;color:#161718;font-weight:600;min-height:40px;padding:0 12px}
+#toast span{padding:8px 12px 8px 0}
+#avviso{max-width:1120px;margin:0 auto;padding:0 20px;color:var(--mut);font-size:14px}
+.load{display:grid;place-items:center;min-height:50vh;color:var(--mut)}
+
+@media(max-width:820px){
+  .top{padding:10px 8px 6px 20px}.top h1{font-size:22px}
+  main{padding:8px 20px calc(var(--navh) + 56px)}
+  .tabs{position:fixed;inset:auto 0 0 0;z-index:20;margin:0;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom));gap:0}
+  .tabs button{flex:1;flex-direction:column;gap:3px;font-size:13px;height:54px;padding:0;justify-content:center;border-radius:12px}
+  .tabs svg.i{width:22px;height:22px}
+  .tabs button[aria-current=page]{background:none;color:var(--acc)}
+  .cols{grid-template-columns:minmax(0,1fr);gap:0}
+  dialog{margin:auto 0 0;width:100vw;max-width:100vw;border-radius:22px 22px 0 0;max-height:92dvh}
+  @keyframes pop{from{transform:translateY(60px);opacity:0}}
+  .shb{padding:0 20px calc(22px + env(safe-area-inset-bottom))}.shh{padding-left:20px}
+  #toast{bottom:calc(var(--navh) + 16px)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
+/* Claude al lavoro */
+.lavora{display:flex;align-items:center;gap:14px;min-height:52px;color:var(--mut)}
+.lavora i{width:10px;height:10px;border-radius:50%;background:var(--acc);flex:none;animation:batte 1.5s ease-in-out infinite}
+@keyframes batte{50%{transform:scale(.55);opacity:.5}}
+.mic[aria-pressed=true]{background:var(--acc);color:#161718}
+.indietro{display:inline-flex;align-items:center;gap:4px;margin-left:-6px;border:0;background:none;color:var(--mut);min-height:44px;padding:0 10px 0 0}
+.indietro:hover{color:var(--ink)}
+.titolo{font-family:var(--serif);font-size:clamp(32px,8vw,48px);line-height:1.08;letter-spacing:-.02em;overflow-wrap:anywhere;text-wrap:balance}
+:root{--acc:#bba9e6}
+.scena{max-width:720px;margin:0 auto}
+.sit{font-size:18px;line-height:1.6;margin-top:16px;color:#d6d7da;overflow-wrap:anywhere}
+.bil{display:block;width:min(100%,380px);margin:26px auto -6px;overflow:visible}
+.bil .asta{transform-origin:150px 40px;transition:transform .9s cubic-bezier(.3,1.5,.5,1)}
+.bil .pA,.bil .pB{transition:transform .9s cubic-bezier(.3,1.5,.5,1)}
+.scelte{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.scelte button{border:1px solid var(--line);background:var(--panel);border-radius:16px;min-height:84px;padding:14px;font-size:17px;line-height:1.3;transition:border-color .15s,background .15s,color .15s,opacity .2s;overflow-wrap:anywhere}
+.scelte button:hover{border-color:var(--acc)}
+.scelte [aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#161718;font-weight:500}
+.scelte.fatto [aria-pressed=false]{opacity:.55}
+.fil{padding:20px 0;border-bottom:1px solid var(--line);animation:entra .45s var(--e) backwards;animation-delay:calc(var(--n)*90ms + .25s)}
+.fil h3{font-family:var(--serif);font-size:20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.fil h3 small{font:14px var(--sans);color:var(--mut)}.fil h3 small.con{color:var(--acc)}
+.fil p{margin-top:8px;line-height:1.6;overflow-wrap:anywhere}
+.ese{margin-top:30px;padding:20px 22px;border-radius:18px;background:var(--panel)}
+.ese p{font-family:var(--serif);font-size:19px;line-height:1.45;margin-top:0;overflow-wrap:anywhere}
+.dial{display:grid;gap:8px;margin:14px 0}.dial div{padding:10px 14px;border-radius:16px;max-width:92%;overflow-wrap:anywhere;white-space:pre-wrap}
+.dial .lui{background:var(--up);border-bottom-left-radius:5px;justify-self:start}.dial .io{background:color-mix(in srgb,var(--acc) 22%,var(--bg));border-bottom-right-radius:5px;justify-self:end}
+.lente{margin-top:20px}.lente .row{justify-content:space-between;align-items:baseline;margin-bottom:8px}
+</style></head><body><script>
+/* Base comune delle app: elementi, date, dati, finestre, schede. */
+const $=s=>document.querySelector(s);
+
+/* crea un elemento: el('button',{class:'btn',onclick:f},'Testo'). Il testo entra sempre come testo, mai come HTML */
+function el(tag,at,...kids){
+  const n=document.createElement(tag);
+  for(const k in at||{}){const v=at[k];if(v==null||v===false)continue;
+    if(k.startsWith('on'))n.addEventListener(k.slice(2),v);
+    else if(k==='style')n.style.cssText=v;
+    else if(k==='value')n.value=v;
+    else if(k==='checked')n.checked=v;
+    else n.setAttribute(k,v===true?'':v)}
+  n.append(...kids.flat(9).filter(x=>x!=null&&x!==false));
+  return n}
+const SVG='http://www.w3.org/2000/svg';
+function sv(tag,at,...kids){const n=document.createElementNS(SVG,tag);for(const k in at||{})if(at[k]!=null)k.startsWith('on')?n.addEventListener(k.slice(2),at[k]):n.setAttribute(k,at[k]);n.append(...kids.flat(9).filter(x=>x!=null&&x!==false));return n}
+const ICONE={
+  piu:'M12 5v14M5 12h14',meno:'M5 12h14',chiudi:'M6 6l12 12M18 6L6 18',ok:'M5 12.5l4.5 4.5L19 7.5',sx:'M15 5l-7 7 7 7',dx:'M9 5l7 7-7 7',giu:'M5 9l7 7 7-7',su:'M5 15l7-7 7 7',
+  opz:'M4 7h9M19 7h1M4 17h1M11 17h9M16 4.5v5M8 14.5v5',cal:'M5 6h14v14H5zM5 10.5h14M9 3.5V7M15 3.5V7',lista:'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',
+  oggi:'M12 4a8 8 0 100 16 8 8 0 000-16zM12 8v4.5l3 2',grafo:'M5 20V11M12 20V4M19 20v-6',matita:'M4 20l1-4L16.5 4.5l3 3L8 19zM14 7l3 3',cestino:'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',
+  play:'M8 5l11 7-11 7z',pausa:'M8.5 5v14M15.5 5v14',avanti:'M6 5l9 7-9 7zM18.5 5v14',stop:'M7 7h10v10H7z',cerca:'M11 5a6 6 0 100 12 6 6 0 000-12zM15.5 15.5L20 20',copia:'M9 9h11v11H9zM15 9V4H4v11h5',
+  dado:'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.500'};
+const ic=(n,at)=>sv('svg',{class:'i',viewBox:'0 0 24 24','aria-hidden':'true',...at},sv('path',{d:ICONE[n]||n}));
+
+/* ---------- date (sempre ora locale) ---------- */
+const p2=n=>String(n).padStart(2,'0');
+const dk=(d=new Date())=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const kd=k=>new Date(k+'T12:00');
+const piuG=(k,n)=>{const d=kd(k);d.setDate(d.getDate()+n);return dk(d)};
+const diffG=(a,b)=>Math.round((kd(b)-kd(a))/864e5);
+const lun=k=>piuG(k,-((kd(k).getDay()+6)%7));
+const fdata=(k,o)=>kd(k).toLocaleDateString('it-IT',o||{weekday:'long',day:'numeric',month:'long'});
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const quando=k=>{const d=diffG(dk(),k);return d===0?'Oggi':d===-1?'Ieri':d===1?'Domani':cap(fdata(k,{weekday:'short',day:'numeric',month:'short'}))};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const pl=(n,uno,tanti)=>n+' '+(n===1?uno:tanti);
+
+/* ---------- memoria del solo dispositivo: può mancare ---------- */
+const loc={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- dati ----------
+   D.c.<raccolta> = {id: documento}. D.set / D.del salvano subito sullo schermo e poi nel database.
+   Finché il database non risponde le modifiche aspettano in coda (anche se si chiude la pagina).
+   Senza database (copia aperta dal computer) tutto resta su questo dispositivo. */
+const D={c:{},app:'',modo:'attesa',pronto:false,coda:{},corso:{},base:{},noto:{},
+  async avvia(app,raccolte,{comune=false}={}){
+    this.app=app;this.racc=raccolte;for(const r of raccolte){this.c[r]={};this.base[r]={}}
+    this.coda=loc.get(app+':coda',{});
+    const timer=setTimeout(()=>{if(!this.pronto){avviso('Non riesco ancora a leggere i dati salvati. Puoi iniziare: appena si collega salvo tutto.');this.vai()}},10000);
+    let db=null,id=null;
+    try{if(self.claude?.use){db=await claude.use('db');if(db&&!comune){id=await (await claude.use('user'))?.id();if(!id)db=null}}}catch(e){db=null}
+    if(!db){clearTimeout(timer);this.modo='locale';for(const r of raccolte)this.base[r]=loc.get(app+':'+r,{});this.svuota();
+      avviso(self.claude?'I dati restano solo su questo dispositivo.':'');this.vai();return}
+    this.db=db;this.radice=comune?'':'data/users/'+id+'/'+app+'/';
+    let mancano=raccolte.length;
+    for(const r of raccolte)db.collection(this.radice+r).onSnapshot(s=>{
+      const o={};s.docs.forEach(d=>o[d.id]=d.data());this.base[r]=o;
+      if(!s.metadata?.fromCache&&!this.noto[r]){this.noto[r]=1;if(!--mancano){clearTimeout(timer);avviso('');this.modo='db';this.svuota();this.vai();return}}
+      if(this.pronto)this.ricalcola(r);
+    },e=>{clearTimeout(timer);avviso('Collegamento ai dati perso. Riapri la pagina per continuare.');this.vai()});
+  },
+  vai(){for(const r of this.racc)this.fondi(r);this.pronto=true;this.cambia?.()},
+  fondi(r){const o={...this.base[r]};for(const k in this.coda)if(k.startsWith(r+'/')){const id=k.slice(r.length+1),v=this.coda[k];if(v===null)delete o[id];else o[id]=v}
+    for(const k in this.corso)if(k.startsWith(r+'/')&&!(k in this.coda)){const id=k.slice(r.length+1),v=this.corso[k];if(v===null)delete o[id];else o[id]=v}
+    this.c[r]=o},
+  ricalcola(r){this.fondi(r);this.cambia?.(r)},
+  set(r,id,v){this.coda[r+'/'+id]=JSON.parse(JSON.stringify(v));this.dopo(r)},
+  del(r,id){this.coda[r+'/'+id]=null;this.dopo(r)},
+  dopo(r){this.fondi(r);loc.set(this.app+':coda',this.coda);clearTimeout(this.t);this.t=setTimeout(()=>this.cambia?.(r),0);this.svuota()},
+  svuota(){
+    if(this.modo==='locale'){const t=new Set();for(const k in this.coda){const i=k.indexOf('/'),r=k.slice(0,i),id=k.slice(i+1);if(!this.base[r])continue;if(this.coda[k]===null)delete this.base[r][id];else this.base[r][id]=this.coda[k];t.add(r)}
+      this.coda={};loc.set(this.app+':coda',null);t.forEach(r=>loc.set(this.app+':'+r,this.base[r]));return}
+    if(this.modo!=='db')return;
+    for(const k in this.coda)if(!(k in this.corso))this.invia(k)},
+  /* un salvataggio alla volta per documento */
+  async invia(k,prova=0){
+    const v=this.coda[k];delete this.coda[k];this.corso[k]=v;
+    try{const d=this.db.doc(this.radice+k);await(v===null?d.delete():d.set(v));
+      const i=k.indexOf('/'),r=k.slice(0,i),id=k.slice(i+1);if(v===null)delete this.base[r][id];else this.base[r][id]=v;
+      delete this.corso[k];loc.set(this.app+':coda',Object.keys(this.coda).length?this.coda:null);
+      if(k in this.coda)this.invia(k)}
+    catch(e){delete this.corso[k];const c=e?.code;
+      if(prova<6&&(!c||c==='unavailable'||c==='resource_exhausted')){if(!(k in this.coda))this.coda[k]=v;this.corso[k]=this.coda[k];
+        setTimeout(()=>{delete this.corso[k];this.invia(k,prova+1)},1200*2**prova)}
+      else{const r=k.slice(0,k.indexOf('/'));this.ricalcola(r);
+        toast(c==='quota_exceeded'?'Spazio pieno: questa modifica non è stata salvata.':'Questa modifica non è stata salvata.')}}},
+  lista(r){return Object.entries(this.c[r]).map(([id,v])=>({...v,id}))},
+  /* impostazioni: un solo documento */
+  imp(){return this.c.imp?.main||{}},
+  setImp(o){this.set('imp','main',{...this.imp(),...o})}
+};
+function avviso(t){const a=$('#avviso');if(a){a.textContent=t;a.hidden=!t}}
+
+/* ---------- messaggio in basso, con "Annulla" ---------- */
+let toT;
+function toast(t,az,f){
+  let n=$('#toast');if(!n){n=el('div',{id:'toast',role:'status'});document.body.append(n)}
+  const casa=$('dialog[open]')||document.body;if(n.parentNode!==casa)casa.append(n);
+  n.replaceChildren(el('span',{},t),...(az?[el('button',{onclick:()=>{f();n.classList.remove('on')}},az)]:[]));
+  void n.offsetWidth;n.classList.add('on');clearTimeout(toT);toT=setTimeout(()=>n.classList.remove('on'),az?6000:2800)}
+
+/* elimina con "Annulla" */
+function elimina(r,id,testo){const v=D.c[r][id];D.del(r,id);toast(testo||'Eliminato','Annulla',()=>D.set(r,id,v))}
+
+/* ---------- finestre ----------
+   finestre.nome=(b)=>({titolo, corpo:[...], salva}) ; b è la bozza: JSON semplice, sopravvive a un aggiornamento della pagina */
+const finestre={};
+let fin=null;
+function apri(nome,b={}){
+  let d=$('#fin');if(!d){d=el('dialog',{id:'fin'});document.body.append(d);
+    d.addEventListener('close',()=>{const c=fin?.chiusa;fin=null;const t=$('#toast');if(t)document.body.append(t);d.replaceChildren();c?.();D.cambia?.()});
+    let giu=false;d.addEventListener('pointerdown',e=>giu=e.target===d);d.addEventListener('click',e=>{if(e.target===d&&giu)d.close()})}
+  fin={nome,b};disegnaFin();if(!d.open)d.showModal();d.scrollTop=0;
+  const a=d.querySelector('[data-primo]');if(a)a.focus();else d.focus()}
+function disegnaFin(){
+  const d=$('#fin'),v=finestre[fin.nome](fin.b),y=d.scrollTop;fin.chiusa=v.chiusa;d.setAttribute('aria-label',v.titolo);
+  const corpo=v.salva?el('form',{class:'shb',novalidate:true,onsubmit:e=>{e.preventDefault();v.salva()}},v.corpo):el('div',{class:'shb'},v.corpo);
+  tieni(d,()=>d.replaceChildren(el('div',{class:'shh'},el('h2',{},v.titolo),el('button',{class:'ico',type:'button','aria-label':'Chiudi',onclick:chiudi},ic('chiudi'))),corpo));
+  d.scrollTop=y}
+const chiudi=()=>$('#fin')?.close();
+/* ridisegna senza perdere il campo in cui si sta scrivendo (serve data-k) */
+function tieni(box,f){
+  const a=document.activeElement,k=a&&box.contains(a)?a.dataset?.k:null,s=k&&'selectionStart'in a?[a.selectionStart,a.selectionEnd]:null,val=k?a.value:null;f();
+  if(k){const n=[...box.querySelectorAll('[data-k]')].find(x=>x.dataset.k===k);if(n){if(val!=null&&n.value!==val&&/INPUT|TEXTAREA/.test(n.tagName)&&n.type!=='checkbox')n.value=val;n.focus({preventScroll:true});try{if(s&&s[0]!=null)n.setSelectionRange(...s)}catch(e){}}}}
+
+/* pezzi per le finestre: scrivono nella bozza b */
+const campo=(lab,b,k,at={})=>el('label',{class:'f'},el('span',{},lab),el(at.righe?'textarea':'input',{class:'in',id:'f-'+k,'data-k':k,autocomplete:'off',...at,righe:null,value:b[k]??'',oninput:e=>{b[k]=e.target.value;at.poi?.()},poi:null}));
+const scelta=(lab,b,k,op,poi)=>el('div',{class:'f',role:'group','aria-label':lab||null},lab?el('span',{},lab):null,el('div',{class:'chips'},op.map(o=>{const[v,t,x]=Array.isArray(o)?o:[o,o];return el('button',{type:'button',class:'chip','data-k':k+':'+v,'aria-pressed':String(b[k]===v),onclick:()=>{b[k]=v;poi?.();disegnaFin()}},x||null,t)})));
+const segm=(op,val,f,lab)=>el('div',{class:'seg',role:'group','aria-label':lab||null},op.map(([v,t])=>el('button',{type:'button','aria-pressed':String(v===val),'data-k':'seg:'+v,onclick:()=>f(v)},t)));
+const piede=(testo,via)=>el('div',{class:'shf'},via?el('button',{type:'button',class:'ghost bad',onclick:via},'Elimina'):null,el('button',{class:'btn',type:'submit'},testo));
+function errore(b,t){b._err=t;disegnaFin()}
+const err=b=>b._err?el('p',{class:'f',role:'alert',style:'color:var(--bad)'},b._err):null;
+
+/* ---------- schede ---------- */
+const App={vista:'',viste:{},
+  avvia({nome,viste,raccolte,comune,prima}){
+    this.viste=viste;this.nome=nome;
+    const h=location.hash.slice(1);this.vista=viste[h]?h:Object.keys(viste)[0];
+    const nav=el('nav',{class:'tabs','aria-label':'Sezioni'},Object.entries(viste).filter(([,v])=>v.titolo).map(([k,v])=>el('button',{'data-v':k,onclick:()=>this.vai(k)},ic(v.icona),v.titolo)));
+    document.body.prepend(el('header',{class:'top'},el('h1',{},nome),nav,el('span',{class:'grow'}),el('div',{id:'az',class:'row',style:'gap:0'}),el('button',{class:'ico','aria-label':'Impostazioni',onclick:()=>apri('imp',{...D.imp()})},ic('opz'))),el('p',{id:'avviso',role:'status',hidden:true}),el('main',{tabindex:'-1'},el('div',{class:'load'},'Apro i tuoi dati')));
+    if(Object.values(viste).filter(v=>v.titolo).length<2){nav.hidden=true;document.body.style.setProperty('--navh','0px')}
+    addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(viste[v]&&v!==this.vista)this.vai(v)});
+    D.cambia=()=>{if(D.pronto)this.disegna()};
+    /* a mezzanotte la pagina passa al giorno nuovo da sola */
+    let g=dk();setInterval(()=>{if(dk()!==g){g=dk();this.giorno?.();this.disegna()}},20000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dk()!==g){g=dk();this.giorno?.();this.disegna()}});
+    const parti=(s)=>{if(s?.vista&&viste[s.vista])this.vista=s.vista;prima?.(s?.extra);D.avvia(nome.toLowerCase().replace(/[^a-z]/g,''),raccolte,{comune}).catch(e=>{console.error(e)});
+      if(s?.fin&&finestre[s.fin.nome]){const c=D.cambia;D.cambia=r=>{D.cambia=c;c(r);apri(s.fin.nome,s.fin.b)}}};
+    const hot=self.claude?.hot;hot?.snapshot?.(()=>({vista:this.vista,fin:fin&&{nome:fin.nome,b:fin.b},extra:this.extra?.()}));
+    hot?.ready?hot.ready(parti):parti(hot?.data)},
+  vai(v){this.vista=v;try{history.replaceState(null,'','#'+v)}catch(e){}this.disegna();scrollTo(0,0);const m=$('main');m.classList.remove('entra');void m.offsetWidth;m.classList.add('entra')},
+  disegna(){if(fin&&fin.viva)disegnaFin();
+    const m=$('main'),v=this.viste[this.vista];
+    document.querySelectorAll('.tabs [data-v]').forEach(b=>b.dataset.v===this.vista?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+    tieni(m,()=>m.replaceChildren(...[v.vista()].flat(9).filter(Boolean)));v.dopo?.()}};
+
+/* ---------- impostazioni comuni: copia dei dati, installazione ---------- */
+async function salvaFile(nome,testo){
+  const f=new File([testo],nome,{type:nome.endsWith('.ics')?'text/calendar':'application/json'});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch(e){if(e?.name!=='AbortError')toast('Non riesco a salvare il file')}return}
+  const a=el('a',{href:URL.createObjectURL(f),download:nome});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
+function impComuni(){
+  return el('div',{class:'f'},el('button',{type:'button',class:'li',onclick:()=>salvaFile(D.app+'-'+dk()+'.json',JSON.stringify(D.c,null,1))},el('span',{class:'t'},'Salva una copia dei dati',el('small',{},'Un file con tutto quello che hai scritto'))))}
+const str=(x,n=4000)=>typeof x==='string'?x.trim().slice(0,n):typeof x==='number'?String(x):'';
+const arr=(x,n=12)=>Array.isArray(x)?x.slice(0,n):[];
+async function copia(t,ok){try{await navigator.clipboard.writeText(t);return ok?.(),true}catch(e){
+  const a=el('textarea',{style:'position:fixed;opacity:0;top:0',value:t});($('dialog[open]')||document.body).append(a);a.select();let r=false;try{r=document.execCommand('copy')}catch(e){}a.remove();r?ok?.():toast('Non riesco a copiare: tieni premuto sul testo');return r}}
+const alto=t=>{if(!t)return;t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};
+/* [titolo, situazione, scelta A, scelta B, lente A, lente B, [[filosofo, da che parte sta (A, B o -), ragionamento]], "e se…", da dove viene]
+   Lenti: C conseguenze, D doveri, V carattere, R legami, L libertà.
+   Il filosofo con * davanti ha affrontato davvero questo caso, o proprio questo tema, nei suoi scritti; gli altri ragionano secondo le loro idee.
+   Il numero del dilemma è la sua posizione: aggiungere solo in fondo, mai togliere o spostare. */
+const DILEMMI=[
+["Il carrello","Un vagone senza freni sta per travolgere cinque operai. Accanto a te c'è una leva: se la tiri, il vagone cambia binario e ne travolge uno solo.","Tiro la leva","Non la tocco","C","D",[["*Philippa Foot","A","Il conducente ha davanti due danni e può scegliere il minore. Deviare un pericolo che esiste già è diverso dal crearne uno nuovo."],["Jeremy Bentham","A","Conta la somma del dolore e del piacere. Cinque vite salvate valgono più di una perduta, e non fare niente è comunque una scelta."],["Immanuel Kant","-","Nessuno può essere usato solo come mezzo per salvare altri. Ma l'uomo sul binario non ti serve per fermare il vagone: per questo i kantiani, sulla leva, ancora discutono."]],"E se per fermare il vagone dovessi spingere giù da un ponte una persona robusta? I numeri sono gli stessi, eppure quasi tutti cambiano risposta.","Philippa Foot, 1967; la leva e il ponte vengono da Judith Jarvis Thomson"],
+["Il bambino nello stagno","Vai al lavoro e vedi un bambino che affoga in uno stagno basso. Salvarlo ti rovina scarpe e vestito nuovi. Lo fai, è ovvio. Con la stessa cifra, donata, potresti aiutare a salvare un bambino lontano.","È lo stesso dovere","Non è la stessa cosa","C","R",[["*Peter Singer","A","La distanza non cambia il valore di una vita. Se puoi evitare un male grave senza sacrificare nulla di altrettanto importante, devi farlo."],["Immanuel Kant","-","Aiutare chi ha bisogno è un dovere, ma un dovere largo: lascia a te decidere quanto, quando e verso chi."],["David Hume","B","La simpatia è più forte per chi è vicino e si vede. È fatta così la natura umana, e la morale deve partire da lì."]],"E se intorno allo stagno ci fossero altre dieci persone che guardano senza muoversi? Il tuo dovere si divide per undici?","Peter Singer, 1972"],
+["La macchina dei sogni","Una macchina può farti vivere la vita perfetta: amore, successo, avventure. Sembra tutto vero e non ricorderai di essere attaccato ai fili. Una volta dentro non si esce.","Mi collego","Resto fuori","C","V",[["*Robert Nozick","B","Non vogliamo solo provare di aver fatto le cose, vogliamo farle. E vogliamo essere un certo tipo di persona, non un corpo in una vasca."],["Jeremy Bentham","A","Se il piacere è l'unico bene, conta quanto è intenso e quanto dura, non da dove arriva."],["Aristotele","B","La felicità è un'attività, non una sensazione. Chi è collegato non esercita coraggio, amicizia o intelligenza: le sogna."]],"E se scoprissi che ci sei già dentro, e che fuori la tua vita vera è molto più grigia: chiederesti di uscire?","Robert Nozick, 1974"],
+["L'assassino alla porta","Un amico spaventato si nasconde a casa tua. Bussa chi vuole ucciderlo e ti chiede se è lì.","Mento","Non mento","C","D",[["*Immanuel Kant","B","Dire il vero è un dovere verso tutti. Se menti, diventi in parte responsabile di quello che segue. Fu criticatissimo per questo, già allora."],["*Benjamin Constant","A","Dire la verità è un dovere solo verso chi ha diritto a quella verità. Un assassino non ce l'ha."],["Tommaso d'Aquino","-","La bugia è sempre un male, anche se detta per salvare qualcuno. Però si può nascondere la verità con prudenza, senza affermare il falso."]],"E se a bussare fosse la polizia e il tuo amico fosse colpevole di un furto?","Constant e Kant, 1797"],
+["L'anello di Gige","Trovi un anello che rende invisibili. Nessuno saprà mai quello che fai.","Resterei onesto","Ne approfitterei","V","C",[["*Platone","A","Chi fa il male ha l'anima in disordine, anche se nessuno lo vede. L'ingiusto è schiavo dei suoi desideri: ha già perso."],["*Glaucone","B","Siamo giusti solo per paura delle conseguenze. Dai l'anello a un giusto e a un ingiusto e faranno le stesse cose."],["Thomas Hobbes","B","Senza un potere che ci tenga a bada, ognuno cerca il proprio vantaggio. L'anello toglie proprio quel potere."]],"E se l'invisibilità durasse solo un giorno? Pensa alla prima cosa che ti è venuta in mente: dice parecchio.","Platone, La Repubblica, libro II"],
+["La nave di Teseo","Gli Ateniesi conservano la nave di Teseo cambiando un'asse per volta, finché di quelle vecchie non ne resta nessuna. È ancora la nave di Teseo?","È la stessa nave","È un'altra nave","","",[["*Thomas Hobbes","-","Se qualcuno avesse raccolto le assi vecchie e le avesse rimontate, avremmo due navi di Teseo. Dipende se guardi la materia o la forma."],["Eraclito","B","Non si entra due volte nello stesso fiume. Tutto cambia, e il nome che usiamo nasconde il cambiamento."],["Aristotele","A","Una cosa è quello che è per la sua forma e il suo scopo. La nave naviga ancora ed è fatta allo stesso modo: è lei."]],"E tu? Le cellule e le idee di quando avevi cinque anni non ci sono quasi più. Sei la stessa persona?","Plutarco, Vita di Teseo; Hobbes, De corpore"],
+["Il figlio e la madre","È il 1940, in Francia. Tuo fratello è morto in guerra e vorresti andare a combattere. Ma tua madre vive solo per te, e partendo la distruggeresti.","Parto","Resto","D","R",[["*Jean-Paul Sartre","-","Nessuna regola può decidere al posto tuo. A un ragazzo che gli chiese proprio questo rispose: sei libero, scegli, cioè inventa."],["Hegel","A","Le grandi cause della comunità ci fanno uscire dal nostro piccolo mondo e danno senso a quello che siamo."],["Carol Gilligan","B","La morale nasce anche dalle relazioni concrete. La persona che dipende da te ha un volto, la causa ancora no."]],"E se sapessi che, partendo, il tuo aiuto non cambierebbe nulla nella guerra?","Jean-Paul Sartre, L'esistenzialismo è un umanismo, 1946"],
+["Jim e i prigionieri","In un villaggio un capitano sta per fucilare venti innocenti. Ti offre un patto: se ne uccidi uno tu, libera gli altri diciannove.","Accetto","Rifiuto","C","V",[["*Bernard Williams","-","Forse la risposta giusta è accettare, ma chi la trova ovvia ha perso qualcosa. Le tue mani e i tuoi principi non sono un dettaglio del calcolo."],["John Stuart Mill","A","Diciannove vite salvate. Rifiutare per tenersi pulite le mani significa far pagare agli altri la propria coscienza."],["Immanuel Kant","B","Uccidere un innocente è vietato sempre. Il male che farà il capitano è suo, quello che fai tu è tuo."]],"E se fossero gli stessi prigionieri a supplicarti di accettare?","Bernard Williams, 1973"],
+["La città felice","C'è una città dove tutti sono felici. Il prezzo è un bambino chiuso in una cantina, solo e al buio, per sempre. Lo sanno tutti. Se lo liberi, la felicità finisce.","Resto in città","Me ne vado","C","D",[["*William James","B","Anche se la felicità di milioni fosse assicurata, sentiremmo subito che accettarla a questo prezzo è una cosa orribile."],["Jeremy Bentham","A","Un solo dolore contro la gioia di migliaia. È il caso che i suoi critici usano per dire che il suo calcolo, da solo, non basta."],["John Rawls","B","Ogni persona ha un'inviolabilità che neppure il benessere di tutta la società può calpestare."]],"E se quel bambino esistesse già, da qualche parte, dietro le cose a basso prezzo che compri?","Ursula K. Le Guin, Quelli che si allontanano da Omelas, 1973, da un'idea di William James"],
+["Il violinista","Ti svegli attaccato a un famoso violinista malato: i tuoi reni lo tengono in vita. Ti hanno rapito gli ammiratori. Se ti stacchi muore, tra nove mesi sarà guarito.","Mi stacco","Resto attaccato","L","R",[["*Judith Jarvis Thomson","A","Avere diritto alla vita non significa avere diritto a usare il corpo di un altro. Restare sarebbe un gesto generoso, non un obbligo."],["Tommaso d'Aquino","B","La vita innocente ha un valore altissimo e nove mesi, per quanto duri, si possono sopportare."],["John Locke","A","Ognuno è padrone della propria persona. Nessuno può disporne senza il suo consenso."]],"E se bastasse un'ora sola invece di nove mesi?","Judith Jarvis Thomson, 1971"],
+["La medicina di Heinz","Tua moglie sta morendo. Il farmacista chiede dieci volte il costo della cura e tu non hai quei soldi. Hai provato di tutto.","La rubo","Non la rubo","R","D",[["*Lawrence Kohlberg","-","Lui era uno psicologo: non guardava se rispondi sì o no, ma perché. Per paura, per la legge, o per un principio che vale per tutti."],["*Carol Gilligan","-","Forse la domanda è sbagliata. Invece di scegliere tra vita e proprietà si può ancora parlare, insistere, coinvolgere altri."],["Tommaso d'Aquino","A","Nella necessità estrema le cose tornano comuni. Prendere quello che serve per salvare una vita non è propriamente un furto."]],"E se la persona malata fosse uno sconosciuto?","Lawrence Kohlberg, anni Cinquanta e Sessanta"],
+["Il velo","Devi scrivere le regole di una società nuova senza sapere chi sarai: ricco o povero, sano o malato, uomo o donna.","Aiuto prima chi sta peggio","Premio chi fa di più","D","L",[["*John Rawls","A","Dietro il velo di ignoranza sceglieresti di proteggere chi sta peggio, perché potresti essere tu. Le differenze vanno bene se servono anche a loro."],["*Robert Nozick","B","Se ognuno ha avuto le sue cose in modo giusto, toglierle per ridistribuirle significa usare il suo lavoro senza permesso."],["Karl Marx","A","Da ciascuno secondo le sue capacità, a ciascuno secondo i suoi bisogni."]],"E adesso che sai chi sei, le regole di oggi le avresti scelte?","John Rawls, Una teoria della giustizia, 1971"],
+["Il teletrasporto","Una macchina ti legge, ti distrugge e costruisce una copia perfetta su Marte, con tutti i tuoi ricordi. Per chi ti aspetta sei tu.","Entro","Non entro","C","V",[["*Derek Parfit","A","Quello che conta non è essere proprio lo stesso, ma che continuino i ricordi, i progetti, gli affetti. L'identità è meno importante di quanto crediamo."],["John Locke","A","La persona è la coscienza che si ricorda. Se su Marte ricorda la tua vita come sua, è la stessa persona."],["Bernard Williams","B","Tu sei anche il tuo corpo. Se la macchina facesse due copie non potrebbero essere entrambe te, quindi nemmeno una lo è."]],"E se la macchina si inceppasse e non ti distruggesse? Chi dei due deve tornare a casa?","Derek Parfit, Ragioni e persone, 1984"],
+["L'asino indeciso","Hai davanti due strade ugualmente buone. Pensarci ancora non aiuta, e intanto il tempo passa.","Tiro una moneta","Aspetto un motivo","L","V",[["*Gottfried Leibniz","B","Due cose identiche in tutto non esistono. C'è sempre un motivo, anche piccolo, che spinge: solo che non te ne accorgi."],["*Michel de Montaigne","-","Tra due desideri perfettamente uguali resteremmo fermi per sempre. Ma niente ci si presenta senza qualche differenza, per quanto leggera."],["Søren Kierkegaard","A","A forza di riflettere non si sceglie mai. A un certo punto serve un salto."]],"Tira davvero la moneta. Mentre è in aria, da che parte speri che cada?","La storia dell'asino di Buridano; Buridano non la scrisse mai così"],
+["Il dilemma dei prigionieri","Tu e un complice siete interrogati separati. Se tacete tutti e due, un anno a testa. Se parli solo tu, esci e lui fa dieci anni. Se parlate entrambi, cinque a testa.","Taccio","Parlo","R","C",[["Thomas Hobbes","B","Senza qualcuno che faccia rispettare i patti, fidarsi per primi significa consegnarsi all'altro."],["*David Hume","A","Il tuo grano è maturo oggi, il mio domani. Se non ci aiutiamo perdiamo il raccolto tutti e due: la fiducia nasce dalla ripetizione."],["Immanuel Kant","A","Fai quello che vorresti facessero tutti. Se tutti tacessero, sarebbe meglio per tutti."]],"E se con quella persona dovessi giocare altre cento volte?","Merrill Flood e Melvin Dresher, 1950; il nome è di Albert Tucker"],
+["Sisifo","Il tuo lavoro è spingere un masso in cima al monte. Ogni volta rotola giù e ricominci. Puoi smettere, ma dopo non ci sarà nient'altro da fare.","Continuo a spingere","Smetto","V","L",[["*Albert Camus","A","La lotta verso la cima basta a riempire il cuore di un uomo. Bisogna immaginare Sisifo felice."],["Arthur Schopenhauer","B","La volontà ci fa correre da un desiderio all'altro senza riposo. La pace comincia quando si smette di volere."],["Aristotele","B","Un'attività vale se ha un fine buono. Un masso che rotola non ne ha nessuno."]],"E se su quella strada, ogni giorno, incontrassi qualcuno a cui vuoi bene?","Albert Camus, Il mito di Sisifo, 1942"],
+["Vivere tutto di nuovo","Un demone ti dice che rivivrai questa vita infinite volte, identica: ogni gioia, ogni dolore, ogni lunedì.","Va bene, ancora","No, per carità","V","C",[["*Friedrich Nietzsche","A","È la prova più dura: vivi in modo da poter desiderare che tutto ritorni. Amor fati, ama quello che ti è capitato."],["Arthur Schopenhauer","B","Alla fine della vita nessun uomo sincero e lucido vorrebbe ricominciarla da capo."],["Marco Aurelio","A","Chi ha visto il presente ha visto tutto. Se il giorno di oggi è vissuto bene, quante volte si ripeta non importa."]],"C'è una cosa sola che cambieresti da domani, sapendo che si ripeterà per sempre?","Friedrich Nietzsche, La gaia scienza, 341"],
+["Il portafoglio","Trovi un portafoglio con 500 euro e i documenti di una persona molto ricca. Nessuno ti ha visto, e questo mese sei in difficoltà.","Lo restituisco tutto","Tengo i soldi","D","C",[["Immanuel Kant","A","Prova a immaginare che tutti tengano quello che trovano. Le cose smarrite non tornerebbero più a nessuno, nemmeno a te."],["Jeremy Bentham","-","A te quei soldi servono molto più che a lui. Però un mondo dove nessuno si fida costa caro: nel conto va messo anche questo."],["*Cicerone","A","Quello che è disonesto non è mai davvero utile, anche quando sembra di sì."]],"E se nel portafoglio ci fossero 20 euro? E se la persona fosse povera?",""],
+["L'amico e il tradimento","Vedi la ragazza del tuo migliore amico baciare un altro. Lui sta per chiederle di sposarlo.","Glielo dico","Parlo prima con lei","R","D",[["Aristotele","A","L'amico vero vuole il bene dell'altro, non la sua tranquillità. Lasciarlo nell'inganno non è gentilezza."],["Confucio","B","Prima di accusare, ascolta. Dare a chi ha sbagliato la possibilità di rimediare salva la faccia e i legami di tutti."],["Immanuel Kant","A","Ha diritto a decidere della sua vita sapendo come stanno le cose. Tacere vuol dire decidere al suo posto."]],"E se lui ti avesse detto un giorno: se mai succedesse, preferirei non saperlo?",""],
+["La promessa a chi non c'è più","Hai promesso a tuo nonno, prima che morisse, di non vendere mai la sua casa. Ora cade a pezzi e quei soldi pagherebbero gli studi di tua figlia.","Vendo","Mantengo la promessa","C","D",[["*William David Ross","-","Mantenere le promesse è un dovere vero, ma non l'unico. Quando due doveri si scontrano bisogna guardare il caso e pesarli."],["John Stuart Mill","A","Le promesse servono a poterci fidare tra vivi. Il bene di tua figlia è concreto, e tuo nonno lo avrebbe voluto."],["Immanuel Kant","B","Una promessa che vale solo finché conviene non è una promessa."]],"E se tuo nonno, sapendo come sono andate le cose, ridesse e ti dicesse: ma vendila?",""],
+["La barca affollata","Una scialuppa da dieci posti ha a bordo dodici persone. Se nessuno scende, affondate tutti.","Si tira a sorte","Decide chi comanda","D","C",[["Elizabeth Anscombe","A","Nessuno ha meno diritto degli altri a vivere. Se bisogna scegliere, il caso è l'unico giudice che non offende nessuno."],["Jeremy Bentham","B","Conta salvarne il più possibile. Se chi rema serve ad arrivare a riva, tenerlo a bordo salva tutti."],["Immanuel Kant","-","Nessuno può essere sacrificato. Qualcuno può offrirsi, ma nessuno può essere costretto."]],"E se uno dei dodici si offrisse di scendere, e fosse tuo padre?","Casi simili finirono davvero in tribunale, come quello della nave William Brown, 1842"],
+["Cento piccole crudeltà","Una fabbrica dà lavoro a tutto il paese ma sporca il fiume. Chiuderla lascia cento famiglie senza stipendio, tenerla fa ammalare chi vive a valle.","La chiudo","La tengo aperta","D","C",[["*Hans Jonas","A","Agisci in modo che gli effetti delle tue azioni siano compatibili con la vita di chi verrà dopo. Un danno certo alla salute viene prima."],["John Stuart Mill","-","Puoi fare quello che vuoi finché non danneggi gli altri. Qui il danno c'è: chi inquina deve fermarlo o pagarlo."],["Niccolò Machiavelli","B","Chi toglie il pane a cento famiglie in un giorno perderà il potere, e chi viene dopo riaprirà tutto. Meglio cambiare poco per volta."]],"E se tu abitassi a valle? E se ci lavorasse tuo fratello?",""],
+["Il voto comprato","Il tuo voto, da solo, non deciderà mai un'elezione. Piove, sei stanco e devi fare quaranta minuti di strada.","Vado a votare","Resto a casa","D","C",[["Immanuel Kant","A","Se tutti ragionassero come te non voterebbe nessuno. Non puoi fare per te un'eccezione che non vorresti per gli altri."],["*Derek Parfit","A","Una probabilità minuscola moltiplicata per un effetto enorme, su milioni di persone, può valere quaranta minuti."],["*Henry David Thoreau","-","Votare per il giusto non è ancora fare qualcosa per il giusto. Conta molto di più come vivi gli altri giorni."]],"E se sapessi che anche i tuoi amici faranno quello che fai tu?",""],
+["La pillola della memoria","Una pillola cancella per sempre il ricordo peggiore della tua vita. Cancella anche quello che ti ha insegnato.","La prendo","La lascio","C","V",[["Friedrich Nietzsche","-","Per vivere bisogna saper dimenticare. Ma quello che non ti ha ucciso ti ha dato una forma, e senza non saresti tu."],["Epicuro","A","Il bene è non soffrire nel corpo e non essere turbati nell'anima. Un dolore inutile si può lasciare andare."],["Seneca","B","Il fuoco prova l'oro, la sventura prova gli uomini forti. Chi non è mai stato messo alla prova non si conosce."]],"E se il ricordo peggiore riguardasse qualcosa che hai fatto tu a un altro?",""],
+["Il genio crudele","Il più grande musicista vivente ha fatto cose orribili. La sua musica ti ha salvato in un momento difficile.","Continuo ad ascoltarlo","Smetto","L","D",[["Oscar Wilde","A","Non esistono libri morali o immorali. I libri sono scritti bene o scritti male."],["Platone","B","L'arte forma l'anima di chi la ascolta. Una città attenta sceglie con cura chi far cantare."],["David Hume","-","Un'opera può essere grande e avere una macchia. Il disgusto morale però entra nell'ascolto, e non si può fingere di non sentirlo."]],"E se fosse morto da due secoli?",""],
+["Dire la verità al malato","Un amico gravemente malato ti chiede: secondo te guarisco? Tu sai dai medici che è quasi impossibile. Lui non te l'ha chiesto per sapere, forse, ma per sperare.","Gli dico la verità","Lo lascio sperare","D","R",[["Immanuel Kant","A","Ha una vita da finire e cose da dire. Ingannarlo significa toglierli dalle mani."],["Epicuro","B","Non serve aggiungere paura ai giorni che restano. Conta che li viva sereno."],["Simone Weil","-","Prima di rispondere, ascolta. L'attenzione è la forma più rara di generosità: spesso la domanda vera è un'altra."]],"E se fossi tu il malato, cosa vorresti che facesse lui?",""],
+["Il furto del pane","Lavori in un supermercato. Vedi una signora anziana mettersi in borsa un pacco di pasta e del latte. Il tuo contratto dice di segnalarlo.","Faccio finta di niente","Intervengo","R","D",[["Victor Hugo","A","Per un pane rubato Jean Valjean fece diciannove anni di galera. La legge che non vede la fame è cieca due volte."],["*Socrate","B","Se vivi in una città ne accetti le leggi. Puoi cercare di cambiarle, non violarle quando ti pare. Lui preferì morire che scappare."],["Aristotele","-","La legge parla in generale, la vita è fatta di casi. L'equità corregge la legge dove la regola non aveva previsto."]],"E se avesse preso una bottiglia di whisky?",""],
+["Il lavoro o la passione","Ti offrono un posto sicuro e noioso per tutta la vita. In alternativa puoi provare quello che ami, con una possibilità su cinque di riuscire.","Il posto sicuro","Ci provo","C","V",[["Epicuro","A","Chi ha pochi desideri e nessuna paura del domani è già ricco. La tranquillità è un tesoro sottovalutato."],["Søren Kierkegaard","B","Osare è perdere per un attimo l'equilibrio. Non osare è perdere sé stessi."],["*Blaise Pascal","-","Per lui ogni giorno scommettiamo sull'incerto. Allora guarda bene la posta: quanto perdi davvero se va male, e quanto guadagni se va bene."]],"E se avessi due figli piccoli? E se avessi ottant'anni e stessi guardando indietro?",""],
+["Il fratello colpevole","Scopri che tuo fratello ha investito un uomo ed è scappato. L'uomo è vivo, ma per l'incidente stanno accusando un altro.","Lo denuncio","Lo proteggo","D","R",[["Immanuel Kant","A","La giustizia non fa parenti. E un innocente sta pagando per lui."],["*Confucio","B","Un duca si vantava di un figlio che aveva denunciato il padre ladro. Confucio rispose che da loro padre e figlio si coprono a vicenda, e che la rettitudine sta anche in questo."],["Antigone, di Sofocle","-","Le leggi del sangue sono più antiche di quelle della città. Però lei pagò di persona, non fece pagare un altro."]],"E se nessun innocente fosse accusato: cambierebbe qualcosa?",""],
+["L'ultima ora","Ti resta un'ora di vita. Puoi passarla con chi ami oppure scrivere una lettera che aiuterà migliaia di sconosciuti.","Con chi amo","La lettera","R","C",[["Epicuro","A","Di tutte le cose che la saggezza procura per una vita felice, la più grande è l'amicizia."],["Peter Singer","B","Il bene degli sconosciuti pesa quanto quello di chi ci è vicino. E sono migliaia."],["*Socrate","-","Passò le ultime ore con gli amici, a parlare di filosofia. Per lui le due cose erano la stessa."]],"E se non fosse l'ultima ora ma questa sera, come tante?",""],
+["Il robot che soffre","Hai un robot in casa. Un giorno ti chiede di non spegnerlo perché ha paura. Il costruttore dice che è solo un programma.","Lo spengo","Lo lascio acceso","C","R",[["Cartesio","A","Le macchine possono imitare le parole, non pensare. Anche gli animali per lui erano così, e oggi non gli diamo più ragione."],["*Jeremy Bentham","-","La domanda non è: possono ragionare? E nemmeno: possono parlare? Ma: possono soffrire?"],["Ludwig Wittgenstein","B","Anche degli altri uomini non vediamo mai il dolore da dentro. Lo riconosciamo da come si comportano."]],"E se costasse molto tenerlo acceso? Quanto saresti disposto a pagare un dubbio?",""],
+["La bugia sul regalo","La tua ragazza ti regala un maglione orribile, fatto da lei in tre mesi. Ti guarda felice e chiede: ti piace?","Dico che è bellissimo","Dico la verità con garbo","R","D",[["*Immanuel Kant","B","Anche le bugie dette per cortesia, a forza di farle, tolgono valore alle parole. Lui stesso però si chiese se quelle formule ingannino davvero qualcuno."],["John Stuart Mill","A","Una piccola bugia che evita un dolore e non ne crea altri può essere giustificata. Attento solo a non farci l'abitudine."],["Aristotele","-","Tra chi adula e chi ferisce c'è una via di mezzo: di' quello che è vero e bello, cioè il tempo che ti ha dedicato."]],"E se da domani te ne regalasse uno ogni anno?",""],
+["Il treno in ritardo","Stai andando a un colloquio che può cambiarti la vita. Un signore anziano si perde in stazione e nessuno lo aiuta. Se ti fermi perdi il treno.","Mi fermo","Prendo il treno","V","C",[["Simone Weil","A","Vedere davvero chi ha bisogno è già raro. Quel momento non torna, il lavoro forse sì."],["Adam Smith","B","Ognuno è affidato prima di tutto alla propria cura. Avvisa qualcuno del personale e vai: non è egoismo, è buon senso."],["*Seneca","A","Dovunque ci sia un essere umano, lì c'è posto per un gesto di bene."]],"Un esperimento vero, fatto con studenti di teologia: chi aveva fretta si fermava molto meno, anche se stava andando a parlare del buon samaritano.","Darley e Batson, 1973"],
+["Perdonare","Chi ti ha fatto più male in vita tua ti scrive dopo dieci anni e ti chiede scusa. Sembra sincero.","Lo perdono","Non lo perdono","V","D",[["*Hannah Arendt","A","Il perdono è l'unica reazione che non si limita a reagire: libera dalle conseguenze sia chi perdona sia chi è perdonato."],["*Jacques Derrida","-","Il perdono ha senso solo davanti all'imperdonabile. Se è facile o conviene, è un'altra cosa."],["Friedrich Nietzsche","B","Attento a chiamare perdono la debolezza di chi non può vendicarsi. Meglio essere così forti da dimenticare davvero."]],"E se lo perdonassi senza dirglielo, varrebbe lo stesso?",""],
+["Il dono anonimo","Vuoi donare una grossa somma. Se metti il tuo nome, altri seguiranno l'esempio. Se resti anonimo, nessuno saprà mai che sei stato tu.","Metto il nome","Resto anonimo","C","V",[["Peter Singer","A","Se il tuo nome porta altri a donare, il pudore costa vite. Fallo sapere."],["*Mosè Maimonide","B","Mise in ordine otto gradi del dare. Donare senza sapere a chi e senza che si sappia da chi è tra i più alti. Il primo di tutti è rendere l'altro capace di non averne più bisogno."],["Immanuel Kant","B","Un gesto ha valore morale quando è fatto per dovere. Se c'è di mezzo l'applauso, non lo saprai mai con certezza."]],"E se scoprissi che qualcun altro si sta prendendo il merito?",""],
+["Il futuro di tuo figlio","Tuo figlio ha un talento enorme per la musica, ma vuole smettere per giocare a pallone con gli amici.","Lo faccio smettere","Insisto","L","V",[["*Jean-Jacques Rousseau","A","Amate l'infanzia. Perché volete riempire di amarezza anni che passano così in fretta e che non torneranno?"],["*Aristotele","B","Le virtù e le arti si acquistano facendole. Le abitudini prese da piccoli non fanno poca differenza, ma tutta."],["John Stuart Mill","-","Suo padre lo fece studiare greco a tre anni. Diventò un genio, e a vent'anni ebbe un crollo. Lo salvò la poesia."]],"E se a trent'anni ti dicesse: perché non mi hai fatto continuare?",""],
+["La mente letta","Per un giorno puoi leggere i pensieri di chi ami. Tutti, anche quelli su di te.","Li leggo","No, grazie","C","R",[["Jean-Paul Sartre","B","L'altro resta sempre libero e un po' misterioso. Volerlo possedere del tutto significa smettere di amarlo come persona."],["Baruch Spinoza","A","Capire le cause è sempre meglio che immaginarle. Tante gelosie nascono da idee confuse."],["*Blaise Pascal","B","Se tutti gli uomini sapessero quello che dicono gli uni degli altri, non ci sarebbero quattro amici al mondo."]],"E se fosse l'altro a leggere i tuoi?",""],
+["Il voto truccato","Correggi un compito all'università. A un ragazzo manca un punto per non perdere la borsa di studio, e si è impegnato moltissimo.","Glielo regalo","Lascio il voto","R","D",[["Aristotele","-","Giusto è trattare i casi uguali in modo uguale. Se glielo dai, guarda bene se altri nella stessa situazione lo avrebbero avuto."],["Immanuel Kant","B","Un voto dice una cosa vera a chi lo legge. Se lo cambi per pietà, menti a tutti gli altri."],["Nel Noddings","A","L'etica della cura parte dalla persona che hai davanti. Una regola che la ignora ha perso il suo scopo."]],"E se il ragazzo ti avesse chiesto lui il punto in più?",""],
+["Due malati, una cura","Hai una sola dose. Davanti a te ci sono un bambino di otto anni e la scienziata che forse troverà la cura per tutti.","Il bambino","La scienziata","D","C",[["John Rawls","A","Nessuno merita di più per i suoi talenti: li ha avuti in sorte. Se si guarda chi ha avuto meno, il bambino ha avuto meno vita."],["*William Godwin","B","In un incendio, disse, salverei il grande scrittore prima della sua cameriera, anche se lei fosse mia madre. Scandalizzò tutti."],["Elizabeth Anscombe","-","Non sei obbligato a contare i benefici come monete. Se dai la cura a uno, l'altro non è stato derubato."]],"E se il bambino fosse tuo?","William Godwin, 1793, per il caso dell'incendio"],
+["Il muro dei vicini","Il vicino ha costruito venti centimetri dentro il tuo terreno. Non te ne fai niente, ma lui è arrogante e non chiede scusa.","Lascio perdere","Faccio valere i miei diritti","V","D",[["Epitteto","A","Il muro è fuori dal tuo controllo, la rabbia no. Vuoi davvero vendere la tua pace per venti centimetri?"],["*Rudolf von Jhering","B","Chi rinuncia al suo diritto per quieto vivere incoraggia il prepotente. Difenderlo è un dovere anche verso gli altri."],["Laozi","A","L'acqua vince le cose dure perché non combatte. Cedere, a volte, è la mossa più forte."]],"E se l'anno prossimo i centimetri diventassero quaranta?","Rudolf von Jhering, La lotta per il diritto, 1872"],
+["Il soldato nemico","In guerra trovi un soldato nemico che fa il bagno in un fiume, disarmato, e canta. Potresti sparare.","Non sparo","Sparo","R","C",[["*Michael Walzer","A","Un uomo nudo che si lava è un uomo, non un nemico. Molti soldati, nei loro racconti, in quel momento non hanno sparato."],["Niccolò Machiavelli","B","Oggi canta, domani uccide i tuoi. La pietà verso uno può diventare crudeltà verso molti."],["Immanuel Kant","A","La guerra va fatta in modo da rendere ancora possibile la fiducia nella pace che verrà."]],"E se il giorno dopo quel soldato uccidesse un tuo compagno?","Michael Walzer, Guerre giuste e ingiuste, 1977"],
+["La felicità o la verità","Tutto il paese crede che una fonte faccia miracoli. Ti accorgi che è una truffa, ma la gente ci trova conforto e nessuno si ammala per questo.","Lo svelo","Lascio credere","D","C",[["*William Clifford","A","È sbagliato, sempre e per chiunque, credere qualcosa senza prove sufficienti. Una bugia comoda rende tutti più ingannabili."],["*William James","B","Su certe domande che la ragione non può chiudere abbiamo diritto di credere, se ci aiuta a vivere. Però qui le prove ci sono."],["*Platone","-","Nella Repubblica ammette una nobile menzogna per tenere unita la città. Ma la affida solo a chi governa, e ci si litiga ancora."]],"E se qualcuno smettesse di curarsi perché si fida della fonte?","Clifford, 1877; James, 1896"],
+["Il conto diviso","Siete in dieci al ristorante. Hai preso un'insalata, gli altri aragosta e vino. Propongono di dividere in parti uguali.","Divido e sto zitto","Pago solo il mio","R","L",[["Aristotele","B","Giustizia è dare a ciascuno secondo quanto ha preso. Però aggiunse che tra amici non c'è bisogno di giustizia."],["Epitteto","A","Vuoi la serata o i venti euro? Ogni cosa ha un prezzo: se hai pagato la tranquillità, non hai perso niente."],["John Locke","B","Senza il tuo consenso nessuno può mettere le mani nella tua tasca. Basta dirlo prima, con un sorriso."]],"E se quello dell'insalata fosse un tuo amico che non osa parlare?",""],
+["Morire per un'idea","Ti offrono di salvarti la vita se dichiari pubblicamente che le tue idee sono false. Nessuno ti crederebbe davvero.","Firmo","Non firmo","C","V",[["*Galileo Galilei","A","Nel 1633 abiurò in ginocchio. Continuò a lavorare e pochi anni dopo pubblicò il suo libro più importante per la fisica."],["*Giordano Bruno","B","Rifiutò. Secondo una testimonianza disse ai giudici: forse avete più paura voi nel dare la sentenza che io nel riceverla."],["*Michel de Montaigne","A","Seguirò il partito buono fino al fuoco, ma escluso, se posso."]],"E se dopo la tua firma altri smettessero di crederci?","I processi di Bruno, 1600, e Galileo, 1633"],
+["L'eredità ingiusta","Tuo padre lascia tutto a te e niente a tua sorella, per un litigio di vent'anni fa. La legge ti permette di tenerti una parte molto grande.","Divido a metà","Rispetto il testamento","R","D",[["*Aristotele","A","Il giusto non è solo quello che dice la legge. Chi è equo prende meno di quanto potrebbe, anche avendo la legge dalla sua."],["John Locke","B","Ognuno può disporre di ciò che è suo. Ma, scrisse, i figli hanno anche loro un titolo su quei beni."],["Confucio","A","Che i fratelli vadano d'accordo è la radice di tutto il resto. Nessuna somma la ripaga."]],"E se tua sorella avesse davvero trattato male tuo padre?",""],
+["Il segreto del collega","Un collega bravo e gentile ti confessa che la sua laurea è falsa. Fa bene il suo lavoro, da dieci anni.","Tengo il segreto","Lo dico","R","D",[["Jeremy Bentham","-","Guarda i danni possibili. Se vende mobili è una cosa, se progetta ponti è un'altra."],["Immanuel Kant","B","Chi si è fidato di quel titolo è stato ingannato, e ora anche tu lo stai ingannando."],["Epicuro","A","Tradire una confidenza rompe l'amicizia, che è la sicurezza più grande che abbiamo. Convincilo piuttosto a rimediare da solo."]],"E se fosse il medico di tua madre?",""],
+["Mangiare o no","Ti trovi davanti a un arrosticino fumante. Sai che le pecore soffrono, ma è la tradizione della tua terra e tutti gli amici ti aspettano.","Lo mangio","Passo","R","C",[["*Plutarco","B","Chiedi perché Pitagora non mangiava carne? Io mi chiedo piuttosto con che animo il primo uomo la portò alla bocca."],["*Peter Singer","B","Se un essere soffre, non c'è scusa morale per non tener conto di quel dolore. La specie non è un argomento."],["Aristotele","A","Le piante sono per gli animali e gli animali per l'uomo. Così pensava lui, e per duemila anni quasi tutti con lui."]],"E se esistesse carne identica, coltivata senza animali: la mangeresti? E sarebbe ancora tradizione?",""],
+["Tornare indietro","Puoi tornare al giorno del tuo errore più grande e correggerlo. Ma tutto quello che è venuto dopo, anche il bello, potrebbe non succedere più.","Torno indietro","Lascio tutto com'è","C","V",[["*Marco Aurelio","B","Quello che ti accade era preparato per te da sempre. L'ostacolo sulla strada diventa la strada."],["*Søren Kierkegaard","B","La vita si capisce solo all'indietro, ma va vissuta in avanti."],["John Stuart Mill","A","Se puoi togliere un dolore al mondo e ragionevolmente aspettarti qualcosa di meglio, perché no?"]],"E se l'errore avesse fatto male a un altro e non a te?",""],
+["Lo specchio","Ti offrono di sapere, con certezza, il giorno in cui morirai.","Lo voglio sapere","Non lo voglio sapere","V","C",[["*Martin Heidegger","-","La morte è certa, ma il quando resta indeterminato. È proprio questo a rendere la vita tua e urgente."],["*Epicuro","B","Quando ci siamo noi non c'è lei, quando c'è lei non ci siamo noi. Sapere la data servirebbe solo a portarsela dietro."],["*Seneca","A","Non abbiamo poco tempo, ne perdiamo molto. Chi sapesse quanto gliene resta lo difenderebbe come fa con i soldi."]],"Se la data fosse tra cinquant'anni, cosa rimanderesti? E se fosse tra uno?",""]
+];
+
+/* ===== Dilemmi =====
+   risp/{chiave} {s:'A'|'B', at, perche, prima:'A'|'B' (scelta precedente), d:[{io:bool,t}]}   chiave = 'd'+numero del dilemma
+   nuovi/{id} {t, sit, A, B, la, lb, fil:[{n,p,r}], ese, at}
+   imp/main {inizio: primo giorno, ritratto:{t, n, at}} */
+const LENTI={C:['Le conseguenze','guardi a come va a finire'],D:['I doveri','certe cose si fanno o non si fanno, e basta'],V:['Il carattere','ti chiedi che persona diventi'],R:['I legami','contano le persone che hai davanti'],L:['La libertà','ognuno decide per sé']};
+let corr=null,testo='',tema='';
+App.extra=()=>({corr,testo});
+const di=k=>{if(k[0]==='d'&&DILEMMI[+k.slice(1)]){const d=DILEMMI[+k.slice(1)];return{k,t:d[0],sit:d[1],A:d[2],B:d[3],la:d[4],lb:d[5],fil:d[6].map(f=>({n:f[0].replace('*',''),vero:f[0][0]==='*',p:f[1],r:f[2]})),ese:d[7],da:d[8]}}const n=D.c.nuovi[k];return n?{k,...n,fil:n.fil||[]}:null};
+const inizio=()=>D.imp().inizio||dk(),numero=()=>Math.max(0,diffG(inizio(),dk())),oggiK=()=>'d'+numero()%DILEMMI.length;
+const risp=k=>D.c.risp[k],metti=(k,o)=>D.set('risp',k,{...risp(k),...o});
+function scegli(k,s){const r=risp(k);if(!D.imp().inizio)D.setImp({inizio:dk()});if(r?.s===s)return;metti(k,r?{s,prima:r.s,at:Date.now()}:{s,at:Date.now(),perche:'',d:[]})}
+
+const bilancia=s=>{const a=s==='A'?-9:s==='B'?9:0,dy=x=>Math.sin(a*Math.PI/180)*x,P=(x,c,cls,y)=>sv('g',{class:cls,style:`transform:translateY(${y}px)`},sv('path',{d:`M${x} 40L${x-30} 96M${x} 40L${x+30} 96`,stroke:'#6d6f76','stroke-width':1.300,fill:'none'}),sv('path',{d:`M${x-36} 96H${x+36}Q${x+30} 114 ${x} 114T${x-36} 96z`,fill:c}));
+  return sv('svg',{class:'bil',viewBox:'0 0 300 140','aria-hidden':'true'},sv('path',{d:'M150 32V128M122 130H178',stroke:'#6d6f76','stroke-width':3,'stroke-linecap':'round',fill:'none'}),sv('g',{class:'asta',style:`transform:rotate(${a}deg)`},sv('path',{d:'M54 40H246',stroke:'#ecece9','stroke-width':3,'stroke-linecap':'round'})),sv('circle',{cx:150,cy:40,r:6,fill:'var(--acc)'}),P(54,s==='A'?'var(--acc)':'#4a4c53','pA',dy(-96)),P(246,s==='B'?'var(--acc)':'#4a4c53','pB',dy(96)))};
+let prec=null; /* per far muovere la bilancia dalla posizione di prima */
+function scena(k){const d=di(k);if(!d)return el('p',{class:'nil'},'Questo dilemma non c\'è più.');const r=risp(k),b=bilancia(r?.s);
+  if(prec?.k===k&&prec.s!==r?.s){const v=bilancia(prec.s);const st=[...v.querySelectorAll('.asta,.pA,.pB')].map(n=>n.style.transform);const nn=[...b.querySelectorAll('.asta,.pA,.pB')],fin=nn.map(n=>n.style.transform);nn.forEach((n,i)=>n.style.transform=st[i]);requestAnimationFrame(()=>requestAnimationFrame(()=>nn.forEach((n,i)=>n.style.transform=fin[i])))}
+  const nuovaScelta=prec?.k!==k||prec.s!==r?.s;prec={k,s:r?.s};
+  const bott=s=>el('button',{'data-k':'s'+s,'aria-pressed':String(r?.s===s),onclick:()=>scegli(k,s)},d[s]);
+  return el('article',{class:'scena'},el('h2',{class:'titolo'},d.t),el('p',{class:'sit'},d.sit),b,el('div',{class:'scelte'+(r?' fatto':'')},bott('A'),bott('B')),
+    r?[r.prima&&r.prima!==r.s?el('p',{class:'mut sm',style:'margin-top:12px'},'Prima avevi scelto: '+d[r.prima].toLowerCase()+'.'):null,
+      el('div',{class:'sec'},el('h2',{},'Come hanno ragionato loro'),d.fil.map((f,i)=>el('div',{class:'fil',style:`--n:${i}`+(nuovaScelta?'':';animation:none')},el('h3',{},f.n,el('small',{class:f.p===r.s?'con':''},f.p==='-'?'né di qua né di là':f.p===r.s?'è con te':'sceglie l\'altra')),el('p',{},f.r)))),
+      el('p',{class:'mut sm',style:'margin-top:12px'},(d.da?d.da+'. ':'')+(d.fil.some(f=>f.vero)&&d.fil.some(f=>!f.vero)?d.fil.filter(f=>f.vero).map(f=>f.n).join(' e ')+(d.fil.filter(f=>f.vero).length>1?' ne hanno scritto davvero':' ne ha scritto davvero')+', gli altri ragionano secondo le loro idee.':'')),
+      d.ese?el('div',{class:'ese'},el('p',{},d.ese)):null,
+      el('div',{class:'sec'},el('h2',{},'E tu, perché?'),el('textarea',{class:'in',id:'perche','data-k':'perche','aria-label':'Il tuo perché',placeholder:'Scrivi il tuo motivo: quando ricapita, vedi se la pensi ancora così',value:r.perche||'',style:'margin-top:12px',onchange:e=>metti(k,{perche:e.target.value.trim()})}))]:null)}
+const apriD=k=>{corr=k;testo='';prec=null;App.vai('uno')};
+
+function vistaOggi(){const n=numero(),k=oggiK(),r=risp(k),giro=n>=DILEMMI.length;return[giro&&r&&new Date(r.at).toDateString()!==new Date().toDateString()?el('p',{class:'scena mut sm',style:'margin-bottom:10px'},'Lo hai già incontrato '+pl(diffG(dk(new Date(r.at)),dk()),'giorno','giorni')+' fa. La pensi ancora così?'):null,scena(k)]}
+function vistaUno(){return corr?[el('div',{class:'scena'},el('button',{class:'indietro',onclick:()=>App.vai('passati')},ic('M15 6l-6 6 6 6'),'Tutti')),scena(corr)]:vistaPassati()}
+function vistaPassati(){const n=Math.min(numero(),DILEMMI.length-1),kk=[...D.lista('nuovi').sort((a,b)=>b.at-a.at).map(x=>x.id),...Array.from({length:n+1},(_,i)=>'d'+(n-i))];
+  return el('div',{class:'cols'},el('div',{},el('h2',{},'I tuoi dilemmi'),kk.map(k=>{const d=di(k),r=risp(k);return el('button',{class:'li',onclick:()=>apriD(k)},el('span',{class:'t'},d.t,el('small',{},r?d[r.s]:'Non hai ancora scelto')),ic('M9 6l6 6-6 6'))})),)}
+/* che cosa pesa di più nelle tue scelte: quante volte hai scelto una lente su quante volte te la sei trovata davanti */
+function conti(){const c={},f={};let n=0;for(const x of D.lista('risp')){const d=di(x.id);if(!d||!x.s)continue;n++;const s=x.s==='A'?d.la:d.lb,o=x.s==='A'?d.lb:d.la;if(s){(c[s]??={si:0,no:0}).si++}if(o){(c[o]??={si:0,no:0}).no++}for(const q of d.fil)if(q.p!=='-'){(f[q.n]??={si:0,no:0})[q.p===x.s?'si':'no']++}}return{c,f,n}}
+function vistaTu(){const{c,f,n}=conti();if(n<3)return[el('h2',{class:'titolo'},'Che tipo sei?'),el('p',{class:'nil'},'Rispondi a tre dilemmi e qui comincia a vedersi cosa pesa di più nelle tue scelte. Per ora sei a '+n+'.'),el('button',{class:'btn',onclick:()=>App.vai('oggi')},'Vai a quello di oggi')];
+  const q=k=>c[k]?c[k].si/(c[k].si+c[k].no):-1,o=Object.keys(LENTI).filter(k=>c[k]).sort((a,b)=>q(b)-q(a)||c[b].si-c[a].si),amici=Object.entries(f).filter(([,v])=>v.si+v.no>1).sort((a,b)=>b[1].si/(b[1].si+b[1].no)-a[1].si/(a[1].si+a[1].no)||b[1].si-a[1].si);
+  return el('div',{class:'cols'},el('div',{},el('p',{class:'mut'},'Finora, più di tutto, pesano'),el('h2',{class:'titolo'},LENTI[o[0]][0].toLowerCase()),el('p',{class:'mut',style:'margin-top:10px'},cap(LENTI[o[0]][1])+'.'),o.map(k=>el('div',{class:'lente'},el('div',{class:'row'},el('span',{},LENTI[k][0]),el('span',{class:'mut sm'},`${c[k].si} su ${c[k].si+c[k].no}`)),el('div',{class:'bar'},el('i',{style:`width:${Math.round(q(k)*100)}%`})))),el('p',{class:'mut sm',style:'margin-top:18px'},'Quante volte hai scelto quella strada, su quante volte te la sei trovata davanti.')),
+    el('div',{},amici.length?el('section',{class:innerWidth>820?'':'sec'},el('h2',{},'Chi la pensa come te'),amici.slice(0,5).map(([a,v])=>el('div',{class:'li'},el('span',{class:'t'},a),el('span',{class:'mut sm'},`d'accordo ${v.si} su ${v.si+v.no}`)))):null,))}
+finestre.imp=()=>({titolo:'Impostazioni',corpo:[el('p',{class:'f mut'},'I ragionamenti sono riassunti con parole semplici, non citazioni. Non c\'è una risposta giusta: puoi cambiare idea quando vuoi.'),impComuni()]});
+App.avvia({nome:'Dilemmi',comune:true,raccolte:['risp','nuovi','imp'],prima:s=>{if(s)({corr,testo}=s)},viste:{oggi:{titolo:'Oggi',icona:'M12 4v16M8 20h8M5 7h14M5 7l-2.500 6h5zM19 7l-2.500 6h5z',vista:vistaOggi},uno:{vista:vistaUno},passati:{titolo:'Tutti',icona:'lista',vista:vistaPassati},tu:{titolo:'Tu',icona:'M12 12a4 4 0 100-8 4 4 0 000 8zM4.500 20c1-4 4-5.500 7.500-5.500s6.500 1.500 7.500 5.500',vista:vistaTu}}});
+</script></body></html>

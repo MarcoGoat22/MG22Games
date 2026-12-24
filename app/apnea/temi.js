@@ -1,0 +1,12 @@
+// [tema, che cosa c'è in superficie (0 metri), che cosa c'è sul fondo (100 metri)]
+const TEMI = [
+['Cose da mangiare', 'mai nella vita', 'anche tutti i giorni'], ['Modi di passare la domenica', 'che noia', 'domenica perfetta'], ['Animali', 'innocui', 'pericolosissimi'], ['Oggetti di casa', 'inutili', 'senza non si vive'], ['Rumori', 'rilassanti', 'insopportabili'],
+['Regali', 'delusione', 'mi commuovo'], ['Lavori', 'facili facili', 'difficilissimi'], ['Cose che fanno paura', 'per niente', 'da urlo'], ['Vacanze', 'neanche gratis', 'parto subito'], ['Cose che si comprano', 'costano poco', 'costano tantissimo'],
+['Odori', 'da scappare', 'da annusare per ore'], ['Film e serie', 'mi addormento', 'li rivedo sempre'], ['Bugie', 'innocenti', 'imperdonabili'], ['Cose che si trovano in borsa', 'le hanno tutti', 'non le ha nessuno'], ['Superpoteri', 'inutili', 'li voglio subito'],
+['Mestieri di casa', 'li faccio volentieri', 'li evito sempre'], ['Cose fredde e cose calde', 'gelide', 'bollenti'], ['Personaggi famosi', 'sconosciuti', 'li conosce il mondo'], ['Cose che fanno ridere', 'per niente', 'fino alle lacrime'], ['Cose da portare su un\'isola deserta', 'peso inutile', 'la prima cosa in valigia'],
+['Cose che durano', 'un attimo', 'per sempre'], ['Canzoni', 'cambio subito', 'a tutto volume'], ['Posti dove addormentarsi', 'impossibile', 'dopo un minuto'], ['Sport', 'riposanti', 'da morire di fatica'], ['Cose romantiche', 'per niente', 'da film'],
+['Gusti di gelato e di pizza', 'proibiti per legge', 'capolavori'], ['Cose che si fanno di nascosto', 'da angeli', 'da galera'], ['Bibite e bevande', 'le lascio lì', 'ne berrei un litro'], ['Mezzi di trasporto', 'lentissimi', 'velocissimi'], ['Cose dell\'infanzia', 'le ho dimenticate', 'mi mancano tanto'],
+['Scuse per arrivare in ritardo', 'non ci crede nessuno', 'perfette'], ['Vestiti', 'mai addosso', 'non li toglierei più'], ['Cose grandi e piccole', 'minuscole', 'gigantesche'], ['Invenzioni', 'se ne poteva fare a meno', 'hanno cambiato il mondo'], ['Primi appuntamenti', 'disastro', 'ci sposiamo'],
+['Cose fastidiose', 'neanche le noto', 'mi fanno impazzire'], ['Cose che fanno i gatti', 'normali', 'da matti'], ['Cose d\'estate', 'fanno sudare', 'pura felicità'], ['Cose da dire al telefono', 'banali', 'notizia bomba'], ['Complimenti', 'freddini', 'ginocchia molli'],
+['Cose che si rompono', 'indistruttibili', 'basta guardarle'], ['Colazioni', 'tristi', 'da re'], ['Cose da imparare', 'in cinque minuti', 'ci vuole una vita'], ['Cose da fare insieme', 'meglio di no', 'anche adesso']
+];

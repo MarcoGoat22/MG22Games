@@ -1,0 +1,31 @@
+"use strict";
+{
+  const PAL = [['#f2b4a0', '#f7dcae', '#8fc4bc', '#5f7fa8', '#e88a8a'], ['#c9b0ee', '#f4b8d4', '#8ab4f0', '#f7e2b8', '#7f78c8'], ['#a9d8b0', '#f3e2a0', '#5fa8a0', '#f0b48a', '#3f7a88'], ['#f4c85a', '#e8785a', '#8f4f7a', '#f7dcae', '#4a5a9a'], ['#8adcec', '#c4f0e0', '#7a9af0', '#f0c4e8', '#4a6ab8']];
+  const n_ = g => min(16, 3 + floor(g / 2.5));
+  ambiente({
+    id: 'caleido', nome: 'Il caleidoscopio', gruppo: 'Cielo', suono: 'spazio', luce: 'notte', senzaBonus: 1, cura: ['Gira il caleidoscopio', 'È uscito un disegno nuovo'], tocco: 'Clicca per far nascere un’onda di colore',
+    stato: g => `${n_(g)} giri di petali`, oggi: g => g === 1 ? 'Un piccolo fiore di luce, che si apre e si chiude' : floor(g / 2.5) > floor((g - 1) / 2.5) && g < 34 ? 'Il disegno ha un giro di petali in più' : 'Oggi i colori sono un po’ diversi',
+    crea(S) {
+      const { W, H, giorno: G } = E, cx = W / 2, cy = H / 2, RM = min(W, H) * (H > W ? .62 : .5), n = n_(G); let sem = G, pal = G % 5, col = PAL[pal].map(c => rgb(c).slice()), gir = 0, vg = 0; const onde = []; let AN = [], AV = [], tr = 1;
+      const fai = s => { const r = caso(s * 13 + 5), A = []; for (let i = 0; i < n; i++) { const u = (i + 1) / n; A.push({ u, q: r.uno([6, 8, 10, 12, 12, 16]) * (u > .6 ? 2 : 1), f: floor(r() * 6), c: floor(r() * 5), d: floor(r() * 5), v: r.tra(.02, .075) * (i % 2 ? 1 : -1), l: r.tra(1.300, 2.300) / n, w: r.tra(.5, 1.05), p: r() * 9 }); } return A; }; AN = fai(sem);
+      const petalo = (g, a, R, l, w, c, d, t) => { const A = .66 + .1 * sin(t * .6 + a.p); switch (a.f) {
+        case 0: g.fillStyle = css(c, A); g.beginPath(); g.moveTo(R - l * .5, 0); g.quadraticCurveTo(R, -w, R + l * .5, 0); g.quadraticCurveTo(R, w, R - l * .5, 0); g.fill(); g.strokeStyle = css(misto(c, '#ffffff', .5), .6); g.lineWidth = 1.3; g.stroke(); g.fillStyle = css(d, .6); g.beginPath(); g.moveTo(R - l * .25, 0); g.quadraticCurveTo(R, -w * .45, R + l * .3, 0); g.quadraticCurveTo(R, w * .45, R - l * .25, 0); g.fill(); break;
+        case 1: g.fillStyle = css(c, A); ell(g, R, 0, w * .42, w * .42); g.fillStyle = css(d, .75); ell(g, R, 0, w * .2, w * .2); g.fillStyle = css(misto(d, '#ffffff', .7), .8); ell(g, R + w * .62, 0, w * .09); break;
+        case 2: g.strokeStyle = css(c, .8); g.lineWidth = max(1.5, w * .09); g.beginPath(); g.moveTo(R - l * .5, -w * .7); g.quadraticCurveTo(R + l * .75, 0, R - l * .5, w * .7); g.stroke(); g.strokeStyle = css(d, .55); g.beginPath(); g.moveTo(R - l * .7, -w * .5); g.quadraticCurveTo(R + l * .3, 0, R - l * .7, w * .5); g.stroke(); break;
+        case 3: g.fillStyle = css(c, A * .9); g.beginPath(); g.moveTo(R + l * .5, 0); g.lineTo(R, -w * .5); g.lineTo(R - l * .5, 0); g.lineTo(R, w * .5); g.fill(); g.fillStyle = css(misto(c, '#ffffff', .45), .5); g.beginPath(); g.moveTo(R + l * .5, 0); g.lineTo(R, -w * .5); g.lineTo(R - l * .5, 0); g.fill(); break;
+        case 4: g.fillStyle = css(c, A * .85); g.beginPath(); g.moveTo(R - l * .55, 0); g.bezierCurveTo(R - l * .2, -w * 1.1, R + l * .4, -w * .8, R + l * .55, 0); g.bezierCurveTo(R + l * .4, w * .8, R - l * .2, w * 1.1, R - l * .55, 0); g.fill(); g.strokeStyle = css(d, .7); g.lineWidth = 1.6; for (const q of [-.35, 0, .35]) { g.beginPath(); g.moveTo(R - l * .4, 0); g.quadraticCurveTo(R, w * q, R + l * .36, w * q * .7); g.stroke(); } break;
+        default: g.fillStyle = css(c, .85); for (let i = 0; i < 4; i++) ell(g, R - l * .4 + i * l * .27, 0, w * (.17 - i * .03) + 1); g.strokeStyle = css(d, .5); g.lineWidth = 1.4; g.beginPath(); g.arc(R, 0, w * .55, 0, TAU); g.stroke(); } };
+      const strato = (g, A, t, k, on) => { for (const a of [...A].reverse()) { const R0 = RM * a.u * k, resp = 1 + .035 * sin(t * .5 - a.u * 5), sp = on(R0), R = R0 * resp + sp * 16, l = a.l * RM * k * (1 + .12 * sin(t * .4 + a.p)), w = min(R * TAU / a.q * .5 * a.w * 1.5, l * 1.100) + 2, c = misto(col[a.c], '#ffffff', sp * .5), d = col[a.d]; g.save(); g.rotate(t * a.v + gir * (a.v > 0 ? 1 : -1) * (.4 + a.u)); for (let i = 0; i < a.q; i++) { petalo(g, a, R, l, w, c, d, t); g.rotate(TAU / a.q); } g.restore(); } };
+      return {
+        cura() { vg = 2.4; AV = AN; sem += 7; AN = fai(sem); tr = 0; pal = (pal + 1) % 5; onde.push({ r: 0 }); if (typeof AUDIO !== 'undefined') AUDIO.suona('cristallo'); }, tocca(x, y) { onde.push({ r: hypot(x - cx, y - cy) * .4 }); if (onde.length > 5) onde.shift(); vg += .5; if (typeof AUDIO !== 'undefined') AUDIO.suona('cristallo'); return true; },
+        disegna(g, t, dt) {
+          tr = min(1, tr + dt / 2.6); vg *= exp(-dt * .9); gir += vg * dt; const m = PAL[pal]; for (let i = 0; i < 5; i++) { const z = rgb(m[i]); for (let j = 0; j < 3; j++) col[i][j] = mix(col[i][j], z[j], min(1, dt * .9)); } for (let i = onde.length - 1; i >= 0; i--) { onde[i].r += dt * 330; if (onde[i].r > RM * 1.8) onde.splice(i, 1); }
+          S.usa(g, 'nero', 1, x => { x.fillStyle = sfuma(x, 0, H, '#171428', '#1d1830', '#14121f'); x.fillRect(0, 0, W, H); const q = caso(3); for (let i = 0; i < 130; i++) { x.fillStyle = `rgba(255,240,225,${q() * .32})`; ell(x, q() * W, q() * H, q.tra(.5, 1.6)); } }); lucina(g, cx, cy, RM * 1.7, '#8a6ab0', .34); g.save(); g.translate(cx + RM * .7 * cos(t * .06), cy + RM * .4 * sin(t * .08)); lucina(g, 0, 0, RM * 1.2, '#d98a7a', .16); g.restore();
+          const on = R => { let s = 0; for (const o of onde) s = max(s, exp(-pow((R - o.r) / (RM * .09), 2))); return s; }; const e = liscia(0, 1, tr); g.save(); g.globalCompositeOperation = 'screen'; g.translate(cx, cy); if (AV.length && e < 1) { g.save(); g.globalAlpha = 1 - e; strato(g, AV, t, 1 + e * .5, on); g.restore(); } g.globalAlpha = e; strato(g, AN, t, .6 + .4 * e, on); g.globalAlpha = 1; const p = 1 + .1 * sin(t * .8); lucina(g, 0, 0, RM * .3 * p, css2(), 1); g.fillStyle = css(misto(col[1], '#ffffff', .6)); ell(g, 0, 0, RM * .026 * p); g.restore();
+          function css2() { return '#fff0cc'; }
+          for (let i = 0; i < 34; i++) { const a = h1(i) * TAU + t * .03 * (1 + h1(i + 2)), d = RM * (.2 + 1.5 * h1(i + 7)) + sin(t * .3 + i) * 20; lucina(g, cx + cos(a) * d, cy + sin(a) * d, 4 + h1(i + 4) * 8, ['#fff0cc', '#f4c4d8', '#c4dcf8'][i % 3], .5 * (.5 + .5 * sin(t * .8 + i * 2))); } vignetta(S, g, .4);
+        }
+      };
+    }
+  });
+}

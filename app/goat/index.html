@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ronaldo the GOAT</title>
+<link rel="stylesheet" href="../../font/7c7b19a17899.css">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body data-f="casa">
+<canvas id="campo" tabindex="0" aria-label="Il campo: trascina per mirare, tieni premuto per la potenza"></canvas>
+<header>
+  <button id="esci" class="tondo" data-a="esci" aria-label="Torna al menu"><svg viewBox="0 0 24 24"><path d="M14.500 5 8 12l6.500 7"/></svg></button>
+  <div id="segna" aria-live="polite"></div>
+  <button id="audio" class="tondo" data-a="audio" aria-label="Suoni spenti" aria-pressed="false"></button>
+</header>
+<div id="grido" aria-live="assertive"></div>
+<footer id="sotto"></footer>
+<main id="casa"></main>
+<div id="velo" hidden></div>
+<script src="js/dati.js"></script>
+<script src="js/disegno.js"></script>
+<script src="js/figure.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/gioco.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

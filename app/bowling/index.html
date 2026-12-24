@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tutti giù</title>
+<link rel="stylesheet" href="../../font/1f032c9a4ee6.css">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body data-f="casa">
+<canvas id="campo" tabindex="0" aria-label="La pista: fai scorrere il dito in avanti per lanciare. Con la tastiera frecce per spostarti, maiuscole e frecce per l'angolo, spazio per lanciare"></canvas>
+<header><button id="pausa" class="tondo" data-a="pausa" aria-label="Pausa"><svg viewBox="0 0 24 24"><path d="M9 7v10M15 7v10"/></svg></button><div id="segna"></div><button id="audio" class="tondo" data-a="audio" aria-label="Suoni spenti" aria-pressed="false"></button></header>
+<div id="grido" aria-live="assertive"></div>
+<p id="dritta" aria-live="polite"></p>
+<main id="casa"></main>
+<div id="velo" hidden></div>
+<script src="../../comune/three-170c6789.js"></script>
+<script src="js/kit3d.js"></script>
+<script src="js/suono.js"></script>
+<script src="js/fisica.js"></script>
+<script src="js/sala.js"></script>
+<script src="js/modi.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

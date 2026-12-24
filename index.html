@@ -1,3 +1,43 @@
 <!DOCTYPE html>
-<html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MG22 Games</title>
-<meta http-equiv="refresh" content="0;url=non-si-dice/"><p><a href="non-si-dice/">Non si dice!</a></p></html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Il Cassetto</title>
+<meta name="description" content="Tanti giochi in un posto solo: da fare in compagnia, in due o da soli. Funzionano anche senza internet.">
+<meta name="theme-color" content="#4a3125">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Il Cassetto">
+<link rel="apple-touch-icon" href="img/icona-180.png">
+<link rel="icon" href="img/icona-192.png">
+<link rel="manifest" href="app.webmanifest">
+<link rel="stylesheet" href="font/a6a6c9564b2d.css">
+<link rel="stylesheet" href="js/stile.css">
+<link rel="stylesheet" href="js/sito.css">
+</head>
+<body>
+<div id="casa">
+  <header>
+    <div class="targa"><h1>Il Cassetto</h1></div>
+    <svg id="micio" viewBox="0 0 156 74" aria-hidden="true"></svg>
+  </header>
+  <aside id="scorta" hidden></aside>
+  <main id="vani"></main>
+  <footer id="fronte"><nav id="recenti" aria-label="Aperte da poco"></nav><span class="maniglia" aria-hidden="true"></span></footer>
+</div>
+<section id="aperta" hidden aria-label="App aperta">
+  <div class="barra">
+    <button id="chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>Cassetto</button>
+    <strong id="titolo"></strong>
+    <a id="fuori" href="#" hidden></a>
+  </div>
+  <div id="posto"></div>
+</section>
+<div id="attesa" hidden><div id="grande"></div><p id="dice"></p><a id="vai" hidden></a></div>
+<script src="js/icone.js"></script>
+<script src="js/catalogo.js"></script>
+<script src="js/finestra.js"></script>
+<script src="js/app.js"></script>
+<script src="js/scorta.js"></script>
+</body>
+</html>

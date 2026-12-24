@@ -1,0 +1,35 @@
+"use strict";
+{
+  const A = [['elefante', 'un elefante'], ['zebra', 'una zebra'], ['giraffa', 'una giraffa'], ['zebra', 'un’altra zebra'], ['fenicottero', 'un fenicottero'], ['leonessa', 'una leonessa'], ['struzzo', 'uno struzzo'], ['elefante', 'un cucciolo di elefante', .5], ['rinoceronte', 'un rinoceronte'], ['fenicottero', 'un altro fenicottero'], ['giraffa', 'un’altra giraffa'], ['leone', 'un leone'], ['zebra', 'una zebra piccola', .62], ['ippopotamo', 'un ippopotamo'], ['leopardo', 'un leopardo'], ['fenicottero', 'un terzo fenicottero'], ['giraffa', 'un cucciolo di giraffa', .55], ['cinghiale', 'un facocero'], ['tartaruga', 'una tartaruga'], ['struzzo', 'un secondo struzzo'], ['elefante', 'la madre del piccolo elefante', 1.05], ['zebra', 'una quarta zebra'], ['coccodrillo', 'un coccodrillo'], ['leonessa', 'una leonessa giovane', .7]], n_ = g => min(A.length, g + 2);
+  ambiente({
+    id: 'savana', nome: 'La savana', gruppo: 'Animali', suono: 'prato', meteo: 1, cura: ['Fai piovere', 'La pozza si è riempita e l’erba ringrazia'], tocco: 'Clicca un animale per dargli da mangiare',
+    stato: g => `${n_(g)} animali alla pozza`, oggi: g => { if (g === 1) return 'Un elefante, una zebra e una giraffa vicino all’acqua'; const a = A[g + 1]; return a ? `Alla pozza ${/^un[a’]a? |^una |^la /.test(a[1]) && !/^un /.test(a[1]) ? 'è arrivata' : 'è arrivato'} ${a[1]}` : 'Il branco è al completo'; },
+    crea(S) {
+      const { W, H, giorno: G } = E, vert = H > W, or = H * .6, px = W * .52, py = H * .77, pw = W * (vert ? .4 : .3), ph = H * (vert ? .032 : .05), r = caso(14);
+      const B = A.slice(0, n_(G)).map(([nome, , c], i) => { const acqua = nome === 'fenicottero' || nome === 'ippopotamo' || nome === 'coccodrillo', z = acqua ? r.tra(.44, .56) : [.3, .82, .16, .9, .5, .7, .24, .36, .62, .5, .1, .95, .86, .5, .74, .5, .2, .97, .99, .12, .4, .78, .5, .66][i], y = acqua ? py + r.tra(-.4, .5) * ph : H * mix(.635, .955, z), s = mix(.42, 1.02, z) * (vert ? .92 : 1.08) * (c || 1), b = acqua ? new Bestia(nome, px - pw * .7, px + pw * .7, y, s, i * 11 + 4) : new Bestia(nome, W * (s > .8 ? .1 : .04), W * (s > .8 ? .9 : .96), y, s, i * 11 + 4); if (y < py + ph + 6 && y > py - ph - 6 && !acqua) { const sx = i % 2; b.x0 = sx ? W * .03 : px + pw * 1.15; b.x1 = sx ? px - pw * 1.15 : W * .97; b.x = mix(b.x0, b.x1, r()); } return b; }).sort((a, b) => a.y - b.y);
+      const acacia = (x, k, sd, f) => { const q = caso(sd); x.fillStyle = f('#6b4c38'); arto(x, [[0, 4], [4 * k, -90 * k], [-10 * k, -170 * k]], [11 * k, 8 * k, 4 * k]); for (const [a, b] of [[-110, -232], [-50, -246], [20, -250], [80, -238], [126, -224]]) arto(x, [[0, -110 * k], [a * .4 * k, -180 * k], [a * k, b * k]], [6 * k, 4 * k, 1.6 * k]); for (let l = 0; l < 2; l++) { const Bo = []; for (let i = 0; i < 13; i++) { const u = i / 12 * 2 - 1; Bo.push([u * 150 * k + q.tra(-6, 6), (-246 - l * 22 + u * u * 26) * k, (l ? 24 : 30) * k * (1 - u * u * .35)]); } x.save(); chioma(x, Bo, ['#4c5f34', '#6b7f42', '#94a354', '#c2c474'], q, { d: 3 + 4 * k, f }); x.restore(); } };
+      return {
+        cura() { FX.scroscio = 9; }, tocca: (x, y) => toccaBestie(B, x, y) || (hypot((x - px) / pw, (y - py) / ph) < 1 && (FX.cerchio(x, y), true)),
+        disegna(g, t, dt) {
+          S.nuovi = 0; cielo(S, g, t, { oriz: .62 }); nuvole(S, g, t, { n: 4, y0: .1, y1: .36 }); stormo(g, t, { n: 9 });
+          S.usa(g, 'terra', E.lk, x => {
+            /* il monte con la neve in fondo */ if (vert) { x.save(); x.translate(-W * .35, 0); x.scale(1.9, 1); } x.fillStyle = L('#8d9bb5', .62); x.beginPath(); x.moveTo(W * .02, or); x.bezierCurveTo(W * .16, or - H * .06, W * .2, or - H * .2, W * .27, or - H * .215); x.lineTo(W * .33, or - H * .21); x.bezierCurveTo(W * .42, or - H * .17, W * .48, or - H * .04, W * .66, or); x.fill(); x.save(); x.clip(); neveCima(x, W * .3, or - H * .225, W * .2, H * .062, 4, L('#ffffff', .4)); x.restore(); if (vert) x.restore();
+            colle(x, or, H * .028, .005, 6, L('#a08f6d', .5)); const q = caso(2); for (let i = 0; i < W / 26; i++) { const X = q() * W, k = q.tra(.05, .12); x.save(); x.translate(X, or + 6); acacia(x, k, i + 3, c => L(c, .42)); x.restore(); }
+            x.fillStyle = sfuma(x, or, H, L('#d6b670', .34), C('#d9b765'), C('#c79c4d'), C('#96713a')); x.beginPath(); x.moveTo(0, H); for (let X = 0; X <= W + 10; X += 10) x.lineTo(X, or + 5 + onda(X * .006, 8) * 5); x.lineTo(W, H); x.fill();
+            x.fillStyle = css(cl('#f0d995'), .2); for (let i = 0; i < 18; i++) ell(x, q() * W, H * q.tra(.64, .98), q.tra(60, 220), q.tra(4, 14)); x.fillStyle = css(cl('#7a5a30'), .14); for (let i = 0; i < 16; i++) ell(x, q() * W, H * q.tra(.64, .98), q.tra(60, 200), q.tra(4, 12));
+            prato(x, H * .625, H * 1.03, q, 2400, ['#e8cb7e', '#c9a452', '#a98342', '#f2dd9c', '#8f7a3e'].map(c => C(c)), 3, 22);
+            x.fillStyle = C('#a8854a'); ell(x, px, py + 3, pw * 1.09, ph * 1.24); x.fillStyle = sfuma(x, py - ph, py + ph, css(misto(E.basso, cl('#7fb0b8'), .4)), css(misto(E.medio, cl('#4f8fa3'), .5)), css(misto(E.alto, cl('#3f7f95'), .5))); ell(x, px, py, pw, ph);
+            for (const [u, k, sd, y] of vert ? [[.14, .82, 5, .665], [.9, .62, 9, .65]] : [[.12, 1.12, 5, .69], [.86, .86, 9, .66], [.68, .4, 12, .628]]) { x.save(); x.translate(W * u, H * y); x.fillStyle = css('#3a2440', .2); ell(x, 14, 4, 150 * k, 13 * k); acacia(x, k, sd, C); x.restore(); }
+            x.fillStyle = C('#a87c4c'); forma(x, [[W * .93, H * .735], [W * .935, H * .69], [W * .943, H * .665], [W * .952, H * .695], [W * .962, H * .735]]);
+            for (let i = 0; i < 24; i++) { const a = q() * TAU; ciuffo(x, px + cos(a) * pw * 1.05, py + sin(a) * ph * 1.15 + 6, q.tra(16, 34), 9, q, [C('#8d9a4e'), C('#a9b15e'), C('#c9b768')]); }
+          });
+          g.save(); g.beginPath(); g.ellipse(px, py, pw, ph, 0, 0, TAU); g.clip(); luccichii(g, t, px - pw, px + pw, py - ph, py + ph, 30, misto(E.basso, '#ffffff', .6), .5); if (E.e > -.1 && E.oro > .1) lucina(g, E.solex, py, 130, '#ffcf96', .6 * E.oro); g.restore();
+          const po = S.fig('polv', E.lk, 0, 0, 4, 4, 1, x => { x.fillStyle = '#fff'; });
+          for (const b of B) { b.passo(dt); if (b.nome === 'ippopotamo' || b.nome === 'coccodrillo') { g.save(); g.beginPath(); g.rect(b.x - 300, 0, 600, b.y - (b.nome === 'ippopotamo' ? 34 : 8) * b.s); g.clip(); b.disegna(S, g); g.restore(); g.strokeStyle = css(misto(E.basso, '#ffffff', .6), .4); g.lineWidth = 1.6; g.beginPath(); g.ellipse(b.x, b.y - (b.nome === 'ippopotamo' ? 34 : 8) * b.s, (82 + 6 * sin(t)) * b.s, 6 * b.s, 0, 0, TAU); g.stroke(); } else b.disegna(S, g); }
+          const er = S.fig('erba', E.lk, 0, -96, W + 24, 104, 1, x => { const q = caso(4), c = ['#a98342', '#c9a452', '#8f7a3e', '#e8cb7e'].map(c => C(c)); for (let X = 0; X < W + 24; X += 15) ciuffo(x, X, 8, q.tra(26, 84), 6, q, c); }); posa(g, er, -12, H + 2, 1, 1, 0, onda(t * .16) * .05 + sin(t * .8) * .015);
+          pulviscolo(g, t, 30, .7); lucciole(g, t, 14, .65, .95, .7); meteo(g, t); vignetta(S, g, .24);
+        }
+      };
+    }
+  });
+}

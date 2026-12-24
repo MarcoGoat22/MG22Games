@@ -1,0 +1,184 @@
+:root{color-scheme:dark;--muro:#4b3930;--fondo:#2e221d;--carta:#e6d8c5;--testo:#f4eadf;--tenue:#cbb8a6;--inch:#33251f;--riga:#6c5548;--piano:#5b463b;--gatto:#e58f42;--e:cubic-bezier(.3,0,.1,1)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--fondo);color:var(--testo);font:400 17px/1.5 Figtree,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+[hidden]{display:none!important}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--gatto);outline-offset:3px}
+h1,h2,.parola{font-family:Italiana,"Gill Sans",Optima,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(50px,15vw,84px)}
+h2{font-size:clamp(34px,9.500vw,46px)}
+h3{font-size:17px;font-weight:600;margin:0 0 10px}
+p{margin:0;text-wrap:pretty}
+.tenue{color:var(--tenue)}
+
+#scena{position:fixed;inset:0}
+#scena svg{display:block;width:100%;height:100%}
+header{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;padding:12px 14px;pointer-events:none}
+.tondo{pointer-events:auto;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(46,34,29,.55)}
+#audio{margin-left:auto}
+.tondo svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+main{position:relative;height:100%;max-width:560px;margin:auto}
+.f{height:100%;overflow-y:auto;display:flex;flex-direction:column;padding:68px 22px max(22px,env(safe-area-inset-bottom));text-align:center;animation:entra .38s var(--e)}
+.f>.giu{margin-top:auto;display:grid;gap:10px}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}}
+.b{min-height:56px;padding:12px 22px;border-radius:16px;background:var(--carta);color:var(--inch);font-weight:600;font-size:18px;width:100%;transition:transform .14s var(--e)}
+.b:active{transform:scale(.975)}
+.b.sec{background:rgba(75,57,48,.88);color:var(--testo);font-weight:500}
+.b:disabled{opacity:.42;cursor:default}
+.due{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.due .b{padding:10px 8px}
+
+/* inizio */
+.home{padding-top:max(72px,11vh)}
+.home{text-align:left}.home h1{font-size:clamp(64px,19vw,96px);line-height:.98;max-width:4.2em}.home p{max-width:14.500em;margin:16px 0 0;font-size:18px}
+
+/* preparazione */
+.prep{height:100%;padding-top:66px;display:flex;flex-direction:column;text-align:left}
+.scorri{flex:1;overflow-y:auto;padding:6px 20px 26px;overscroll-behavior:contain;animation:entra .38s var(--e)}
+.prep .base{padding:12px 20px max(18px,env(safe-area-inset-bottom));background:var(--fondo);border-top:1px solid var(--riga)}
+.scorri section{margin-top:30px}
+.scorri h2+p{margin-top:8px}
+.ospite{display:grid;grid-template-columns:52px 1fr 44px;gap:10px;align-items:center;height:62px;grid-template-rows:61px;border-bottom:1px solid var(--riga)}
+.ospite>svg{width:52px;height:56px;align-self:end}
+input[type=text]{width:100%;height:46px;background:none;border:0;border-radius:8px;padding:0 6px;font-size:18px;-webkit-user-select:text;user-select:text}
+input::placeholder{color:#a8937f}
+.x{width:44px;height:44px;display:grid;place-items:center;color:var(--tenue)}
+.x svg,.piu svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round}
+.piu{display:flex;gap:10px;align-items:center;height:54px;padding:0 16px;font-weight:600;color:var(--testo)}
+.riga{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.riga h3{margin:0}
+.passi{display:flex;align-items:center;gap:6px}
+.passi button{width:46px;height:46px;border-radius:50%;background:var(--piano);font-size:24px;line-height:1}
+.passi button:disabled{opacity:.35}
+.passi output{width:38px;text-align:center;font:500 24px/1 Figtree,sans-serif}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#3a2c26;border-radius:14px;padding:4px}
+.seg button{min-height:46px;border-radius:11px;font-size:16px;color:var(--tenue)}
+.seg [aria-pressed=true]{background:var(--carta);color:var(--inch);font-weight:600}
+.scelte{display:grid}
+.scelte button{display:grid;grid-template-columns:26px 1fr;gap:2px 10px;text-align:left;padding:12px 0;border-bottom:1px solid var(--riga)}
+.scelte i{grid-row:1/3;width:22px;height:22px;border-radius:50%;border:1.500px solid var(--tenue);margin-top:2px}
+.scelte [aria-pressed=true] i{border:7px solid var(--gatto)}
+.scelte b{font-weight:600}.scelte span{color:var(--tenue);font-size:15px;line-height:1.4}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:8px 15px;border-radius:22px;border:1px solid var(--riga);color:var(--tenue);font-size:16px}
+.chips [aria-pressed=true]{background:var(--carta);border-color:var(--carta);color:var(--inch);font-weight:500}
+.link{min-height:44px;color:var(--tenue);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;padding:0 4px}
+
+section.intrusi .riga{gap:12px;min-height:74px;padding:12px 0;border-bottom:1px solid var(--riga)}
+.intrusi .riga>svg{flex:none;width:44px;height:40px}.intrusi .riga p{flex:1;line-height:1.35}.intrusi b{font-weight:600;display:block}.intrusi span{color:var(--tenue);font-size:15px}
+.nota{margin-top:8px;font-size:15px}
+
+/* segnaposto con la parola */
+.passa h2{font-size:clamp(44px,13vw,62px);overflow-wrap:anywhere}
+.passa .chi{font-size:18px;margin-bottom:6px;color:var(--tenue)}
+.posto{flex:1;display:grid;place-items:center;min-height:210px;perspective:900px;padding:16px 0}
+.carta{position:relative;width:min(100%,330px);height:min(230px,100%);min-height:200px;border-radius:10px;background:#efe4d4;color:var(--inch);touch-action:none;padding:0;box-shadow:0 14px 0 -4px rgba(24,16,12,.32)}
+.dentro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px 18px;visibility:hidden}
+.su .dentro{visibility:visible}
+.dentro .parola{font-size:clamp(36px,11vw,50px);overflow-wrap:anywhere}
+.dentro small{font-size:15px;color:#6d594c;line-height:1.35}
+.dentro svg{width:64px;height:52px}
+.lembo{position:absolute;inset:0;border-radius:10px;background:#e6d8c5;transform-origin:50% 0;transition:transform .34s var(--e);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;backface-visibility:hidden;border-bottom:3px solid #cdbba5}
+.lembo svg{width:40px;height:40px;fill:none;stroke:#6d594c;stroke-width:1.500;stroke-linecap:round;stroke-linejoin:round}
+.lembo b{font-weight:600}
+.su .lembo{transform:rotateX(90deg);visibility:hidden;transition:transform .26s var(--e),visibility 0s .26s}
+
+/* discussione */
+.parla .cand{flex:1;min-height:150px;display:grid;place-items:end center;padding-top:6px}
+.cand svg{height:100%;max-height:310px;width:200px}
+.tempo{font:300 clamp(58px,18vw,80px)/1 Figtree,sans-serif;font-variant-numeric:lining-nums tabular-nums;margin-top:6px}
+.giro{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin:12px 0 18px;color:var(--tenue);font-size:16px}
+.giro b{color:var(--testo);font-weight:600}
+
+/* voto */
+.voto .griglia{flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-content:center;padding:14px 0}
+.voto .griglia button{grid-column:span 2}.voto .griglia button:last-child:nth-child(3n+1){grid-column:3/span 2}.voto .griglia button:last-child:nth-child(3n+2){grid-column:4/span 2}.voto .griglia button:nth-last-child(2):nth-child(3n+1){grid-column:2/span 2}
+.voto .griglia.tanti{align-content:start}
+.voto .griglia button{border-radius:16px;padding:8px 4px 10px;background:rgba(91,70,59,.6);display:grid;justify-items:center;gap:2px;font-size:16px;line-height:1.2;position:relative;transition:transform .16s var(--e)}
+.voto .griglia svg{width:100%;height:84px}
+.voto .griglia span{overflow-wrap:anywhere}
+.voto [aria-pressed=true]{background:var(--carta)!important;color:var(--inch);font-weight:600;transform:translateY(-3px)}
+.voto em{position:absolute;top:8px;right:8px;min-width:28px;height:28px;border-radius:14px;background:var(--gatto);color:#2b1a10;font:600 15px/28px Figtree;padding:0 6px}
+
+/* svelamento */
+.svela .figura{flex:1;min-height:160px;display:grid;grid-template-rows:minmax(0,1fr);place-items:end center}
+.figura svg{width:100%;height:100%;max-height:440px;overflow:visible}
+.svela .testo{min-height:108px;padding-top:14px}
+.pop{animation:pop .5s cubic-bezier(.2,1.3,.4,1) both;transform-box:fill-box;transform-origin:50% 90%}
+@keyframes pop{from{transform:scale(.3) translateY(10px);opacity:0}}
+.dubbio{animation:dubbio 1.900s var(--e)}
+@keyframes dubbio{0%,100%{transform:none}25%{transform:translateX(-5px)}60%{transform:translateX(5px)}}
+.coda{transform-box:fill-box;transform-origin:0 100%;animation:coda 3.400s ease-in-out infinite alternate}
+@keyframes coda{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+.fiamma{transform-box:fill-box;transform-origin:50% 100%;animation:fiamma 1.700s ease-in-out infinite alternate}
+@keyframes fiamma{0%{transform:scale(1,1)}40%{transform:scale(.92,1.08)}100%{transform:scale(1.04,.95)}}
+
+/* fine giro */
+.fine .scorri{text-align:center}
+.fila svg{width:100%;height:150px;display:block}
+.segreta{margin:10px 0 4px}
+.segreta .parola{font-size:clamp(46px,14vw,66px);overflow-wrap:anywhere}
+.class{list-style:none;margin:22px 0 0;padding:0;text-align:left}
+.class li{display:grid;grid-template-columns:44px 1fr auto 34px;gap:10px;align-items:center;height:54px;border-bottom:1px solid var(--riga)}
+.class svg{width:44px;height:48px;align-self:end}
+.class .piup{color:var(--gatto);font-weight:600}
+.class output{font:500 22px/1 Figtree,sans-serif;text-align:right}
+.nome{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* fogli */
+#velo{position:fixed;inset:0;z-index:10;background:rgba(24,16,12,.66);display:grid;place-items:end center;animation:vel .2s}
+@keyframes vel{from{opacity:0}}
+.foglio{width:min(100%,560px);max-height:88%;overflow-y:auto;background:var(--muro);border-radius:22px 22px 0 0;padding:26px 22px max(22px,env(safe-area-inset-bottom));display:grid;gap:16px;animation:sale .34s var(--e)}
+@keyframes sale{from{transform:translateY(60px)}}
+.foglio ol{margin:0;padding-left:22px;display:grid;gap:10px}
+.foglio li::marker{color:var(--gatto);font-weight:600}
+.foglio .carta{margin:auto;height:220px}
+.aggiungi{display:grid;gap:8px}
+.aggiungi input{background:var(--fondo);padding:0 14px}
+.mie{list-style:none!important;padding:0!important;gap:0!important}
+.mie li{display:grid;grid-template-columns:1fr 44px;align-items:center;border-bottom:1px solid var(--riga);min-height:48px}
+@media(min-width:700px){#velo{place-items:center}.foglio{border-radius:22px}}
+@media(max-height:640px){.parla .cand{min-height:90px}.parla .tempo{font-size:52px}.parla .giro{margin:8px 0 10px;font-size:15px}.home h1{font-size:60px}.f{padding-top:58px}.home p{margin-top:8px}.b{min-height:50px}.posto{min-height:190px;padding:8px 0}}
+
+/* modalità divertenti */
+.modi i{border-radius:7px;position:relative}
+.modi [aria-pressed=true] i{border:0;background:var(--gatto)}
+.modi [aria-pressed=true] i::after{content:"";position:absolute;left:7px;top:3px;width:6px;height:11px;border:solid var(--inch);border-width:0 2.500px 2.500px 0;transform:rotate(42deg)}
+.modi button:disabled{opacity:.5;cursor:default}
+.dentro .ruolo{color:var(--inch);font-size:14.500px;border-top:1px solid #c9b8a4;padding-top:8px;margin-top:2px}
+.sfida{display:grid;gap:3px;background:var(--carta);color:var(--inch);border-radius:14px;padding:10px 16px 11px;margin:-4px 0 12px;width:100%}
+.sfida b{font:400 clamp(25px,7.200vw,32px)/1.1 Italiana,"Gill Sans",serif;text-wrap:balance}.sfida small{color:#6d594c;font-size:14px;line-height:1.3}
+@media(max-height:700px){.sfida{padding:7px 14px 8px;margin-bottom:8px}.sfida+p{font-size:15px;line-height:1.35}}
+
+.sfida~.cand{min-height:90px}
+.svela .testo{padding-bottom:12px}
+#velo.chiude{pointer-events:none;animation:via .19s forwards}#velo.chiude .foglio{animation:scende .19s cubic-bezier(.4,0,1,1) forwards}#velo.gia,#velo.gia .foglio{animation:none}
+@keyframes via{to{opacity:0}}@keyframes scende{to{transform:translateY(70px)}}
+.seg button,.chips button,.scelte i{transition:background .2s var(--e),color .2s,border-width .2s var(--e)}
+.class li{animation:entra .4s var(--e) both}.class li:nth-child(2){animation-delay:.05s}.class li:nth-child(3){animation-delay:.1s}.class li:nth-child(n+4){animation-delay:.15s}
+
+@media(max-height:640px){.sfida small:last-child{display:none}.sfida~.cand{min-height:64px}}
+/* passaggi tra le schermate */
+.va{position:absolute;inset:0;width:100%;pointer-events:none;animation:esce .16s ease-in forwards!important}
+.va *{animation:none!important}
+@keyframes esce{to{opacity:0;transform:translateY(-8px)}}
+.scorri{-webkit-mask:linear-gradient(#0000,#000 18px calc(100% - 26px),#0000);mask:linear-gradient(#0000,#000 18px calc(100% - 26px),#0000)}
+.scorri{padding-top:18px}.prep{padding-top:54px}.prep .base{border-top:0}
+.posto .carta{animation:dai .52s cubic-bezier(.2,.9,.25,1) .06s both}
+@keyframes dai{from{opacity:0;transform:translateY(70px) rotate(5deg)}}
+.voto .griglia button{animation:siede .36s var(--e) backwards}.voto .griglia button:nth-child(3n+2){animation-delay:.04s}.voto .griglia button:nth-child(3n){animation-delay:.08s}
+@keyframes siede{from{opacity:0;transform:translateY(16px)}}
+.fermo .griglia button,.fermo .carta,.fermo .class li{animation:none!important}
+.cif{font:300 .84em Figtree,sans-serif;letter-spacing:0}
+.svela .testo{min-height:142px}.svela .giu{min-height:68px;align-content:end}
+/* svelamento: la luce si abbassa, la testa si gira, la luce torna */
+#scena{transition:opacity .5s var(--e)}.buio #scena{opacity:.4;transition-duration:1.200s}
+.pop{animation:gira .62s cubic-bezier(.2,1.25,.4,1) both;transform-origin:50% 50%}
+@keyframes gira{0%{transform:scaleX(0)}55%{transform:scale(1.08,1.04)}100%{transform:none}}
+.svela .testo>*{animation:entra .4s var(--e) both}.svela .testo>p{animation-delay:.12s}.svela .giu>*{animation:entra .4s var(--e) .28s both}
+.fumo{opacity:0;stroke-dasharray:60;stroke-dashoffset:60}.spenta .fumo{animation:fumo 2.600s ease-out}
+@keyframes fumo{25%{opacity:.55}100%{opacity:0;stroke-dashoffset:-10;transform:translateY(-14px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

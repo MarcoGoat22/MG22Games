@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bustine</title>
+<link rel="stylesheet" href="../../font/4c0413833342.css">
+<style>
+/* Base comune delle app: antracite, Playfair Display per i titoli, DM Sans per il resto.
+   Ogni app cambia solo --acc (il suo colore) e aggiunge le sue parti. */
+:root{color-scheme:dark;--bg:#161718;--panel:#1f2022;--up:#27282b;--line:#2f3034;--ink:#ecece9;--mut:#9a9ca2;--acc:#d9d9d6;--bad:#e58a7b;--ok:#93bf9d;
+--serif:"Playfair Display","Didot","Bodoni 72",Georgia,serif;--sans:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--e:cubic-bezier(.2,0,0,1);--navh:64px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100dvh}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1,h2,h3,p{margin:0;font-weight:400}
+h2{font-family:var(--serif);font-size:22px;line-height:1.2;letter-spacing:-.01em}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.num{font-family:var(--serif);font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum","tnum"}
+.mut{color:var(--mut)}.sm{font-size:14px}.row{display:flex;align-items:center;gap:12px}.grow{flex:1}.wrap{flex-wrap:wrap}
+
+/* testata */
+.top{max-width:1120px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.top h1{font-family:var(--serif);font-size:23px;line-height:1.2;letter-spacing:-.01em}
+.tabs{display:flex;gap:4px;margin-left:18px}
+.tabs button{border:0;background:none;color:var(--mut);padding:0 14px;height:44px;border-radius:12px;display:flex;align-items:center;gap:8px;font-size:15px;transition:color .15s,background .15s}
+.tabs svg.i{width:19px;height:19px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-current=page]{color:var(--ink);background:var(--panel)}
+main{max-width:1120px;margin:0 auto;padding:14px 20px 72px;display:block;outline:none}
+main.entra{animation:entra .28s var(--e)}
+@keyframes entra{from{opacity:.2;transform:translateY(6px)}}
+.sec{margin-top:40px}
+.sech{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;min-height:44px}
+.cols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:56px;align-items:start}
+
+/* pulsanti */
+.btn,.ghost{border-radius:12px;min-height:44px;padding:0 18px;font-size:15px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,border-color .15s,color .15s,transform .12s,opacity .15s;white-space:nowrap}
+.btn{border:0;background:var(--acc);color:#161718}
+.btn:hover{opacity:.9}.btn:active,.ghost:active{transform:scale(.97)}
+.btn:disabled{opacity:.4;cursor:default}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink);font-weight:400}
+.ghost:hover{border-color:var(--mut)}
+.ghost.bad{color:var(--bad)}
+.ico{width:44px;height:44px;border:0;background:none;border-radius:50%;display:grid;place-items:center;color:var(--mut);flex:none;transition:color .15s,background .15s}
+.ico:hover{color:var(--ink);background:var(--panel)}
+.link{border:0;background:none;color:var(--mut);padding:0;min-height:44px;font-size:15px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.link:hover{color:var(--ink)}
+.wide{width:100%}
+
+/* campi */
+.f{display:block;margin-top:18px}
+.f>span,.lab{display:block;color:var(--mut);font-size:14px;margin-bottom:7px}
+.in{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:0 14px;font-size:16px;outline:none;transition:border-color .15s;appearance:none}
+textarea.in{padding:12px 14px;min-height:92px;resize:vertical;line-height:1.5}
+select.in{background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(-45deg,transparent 50%,var(--mut) 50%);background-size:6px 6px;background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px;background-repeat:no-repeat;padding-right:38px}
+.in:focus{border-color:var(--acc)}
+.in::placeholder{color:#75777d}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:none;border-radius:99px;min-height:44px;padding:0 16px;font-size:15px;display:inline-flex;align-items:center;gap:8px;transition:background .15s,border-color .15s,color .15s}
+.chip:hover{border-color:var(--mut)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#161718}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1 1 auto;border:0;background:none;color:var(--mut);min-height:40px;border-radius:9px;font-size:15px;padding:0 12px;transition:background .15s,color .15s}
+.seg button[aria-pressed=true]{background:var(--up);color:var(--ink)}
+.sw{appearance:none;width:50px;height:30px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;flex:none;margin:0;transition:background .2s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:var(--ink);transition:transform .2s var(--e)}
+.sw:checked{background:var(--acc)}.sw:checked::after{transform:translateX(20px);background:#161718}
+
+/* righe di elenco */
+.li{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
+button.li:hover .t{color:var(--acc)}
+.li .t{flex:1;overflow-wrap:anywhere;transition:color .15s}
+.li .t small{display:block;color:var(--mut);font-size:14px;line-height:1.35}
+.nil{color:var(--mut);padding:14px 0;max-width:46ch}
+.bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--acc);transition:width .5s var(--e)}
+
+/* finestra: dal basso sul telefono, al centro sul computer */
+dialog{border:0;padding:0;background:var(--panel);color:var(--ink);border-radius:22px;width:min(480px,calc(100vw - 32px));max-height:min(88dvh,820px);overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 70px rgba(0,0,0,.5);outline:none}
+dialog:focus-visible{outline:none}
+dialog[open]{animation:pop .26s var(--e)}
+@keyframes pop{from{opacity:0;transform:translateY(18px)}}
+dialog::backdrop{background:rgba(8,8,9,.62)}
+.shh{position:sticky;top:0;background:var(--panel);z-index:2;display:flex;align-items:center;justify-content:space-between;padding:14px 12px 6px 24px}
+.shb{padding:0 24px 24px}
+.shf{display:flex;gap:10px;margin-top:26px}
+.shf .btn{flex:1}
+
+#toast{position:fixed;left:50%;bottom:26px;translate:-50% 0;z-index:60;background:var(--ink);color:#161718;border-radius:14px;padding:4px 6px 4px 18px;min-height:48px;display:flex;align-items:center;gap:10px;font-size:15px;max-width:calc(100vw - 32px);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .25s var(--e);inset-block-start:auto;margin:0;border:0;width:max-content}
+#toast.on{opacity:1;transform:none;pointer-events:auto}
+#toast button{border:0;background:none;color:#161718;font-weight:600;min-height:40px;padding:0 12px}
+#toast span{padding:8px 12px 8px 0}
+#avviso{max-width:1120px;margin:0 auto;padding:0 20px;color:var(--mut);font-size:14px}
+.load{display:grid;place-items:center;min-height:50vh;color:var(--mut)}
+
+@media(max-width:820px){
+  .top{padding:10px 8px 6px 20px}.top h1{font-size:22px}
+  main{padding:8px 20px calc(var(--navh) + 56px)}
+  .tabs{position:fixed;inset:auto 0 0 0;z-index:20;margin:0;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom));gap:0}
+  .tabs button{flex:1;flex-direction:column;gap:3px;font-size:13px;height:54px;padding:0;justify-content:center;border-radius:12px}
+  .tabs svg.i{width:22px;height:22px}
+  .tabs button[aria-current=page]{background:none;color:var(--acc)}
+  .cols{grid-template-columns:minmax(0,1fr);gap:0}
+  dialog{margin:auto 0 0;width:100vw;max-width:100vw;border-radius:22px 22px 0 0;max-height:92dvh}
+  @keyframes pop{from{transform:translateY(60px);opacity:0}}
+  .shb{padding:0 20px calc(22px + env(safe-area-inset-bottom))}.shh{padding-left:20px}
+  #toast{bottom:calc(var(--navh) + 16px)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
+/* Claude al lavoro */
+.lavora{display:flex;align-items:center;gap:14px;min-height:52px;color:var(--mut)}
+.lavora i{width:10px;height:10px;border-radius:50%;background:var(--acc);flex:none;animation:batte 1.5s ease-in-out infinite}
+@keyframes batte{50%{transform:scale(.55);opacity:.5}}
+.mic[aria-pressed=true]{background:var(--acc);color:#161718}
+.indietro{display:inline-flex;align-items:center;gap:4px;margin-left:-6px;border:0;background:none;color:var(--mut);min-height:44px;padding:0 10px 0 0}
+.indietro:hover{color:var(--ink)}
+.titolo{font-family:var(--serif);font-size:clamp(32px,8vw,48px);line-height:1.08;letter-spacing:-.02em;overflow-wrap:anywhere;text-wrap:balance}
+:root{--acc:#d9b36c;--carta:#f1ede3;--ink2:#26231f}
+/* la bustina che si apre non deve allargare la pagina: sul telefono farebbe rimpicciolire tutto */
+html{overflow-x:clip}body:has(.via){overflow:clip}
+.tavolo{display:flex;flex-direction:column;align-items:center;padding-top:10px;min-height:min(74dvh,640px);justify-content:center}
+.quante{color:var(--mut);margin-top:26px;text-align:center}
+/* la bustina */
+.busta{--p:0;--c:#9c4a3c;position:relative;width:min(62vw,250px);aspect-ratio:250/372;border:0;background:none;padding:0;touch-action:pan-y;filter:drop-shadow(0 26px 34px rgba(0,0,0,.5));transition:transform .35s var(--e);transform:perspective(900px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));user-select:none;-webkit-user-select:none}
+.busta .corpo,.busta .lembo{position:absolute;left:0;right:0;background:var(--c);--z:conic-gradient(from 135deg at 50% 0,#000 90deg,transparent 0)}
+.busta .corpo{top:13%;bottom:0;-webkit-mask:linear-gradient(#000 0 0) 0 0/100% calc(100% - 6px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,transparent 0) 0 100%/14px 7px repeat-x;mask:linear-gradient(#000 0 0) 0 0/100% calc(100% - 6px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,transparent 0) 0 100%/14px 7px repeat-x}
+.busta .lembo{top:0;height:13.4%;transform-origin:100% 100%;-webkit-mask:linear-gradient(#000 0 0) 0 100%/100% calc(100% - 6px) no-repeat,conic-gradient(from 135deg at 50% 0,#000 90deg,transparent 0) 0 0/14px 7px repeat-x;mask:linear-gradient(#000 0 0) 0 100%/100% calc(100% - 6px) no-repeat,conic-gradient(from 135deg at 50% 0,#000 90deg,transparent 0) 0 0/14px 7px repeat-x;transform:rotate(calc(var(--p)*16deg)) translateY(calc(var(--p)*-26px))}
+/* pieghe saldate in alto e in basso, lucido che segue il dito */
+.busta .lembo::after,.busta .corpo::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent calc(var(--l,28%) - 26%),rgba(255,255,255,.24) var(--l,28%),transparent calc(var(--l,28%) + 16%))}
+.busta .lembo::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 2px,transparent 2px 7px)}
+.busta .corpo::before{content:"";position:absolute;left:0;right:0;bottom:0;height:12%;background:repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 2px,transparent 2px 7px)}
+.busta .segno{position:absolute;inset:13% 0 12%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fbf5e8;gap:2px}
+.busta .segno svg{width:52%;height:auto;fill:#fbf5e8}
+.busta .segno b{font-family:var(--serif);font-weight:400;font-size:30px;letter-spacing:-.01em;margin-top:16px;line-height:1.1}
+.busta .segno span{font-size:14px;opacity:.86}
+.busta .dentro{position:absolute;top:9%;left:7%;right:7%;height:40%;background:var(--carta);border-radius:12px 12px 0 0;opacity:min(1,calc(var(--p)*8))}
+.busta.respira{animation:resp 4.5s ease-in-out infinite}
+@keyframes resp{50%{translate:0 -7px}}
+.tavolo .quante,.tavolo .row{transition:opacity .25s}.tavolo:has(.via) :is(.quante,.row){opacity:0}
+.busta.via{filter:none;pointer-events:none}
+.busta.via .lembo{transition:transform .55s cubic-bezier(.3,0,.8,1) .1s,opacity .25s .4s;transform:rotate(38deg) translate(130px,-190px);opacity:0}
+.busta.via .dentro{opacity:0;transition:opacity .15s .1s}
+.busta.cade .corpo,.busta.cade .segno{transition:transform .4s cubic-bezier(.5,0,1,.8),opacity .22s .12s;transform:translateY(300px) rotate(-5deg);opacity:0}
+.esce{position:absolute;aspect-ratio:5/7;display:block}
+.esce .faccia{box-shadow:0 10px 22px rgba(0,0,0,.34)}
+.busta .esce{left:50%;top:56%}
+.luce{position:absolute;left:-30%;right:-30%;top:-34%;height:90%;background:radial-gradient(closest-side,rgba(255,240,205,.42),transparent);animation:luce 1.25s ease-out .15s both}
+.luce.oro{background:radial-gradient(closest-side,rgba(247,205,96,.8),transparent)}
+@keyframes luce{0%{opacity:0;transform:scale(.5)}35%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
+.pezzo{position:absolute;top:12%;background:color-mix(in srgb,var(--c) 78%,#fff);border-radius:1px}
+.velo{position:fixed;inset:0;z-index:30;overflow:hidden}
+.fila.attesa .slot{visibility:hidden}
+/* le carte */
+.fila{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-20px;padding:16px max(20px,calc(50% - 150px)) 30px;width:calc(100% + 40px)}
+.fila::-webkit-scrollbar{display:none}
+.slot{flex:none;width:min(300px,78vw);scroll-snap-align:center}
+.carta{display:block;width:100%;aspect-ratio:5/7;border:0;background:none;padding:0;perspective:1200px;text-align:left}
+.carta .gira{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.1,.2,1)}
+.carta.su .gira{transform:rotateY(180deg)}
+.faccia{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;display:flex;flex-direction:column}
+.dorso{background:var(--t);align-items:center;justify-content:center}
+.dorso::before{content:"";position:absolute;inset:12px;border:1.5px solid rgba(20,18,16,.4);border-radius:10px}
+.dorso svg{width:44%;fill:rgba(20,18,16,.62)}
+.fronte{background:var(--carta);color:var(--ink2);transform:rotateY(180deg);padding:22px 22px 20px}
+.fronte .tema{display:flex;align-items:center;gap:8px;font-size:14px;color:#6b655a}
+.fronte .tema::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--t)}
+.fronte q{quotes:none;font-family:var(--serif);font-size:var(--fs,25px);line-height:1.27;letter-spacing:-.01em;margin:auto 0;text-wrap:pretty}
+.fronte .chi{border-top:1px solid #d3ccbc;padding-top:12px;font-weight:600;font-size:16px;line-height:1.3}
+.fronte .chi small{display:block;font-weight:400;font-size:14px;color:#6b655a}
+.oro .fronte{background:#e9cd85;box-shadow:inset 0 0 0 7px #f4e3b0}
+.oro .fronte::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 46%,transparent 60%);background-size:260% 100%;animation:lucido 5s ease-in-out infinite;pointer-events:none}
+@keyframes lucido{0%,55%{background-position:120% 0}100%{background-position:-60% 0}}
+.oro .fronte .tema,.oro .fronte .chi small{color:#5e4c1d}.oro .fronte .chi{border-color:#b99a4e}
+.timbro{position:absolute;right:14px;top:16px;color:#a93a2c;border:2.5px solid;border-radius:8px;padding:3px 10px;font-weight:600;font-size:16px;transform:rotate(9deg)}
+.slot .sotto{padding:18px 4px 0;opacity:0;transform:translateY(8px);transition:opacity .4s .3s,transform .4s var(--e) .3s;visibility:hidden}
+.slot.su .sotto{opacity:1;transform:none;visibility:visible}
+.sotto .row{gap:6px;margin-top:12px;margin-left:-10px}
+.cuore[aria-pressed=true]{color:#e08a86}.cuore[aria-pressed=true] svg{fill:currentColor}
+.mia{margin-top:14px;padding:16px 18px;background:var(--panel);border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+/* raccolta */
+.temi{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:16px -20px 0;padding:0 20px}
+.temi::-webkit-scrollbar{display:none}.temi .chip{flex:none}
+.temi .chip i{width:11px;height:11px;border-radius:50%;background:var(--t)}
+.temi .chip small{font-size:14px;opacity:.7}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:12px;margin-top:20px}
+.mini{border:0;border-radius:14px;background:var(--carta);color:var(--ink2);text-align:left;padding:14px;aspect-ratio:5/6.4;display:flex;flex-direction:column;gap:8px;overflow:hidden;transition:transform .2s var(--e);position:relative}
+.mini:hover{transform:translateY(-3px)}
+.mini::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--t);flex:none}
+.mini b{font-family:var(--serif);font-weight:400;font-size:17px;line-height:1.26;flex:1;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.mini span{font-size:14px;color:#6b655a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini.oro{background:#e9cd85;box-shadow:inset 0 0 0 4px #f4e3b0}.mini.oro span{color:#5e4c1d}
+.mini svg{position:absolute;right:10px;top:9px;width:18px;height:18px;color:#b8504b;fill:currentColor}
+dialog .slot{width:min(300px,100%);margin:6px auto 0}
+@media(min-width:900px){.fila{justify-content:center;padding-inline:20px;overflow:visible}.album{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}}
+@media(prefers-reduced-motion:reduce){.oro .fronte::after{display:none}}
+</style></head><body><script>
+/* Base comune delle app: elementi, date, dati, finestre, schede. */
+const $=s=>document.querySelector(s);
+
+/* crea un elemento: el('button',{class:'btn',onclick:f},'Testo'). Il testo entra sempre come testo, mai come HTML */
+function el(tag,at,...kids){
+  const n=document.createElement(tag);
+  for(const k in at||{}){const v=at[k];if(v==null||v===false)continue;
+    if(k.startsWith('on'))n.addEventListener(k.slice(2),v);
+    else if(k==='style')n.style.cssText=v;
+    else if(k==='value')n.value=v;
+    else if(k==='checked')n.checked=v;
+    else n.setAttribute(k,v===true?'':v)}
+  n.append(...kids.flat(9).filter(x=>x!=null&&x!==false));
+  return n}
+const SVG='http://www.w3.org/2000/svg';
+function sv(tag,at,...kids){const n=document.createElementNS(SVG,tag);for(const k in at||{})if(at[k]!=null)k.startsWith('on')?n.addEventListener(k.slice(2),at[k]):n.setAttribute(k,at[k]);n.append(...kids.flat(9).filter(x=>x!=null&&x!==false));return n}
+const ICONE={
+  piu:'M12 5v14M5 12h14',meno:'M5 12h14',chiudi:'M6 6l12 12M18 6L6 18',ok:'M5 12.5l4.5 4.5L19 7.5',sx:'M15 5l-7 7 7 7',dx:'M9 5l7 7-7 7',giu:'M5 9l7 7 7-7',su:'M5 15l7-7 7 7',
+  opz:'M4 7h9M19 7h1M4 17h1M11 17h9M16 4.5v5M8 14.5v5',cal:'M5 6h14v14H5zM5 10.5h14M9 3.5V7M15 3.5V7',lista:'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',
+  oggi:'M12 4a8 8 0 100 16 8 8 0 000-16zM12 8v4.5l3 2',grafo:'M5 20V11M12 20V4M19 20v-6',matita:'M4 20l1-4L16.5 4.5l3 3L8 19zM14 7l3 3',cestino:'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',
+  play:'M8 5l11 7-11 7z',pausa:'M8.5 5v14M15.5 5v14',avanti:'M6 5l9 7-9 7zM18.5 5v14',stop:'M7 7h10v10H7z',cerca:'M11 5a6 6 0 100 12 6 6 0 000-12zM15.5 15.5L20 20',copia:'M9 9h11v11H9zM15 9V4H4v11h5',
+  dado:'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.500'};
+const ic=(n,at)=>sv('svg',{class:'i',viewBox:'0 0 24 24','aria-hidden':'true',...at},sv('path',{d:ICONE[n]||n}));
+
+/* ---------- date (sempre ora locale) ---------- */
+const p2=n=>String(n).padStart(2,'0');
+const dk=(d=new Date())=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const kd=k=>new Date(k+'T12:00');
+const piuG=(k,n)=>{const d=kd(k);d.setDate(d.getDate()+n);return dk(d)};
+const diffG=(a,b)=>Math.round((kd(b)-kd(a))/864e5);
+const lun=k=>piuG(k,-((kd(k).getDay()+6)%7));
+const fdata=(k,o)=>kd(k).toLocaleDateString('it-IT',o||{weekday:'long',day:'numeric',month:'long'});
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const quando=k=>{const d=diffG(dk(),k);return d===0?'Oggi':d===-1?'Ieri':d===1?'Domani':cap(fdata(k,{weekday:'short',day:'numeric',month:'short'}))};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const pl=(n,uno,tanti)=>n+' '+(n===1?uno:tanti);
+
+/* ---------- memoria del solo dispositivo: può mancare ---------- */
+const loc={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- dati ----------
+   D.c.<raccolta> = {id: documento}. D.set / D.del salvano subito sullo schermo e poi nel database.
+   Finché il database non risponde le modifiche aspettano in coda (anche se si chiude la pagina).
+   Senza database (copia aperta dal computer) tutto resta su questo dispositivo. */
+const D={c:{},app:'',modo:'attesa',pronto:false,coda:{},corso:{},base:{},noto:{},
+  async avvia(app,raccolte,{comune=false}={}){
+    this.app=app;this.racc=raccolte;for(const r of raccolte){this.c[r]={};this.base[r]={}}
+    this.coda=loc.get(app+':coda',{});
+    const timer=setTimeout(()=>{if(!this.pronto){avviso('Non riesco ancora a leggere i dati salvati. Puoi iniziare: appena si collega salvo tutto.');this.vai()}},10000);
+    let db=null,id=null;
+    try{if(self.claude?.use){db=await claude.use('db');if(db&&!comune){id=await (await claude.use('user'))?.id();if(!id)db=null}}}catch(e){db=null}
+    if(!db){clearTimeout(timer);this.modo='locale';for(const r of raccolte)this.base[r]=loc.get(app+':'+r,{});this.svuota();
+      avviso(self.claude?'I dati restano solo su questo dispositivo.':'');this.vai();return}
+    this.db=db;this.radice=comune?'':'data/users/'+id+'/'+app+'/';
+    let mancano=raccolte.length;
+    for(const r of raccolte)db.collection(this.radice+r).onSnapshot(s=>{
+      const o={};s.docs.forEach(d=>o[d.id]=d.data());this.base[r]=o;
+      if(!s.metadata?.fromCache&&!this.noto[r]){this.noto[r]=1;if(!--mancano){clearTimeout(timer);avviso('');this.modo='db';this.svuota();this.vai();return}}
+      if(this.pronto)this.ricalcola(r);
+    },e=>{clearTimeout(timer);avviso('Collegamento ai dati perso. Riapri la pagina per continuare.');this.vai()});
+  },
+  vai(){for(const r of this.racc)this.fondi(r);this.pronto=true;this.cambia?.()},
+  fondi(r){const o={...this.base[r]};for(const k in this.coda)if(k.startsWith(r+'/')){const id=k.slice(r.length+1),v=this.coda[k];if(v===null)delete o[id];else o[id]=v}
+    for(const k in this.corso)if(k.startsWith(r+'/')&&!(k in this.coda)){const id=k.slice(r.length+1),v=this.corso[k];if(v===null)delete o[id];else o[id]=v}
+    this.c[r]=o},
+  ricalcola(r){this.fondi(r);this.cambia?.(r)},
+  set(r,id,v){this.coda[r+'/'+id]=JSON.parse(JSON.stringify(v));this.dopo(r)},
+  del(r,id){this.coda[r+'/'+id]=null;this.dopo(r)},
+  dopo(r){this.fondi(r);loc.set(this.app+':coda',this.coda);clearTimeout(this.t);this.t=setTimeout(()=>this.cambia?.(r),0);this.svuota()},
+  svuota(){
+    if(this.modo==='locale'){const t=new Set();for(const k in this.coda){const i=k.indexOf('/'),r=k.slice(0,i),id=k.slice(i+1);if(!this.base[r])continue;if(this.coda[k]===null)delete this.base[r][id];else this.base[r][id]=this.coda[k];t.add(r)}
+      this.coda={};loc.set(this.app+':coda',null);t.forEach(r=>loc.set(this.app+':'+r,this.base[r]));return}
+    if(this.modo!=='db')return;
+    for(const k in this.coda)if(!(k in this.corso))this.invia(k)},
+  /* un salvataggio alla volta per documento */
+  async invia(k,prova=0){
+    const v=this.coda[k];delete this.coda[k];this.corso[k]=v;
+    try{const d=this.db.doc(this.radice+k);await(v===null?d.delete():d.set(v));
+      const i=k.indexOf('/'),r=k.slice(0,i),id=k.slice(i+1);if(v===null)delete this.base[r][id];else this.base[r][id]=v;
+      delete this.corso[k];loc.set(this.app+':coda',Object.keys(this.coda).length?this.coda:null);
+      if(k in this.coda)this.invia(k)}
+    catch(e){delete this.corso[k];const c=e?.code;
+      if(prova<6&&(!c||c==='unavailable'||c==='resource_exhausted')){if(!(k in this.coda))this.coda[k]=v;this.corso[k]=this.coda[k];
+        setTimeout(()=>{delete this.corso[k];this.invia(k,prova+1)},1200*2**prova)}
+      else{const r=k.slice(0,k.indexOf('/'));this.ricalcola(r);
+        toast(c==='quota_exceeded'?'Spazio pieno: questa modifica non è stata salvata.':'Questa modifica non è stata salvata.')}}},
+  lista(r){return Object.entries(this.c[r]).map(([id,v])=>({...v,id}))},
+  /* impostazioni: un solo documento */
+  imp(){return this.c.imp?.main||{}},
+  setImp(o){this.set('imp','main',{...this.imp(),...o})}
+};
+function avviso(t){const a=$('#avviso');if(a){a.textContent=t;a.hidden=!t}}
+
+/* ---------- messaggio in basso, con "Annulla" ---------- */
+let toT;
+function toast(t,az,f){
+  let n=$('#toast');if(!n){n=el('div',{id:'toast',role:'status'});document.body.append(n)}
+  const casa=$('dialog[open]')||document.body;if(n.parentNode!==casa)casa.append(n);
+  n.replaceChildren(el('span',{},t),...(az?[el('button',{onclick:()=>{f();n.classList.remove('on')}},az)]:[]));
+  void n.offsetWidth;n.classList.add('on');clearTimeout(toT);toT=setTimeout(()=>n.classList.remove('on'),az?6000:2800)}
+
+/* elimina con "Annulla" */
+function elimina(r,id,testo){const v=D.c[r][id];D.del(r,id);toast(testo||'Eliminato','Annulla',()=>D.set(r,id,v))}
+
+/* ---------- finestre ----------
+   finestre.nome=(b)=>({titolo, corpo:[...], salva}) ; b è la bozza: JSON semplice, sopravvive a un aggiornamento della pagina */
+const finestre={};
+let fin=null;
+function apri(nome,b={}){
+  let d=$('#fin');if(!d){d=el('dialog',{id:'fin'});document.body.append(d);
+    d.addEventListener('close',()=>{const c=fin?.chiusa;fin=null;const t=$('#toast');if(t)document.body.append(t);d.replaceChildren();c?.();D.cambia?.()});
+    let giu=false;d.addEventListener('pointerdown',e=>giu=e.target===d);d.addEventListener('click',e=>{if(e.target===d&&giu)d.close()})}
+  fin={nome,b};disegnaFin();if(!d.open)d.showModal();d.scrollTop=0;
+  const a=d.querySelector('[data-primo]');if(a)a.focus();else d.focus()}
+function disegnaFin(){
+  const d=$('#fin'),v=finestre[fin.nome](fin.b),y=d.scrollTop;fin.chiusa=v.chiusa;d.setAttribute('aria-label',v.titolo);
+  const corpo=v.salva?el('form',{class:'shb',novalidate:true,onsubmit:e=>{e.preventDefault();v.salva()}},v.corpo):el('div',{class:'shb'},v.corpo);
+  tieni(d,()=>d.replaceChildren(el('div',{class:'shh'},el('h2',{},v.titolo),el('button',{class:'ico',type:'button','aria-label':'Chiudi',onclick:chiudi},ic('chiudi'))),corpo));
+  d.scrollTop=y}
+const chiudi=()=>$('#fin')?.close();
+/* ridisegna senza perdere il campo in cui si sta scrivendo (serve data-k) */
+function tieni(box,f){
+  const a=document.activeElement,k=a&&box.contains(a)?a.dataset?.k:null,s=k&&'selectionStart'in a?[a.selectionStart,a.selectionEnd]:null,val=k?a.value:null;f();
+  if(k){const n=[...box.querySelectorAll('[data-k]')].find(x=>x.dataset.k===k);if(n){if(val!=null&&n.value!==val&&/INPUT|TEXTAREA/.test(n.tagName)&&n.type!=='checkbox')n.value=val;n.focus({preventScroll:true});try{if(s&&s[0]!=null)n.setSelectionRange(...s)}catch(e){}}}}
+
+/* pezzi per le finestre: scrivono nella bozza b */
+const campo=(lab,b,k,at={})=>el('label',{class:'f'},el('span',{},lab),el(at.righe?'textarea':'input',{class:'in',id:'f-'+k,'data-k':k,autocomplete:'off',...at,righe:null,value:b[k]??'',oninput:e=>{b[k]=e.target.value;at.poi?.()},poi:null}));
+const scelta=(lab,b,k,op,poi)=>el('div',{class:'f',role:'group','aria-label':lab||null},lab?el('span',{},lab):null,el('div',{class:'chips'},op.map(o=>{const[v,t,x]=Array.isArray(o)?o:[o,o];return el('button',{type:'button',class:'chip','data-k':k+':'+v,'aria-pressed':String(b[k]===v),onclick:()=>{b[k]=v;poi?.();disegnaFin()}},x||null,t)})));
+const segm=(op,val,f,lab)=>el('div',{class:'seg',role:'group','aria-label':lab||null},op.map(([v,t])=>el('button',{type:'button','aria-pressed':String(v===val),'data-k':'seg:'+v,onclick:()=>f(v)},t)));
+const piede=(testo,via)=>el('div',{class:'shf'},via?el('button',{type:'button',class:'ghost bad',onclick:via},'Elimina'):null,el('button',{class:'btn',type:'submit'},testo));
+function errore(b,t){b._err=t;disegnaFin()}
+const err=b=>b._err?el('p',{class:'f',role:'alert',style:'color:var(--bad)'},b._err):null;
+
+/* ---------- schede ---------- */
+const App={vista:'',viste:{},
+  avvia({nome,viste,raccolte,comune,prima}){
+    this.viste=viste;this.nome=nome;
+    const h=location.hash.slice(1);this.vista=viste[h]?h:Object.keys(viste)[0];
+    const nav=el('nav',{class:'tabs','aria-label':'Sezioni'},Object.entries(viste).filter(([,v])=>v.titolo).map(([k,v])=>el('button',{'data-v':k,onclick:()=>this.vai(k)},ic(v.icona),v.titolo)));
+    document.body.prepend(el('header',{class:'top'},el('h1',{},nome),nav,el('span',{class:'grow'}),el('div',{id:'az',class:'row',style:'gap:0'}),el('button',{class:'ico','aria-label':'Impostazioni',onclick:()=>apri('imp',{...D.imp()})},ic('opz'))),el('p',{id:'avviso',role:'status',hidden:true}),el('main',{tabindex:'-1'},el('div',{class:'load'},'Apro i tuoi dati')));
+    if(Object.values(viste).filter(v=>v.titolo).length<2){nav.hidden=true;document.body.style.setProperty('--navh','0px')}
+    addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(viste[v]&&v!==this.vista)this.vai(v)});
+    D.cambia=()=>{if(D.pronto)this.disegna()};
+    /* a mezzanotte la pagina passa al giorno nuovo da sola */
+    let g=dk();setInterval(()=>{if(dk()!==g){g=dk();this.giorno?.();this.disegna()}},20000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dk()!==g){g=dk();this.giorno?.();this.disegna()}});
+    const parti=(s)=>{if(s?.vista&&viste[s.vista])this.vista=s.vista;prima?.(s?.extra);D.avvia(nome.toLowerCase().replace(/[^a-z]/g,''),raccolte,{comune}).catch(e=>{console.error(e)});
+      if(s?.fin&&finestre[s.fin.nome]){const c=D.cambia;D.cambia=r=>{D.cambia=c;c(r);apri(s.fin.nome,s.fin.b)}}};
+    const hot=self.claude?.hot;hot?.snapshot?.(()=>({vista:this.vista,fin:fin&&{nome:fin.nome,b:fin.b},extra:this.extra?.()}));
+    hot?.ready?hot.ready(parti):parti(hot?.data)},
+  vai(v){this.vista=v;try{history.replaceState(null,'','#'+v)}catch(e){}this.disegna();scrollTo(0,0);const m=$('main');m.classList.remove('entra');void m.offsetWidth;m.classList.add('entra')},
+  disegna(){if(fin&&fin.viva)disegnaFin();
+    const m=$('main'),v=this.viste[this.vista];
+    document.querySelectorAll('.tabs [data-v]').forEach(b=>b.dataset.v===this.vista?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+    tieni(m,()=>m.replaceChildren(...[v.vista()].flat(9).filter(Boolean)));v.dopo?.()}};
+
+/* ---------- impostazioni comuni: copia dei dati, installazione ---------- */
+async function salvaFile(nome,testo){
+  const f=new File([testo],nome,{type:nome.endsWith('.ics')?'text/calendar':'application/json'});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch(e){if(e?.name!=='AbortError')toast('Non riesco a salvare il file')}return}
+  const a=el('a',{href:URL.createObjectURL(f),download:nome});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
+function impComuni(){
+  return el('div',{class:'f'},el('button',{type:'button',class:'li',onclick:()=>salvaFile(D.app+'-'+dk()+'.json',JSON.stringify(D.c,null,1))},el('span',{class:'t'},'Salva una copia dei dati',el('small',{},'Un file con tutto quello che hai scritto'))))}
+const str=(x,n=4000)=>typeof x==='string'?x.trim().slice(0,n):typeof x==='number'?String(x):'';
+const arr=(x,n=12)=>Array.isArray(x)?x.slice(0,n):[];
+async function copia(t,ok){try{await navigator.clipboard.writeText(t);return ok?.(),true}catch(e){
+  const a=el('textarea',{style:'position:fixed;opacity:0;top:0',value:t});($('dialog[open]')||document.body).append(a);a.select();let r=false;try{r=document.execCommand('copy')}catch(e){}a.remove();r?ok?.():toast('Non riesco a copiare: tieni premuto sul testo');return r}}
+const alto=t=>{if(!t)return;t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};
+
+
+/* Le frasi: [testo, autore, opera, tema, nota]. L'identificativo è la posizione: aggiungere solo in fondo.
+   Traduzioni libere dalle opere citate. */
+const FRASI=[
+["Non è vero che abbiamo poco tempo: è che ne perdiamo molto.","Seneca","La brevità della vita","tempo","Lo scrive a un amico sepolto dal lavoro. Non gli consiglia di correre, ma di guardare dove finiscono le ore."],
+["Mentre rimandiamo, la vita passa.","Seneca","Lettere a Lucilio, 1","tempo","È la prima lettera a Lucilio, e parte da qui: il tempo è l'unica cosa davvero nostra."],
+["Soffriamo più spesso per l'immaginazione che per la realtà.","Seneca","Lettere a Lucilio, 13","serenità","Molte cose che temiamo non arrivano. Quelle che arrivano, spesso sono più piccole."],
+["Non è perché le cose sono difficili che non osiamo: è perché non osiamo che sono difficili.","Seneca","Lettere a Lucilio, 104","coraggio","Rovescia la scusa più comune. A volte la difficoltà sparisce al primo passo."],
+["Nessun vento è favorevole per chi non sa a quale porto andare.","Seneca","Lettere a Lucilio, 71","strada","La fortuna aiuta solo chi ha già deciso una direzione."],
+["Povero non è chi ha poco, ma chi desidera di più.","Seneca","Lettere a Lucilio, 2","semplicità","Seneca era ricchissimo, e lo sapeva: il problema non è quanto hai, è quanto ti manca."],
+["Finché vivi, impara a vivere.","Seneca","Lettere a Lucilio, 76","sapere","La risposta di un uomo anziano a chi si stupiva di vederlo ancora a lezione."],
+["Una mano lava l'altra.","Seneca","Apocolocintosi","amicizia","Il proverbio che usi da sempre sta in una satira feroce contro l'imperatore Claudio."],
+["La vita, se sai usarla, è lunga.","Seneca","La brevità della vita","tempo","Non conta quanti anni sono, ma quanti ne hai abitati davvero."],
+["A volte anche vivere è un atto di coraggio.","Seneca","Lettere a Lucilio, 78","coraggio","Lo scrive ripensando a una malattia: resistette per amore di suo padre."],
+["L'anima prende il colore dei suoi pensieri.","Marco Aurelio","Pensieri, V","sé","Quello che ti ripeti ogni giorno, a poco a poco, ti tinge."],
+["Hai potere sulla tua mente, non sugli eventi: capiscilo, e troverai la forza.","Falso famoso","Attribuita a Marco Aurelio","falsi","Gira ovunque con il suo nome, ma nei Pensieri non c'è. Riassume bene la sua idea, però non sono parole sue."],
+["All'alba, quando fatichi ad alzarti, pensa: mi alzo per fare il mestiere di uomo.","Marco Aurelio","Pensieri, V","strada","Anche un imperatore faceva fatica ad alzarsi. Lo scriveva a sé stesso, non per noi."],
+["Il modo migliore di vendicarsi è non diventare come loro.","Marco Aurelio","Pensieri, VI","sé","Rispondere all'offesa con la stessa moneta è l'unico modo per perdere davvero."],
+["Ciò che ostacola l'azione la fa avanzare; ciò che sbarra la strada diventa la strada.","Marco Aurelio","Pensieri, V","coraggio","L'ostacolo come materiale di lavoro. Lo annotava durante una campagna militare."],
+["Scava dentro di te: dentro c'è la fonte del bene, e può zampillare sempre, se continui a scavare.","Marco Aurelio","Pensieri, VII","sé","Non dice che è facile. Dice che non finisce."],
+["Ciò che non giova all'alveare non giova nemmeno all'ape.","Marco Aurelio","Pensieri, VI","amicizia","Dieci parole per dire che nessuno sta bene da solo."],
+["Presto avrai dimenticato tutto, e presto tutti avranno dimenticato te.","Marco Aurelio","Pensieri, VII","tempo","Non voleva deprimersi: gli serviva per dare il giusto peso alle offese e alla fama."],
+["Ama l'arte che hai imparato, e riposati in essa.","Marco Aurelio","Pensieri, IV","strada","Fare bene una cosa sola può essere un posto tranquillo dove stare."],
+["Non sono le cose a turbare gli uomini, ma i giudizi sulle cose.","Epitteto","Manuale, 5","serenità","Epitteto era stato schiavo. Aveva pochissimo da controllare, tranne questo."],
+["Alcune cose dipendono da noi, altre no.","Epitteto","Manuale, 1","serenità","È la prima riga del suo manuale. Tutto il resto viene da qui."],
+["Non pretendere che le cose vadano come vuoi: vogli che vadano come vanno, e vivrai sereno.","Epitteto","Manuale, 8","serenità","Non è rassegnazione: è smettere di litigare con ciò che è già successo."],
+["Non dire mai di una cosa: l'ho persa, ma: l'ho restituita.","Epitteto","Manuale, 11","dolore","Le cose e le persone ci sono prestate. Cambia il modo di tenerle, e di lasciarle."],
+["Ricorda che sei attore di un dramma: a te tocca recitare bene la parte, non sceglierla.","Epitteto","Manuale, 17","strada","Non scegli dove nasci. Scegli come stai in scena."],
+["La morte non è nulla per noi: quando ci siamo noi non c'è lei, quando c'è lei non ci siamo noi.","Epicuro","Lettera a Meneceo","serenità","Voleva togliere la paura più grande con un ragionamento semplice."],
+["Nessuno, da giovane, aspetti a filosofare, né da vecchio se ne stanchi.","Epicuro","Lettera a Meneceo","sapere","Per lui pensare bene era come la salute: serve a ogni età."],
+["Di tutto ciò che la saggezza procura per una vita felice, il bene più grande è l'amicizia.","Epicuro","Massime capitali, 27","amicizia","Viveva con gli amici in un giardino, tra pane, acqua e lunghe conversazioni."],
+["Nulla basta a chi il sufficiente sembra poco.","Epicuro","Sentenze vaticane, 68","semplicità","La misura giusta non sta nella dispensa, sta nella testa."],
+["Vana è la parola del filosofo che non cura nessuna sofferenza.","Epicuro","Frammenti","sapere","Un pensiero che non aiuta a stare meglio, per lui, era solo rumore."],
+["Non si può scendere due volte nello stesso fiume.","Eraclito","Frammenti","tempo","L'acqua è un'altra, e anche tu lo sei. Ce lo tramanda Platone."],
+["Il carattere di un uomo è il suo destino.","Eraclito","Frammenti, 119","sé","Tre parole in greco. Quello che ti accade passa sempre da come sei."],
+["Imparare molte cose non insegna a capire.","Eraclito","Frammenti, 40","sapere","Duemilacinquecento anni prima di internet."],
+["Se non speri l'insperabile, non lo troverai.","Eraclito","Frammenti, 18","coraggio","L'inatteso si lascia trovare solo da chi tiene la porta aperta."],
+["La natura ama nascondersi.","Eraclito","Frammenti, 123","natura","Le cose importanti raramente stanno in superficie."],
+["Una vita senza ricerca non vale la pena di essere vissuta.","Socrate","in Platone, Apologia","sapere","Lo dice ai giudici che possono salvarlo, se promette di tacere. Non promise."],
+["Io non so, ma almeno non credo di sapere.","Socrate","in Platone, Apologia","sapere","La versione vera del famoso «so di non sapere»: più modesta, e più precisa."],
+["È peggio commettere un'ingiustizia che subirla.","Socrate","in Platone, Gorgia","libertà","Chi la subisce soffre. Chi la commette deve poi vivere con sé stesso."],
+["La meraviglia è propria del filosofo, e la filosofia non ha altro inizio.","Platone","Teeteto","sapere","Si comincia a pensare quando qualcosa smette di sembrare ovvio."],
+["L'inizio è la parte più importante di ogni opera.","Platone","La Repubblica, II","strada","Parlava dell'educazione dei bambini, quando tutto prende forma."],
+["Una rondine non fa primavera, né un solo giorno fa felice una persona.","Aristotele","Etica Nicomachea, I","felicità","La felicità è un'abitudine lunga, non un colpo di fortuna."],
+["Senza amici nessuno sceglierebbe di vivere, anche se avesse tutti gli altri beni.","Aristotele","Etica Nicomachea, VIII","amicizia","Dedica all'amicizia due libri interi, più che alla giustizia."],
+["Tutti gli uomini, per natura, desiderano sapere.","Aristotele","Metafisica, I","sapere","Prima riga della Metafisica. Come prova, porta il piacere di guardare."],
+["Le cose che bisogna imparare per farle, le impariamo facendole.","Aristotele","Etica Nicomachea, II","strada","Si diventa costruttori costruendo, e giusti facendo cose giuste."],
+["Arrabbiarsi è facile. Farlo con la persona giusta, nella misura giusta e al momento giusto, non lo è.","Aristotele","Etica Nicomachea, II","sé","Non condanna la rabbia. Le chiede precisione."],
+["Siamo quello che facciamo ripetutamente. L'eccellenza non è un atto, ma un'abitudine.","Falso famoso","Attribuita ad Aristotele","falsi","La scrisse lo storico Will Durant nel 1926, riassumendo Aristotele. Poi il riassunto è diventato la citazione."],
+["Nessuno è così vecchio da non credere di poter vivere ancora un anno.","Cicerone","La vecchiaia","tempo","Lo scrive a sessantadue anni, con molta ironia, per farsi coraggio."],
+["Cogli il giorno, e fidati il meno possibile del domani.","Orazio","Odi, I, 11","tempo","Carpe diem è un'immagine da orto: cogliere, come un frutto maturo."],
+["Chi ha cominciato è a metà dell'opera: osa essere saggio, comincia.","Orazio","Epistole, I, 2","coraggio","Kant farà di «osa sapere» il motto dell'Illuminismo."],
+["Cambia cielo, non animo, chi corre al di là del mare.","Orazio","Epistole, I, 11","sé","In valigia ci sei sempre anche tu."],
+["C'è una misura nelle cose.","Orazio","Satire, I, 1","semplicità","Né troppo né troppo poco. Difficilissimo, quindi vale la pena."],
+["L'amore vince tutto: cediamo anche noi all'amore.","Virgilio","Bucoliche, X","amore","La seconda metà della frase, di solito, si dimentica. Ed è la più bella."],
+["Forse un giorno sarà bello ricordare anche questo.","Virgilio","Eneide, I","dolore","Enea lo dice ai compagni dopo il naufragio, mentre dentro è disperato."],
+["Fortunato chi ha potuto conoscere le cause delle cose.","Virgilio","Georgiche, II","sapere","Un complimento a chi non si accontenta di «è così»."],
+["Odio e amo. Forse chiedi come sia possibile. Non lo so, ma lo sento accadere, e mi tormento.","Catullo","Carmi, 85","amore","Due versi in tutto. Non servì altro."],
+["Sono un uomo: niente di ciò che è umano lo ritengo estraneo a me.","Terenzio","Il punitore di sé stesso","amicizia","Nella commedia è la risposta scherzosa di un vicino ficcanaso. Poi è diventata un ideale."],
+["La goccia scava la pietra.","Ovidio","Lettere dal Ponto, IV","strada","Lo scrive dall'esilio, a Tomi. Aveva molto tempo per osservare le gocce."],
+["Mi vedo il bene e lo approvo, e poi seguo il peggio.","Ovidio","Metamorfosi, VII","sé","È Medea che parla. Ma l'abbiamo detto tutti, almeno una volta."],
+["Chi custodirà i custodi?","Giovenale","Satire, VI","libertà","Parlava di mogli sorvegliate. Oggi la usiamo per il potere."],
+["Un viaggio di mille miglia comincia sotto i tuoi piedi.","Laozi","Tao Te Ching, 64","strada","Non lontano, non domani: esattamente dove sei adesso."],
+["Chi conosce gli altri è sapiente, chi conosce sé stesso è illuminato.","Laozi","Tao Te Ching, 33","sé","La seconda cosa è più lunga, e nessuno ti dà il voto."],
+["Nulla al mondo è più molle e debole dell'acqua, eppure nulla la supera nel vincere ciò che è duro.","Laozi","Tao Te Ching, 78","natura","La forza che non fa rumore."],
+["Chi sa che è abbastanza è ricco.","Laozi","Tao Te Ching, 33","semplicità","Sei parole per una vita di pubblicità."],
+["Si modella l'argilla per fare un vaso, ma è il vuoto dentro che lo rende utile.","Laozi","Tao Te Ching, 11","semplicità","Vale per le stanze, per le agende e per le conversazioni."],
+["Governa un grande paese come si cucina un pesciolino.","Laozi","Tao Te Ching, 60","semplicità","Se lo giri troppo, si rompe."],
+["Quello che non vuoi sia fatto a te, non farlo agli altri.","Confucio","Dialoghi, XV","amicizia","Gli avevano chiesto una sola parola da seguire per tutta la vita."],
+["Imparare senza riflettere è inutile; riflettere senza imparare è pericoloso.","Confucio","Dialoghi, II","sapere","Leggere tutto e non pensare. Oppure pensare tutto e non leggere."],
+["Quando camminiamo in tre, c'è sempre qualcuno che può farmi da maestro.","Confucio","Dialoghi, VII","sapere","Di uno copia i pregi, dell'altro correggi in te i difetti."],
+["Non mi affligge che gli uomini non mi conoscano: mi affligge non conoscere gli uomini.","Confucio","Dialoghi, I","amicizia","Prima di chiederti perché non ti capiscono, prova l'altro verso."],
+["Sapere che si sa quando si sa, e che non si sa quando non si sa: questo è sapere.","Confucio","Dialoghi, II","sapere","Sembra un gioco di parole. È il contrario: è onestà."],
+["L'odio non si placa mai con l'odio: si placa con il non odiare.","Buddha","Dhammapada, 5","serenità","Il testo la chiama «legge eterna»."],
+["Meglio di mille parole inutili è una sola parola che, ascoltata, dà pace.","Buddha","Dhammapada, 100","serenità","Prima di mandare quel messaggio lungo."],
+["La mente è l'origine di tutte le cose.","Buddha","Dhammapada, 1","sé","Il primo verso della raccolta. La felicità, dice poi, segue come un'ombra."],
+["Una volta sognai di essere una farfalla. Ora non so se ero io che sognavo la farfalla, o la farfalla che sogna me.","Zhuangzi","Zhuangzi, II","natura","Il dubbio più leggero della storia della filosofia."],
+["Fatti non foste a viver come bruti, ma per seguir virtute e canoscenza.","Dante Alighieri","Inferno, XXVI","sapere","È Ulisse che convince i compagni a partire. E li porta a fondo: Dante lo ammira e lo condanna."],
+["L'amor che move il sole e l'altre stelle.","Dante Alighieri","Paradiso, XXXIII","amore","L'ultimo verso della Commedia. Tutte e tre le cantiche finiscono con la parola stelle."],
+["Nessun maggior dolore che ricordarsi del tempo felice ne la miseria.","Dante Alighieri","Inferno, V","dolore","È Francesca che parla, nel vento che la trascina."],
+["E quindi uscimmo a riveder le stelle.","Dante Alighieri","Inferno, XXXIV","coraggio","Dopo tutto l'Inferno, la prima cosa che guardano è il cielo."],
+["Non ragioniam di lor, ma guarda e passa.","Dante Alighieri","Inferno, III","serenità","Parla di chi nella vita non ha mai scelto niente. La frase non dice «non ti curar di loro»."],
+["Libertà va cercando, ch'è sì cara, come sa chi per lei vita rifiuta.","Dante Alighieri","Purgatorio, I","libertà","Virgilio presenta così Dante a Catone, che per la libertà era morto."],
+["Tu proverai sì come sa di sale lo pane altrui.","Dante Alighieri","Paradiso, XVII","dolore","La profezia del suo esilio. In Toscana il pane è senza sale."],
+["Solo et pensoso i più deserti campi vo mesurando a passi tardi et lenti.","Francesco Petrarca","Canzoniere, 35","dolore","Una passeggiata per non farsi vedere innamorato. L'amore lo segue lo stesso."],
+["Cosa bella e mortal passa, e non dura.","Francesco Petrarca","Canzoniere, 248","tempo","Proprio perché passa, dice, venite a vederla presto."],
+["Umana cosa è aver compassione degli afflitti.","Giovanni Boccaccio","Decameron, Proemio","amicizia","Le prime parole del libro. Poi, durante la peste, dieci ragazzi si raccontano storie."],
+["Chi vuol esser lieto, sia: di doman non c'è certezza.","Lorenzo de' Medici","Canzona di Bacco","tempo","Una canzone di carnevale. Lui morì a quarantatré anni."],
+["Tristo è quel discepolo che non avanza il suo maestro.","Leonardo da Vinci","Codice Forster III","sapere","Il suo, Verrocchio, si dice che smise di dipingere vedendolo all'opera. Forse è leggenda."],
+["Sì come una giornata bene spesa dà lieto dormire, così una vita bene usata dà lieto morire.","Leonardo da Vinci","Codice Trivulziano","tempo","Un appunto tra disegni e liste di parole."],
+["La sapienza è figliola della sperienza.","Leonardo da Vinci","Codice Forster III","sapere","Si definiva «omo sanza lettere»: imparava guardando."],
+["L'acqua che tocchi de' fiumi è l'ultima di quella che andò e la prima di quella che viene: così il tempo presente.","Leonardo da Vinci","Codice Trivulziano","tempo","Studiava i fiumi per costruire canali, e ci trovava il presente."],
+["La semplicità è la suprema sofisticazione.","Falso famoso","Attribuita a Leonardo da Vinci","falsi","Nei suoi codici non c'è. Il suo nome ci è finito sopra molto dopo, tra pubblicità e presentazioni."],
+["Sia la fortuna arbitra della metà delle azioni nostre, ma lasci governare l'altra metà a noi.","Niccolò Machiavelli","Il Principe, XXV","strada","La fortuna è un fiume in piena. Gli argini si fanno prima, col bel tempo."],
+["Ognuno vede quel che tu pari, pochi sentono quel che tu sei.","Niccolò Machiavelli","Il Principe, XVIII","sé","Consiglio a un principe, cinquecento anni prima dei profili."],
+["Il fine giustifica i mezzi.","Falso famoso","Attribuita a Machiavelli","falsi","Nel Principe non c'è. Scrive che nelle azioni dei principi «si guarda al fine»: più osservazione che permesso."],
+["Mi sono sforzato di non deridere le azioni umane, né di compiangerle o detestarle, ma di capirle.","Baruch Spinoza","Trattato politico","amicizia","Un metodo per i parenti a Natale."],
+["Tutte le cose eccellenti sono tanto difficili quanto rare.","Baruch Spinoza","Etica","strada","L'ultima riga dell'Etica, dopo anni passati a molare lenti."],
+["Il cuore ha le sue ragioni, che la ragione non conosce.","Blaise Pascal","Pensieri","amore","Lo scrive un matematico. Sapeva bene cosa stava dicendo."],
+["Tutta l'infelicità degli uomini viene da una sola cosa: non saper restare tranquilli in una stanza.","Blaise Pascal","Pensieri","serenità","Prova: dieci minuti, senza telefono."],
+["L'uomo è solo una canna, la più debole della natura; ma è una canna che pensa.","Blaise Pascal","Pensieri","natura","L'universo può schiacciarlo. Ma lui lo sa, e l'universo no."],
+["Ho fatto questa lettera più lunga solo perché non ho avuto il tempo di farla più corta.","Blaise Pascal","Lettere provinciali, XVI","semplicità","Accorciare costa più fatica che scrivere."],
+["Penso, dunque sono.","René Descartes","Discorso sul metodo","sapere","Dopo aver dubitato di tutto, trovò una cosa sola che resisteva: il dubbio stesso."],
+["Il buon senso è la cosa meglio distribuita del mondo: ognuno pensa di averne abbastanza.","René Descartes","Discorso sul metodo","sapere","Inizia così il suo libro più serio. Con una battuta."],
+["Se mi si chiede perché lo amavo, sento che si può dire solo: perché era lui, perché ero io.","Michel de Montaigne","Saggi, I, 28","amicizia","Parla del suo amico La Boétie, morto giovane. Aggiunse le ultime parole anni dopo, a margine."],
+["Anche sul trono più alto del mondo, si sta seduti solo sul proprio sedere.","Michel de Montaigne","Saggi, III, 13","semplicità","È quasi la fine dei Saggi. Mille pagine, e poi questo."],
+["Filosofare è imparare a morire.","Michel de Montaigne","Saggi, I, 20","serenità","Riprende Cicerone. Con gli anni cambierà idea: meglio imparare a vivere."],
+["Quando gioco con la mia gatta, chissà se non sia lei a passare il tempo con me.","Michel de Montaigne","Saggi, II, 12","natura","Chi ha un gatto conosce già la risposta."],
+["La cosa più grande del mondo è sapere essere per sé stessi.","Michel de Montaigne","Saggi, I, 39","sé","Consigliava di tenersi una «retrobottega» tutta propria, dove nessuno entra."],
+["L'ipocrisia è un omaggio che il vizio rende alla virtù.","François de La Rochefoucauld","Massime, 218","sé","Chi finge di essere buono ammette che è meglio esserlo."],
+["Tutti abbiamo abbastanza forza per sopportare i mali degli altri.","François de La Rochefoucauld","Massime, 19","dolore","Cattivissima, e vera. Da ricordare prima di dire «passerà»."],
+["Ci sono persone che non si sarebbero mai innamorate, se non avessero sentito parlare dell'amore.","François de La Rochefoucauld","Massime, 136","amore","Quanto del tuo amore ideale viene dai film?"],
+["Siamo così abituati a mascherarci con gli altri che finiamo per mascherarci con noi stessi.","François de La Rochefoucauld","Massime, 119","sé","Prima inganni per comodità. Poi ti convinci."],
+["Bisogna coltivare il nostro giardino.","Voltaire","Candido","strada","L'ultima frase, dopo guerre, naufragi e terremoti. Non è poco: è un programma."],
+["Il meglio è nemico del bene.","Voltaire","La Bégueule","semplicità","La cita come detto di un saggio italiano."],
+["Non condivido quello che dici, ma darei la vita perché tu possa dirlo.","Falso famoso","Attribuita a Voltaire","falsi","La scrisse Evelyn Beatrice Hall nel 1906, per riassumere come la pensava lui."],
+["L'uomo è nato libero, e ovunque è in catene.","Jean-Jacques Rousseau","Il contratto sociale","libertà","Una delle aperture più famose di sempre. Trent'anni dopo arrivò la Rivoluzione."],
+["Abbi il coraggio di servirti della tua intelligenza.","Immanuel Kant","Che cos'è l'Illuminismo?","coraggio","Farsi guidare è comodo. Per questo, dice, tanti restano minorenni a vita."],
+["Due cose riempiono l'animo di meraviglia: il cielo stellato sopra di me e la legge morale dentro di me.","Immanuel Kant","Critica della ragion pratica","natura","Le parole sono incise vicino alla sua tomba, a Kaliningrad."],
+["Da un legno così storto come quello di cui è fatto l'uomo non si può costruire nulla di perfettamente dritto.","Immanuel Kant","Idea per una storia universale","serenità","Vale per la politica, e anche per i coinquilini."],
+["Essere, o non essere: questo è il problema.","William Shakespeare","Amleto, III","dolore","Non ha in mano il teschio: quella scena arriva due atti dopo."],
+["Ci sono più cose in cielo e in terra, Orazio, di quante ne sogni la tua filosofia.","William Shakespeare","Amleto, I","sapere","Amleto ha appena visto un fantasma. L'amico, che ha studiato, non sa cosa dire."],
+["Siamo fatti della stessa sostanza dei sogni.","William Shakespeare","La tempesta, IV","tempo","L'originale dice «on», su cui i sogni si fanno. E continua: la nostra piccola vita è circondata da un sonno."],
+["Tutto il mondo è un palcoscenico, e uomini e donne sono soltanto attori.","William Shakespeare","Come vi piace, II","strada","Poi elenca le sette età dell'uomo, dal neonato al vecchio."],
+["Il corso del vero amore non è mai andato liscio.","William Shakespeare","Sogno di una notte di mezza estate, I","amore","Lo dice Lisandro, poco prima che una fata complichi tutto."],
+["Se non ricordi la più piccola follia che l'amore ti ha fatto fare, non hai amato.","William Shakespeare","Come vi piace, II","amore","Lo dice un pastore innamorato. Tu quale ricordi?"],
+["Non c'è niente di buono o cattivo: è il pensiero che lo rende tale.","William Shakespeare","Amleto, II","serenità","Quasi le parole di Epitteto, in bocca a un principe danese."],
+["I codardi muoiono molte volte prima della loro morte; i coraggiosi assaggiano la morte una volta sola.","William Shakespeare","Giulio Cesare, II","coraggio","Cesare lo dice la mattina in cui dovrebbe restare a casa."],
+["L'amore guarda non con gli occhi, ma con la mente.","William Shakespeare","Sogno di una notte di mezza estate, I","amore","Per questo, aggiunge, Cupido è dipinto cieco."],
+["Conosciamo ciò che siamo, ma non ciò che potremmo essere.","William Shakespeare","Amleto, IV","sé","La dice Ofelia, quando tutti la credono pazza."],
+["L'uomo erra finché cerca.","Johann Wolfgang von Goethe","Faust, Prologo in cielo","strada","Lo dice Dio, difendendo Faust. Sbagliare è il segno che ti stai muovendo."],
+["Grigia, caro amico, è ogni teoria, e verde l'albero d'oro della vita.","Johann Wolfgang von Goethe","Faust, I","natura","Attenzione: a dirlo è il diavolo."],
+["Chi si è sforzato sempre di tendere oltre, noi possiamo salvarlo.","Johann Wolfgang von Goethe","Faust, II","coraggio","Gli angeli, alla fine, premiano lo sforzo e non il risultato."],
+["Le lingue straniere: chi non le conosce, non sa nulla della propria.","Johann Wolfgang von Goethe","Massime e riflessioni","sapere","Si capisce casa propria guardandola da fuori."],
+["La vita oscilla come un pendolo tra il dolore e la noia.","Arthur Schopenhauer","Il mondo come volontà e rappresentazione","dolore","Ottimismo tedesco. La sera però suonava il flauto, ogni giorno."],
+["Nove decimi della nostra felicità dipendono soltanto dalla salute.","Arthur Schopenhauer","Aforismi sulla saggezza del vivere","felicità","Camminava due ore al giorno, con qualsiasi tempo."],
+["Chi non ama la solitudine non ama nemmeno la libertà: si è liberi solo quando si è soli.","Arthur Schopenhauer","Aforismi sulla saggezza del vivere","libertà","Lui aveva un barboncino, che chiamava Atma: anima del mondo."],
+["La vita può essere capita solo all'indietro, ma va vissuta in avanti.","Søren Kierkegaard","Diari, 1843","tempo","La annota a trent'anni. Il senso arriva sempre dopo."],
+["L'angoscia è la vertigine della libertà.","Søren Kierkegaard","Il concetto dell'angoscia","libertà","Come guardare giù da un'altezza: fa paura anche perché potresti saltare."],
+["Bisogna avere ancora un caos dentro di sé per partorire una stella danzante.","Friedrich Nietzsche","Così parlò Zarathustra","coraggio","Il disordine non sempre è un guasto. A volte è materiale."],
+["Quel che non mi uccide mi rende più forte.","Friedrich Nietzsche","Crepuscolo degli idoli","dolore","La mise tra le massime, sotto il titolo «Dalla scuola di guerra della vita»."],
+["Chi ha un perché per vivere sopporta quasi ogni come.","Friedrich Nietzsche","Crepuscolo degli idoli","strada","Viktor Frankl la ripeteva a sé stesso e agli altri nel lager."],
+["Senza musica la vita sarebbe un errore.","Friedrich Nietzsche","Crepuscolo degli idoli","felicità","Componeva anche. Wagner, si dice, rideva dei suoi pezzi."],
+["Chi lotta con i mostri stia attento a non diventare un mostro.","Friedrich Nietzsche","Al di là del bene e del male, 146","sé","E se guardi a lungo un abisso, aggiunge, anche l'abisso guarda in te."],
+["Quel che si fa per amore è sempre al di là del bene e del male.","Friedrich Nietzsche","Al di là del bene e del male, 153","amore","Un aforisma, non un'autorizzazione."],
+["Diventa ciò che sei.","Friedrich Nietzsche","La gaia scienza, 270","sé","Riprende un verso di Pindaro di ventiquattro secoli prima."],
+["Solo i pensieri nati camminando hanno valore.","Friedrich Nietzsche","Crepuscolo degli idoli","natura","Camminava anche otto ore al giorno, con un quaderno in tasca."],
+["E il naufragar m'è dolce in questo mare.","Giacomo Leopardi","L'infinito","natura","Quindici versi, scritti a ventun anni dietro una siepe di Recanati."],
+["Piacer figlio d'affanno; gioia vana, ch'è frutto del passato timore.","Giacomo Leopardi","La quiete dopo la tempesta","felicità","La felicità come il sollievo di quando smette di piovere."],
+["Questo di sette è il più gradito giorno, pien di speme e di gioia.","Giacomo Leopardi","Il sabato del villaggio","felicità","Il bello è il sabato, non la domenica: l'attesa vince sulla festa."],
+["I fanciulli trovano il tutto nel nulla, gli uomini il nulla nel tutto.","Giacomo Leopardi","Zibaldone","felicità","Un bastone, un pomeriggio, e basta."],
+["Chi ha coraggio di ridere è padrone del mondo.","Giacomo Leopardi","Pensieri, LXXVIII","coraggio","Non te l'aspettavi da lui, vero?"],
+["Il coraggio, uno non se lo può dare.","Alessandro Manzoni","I promessi sposi, XXV","coraggio","È la scusa di don Abbondio davanti al cardinale. Funziona ancora."],
+["Si dovrebbe pensare più a far bene che a star bene: e così si finirebbe anche a star meglio.","Alessandro Manzoni","I promessi sposi, XXXVIII","felicità","Quasi l'ultima pagina, detta con leggerezza."],
+["Il buon senso c'era; ma se ne stava nascosto, per paura del senso comune.","Alessandro Manzoni","I promessi sposi, XXXII","sapere","Parla di Milano durante la peste e degli untori. Vale per ogni panico."],
+["Tutte le famiglie felici si somigliano; ogni famiglia infelice è infelice a modo suo.","Lev Tolstoj","Anna Karenina","felicità","Una delle prime righe più famose di tutti i romanzi."],
+["Tutti pensano a cambiare l'umanità, e nessuno pensa a cambiare sé stesso.","Lev Tolstoj","Tre metodi di riforma","sé","Lui ci provò sul serio, fino a cucirsi gli stivali da solo."],
+["I due guerrieri più forti sono la pazienza e il tempo.","Lev Tolstoj","Guerra e pace","tempo","È il generale Kutuzov, che batte Napoleone aspettando."],
+["La bellezza salverà il mondo.","Fëdor Dostoevskij","L'idiota","natura","Nel romanzo nessuno sente il principe dirla: gliela attribuiscono, un po' ridendo."],
+["Amare la vita più del senso della vita.","Fëdor Dostoevskij","I fratelli Karamazov","felicità","Lo dice Alëša al fratello. Prima amarla, poi, forse, capirla."],
+["Ognuno di noi è colpevole di tutto davanti a tutti.","Fëdor Dostoevskij","I fratelli Karamazov","amicizia","Non è un'accusa: è un modo per sentirsi legati."],
+["A tutto si abitua quel vigliacco che è l'uomo.","Fëdor Dostoevskij","Delitto e castigo","dolore","Raskol'nikov lo pensa, e subito si chiede se è vero."],
+["Andai nei boschi perché volevo vivere con saggezza, e non scoprire, in punto di morte, di non aver vissuto.","Henry David Thoreau","Walden","semplicità","Due anni in una capanna vicino a un lago. La madre abitava a mezz'ora a piedi."],
+["La maggior parte degli uomini conduce vite di quieta disperazione.","Henry David Thoreau","Walden","dolore","Quieta: è questa la parola che fa male."],
+["Il prezzo di una cosa è la quantità di vita che dai in cambio per averla.","Henry David Thoreau","Walden","semplicità","Prova a calcolare il prossimo acquisto in ore di lavoro."],
+["Se hai costruito castelli in aria, il tuo lavoro non è perduto: è lì che devono stare. Ora mettici sotto le fondamenta.","Henry David Thoreau","Walden","strada","Prima il sogno, poi il cemento. In quest'ordine."],
+["Semplificate, semplificate.","Henry David Thoreau","Walden","semplicità","Una delle due, in effetti, si poteva togliere."],
+["Una sciocca coerenza è lo spauracchio delle piccole menti.","Ralph Waldo Emerson","Fiducia in sé stessi","sé","Hai il permesso di cambiare idea."],
+["Essere grandi significa essere fraintesi.","Ralph Waldo Emerson","Fiducia in sé stessi","coraggio","Attenzione: non funziona al contrario."],
+["La speranza è quella cosa con le piume che si posa sull'anima.","Emily Dickinson","Poesie, 314","coraggio","Canta senza parole, dice, e non chiede mai una briciola."],
+["Io abito nella possibilità, una casa più bella della prosa.","Emily Dickinson","Poesie, 466","libertà","Non uscì quasi mai dalla sua. Eppure."],
+["Mi contraddico? Benissimo, mi contraddico. Sono vasto, contengo moltitudini.","Walt Whitman","Canto di me stesso","sé","La risposta migliore a «ma l'altra volta avevi detto…»."],
+["Siamo tutti nel fango, ma alcuni di noi guardano le stelle.","Oscar Wilde","Il ventaglio di Lady Windermere","coraggio","Commedia brillante, terzo atto. Le frasi serie le nascondeva lì."],
+["Oggi la gente conosce il prezzo di tutto e il valore di niente.","Oscar Wilde","Il ritratto di Dorian Gray","semplicità","Nel romanzo la dice Lord Henry, arrivando in ritardo dopo aver contrattato una stoffa."],
+["L'esperienza è il nome che ognuno dà ai propri errori.","Oscar Wilde","Il ventaglio di Lady Windermere","sapere","Suona meglio anche nel curriculum."],
+["La verità è raramente pura, e mai semplice.","Oscar Wilde","L'importanza di chiamarsi Ernesto","sapere","Detta da uno che ha appena confessato di avere due identità."],
+["In questo mondo ci sono solo due tragedie: non ottenere quello che si vuole, e ottenerlo.","Oscar Wilde","Il ventaglio di Lady Windermere","felicità","La seconda, aggiunge, è molto peggio."],
+["Sii te stesso: tutti gli altri sono già occupati.","Falso famoso","Attribuita a Oscar Wilde","falsi","Non c'è in nessuna sua opera. Lui scrisse quasi l'opposto: «la maggior parte delle persone sono altre persone»."],
+["La notizia della mia morte era un'esagerazione.","Mark Twain","Al New York Journal, 1897","tempo","Un giornalista era andato a verificare. Lui stava benissimo."],
+["Il coraggio è resistenza alla paura, dominio della paura: non assenza di paura.","Mark Twain","Wilson lo Zuccone","coraggio","Se non hai paura non è coraggio, è distrazione."],
+["Tra vent'anni sarai più deluso dalle cose che non hai fatto che da quelle che hai fatto.","Falso famoso","Attribuita a Mark Twain","falsi","Compare in un libro di H. Jackson Brown del 1990, che la attribuisce a sua madre."],
+["Due anime abitano, ahimè, nel mio petto.","Johann Wolfgang von Goethe","Faust, I","sé","Una vuole restare a terra, l'altra volare. Anche a te?"],
+["L'amore: due solitudini che si proteggono, si delimitano e si salutano.","Rainer Maria Rilke","Lettere a un giovane poeta","amore","Non due metà: due interi che si rispettano."],
+["Abbi pazienza verso ciò che è irrisolto nel tuo cuore, e cerca di amare le domande.","Rainer Maria Rilke","Lettere a un giovane poeta","serenità","Vivi le domande ora, dice. Forse, un giorno, entrerai nella risposta."],
+["Forse tutti i draghi della nostra vita sono principesse che aspettano solo di vederci una volta belli e coraggiosi.","Rainer Maria Rilke","Lettere a un giovane poeta","coraggio","La paura, forse, vuole solo essere guardata bene."],
+["Un libro dev'essere l'ascia per il mare gelato dentro di noi.","Franz Kafka","Lettera a Oskar Pollak, 1904","sapere","Aveva vent'anni. Se un libro non ci sveglia, chiede, perché leggerlo?"],
+["Da un certo punto in poi non c'è più ritorno. È questo il punto da raggiungere.","Franz Kafka","Aforismi di Zürau","coraggio","Scritto in campagna, da malato, nel periodo più calmo della sua vita."],
+["Il vero viaggio di scoperta non consiste nel cercare nuove terre, ma nell'avere nuovi occhi.","Marcel Proust","La prigioniera","natura","È una sintesi celebre: la frase originale è molto più lunga, com'era da aspettarsi."],
+["I veri paradisi sono quelli che abbiamo perduto.","Marcel Proust","Il tempo ritrovato","tempo","La memoria fa pulizia, e poi mette le luci giuste."],
+["Non si vede bene che col cuore. L'essenziale è invisibile agli occhi.","Antoine de Saint-Exupéry","Il Piccolo Principe","amore","È il segreto che la volpe regala al momento dell'addio."],
+["È il tempo che hai perduto per la tua rosa che ha reso la tua rosa così importante.","Antoine de Saint-Exupéry","Il Piccolo Principe","amore","Perduto, non speso. La volpe sceglie bene le parole."],
+["Tutti i grandi sono stati bambini, ma pochi di loro se ne ricordano.","Antoine de Saint-Exupéry","Il Piccolo Principe, dedica","felicità","Sta nella dedica, dove chiede scusa ai bambini."],
+["La perfezione si raggiunge non quando non c'è più niente da aggiungere, ma quando non c'è più niente da togliere.","Antoine de Saint-Exupéry","Terra degli uomini","semplicità","Parlava di aeroplani. Lui li pilotava."],
+["Amare non è guardarsi l'un l'altro, ma guardare insieme nella stessa direzione.","Antoine de Saint-Exupéry","Terra degli uomini","amore","Pensava ai compagni di volo nel deserto, più che agli innamorati."],
+["Un paese ci vuole, non fosse che per il gusto di andarsene via.","Cesare Pavese","La luna e i falò","strada","Un paese vuol dire non essere soli, continua. Anche quando non ci sei, resta ad aspettarti."],
+["L'unica gioia al mondo è cominciare.","Cesare Pavese","Il mestiere di vivere","coraggio","È bello vivere, scrive, perché vivere è cominciare. Sempre, a ogni istante."],
+["Non si ricordano i giorni, si ricordano gli attimi.","Cesare Pavese","Il mestiere di vivere","tempo","Pensa all'anno scorso: cosa ti viene in mente?"],
+["Sarai amato il giorno in cui potrai mostrare la tua debolezza senza che l'altro se ne serva per affermare la sua forza.","Cesare Pavese","Attribuita, fonte non trovata","amore","Gira ovunque con il suo nome. Somiglia molto a un pensiero di Adorno, in Minima moralia."],
+["Vivo, sono partigiano. Perciò odio chi non parteggia, odio gli indifferenti.","Antonio Gramsci","La città futura, 1917","libertà","Aveva ventisei anni. L'indifferenza, scrive, è il peso morto della storia."],
+["Pessimismo dell'intelligenza, ottimismo della volontà.","Antonio Gramsci","Il suo motto, da Romain Rolland","coraggio","Riprende una formula di Romain Rolland. Guardare le cose nere, e muoversi lo stesso."],
+["Imparerai a tue spese che nel lungo tragitto della vita incontrerai tante maschere e pochi volti.","Falso famoso","Attribuita a Luigi Pirandello","falsi","È il suo tema, ma nelle opere non si trova. Il vero è più breve: «maschere nude»."],
+["La vita o si vive o si scrive.","Luigi Pirandello","Da una sua lettera","strada","Lui l'aveva scritta, e disse di non averla mai vissuta se non scrivendola."],
+["Trovarsi davanti a un pazzo sapete che significa? Uno che vi scrolla dalle fondamenta tutto quanto avete costruito.","Luigi Pirandello","Enrico IV","sé","La logica dei pazzi, dice, vola come una piuma."],
+["La vita somiglia un poco alla malattia: a differenza delle altre malattie è sempre mortale.","Italo Svevo","La coscienza di Zeno","serenità","Non sopporta cure, aggiunge. Con un sorriso triestino."],
+["La vita non è né brutta né bella, ma è originale.","Italo Svevo","La coscienza di Zeno","felicità","Il miglior riassunto disponibile."],
+["Uno, nessuno e centomila.","Luigi Pirandello","Romanzo, 1926","sé","Tutto comincia da una moglie che dice al marito: ti pende il naso."],
+["Per essere grande, sii intero: non esagerare e non escludere niente di te.","Fernando Pessoa","Odi di Ricardo Reis","sé","La luna intera, scrive, brilla in ogni lago perché sta in alto."],
+["Tutto vale la pena, se l'anima non è piccola.","Fernando Pessoa","Messaggio, Mare portoghese","coraggio","Parla dei marinai, delle madri che piansero, e del mare salato di lacrime."],
+["Il poeta è un fingitore: finge così completamente da arrivare a fingere che è dolore il dolore che davvero sente.","Fernando Pessoa","Autopsicografia","dolore","Aveva inventato decine di autori, ognuno con la sua biografia."],
+["I vostri figli non sono i vostri figli: sono i figli e le figlie della fame che la vita ha di sé stessa.","Khalil Gibran","Il profeta","libertà","Voi siete gli archi, scrive poco dopo, e loro le frecce."],
+["Più a fondo il dolore scava nel vostro essere, più gioia potete contenere.","Khalil Gibran","Il profeta","dolore","Il vaso che contiene il vino, dice, è passato per il forno."],
+["Riempitevi la coppa a vicenda, ma non bevete da una coppa sola.","Khalil Gibran","Il profeta","amore","Consigli di matrimonio: le colonne del tempio stanno distanti."],
+["Il lavoro è amore reso visibile.","Khalil Gibran","Il profeta","strada","Il pane cotto senza amore, scrive, è amaro e sfama a metà."],
+["La farfalla non conta i mesi ma i momenti, e ha tempo a sufficienza.","Rabindranath Tagore","Lucciole","tempo","La raccolta nasce da versi scritti su ventagli e fazzoletti."],
+["Nella vita non c'è nulla da temere, solo da capire.","Marie Curie","Attribuita, in Our Precarious Habitat","sapere","È riportata decenni dopo la sua morte: probabile, non certa. Le assomiglia molto."],
+["L'immaginazione è più importante della conoscenza.","Albert Einstein","Intervista al Saturday Evening Post, 1929","sapere","La conoscenza è limitata, spiegò, l'immaginazione abbraccia il mondo."],
+["Tutto dovrebbe essere reso il più semplice possibile, ma non più semplice.","Albert Einstein","Riassunto da una lezione del 1933","semplicità","La sua frase era lunga e complicata. Qualcuno l'ha presa sul serio e l'ha semplificata."],
+["La cosa più bella che possiamo provare è il mistero.","Albert Einstein","Il mondo come io lo vedo","natura","È la fonte, dice, di ogni vera arte e di ogni scienza."],
+["Follia è fare sempre la stessa cosa e aspettarsi risultati diversi.","Falso famoso","Attribuita ad Albert Einstein","falsi","Nasce nei gruppi di aiuto americani intorno al 1980. Einstein era morto da venticinque anni."],
+["Tutti sono geni. Ma se giudichi un pesce dalla sua capacità di arrampicarsi sugli alberi…","Falso famoso","Attribuita ad Albert Einstein","falsi","Nessuna traccia nei suoi scritti. Gli animali a scuola, però, sono una favola americana di fine Ottocento."],
+["Sii il cambiamento che vuoi vedere nel mondo.","Falso famoso","Attribuita a Gandhi","falsi","Gandhi scrisse una cosa vicina ma più lunga: se cambiamo noi, cambia anche il mondo verso di noi."],
+["Se non possono avere il pane, mangino brioche.","Falso famoso","Attribuita a Maria Antonietta","falsi","Rousseau la racconta di «una grande principessa» quando lei era una bambina e viveva a Vienna."],
+["Eppur si muove.","Falso famoso","Attribuita a Galileo Galilei","falsi","Bellissima, ma la prima versione stampata è del 1757, più di un secolo dopo il processo."],
+["La felicità è reale solo quando è condivisa.","Christopher McCandless","Nota a margine, 1992","felicità","La scrisse in un libro, da solo, in un autobus abbandonato in Alaska."],
+["Preferirei morire di passione che di noia.","Falso famoso","Attribuita a Vincent van Gogh","falsi","Circola ovunque, ma la frase è di Zola, in Al paradiso delle signore. Van Gogh la citava in una lettera."],
+["Che cosa sarebbe la vita, se non avessimo il coraggio di tentare qualcosa?","Vincent van Gogh","Lettera a Theo, 1881","coraggio","Aveva ventotto anni e aveva cominciato a disegnare da poco."],
+["Le grandi cose non si fanno di getto: sono una serie di piccole cose messe insieme.","Vincent van Gogh","Lettera a Theo, 1882","strada","In dieci anni di lavoro fece circa novecento quadri."],
+["Una donna deve avere denaro e una stanza tutta per sé, se vuole scrivere.","Virginia Woolf","Una stanza tutta per sé","libertà","Il talento ha bisogno di una porta che si chiude."],
+["Non si può pensare bene, amare bene, dormire bene, se non si è cenato bene.","Virginia Woolf","Una stanza tutta per sé","felicità","Dopo aver confrontato la mensa dei ragazzi con quella delle ragazze."],
+["Non c'è cancello, né serratura, né chiavistello che tu possa mettere alla libertà della mia mente.","Virginia Woolf","Una stanza tutta per sé","libertà","Nel libro, l'hanno appena respinta da una biblioteca per soli uomini."],
+["La vita non è una serie di lampioni disposti in ordine: è un alone luminoso.","Virginia Woolf","La narrativa moderna","natura","Se la tua storia ti sembra confusa, forse è solo vera."],
+["Un classico è qualcosa che tutti vorrebbero aver letto e nessuno vuole leggere.","Mark Twain","Discorso, 1900","sapere","Tu quale stai fingendo di aver letto?"],
+["Le persone felici non hanno bisogno di fretta.","Proverbio","Origine incerta","felicità","Nessun autore, nessuna data. Come i proverbi veri."],
+["Il momento migliore per piantare un albero era vent'anni fa. Il secondo momento migliore è adesso.","Proverbio","Origine incerta","strada","Spesso si dice cinese, ma nessuno ha trovato la fonte. Funziona comunque."],
+["Cadi sette volte, rialzati otto.","Proverbio giapponese","Tradizione popolare","coraggio","I conti non tornano, ed è il bello: la prima volta eri già in piedi."],
+["Il chiodo che sporge viene martellato.","Proverbio giapponese","Tradizione popolare","libertà","Un avvertimento, o una sfida. Dipende dal chiodo."],
+["La rana nel pozzo non conosce il mare.","Proverbio giapponese","Da una favola di Zhuangzi","sapere","Qualcuno ha aggiunto: ma conosce bene l'azzurro del cielo."],
+["Chi pianta datteri non mangia datteri.","Proverbio arabo","Tradizione popolare","tempo","Le palme impiegavano anni a dare frutto. Si piantavano lo stesso."],
+["Male non fare, paura non avere.","Proverbio italiano","Tradizione popolare","serenità","La versione corta di molti trattati."],
+["Chi va piano va sano e va lontano.","Proverbio italiano","Tradizione popolare","serenità","Goldoni la mise in teatro. In autostrada, meno ascoltata."],
+["Se vuoi essere amato, ama.","Seneca","Lettere a Lucilio, 9","amore","La dà come ricetta di un filosofo greco, Ecatone: un filtro d'amore senza erbe né incantesimi."],
+["Il primo segno di una mente equilibrata è saper stare fermi, e in compagnia di sé stessi.","Seneca","Lettere a Lucilio, 2","serenità","Lo scrive a chi viaggiava troppo e leggeva troppi libri insieme."],
+["Chi è dappertutto non è da nessuna parte.","Seneca","Lettere a Lucilio, 2","semplicità","Duemila anni prima delle venti schede aperte."],
+["Non impariamo per la scuola, ma per la vita.","Seneca","Lettere a Lucilio, 106","sapere","L'originale dice il contrario, come un rimprovero: impariamo per la scuola, purtroppo."],
+["Conosci te stesso.","Tempio di Delfi","Iscrizione","sé","Era scritto all'ingresso, accanto a «niente di troppo». Prima di chiedere il futuro."],
+["Tutto ciò che so della morale e dei doveri degli uomini lo devo al calcio.","Albert Camus","Articolo del 1957","amicizia","Era stato portiere, ad Algeri. La tubercolosi lo fermò a diciassette anni."],
+["Bisogna immaginare Sisifo felice.","Albert Camus","Il mito di Sisifo","felicità","L'ultima riga. Il masso rotola giù, e lui torna a prenderlo: ma il masso è suo."],
+["Nel mezzo dell'inverno ho scoperto infine che c'era in me un'invincibile estate.","Albert Camus","Ritorno a Tipasa","coraggio","Era tornato, in un dicembre piovoso, nel posto dove era stato felice da ragazzo."]
+];
+const TEMI={tempo:['Tempo','#d7b980'],coraggio:['Coraggio','#d98c6e'],'serenità':['Serenità','#8fb7bd'],'sé':['Sé','#b39bc0'],amore:['Amore','#cf8791'],amicizia:['Amicizia','#d6a467'],'felicità':['Felicità','#dcc566'],'semplicità':['Semplicità','#b8b3a4'],sapere:['Sapere','#8b9fc9'],'libertà':['Libertà','#7fb096'],dolore:['Dolore','#8d94a3'],strada:['Strada','#b99a7c'],natura:['Natura','#9db67c'],falsi:['Falsi famosi','#c9c9c6']};
+/* ===== Bustine =====
+   carte/{q<numero>} {at, volte, oro, cuore, mia}      carte trovate; il numero è la posizione in FRASI
+   giorni/{AAAA-MM-GG} {buste:[{c:[id,id,id], oro:[id]}]}  bustine aperte quel giorno
+   imp/main {saldo, al}   bustine rimaste e giorno a cui si riferiscono: due nuove al giorno, al massimo sei da parte */
+const AL_GIORNO=2,MAX=6,PRIME=3;
+const f=id=>FRASI[+id.slice(1)],tinta=id=>TEMI[f(id)[3]][1];
+const VIRG='M7 34C7 17 17 6 34 2l3 7C26 13 21 20 21 27h13v26H7zM48 34C48 17 58 6 75 2l3 7C67 13 62 20 62 27h13v26H48z';
+const segno=()=>sv('svg',{viewBox:'0 0 84 56','aria-hidden':'true'},sv('path',{d:VIRG}));
+const COLORI=['#9c4a3c','#37606b','#5f5386','#4e6b48','#a0743a','#7c4460'];
+const CUORE='M12 20s-7.500-4.600-7.500-10A4.300 4.300 0 0112 7.200 4.300 4.300 0 0119.500 10c0 5.400-7.500 10-7.500 10z';
+const saldo=()=>{const i=D.imp();return i.al?Math.min(MAX,i.saldo+AL_GIORNO*Math.max(0,diffG(i.al,dk()))):PRIME};
+let aperta=null,girate={},tema=null,cerca='',busy=false,inVolo=false;
+App.extra=()=>({aperta,girate,tema,cerca});App.giorno=()=>{aperta=null;girate={}};
+
+function pesca(){
+  const viste=D.c.carte,tutte=FRASI.map((_,i)=>'q'+i),nuove=tutte.filter(i=>!viste[i]),mesc=l=>{for(let i=l.length;i>1;){const j=Math.floor(Math.random()*i--);[l[i],l[j]]=[l[j],l[i]]}return l};
+  /* prima le mai viste, poi quelle che non escono da più tempo; tre temi e tre autori diversi, se si può */
+  const fonte=[...mesc(nuove),...tutte.filter(i=>viste[i]).sort((a,b)=>viste[a].at-viste[b].at)],c=[];
+  for(const giro of[1,0])for(const i of fonte){if(c.length===3)break;if(c.includes(i)||giro&&c.some(x=>f(x)[3]===f(i)[3]||f(x)[1]===f(i)[1]))continue;c.push(i)}
+  return{c,oro:c.filter(()=>Math.random()<.1)}}
+
+/* apertura: il lembo si strappa, le tre cartine salgono a ventaglio, la bustina cade e ogni cartina vola al suo posto */
+const VENTAGLIO=[[-.2,-.59,-10],[0,-.67,0],[.2,-.59,10]];
+const LIEVE='cubic-bezier(.2,.8,.2,1)';
+const retro=(id,w)=>el('span',{class:'esce',style:`--t:${tinta(id)};width:${w}px`},el('span',{class:'faccia dorso'},segno()));
+function strappa(){
+  if(busy||saldo()<1)return;busy=true;const b=$('.busta'),e=pesca(),fermo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(fermo){riponi(e);return}
+  const W=b.offsetWidth,H=b.offsetHeight,S=Math.min(300,innerWidth*.78),k=.8*W/S,oro=e.oro.length>0;
+  for(const v of['--ry','--rx','--l'])b.style.removeProperty(v);
+  b.classList.remove('respira');b.classList.add('via');
+  b.animate([{transform:'none'},{transform:'scale(1.05,.95)',offset:.3},{transform:'scale(.98,1.03)',offset:.6},{transform:'none'}],{duration:380,easing:'ease-out'});
+  /* la bustina scende un poco per fare posto alle cartine */
+  const giu=Math.round(H*.24);b.animate([{translate:'0 0'},{translate:'0 '+giu+'px'}],{duration:620,delay:260,easing:LIEVE,fill:'forwards'});
+  b.prepend(el('span',{class:'luce'+(oro?' oro':'')}));
+  const carte=e.c.map((id,i)=>{const c=retro(id,S);b.insertBefore(c,b.querySelector('.corpo'));
+    const [x,y,g]=VENTAGLIO[i],da=`translate(-50%,-50%) scale(${k})`,a=`translate(calc(-50% + ${x*W}px),calc(-50% + ${y*H}px)) rotate(${g}deg) scale(${k})`;
+    c.animate([{transform:da},{transform:`translate(calc(-50% + ${x*W*.35}px),calc(-50% + ${(y-.07)*H}px)) rotate(${g*.4}deg) scale(${k})`,offset:.62,easing:'ease-in-out'},{transform:a}],{duration:680,delay:360+i*130,easing:'cubic-bezier(.2,.7,.3,1)',fill:'both'});return c});
+  /* pezzetti di carta dallo strappo, dorati se c'è una carta d'oro */
+  for(let i=0;i<(oro?22:14);i++){const n=el('i',{class:'pezzo',style:`left:${6+Math.random()*88}%;width:${4+Math.random()*6}px;height:${3+Math.random()*5}px`+(oro&&i%2?';background:#f0cf7a':'')});b.append(n);
+    const x=(Math.random()-.4)*190,su=-50-Math.random()*120,gi=Math.random()*720-360;
+    n.animate([{transform:'none',opacity:0},{transform:'none',opacity:1,offset:.01},{transform:`translate(${x*.6}px,${su}px) rotate(${gi*.5}deg)`,opacity:1,offset:.4,easing:'ease-in'},{transform:`translate(${x}px,${su+240}px) rotate(${gi}deg)`,opacity:0}],{duration:900+Math.random()*500,delay:110+Math.random()*220,easing:'cubic-bezier(.1,.7,.4,1)',fill:'both'})}
+  setTimeout(()=>b.classList.add('cade'),1290);
+  setTimeout(()=>{
+    /* centro di ogni cartina sullo schermo: da qui parte il volo. Se intanto ha cambiato pagina, niente volo */
+    const da=b.isConnected?carte.map((c,i)=>{const q=c.getBoundingClientRect();return{x:q.left+q.width/2,y:q.top+q.height/2,g:VENTAGLIO[i][2],k}}):null;
+    inVolo=!!da;riponi(e);if(da)vola(e,da,S)},1560)}
+
+function riponi(e){const o=dk(),g=D.c.giorni[o]?.buste||[];
+  D.set('imp','main',{...D.imp(),saldo:saldo()-1,al:o});D.set('giorni',o,{buste:[...g,e]});
+  for(const i of e.c){const v=D.c.carte[i];D.set('carte',i,{...(v||{cuore:false}),at:Date.now(),volte:(v?.volte||0)+1,oro:!!v?.oro||e.oro.includes(i)})}
+  aperta=g.length;girate={};busy=false;App.disegna()}
+
+/* le cartine volano sopra la pagina, così un ridisegno intanto non le interrompe */
+function vola(e,da,S){
+  const fine=()=>{inVolo=false;document.querySelector('.fila')?.classList.remove('attesa');velo.remove()},velo=el('div',{class:'velo','aria-hidden':'true'});
+  const posti=e.c.map(id=>document.querySelector('.fila [data-id="'+id+'"] .carta')?.getBoundingClientRect());
+  if(posti.some(x=>!x)){fine();return}
+  document.body.append(velo);
+  e.c.forEach((id,i)=>{const p=posti[i],c=retro(id,S),d=da[i],dx=d.x-(p.left+p.width/2),dy=d.y-(p.top+p.height/2);
+    c.style.left=p.left+'px';c.style.top=p.top+'px';c.style.width=p.width+'px';velo.append(c);
+    c.animate([{transform:`translate(${dx}px,${dy}px) rotate(${d.g}deg) scale(${d.k*S/p.width})`},{transform:`translate(${dx*.35}px,${dy*.35-26}px) rotate(${d.g*-.18}deg) scale(1.03)`,offset:.55},{transform:'none'}],{duration:640,delay:i*80,easing:'cubic-bezier(.4,0,.2,1)',fill:'both'})});
+  setTimeout(fine,640+160+20)}
+
+function bustina(n){
+  const col=COLORI[(diffG('2026-01-01',dk())*2+n)%COLORI.length];let x0=null,mosso=0;
+  const b=el('button',{class:'busta respira',style:'--c:'+col,'aria-label':'Apri la bustina',
+    onpointerdown:e=>{x0=e.clientX;mosso=0;b.setPointerCapture?.(e.pointerId)},
+    onpointermove:e=>{const r=b.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+      b.style.setProperty('--ry',Math.max(-14,Math.min(14,(px-.5)*22))+'deg');b.style.setProperty('--rx',Math.max(-9,Math.min(9,(.5-py)*14))+'deg');b.style.setProperty('--l',px*100+'%');
+      if(x0!=null){mosso=Math.abs(e.clientX-x0);b.style.setProperty('--p',Math.min(1,mosso/r.width))}},
+    onpointerup:()=>{const w=b.offsetWidth;if(x0!=null&&mosso>w*.35)strappa();else b.style.setProperty('--p',0);x0=null},onpointercancel:()=>{x0=null;b.style.setProperty('--p',0)},
+    onpointerleave:()=>{if(x0==null)for(const k of['--ry','--rx','--l'])b.style.removeProperty(k)},
+    onclick:()=>{if(mosso<10)strappa()}},
+    el('span',{class:'dentro'}),el('span',{class:'corpo'}),el('span',{class:'segno'},segno(),el('b',{},'Bustina'),el('span',{},'tre carte')),el('span',{class:'lembo'}));
+  return b}
+
+const misura=t=>t.length<45?31:t.length<80?26:t.length<105?23:20;
+function carta(id,{oro,su,tocca,dir}){const q=f(id),falso=q[3]==='falsi',v=D.c.carte[id]||{};
+  return el('div',{class:'slot'+(su?' su':''),'data-id':id},
+    el('button',{class:'carta'+(su?' su':'')+(oro?' oro':''),style:`--t:${tinta(id)};--fs:${misura(q[0])}px`,'data-k':'k'+id,'aria-label':su?q[0]+' '+q[1]:'Carta coperta, tema '+TEMI[q[3]][0]+'. Gira',onclick:tocca},
+      el('span',{class:'gira'},el('span',{class:'faccia dorso'},segno()),el('span',{class:'faccia fronte','aria-hidden':su?null:'true'},el('span',{class:'tema'},TEMI[q[3]][0]),falso?el('span',{class:'timbro'},'Mai detto'):null,el('q',{},q[0]),el('span',{class:'chi'},falso?q[2]:q[1],falso?null:el('small',{},q[2]))))),
+    el('div',{class:'sotto'},el('p',{},q[4]),
+      el('div',{class:'row'},el('button',{class:'ico cuore','aria-label':'Tra le preferite','aria-pressed':String(!!v.cuore),onclick:()=>D.set('carte',id,{...D.c.carte[id],cuore:!D.c.carte[id]?.cuore})},ic(CUORE)),
+        el('button',{class:'ico','aria-label':'Copia la frase',onclick:()=>copia('«'+q[0]+'» '+(falso?q[2]+' (ma non l\'ha mai detto)':q[1]+', '+q[2]),()=>toast('Frase copiata'))},ic('copia')))))}
+
+function gira(id){girate[id]=1;const s=document.querySelector('.fila [data-id="'+id+'"]');if(s){s.classList.add('su');const c=s.querySelector('.carta');c.classList.add('su');c.querySelector('.fronte').removeAttribute('aria-hidden')}
+  setTimeout(()=>{if(!girateTutte())return;const n=$('#dopo');if(n)n.hidden=false},700)}
+const girateTutte=()=>{const b=D.c.giorni[dk()]?.buste?.[aperta];return b&&b.c.every(i=>girate[i])};
+
+ICONE.indietro??='M15 6l-6 6 6 6';
+const chiudiBusta=()=>{aperta=null;girate={};App.disegna();scrollTo(0,0)};
+function vistaOggi(){
+  const bs=D.c.giorni[dk()]?.buste||[],s=saldo(),b=aperta!=null?bs[aperta]:null;
+  if(b)return el('div',{class:'tavolo',style:'justify-content:flex-start;padding-top:0'},
+    el('button',{class:'indietro',style:'align-self:flex-start','data-k':'indietro',onclick:chiudiBusta},ic('indietro'),'Torna alle bustine'),
+    el('div',{class:'fila scorri'+(inVolo?' attesa':'')},b.c.map(id=>carta(id,{oro:b.oro.includes(id),su:!!girate[id],tocca:()=>gira(id)}))),
+    el('div',{id:'dopo',class:'row wrap',style:'justify-content:center',hidden:!girateTutte()},s?el('button',{class:'btn',onclick:chiudiBusta},'Un\'altra bustina'):null,el('button',{class:'ghost',onclick:()=>{aperta=null;App.vai('raccolta')}},'Vai alla raccolta')));
+  const riv=bs.length?el('div',{class:'row wrap',style:'justify-content:center;margin-top:18px'},bs.map((x,i)=>el('button',{class:'ghost',onclick:()=>{aperta=i;girate=Object.fromEntries(x.c.map(k=>[k,1]));App.disegna()}},bs.length>1?'Rivedi la '+['prima','seconda','terza','quarta','quinta','sesta','settima','ottava'][i]:'Rivedi le carte di oggi'))):null;
+  if(s)return el('div',{class:'tavolo'},bustina(bs.length),el('p',{class:'quante'},s===1?'Ne hai una. Toccala, o strappala con il dito.':'Ne hai '+s+'. Toccala, o strappala con il dito.'),riv);
+  const n=Object.keys(D.c.carte).length;
+  return el('div',{class:'tavolo'},el('h2',{class:'titolo',style:'text-align:center'},'Per oggi le hai aperte tutte'),el('p',{class:'quante',style:'margin-top:12px'},'Domani ne arrivano altre due. Intanto puoi ripescare una delle tue '+n+' carte.'),el('div',{style:'margin-top:22px'},el('button',{class:'btn',onclick:ripesca},'Ripescane una')),riv)}
+
+const ripesca=()=>{const l=Object.keys(D.c.carte).filter(i=>f(i));if(l.length)apri('carta',{id:l[Math.floor(Math.random()*l.length)],caso:true})};
+function vistaRaccolta(){
+  const mie=Object.entries(D.c.carte).filter(([i])=>f(i)).sort((a,b)=>b[1].at-a[1].at),q=cerca.trim().toLowerCase();
+  const l=mie.filter(([i,v])=>(!tema||(tema==='cuore'?v.cuore:tema==='oro'?v.oro:f(i)[3]===tema))&&(!q||f(i).slice(0,3).join(' ').toLowerCase().includes(q)));
+  if(!mie.length)return[el('h2',{class:'titolo'},'La raccolta è vuota'),el('p',{class:'nil'},'Le carte che escono dalle bustine restano qui. In tutto sono '+FRASI.length+'.'),el('button',{class:'btn',onclick:()=>App.vai('oggi')},'Apri la prima bustina')];
+  const chip=(k,t,n,c)=>el('button',{class:'chip',style:c?'--t:'+c:null,'data-k':'t'+k,'aria-pressed':String(tema===k),onclick:()=>{tema=tema===k?null:k;App.disegna()}},c?el('i'):null,t,el('small',{},n));
+  return[el('div',{class:'row'},el('p',{class:'grow'},el('span',{class:'num',style:'font-size:40px;line-height:1'},String(mie.length)),el('span',{class:'mut'},' carte su '+FRASI.length)),el('button',{class:'ghost',onclick:ripesca},'Pescane una')),
+    el('div',{class:'bar',style:'margin-top:12px'},el('i',{style:'width:'+mie.length/FRASI.length*100+'%'})),
+    el('input',{class:'in',style:'margin-top:20px',type:'search',id:'cerca','data-k':'cerca','aria-label':'Cerca nella raccolta',placeholder:'Cerca una parola o un autore',value:cerca,oninput:e=>{cerca=e.target.value;App.disegna()}}),
+    el('div',{class:'temi scorri'},chip('cuore','Preferite',String(mie.filter(x=>x[1].cuore).length)),mie.some(x=>x[1].oro)?chip('oro','Dorate',String(mie.filter(x=>x[1].oro).length)):null,
+      Object.entries(TEMI).map(([k,[n,c]])=>{const h=mie.filter(([i])=>f(i)[3]===k).length;return h?chip(k,n,h+' di '+FRASI.filter(x=>x[3]===k).length,c):null})),
+    l.length?el('div',{class:'album'},l.map(([i,v])=>el('button',{class:'mini'+(v.oro?' oro':''),style:'--t:'+tinta(i),'data-k':'a'+i,onclick:()=>apri('carta',{id:i})},el('b',{},f(i)[0]),el('span',{},f(i)[1]),v.cuore?ic(CUORE):null))):el('p',{class:'nil'},q?'Nessuna carta con queste parole.':'Tocca il cuore su una carta per tenerla qui.')]}
+
+finestre.carta=b=>{if(fin)fin.viva=true;return{titolo:b.caso?'È uscita questa':TEMI[f(b.id)[3]][0],corpo:[carta(b.id,{oro:D.c.carte[b.id]?.oro,su:true}),b.caso?el('div',{class:'shf'},el('button',{type:'button',class:'btn',onclick:()=>{const l=Object.keys(D.c.carte).filter(i=>f(i)&&i!==b.id);if(l.length)b.id=l[Math.floor(Math.random()*l.length)];disegnaFin()}},'Un\'altra')):null]}};
+finestre.imp=()=>({titolo:'Impostazioni',corpo:[el('p',{class:'f mut'},'Ogni giorno arrivano due bustine. Se salti qualche giorno ti aspettano, fino a sei. Le frasi sono tradotte in modo libero dalle opere indicate sulla carta.'),impComuni()]});
+
+App.avvia({nome:'Bustine',comune:true,raccolte:['carte','giorni','imp'],prima:x=>{if(x)({aperta,girate,tema,cerca}=x)},
+  viste:{oggi:{titolo:'Bustine',icona:'M6 6.500h12V20H6zM6 9.500h12M8 4l2 2.500L12 4l2 2.500L16 4',vista:vistaOggi},raccolta:{titolo:'Raccolta',icona:'M4 5h7v14H4zM13.500 6l6 1-2 12-4-.700',vista:vistaRaccolta}}});
+</script></body></html>

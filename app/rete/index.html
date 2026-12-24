@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Solo rete</title>
+<link rel="stylesheet" href="../../font/92ccbb68dbfb.css">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body data-f="casa">
+<canvas id="campo" tabindex="0" aria-label="Il campo: tieni premuto per caricare il tiro, lascia per tirare"></canvas>
+<div id="buio"></div>
+<div id="anello" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="fondo" cx="50" cy="50" r="40"/><circle class="giallo" cx="50" cy="50" r="40"/><circle class="verde" cx="50" cy="50" r="40"/><circle class="pieno" cx="50" cy="50" r="40"/></svg></div>
+<div id="mira" aria-hidden="true"><i></i></div>
+<div id="avviso" aria-hidden="true"></div>
+<div id="voto" aria-live="polite"></div>
+<header>
+  <button id="esci" class="tondo" data-a="esci" aria-label="Torna al menu"><svg viewBox="0 0 24 24"><path d="M14.500 5 8 12l6.500 7"/></svg></button>
+  <div id="segna" aria-live="polite"></div>
+  <button id="audio" class="tondo" data-a="audio" aria-label="Suoni spenti" aria-pressed="false"></button>
+</header>
+<div id="grido" aria-live="assertive"></div>
+<footer id="sotto"><div id="mosse"></div><p id="dritta" aria-live="polite"></p></footer>
+<main id="casa"></main>
+<div id="velo" hidden></div>
+<script src="../../comune/three-170c6789.js"></script>
+<script src="js/kit3d.js"></script>
+<script src="js/omini.js"></script>
+<script src="js/suono.js"></script>
+<script src="js/dati.js"></script>
+<script src="js/campo.js"></script>
+<script src="js/gioco.js"></script>
+<script src="js/modi.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

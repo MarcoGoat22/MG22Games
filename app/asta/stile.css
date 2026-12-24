@@ -1,0 +1,34 @@
+:root{color-scheme:light;--titoli:"Bodoni Moda","Didot","Georgia",serif;--peso:800;--testo:"DM Sans",system-ui,sans-serif;
+--fondo:#f3c4ba;--ink:#231b2e;--tenue:#6e4a4c;--campo:#fadcd4;--carta:#fffaf5;--carta-ink:#231b2e;--fuoco:#2743c9;--tondo:#fffaf5;--tondo-ink:#231b2e;
+--tasto:#2743c9;--tasto-ink:#fff;--tasto-sotto:#152a92;--tasto2:#f6cfc6;--tasto2-ink:#231b2e;--tasto2-sotto:#dba092;--fig:#e9a99d;--premio:#5d4169;--premio-ink:#fff}
+#carta .tenue,.foglio .tenue{color:#6b5a66}
+h1{font-size:clamp(44px,13vw,62px);letter-spacing:-.01em}h2{font-size:clamp(25px,7vw,32px);line-height:1.1}
+#app{background:#d98f80}#carta{margin-top:-14px}
+#scena{overflow:hidden;background:#d98f80;container-type:size}
+.muro{position:absolute;left:50%;bottom:0;width:max(100%,108cqh);translate:-50%}
+#segna span img{width:20px;height:20px;object-fit:contain;margin:0 -2px}#segna b{font-variant-numeric:lining-nums}
+.parete{position:absolute;inset:64px 0 0;display:grid;place-items:center;padding-bottom:20px}
+.quadro{position:relative;aspect-ratio:620/660;height:min(100%,86cqw);filter:drop-shadow(0 9px 8px rgba(70,20,20,.4))}
+.quadro .tela{position:absolute;left:19%;top:18%;width:62%;height:64%}.quadro img{position:absolute;inset:0;width:100%;height:100%}
+.gufo{position:absolute;right:0;bottom:-3%;height:min(44%,170px);aspect-ratio:1}.gufo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;opacity:0}.gufo[data-p=calmo] .calmo,.gufo[data-p=su] .su,.gufo[data-p=giu] .giu{opacity:1}
+[data-f=home] .gufo{height:70%;right:50%;translate:50%;bottom:0}.fumo{position:absolute;right:28%;bottom:24%;max-width:52%;background:#fffaf5;color:#231b2e;font:800 21px/1.15 var(--titoli);padding:9px 14px;border-radius:16px;z-index:3}.fumo:empty{display:none}
+.sala .parete{padding:0 34% 14px 0}.sala .gufo{height:min(66%,220px)}
+.timbro{position:absolute;left:50%;top:50%;translate:-50% -50%;rotate:-13deg;font:800 clamp(28px,11cqw,46px)/1 var(--titoli);padding:.14em .3em .2em;border:5px solid;border-radius:10px;background:rgba(255,250,245,.93);z-index:3;color:#c22f3a;white-space:nowrap}.timbro.vero{color:#1d7a4e}
+.titolo{display:grid;gap:1px}.titolo small{font-size:15px;color:#6b5a66;font-weight:600}
+.coperto{min-height:120px;border-radius:16px;background:#231b2e;color:#fffaf5;display:grid;place-items:center;font-weight:700;padding:16px;width:100%}
+.perizia{border-radius:16px;background:#dff0df;padding:12px 16px;font:800 25px/1.15 var(--titoli)}.perizia.falso{background:#f8d2cc}.perizia small{display:block;font:400 15px/1.3 var(--testo);margin-top:3px}
+.prezzo{display:flex;align-items:center;justify-content:center;gap:18px}.prezzo b{font:800 58px/1 var(--titoli);min-width:84px}.prezzo button{width:58px;height:54px;border-radius:15px;background:#231b2e;color:#fff;font-weight:700;font-size:26px}.prezzo button:disabled{opacity:.25}
+.catalogo{display:flex;gap:4px;justify-content:center;flex-wrap:wrap}.catalogo i{font-style:normal;font-weight:700;font-size:15px;min-width:25px;height:28px;border-radius:7px;background:#f6cfc6;display:grid;place-items:center;padding:0 4px}.catalogo .no{opacity:.32;text-decoration:line-through}.catalogo .f{color:#c22f3a}
+.conto{display:grid;grid-template-columns:1fr auto auto;gap:5px 16px;text-align:left;font-size:16px;align-items:baseline}.conto b{text-align:right}.conto .tot{font:800 22px/1.2 var(--titoli)}
+.rilancio{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rilancio .b{min-height:86px}.rilancio .b b{display:block;font:800 30px/1.1 var(--titoli)}.rilancio .b:last-child{background:#5d4169;box-shadow:0 4px 0 #3b2746}.rilancio .b.ha:disabled{opacity:1;background:#1d7a4e;box-shadow:0 4px 0 #0f5232}
+.tempo{height:9px;border-radius:9px;background:#f6cfc6;overflow:hidden}.tempo i{display:block;height:100%;background:#c22f3a;width:100%;transform-origin:0 50%}
+.copie{position:absolute;inset:60px 6px 16px;display:grid;grid-template-columns:repeat(2,1fr);gap:0 4px;align-items:center;justify-items:center}.copie button{height:100%;width:100%;display:grid;place-items:center;position:relative;container-type:size}.copie .quadro{height:min(100cqh,106cqw)}.copie .via .quadro{opacity:.28}.copie .giusto .quadro{transform:scale(1.05);filter:drop-shadow(0 0 9px #fff3b0) drop-shadow(0 0 3px #fff3b0)}
+[data-n="3"].copie button:first-child{grid-column:1/3}
+.sceltina{display:flex;gap:6px;justify-content:center}.sceltina i{width:13px;height:13px;border-radius:50%;background:#f6cfc6}.sceltina .ok{background:#1d7a4e}.sceltina .no{background:#c22f3a}
+.f1,.f2,.f3{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:4%}.reg .fig .quadro{height:88%;flex:none}.f1 .gufo,.f3 .gufo{position:relative;height:74%;right:auto;bottom:auto}.f2 b{font:800 26px/1.1 var(--titoli);background:#fffaf5;border-radius:14px;padding:13px 16px;max-width:42%;text-align:center}
+@media(max-height:600px){.coperto{min-height:92px}.rilancio .b{min-height:72px}.prezzo b{font-size:46px}.parete{inset:58px 0 0}.catalogo i{height:25px;min-width:23px}}
+html{font-optical-sizing:none}
+#segna b,.rilancio .b b,.conto .tot,.prezzo b{font-family:var(--testo);font-weight:700}#segna b{font-size:18px}
+[data-f=fine] .gufo{height:70%;right:50%;translate:50%;bottom:0}
+.sala .fumo{right:8px;bottom:auto;top:62px}
+#segna span{gap:5px;padding:4px 10px}#segna span img{margin:0;width:18px}

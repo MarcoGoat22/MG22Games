@@ -1,0 +1,26 @@
+:root{color-scheme:light;--fondo:#e6cd8b;--ink:#3a1722;--tenue:#6d4540;--b:#3a1722;--bi:#fbf0d3;--b2:#f3e3b5;--b2i:#3a1722;--piede:#d3b66f;--riga:#bf9f5c;--solco:#d2b671;--foglio:#f0dfb0;--fi:#3a1722;--campo:#fcf5e0;--velo:rgba(252,245,224,.7);--vivo:#9c3424;--titolo:"Rozha One",Georgia,serif;--testo:"Alegreya Sans",system-ui,sans-serif;--def:Alegreya,Georgia,serif;--e:cubic-bezier(.3,0,.1,1)}
+body{font-size:18px}
+h1{font-size:clamp(54px,16.500vw,88px)}
+.voce{font-family:var(--titolo);line-height:1.05;font-size:min(clamp(44px,14vw,72px),calc(150vw / var(--n)))}
+.voce.p{font-size:min(38px,calc(130vw / var(--n)))}
+.corsivo{font-family:var(--def);font-style:italic}
+textarea{height:150px;background:var(--campo);border-radius:4px;padding:14px 16px;font:500 21px/1.4 var(--def);resize:none;margin-top:18px;display:block}
+.defs{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px;text-align:left}
+.defs>li,.defs button{width:100%}
+.d{display:block;background:#fcf5e0;border-radius:4px;padding:13px 16px;font:500 19px/1.3 var(--def);text-align:left;box-shadow:0 4px 0 -1px rgba(58,23,34,.16);transition:transform .14s var(--e),background .14s;min-height:54px}
+button.d:active{transform:scale(.98);background:#fff}
+.voti{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:8px;font:500 16px/1.3 var(--testo);color:#6d4540}
+.defs>li{animation:entra .4s var(--e) both}
+.d.vera{background:#3a1722;color:#fbf0d3}.d.vera .voti{color:#e6cd8b}
+.chi{font-weight:700;font-size:20px;text-align:center;line-height:1.2}
+.leggi .scorri,.svela .scorri,.fine .scorri{text-align:center}
+.pt{color:var(--vivo);font-weight:700}
+body[data-f=scrivi] #scena,body[data-f=leggi] #scena,body[data-f=svela] #scena{visibility:hidden;opacity:0}
+.naso{animation:naso 7s ease-in-out infinite;transform-origin:0 0}@keyframes naso{0%,12%{transform:scaleX(.3)}45%,78%{transform:scaleX(1)}100%{transform:scaleX(.3)}}
+@media(max-height:640px){textarea{height:112px;font-size:19px}.d{padding:10px 14px;font-size:18px}}
+
+/* la definizione vera arriva per ultima, come un timbro */
+.svela .defs>li:last-child{animation:timbro .5s cubic-bezier(.2,1.25,.4,1) both;scroll-margin-bottom:34px}@keyframes timbro{from{opacity:0;transform:scale(1.18) rotate(-2deg)}}
+.f>.voce{animation:sfoglia .5s .05s var(--e) both}@keyframes sfoglia{from{opacity:0;letter-spacing:.09em}}
+.f>textarea{animation:entra .42s .08s var(--e) both}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}

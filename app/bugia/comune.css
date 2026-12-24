@@ -1,0 +1,55 @@
+/* parti uguali nei tre giochi in due: tasti, pagine, fogli. I colori li decide stile.css di ogni gioco */
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{height:100%;background:var(--pavimento)}
+body{height:100%;margin:0;background:var(--muro);color:var(--ink);font:400 17px/1.45 var(--testo);overflow:hidden;position:fixed;inset:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;touch-action:manipulation;padding:0}
+:focus-visible{outline:2px solid var(--fuoco);outline-offset:3px}
+h1,h2{font-family:var(--titoli);font-weight:var(--peso,400);line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(29px,8.200vw,40px)}
+h3{font-size:17px;font-weight:700;margin:0 0 10px}
+p{margin:0;text-wrap:pretty}
+.tenue{color:var(--tenue)}
+header{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;padding:10px 12px;pointer-events:none}
+.tondo{pointer-events:auto;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--tondo)}
+#audio{margin-left:auto}
+.tondo svg,.x svg,.piu svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}
+#segna{position:absolute;left:62px;right:62px;text-align:center;font-weight:600;font-size:15px;line-height:1.25}
+#palco{position:relative;height:100%;overflow:hidden;display:flex;flex-direction:column}
+#testo{flex:1 1 auto;width:min(100%,560px);margin:0 auto;padding:60px 20px 8px;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:6px}
+#testo.entra>*{animation:entra .4s var(--e) both}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}}
+#base{flex:none;background:var(--pavimento);padding:16px 20px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:flex-end;gap:10px;align-items:center}
+#base>*{width:min(100%,516px)}
+#base p{color:var(--su-pav);text-align:center;font-size:16px;line-height:1.35}
+.b{min-height:54px;padding:9px 16px;border-radius:14px;background:var(--tasto);color:var(--tasto-ink);font-weight:700;font-size:18px;width:100%;line-height:1.2;transition:transform .14s var(--e)}
+.b:active{transform:scale(.975)}
+.b.sec{background:var(--tasto2);color:var(--tasto2-ink);font-weight:600}
+.b:disabled{opacity:.42;cursor:default;transform:none}
+.due{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#prep{position:absolute;inset:0;background:var(--muro);display:flex;flex-direction:column;padding-top:62px;z-index:3}
+.scorri{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.scorri>div{width:min(100%,560px);margin:auto;padding:2px 20px 28px;animation:entra .4s var(--e)}
+.fermo .scorri>div{animation:none}
+.piede{background:var(--pavimento);padding:14px 20px max(18px,env(safe-area-inset-bottom));display:grid;gap:10px;justify-items:center}
+.piede>*{width:min(100%,520px)}
+.scorri section{margin-top:26px}
+.persona{border-bottom:1px solid var(--riga)}
+input[type=text]{width:100%;height:50px;background:none;border:0;border-radius:8px;padding:0 4px;font-size:18px;-webkit-user-select:text;user-select:text}
+input::placeholder{color:var(--tenue)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--solco);border-radius:14px;padding:4px}
+.seg button{min-height:46px;border-radius:11px;padding:5px 6px;line-height:1.2}
+.seg [aria-pressed=true]{background:var(--tasto);color:var(--tasto-ink);font-weight:700}
+.nota{margin-top:8px;font-size:15px;line-height:1.4;color:var(--tenue)}
+.link{min-height:44px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;padding:0 2px}
+.x{width:44px;height:44px;display:grid;place-items:center}
+#velo{position:absolute;inset:0;z-index:10;background:var(--velo,rgba(30,24,22,.55));display:grid;place-items:end center;animation:vel .2s}
+@keyframes vel{from{opacity:0}}
+.foglio{width:min(100%,560px);max-height:92%;overflow-y:auto;overscroll-behavior:contain;background:var(--foglio);color:var(--foglio-ink,var(--ink));border-radius:22px 22px 0 0;padding:26px 20px max(20px,env(safe-area-inset-bottom));display:grid;gap:16px;animation:sale .34s var(--e)}
+@keyframes sale{from{transform:translateY(60px)}}
+.foglio ol,.foglio ul{margin:0;padding-left:22px;display:grid;gap:10px}
+.foglio li::marker{font-weight:700;color:var(--fuoco)}
+@media(min-width:700px){#velo{place-items:center}.foglio{border-radius:22px}}
+@media(max-height:620px){#testo{padding-top:54px;gap:3px}#base{padding-top:12px;gap:8px}.b{min-height:48px}h2{font-size:26px}body{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

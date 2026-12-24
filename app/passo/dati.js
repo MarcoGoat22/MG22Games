@@ -1,0 +1,2 @@
+const TESORI = [1, 2, 3, 4, 5, 5, 7, 7, 9, 11, 11, 13, 14, 15, 17], IDOLI = [5, 7, 8, 10, 12, 12, 12];
+const PERICOLI = { serpente: ['Un serpente', 'Il soffitto era pieno di serpenti'], ragno: ['Un ragno', 'I ragni erano più del previsto'], mummia: ['Una mummia', 'Le mummie si sono svegliate tutte'], fuoco: ['Il fuoco', 'Le fiamme hanno chiuso il corridoio'], masso: ['Un masso', 'Il masso rotolava più veloce di voi'] };

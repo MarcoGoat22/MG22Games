@@ -1,0 +1,25 @@
+:root{color-scheme:light;--titoli:"Sansita Swashed","Cooper Black",Georgia,serif;--peso:800;--testo:"Hanken Grotesk",system-ui,sans-serif;
+--fondo:#14595c;--ink:#f1faf7;--tenue:#b5dbd6;--campo:#1c6d70;--carta:#f3faf8;--carta-ink:#1c2b33;--fuoco:#f2b632;--tondo:#f3faf8;--tondo-ink:#1c2b33;
+--tasto:#cc3420;--tasto-ink:#fff;--tasto-sotto:#8a1d0e;--tasto2:#c3e4df;--tasto2-ink:#1c2b33;--tasto2-sotto:#8bbdb6;--fig:#9ad4cc;--premio:#f2b632;--premio-ink:#33220a}
+h1{font-size:clamp(46px,14vw,66px);letter-spacing:-.01em}h2{font-size:clamp(26px,7.400vw,34px);line-height:1.08}#carta .tenue,.foglio .tenue{color:#4d656c;font-size:15.500px}
+#app{background:#14595c}#carta{margin-top:-22px}#segna b{font:800 18px/1 var(--testo)}
+.q svg{width:19px;height:19px;fill:#cc3420}
+#scena{overflow:clip;container-type:size;background:#f6cf7a;transition:background-color .6s}
+[data-set=ristorante]{background-color:#f4b9a2!important}[data-set=cucina]{background-color:#9ad4cc!important}[data-set=spiaggia]{background-color:#8fd3e8!important}[data-set=vespa]{background-color:#f6cf7a!important}[data-set=matrimonio]{background-color:#f7c9d0!important}[data-set=salotto]{background-color:#8d7fc0!important}[data-set=stazione]{background-color:#bcd0ee!important}[data-set=casa_suoceri]{background-color:#f3d08c!important}
+.faro{position:absolute;inset:0;background:radial-gradient(ellipse 62% 56% at 50% 56%,#ffffffa6,#fff0 100%)}
+.set{position:absolute;left:50%;top:calc(50% + 14px);width:min(100cqw,112cqh);translate:-50% -50%}.set img{width:100%;filter:drop-shadow(0 16px 14px #1c2b3344)}
+.tenda{position:absolute;inset:0;pointer-events:none}.tenda i{position:absolute;top:0;bottom:0;width:52%;background:repeating-linear-gradient(90deg,#8f1c10 0 14px,#cc3420 26px,#e4553f 34px,#b52a18 46px,#8f1c10 54px);transition:transform .7s cubic-bezier(.6,0,.2,1);box-shadow:0 0 24px #0007}.tenda i:nth-child(1){left:0;transform:translateX(-102%)}.tenda i:nth-child(2){right:0;transform:translateX(102%)}.tenda[data-t=chiusa] i{transform:none}
+.tenda b{position:absolute;left:0;right:0;top:0;height:54px;background:radial-gradient(circle at 50% 0,#a82313 0 68%,#0000 70%) 0 0/20% 100%;transform:translateY(-110%);transition:transform .5s .1s;filter:drop-shadow(0 4px 4px #0006)}.tenda[data-t=chiusa] b{transform:none}
+.ciac{position:absolute;inset:0;display:grid;place-items:center;z-index:3}.ciac img{width:min(78cqw,88cqh);filter:drop-shadow(0 12px 14px #0006)}
+.cuore{position:absolute;bottom:26%;width:38px;height:38px;z-index:4;pointer-events:none}.cuore svg{fill:#e4452f;stroke:#fff;stroke-width:1.400}
+.lato{background:#fff;border-radius:16px;padding:14px 10px;display:grid;gap:3px;justify-items:center;align-content:center;box-shadow:inset 0 0 0 2px #9ad4cc}.lato b{font:800 clamp(18px,5.400vw,23px)/1.1 var(--titoli)}.lato small{font-size:15px;line-height:1.25;color:#4d656c}
+.tipo{background:#fbe3a6;border-radius:12px;padding:8px 12px;font-size:16px}
+.opz{display:grid;gap:8px}.opz button{min-height:52px;border-radius:14px;background:#d3ebe7;padding:8px 14px;text-align:left;font-weight:600;line-height:1.22;box-shadow:0 3px 0 #9ccac3}.opz button:active{transform:translateY(3px);box-shadow:none;background:#f2b632}
+.promemoria{font-size:15.500px;color:#4d656c}.promemoria b{color:#1c2b33}
+.fatto{background:#fff;border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:5px;align-items:center;box-shadow:inset 0 0 0 2px #9ad4cc}.fatto small{font-size:15px;color:#4d656c;font-weight:600}.fatto span{font-weight:600;font-size:16px;line-height:1.2;flex:1;display:grid;align-items:center}.fatto em{font-style:normal;font-weight:800;font-size:14.500px;background:#fbe3a6;border-radius:9px;padding:3px 9px}.fatto strong{color:#1f7a3a;font-size:15px}
+.chip{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.chip button{min-height:46px;border-radius:12px;background:#d3ebe7;font-weight:600;font-size:clamp(14px,3.900vw,16px);line-height:1.1;padding:4px 2px}.chip [aria-pressed=true]{background:#14595c;color:#fff}
+.stelle{display:flex;justify-content:center;gap:5px;font-size:38px;line-height:1}.stelle i{font-style:normal;color:#cfdedb}.stelle .si{color:#eba417}
+.conto{display:grid;grid-template-columns:1fr auto auto;gap:5px 16px;text-align:left;font-size:16px;align-items:baseline}.conto b{text-align:right}.conto .tot{font-weight:800;font-size:20px}
+.tempo{height:10px;border-radius:9px;background:#c3e4df;overflow:hidden}.tempo i{display:block;height:100%;background:#cc3420;transform-origin:0 50%}
+.r1,.r2,.r3{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:4%;padding:0 12px}.r1 .lato{width:47%;min-height:52%}.r2 img{height:108%}.r3{flex-direction:column;gap:10px}.r3 img{height:62%}.r3 b{font-size:32px;line-height:1;color:#b97a00;letter-spacing:4px}
+@media(max-height:600px){.opz button{min-height:46px;padding:6px 12px;font-size:16px}.opz{gap:6px}.chip button{min-height:42px}.stelle{font-size:32px}#carta{max-height:80%}.lato{padding:9px 8px}}

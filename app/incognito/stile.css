@@ -1,0 +1,31 @@
+:root{color-scheme:dark;--fondo:#2a2632;--ink:#f3e9d8;--tenue:#bfb3ae;--b:#f3e2b8;--bi:#2a2632;--b2:#4a4353;--b2i:#f3e9d8;--sel:#f3e2b8;--seli:#2a2632;--piede:#211e29;--riga:#5a5263;--solco:#3b3645;--foglio:#3a3444;--fi:#f3e9d8;--campo:#4a4353;--velo:rgba(74,67,83,.8);--vivo:#f0a35c;--titolo:"Big Shoulders Display","Arial Narrow",sans-serif;--peso:800;--testo:"Instrument Sans",system-ui,sans-serif;--e:cubic-bezier(.3,0,.1,1);--s0:#b84f33;--s1:#2f7280;--no:#a89c89;--cane:#0f0d13}
+h1{font-size:clamp(68px,20vw,112px);line-height:.88}h2{font-size:clamp(38px,11vw,54px);line-height:1}
+.home p{color:var(--ink)}
+.tav{padding:62px 10px max(12px,env(safe-area-inset-bottom));gap:10px;overflow:hidden}
+.griglia{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:6px;min-height:0}
+.c{border-radius:7px;background:#efe4cf;color:#2a2632;font-family:var(--titolo);font-weight:800;font-size:min(calc(33vw / var(--n)),21px);letter-spacing:.01em;line-height:1;padding:4px 2px;display:grid;place-items:center;position:relative;overflow:hidden;transition:transform .16s var(--e),box-shadow .16s;min-height:0}
+@media(min-width:560px){.c{font-size:22px}}
+.c.scelta{transform:scale(1.050);box-shadow:0 0 0 3px #f0a35c;z-index:1}
+.s0{background:var(--s0);color:#fff3e4}.s1{background:var(--s1);color:#f1fbfa}.s2{background:var(--no);color:#2a2632}.s3{background:var(--cane);color:#f3e9d8}
+.c.gira{animation:gira .5s var(--e)}@keyframes gira{from{transform:rotateY(90deg)}}
+.c svg{position:absolute;right:5px;bottom:5px;width:12px;height:12px;fill:currentColor;opacity:.8}
+.tavolo .aperta{opacity:.96}.tavolo .aperta.s2{opacity:.5}
+.mappa .aperta{opacity:.22}
+.testa{text-align:center;line-height:1.25;min-height:46px;display:grid;align-content:center}
+.testa b{font-family:var(--titolo);font-weight:800;font-size:28px;line-height:1.05;overflow-wrap:anywhere}
+.legenda{display:flex;justify-content:center;gap:14px;font-size:14px;font-weight:600}.legenda span{display:flex;gap:6px;align-items:center}.legenda i{width:14px;height:14px;border-radius:4px;display:block}
+.ind{display:grid;gap:9px}.ind input{background:var(--campo);text-align:center;height:50px;border-radius:12px;font-weight:600;font-size:19px}
+.num{display:grid;grid-template-columns:repeat(6,1fr);background:var(--solco);border-radius:14px;padding:4px}.num button{min-height:44px;border-radius:11px;font-weight:700}.num [aria-pressed=true]{background:var(--sel);color:var(--seli)}
+.sigla{display:inline-block;border-radius:9px;padding:3px 14px 5px}
+body[data-f=mappa] #scena,body[data-f=tavolo] #scena{visibility:hidden;opacity:0}
+.fine .griglia{height:300px;margin-top:22px}.fine .scorri{text-align:center}
+.storia{list-style:none!important;padding:0!important;gap:0!important}.storia li{display:grid;grid-template-columns:14px 1fr auto;gap:12px;align-items:center;min-height:46px;border-bottom:1px solid var(--riga)}.storia i{width:14px;height:14px;border-radius:4px}
+.luce{animation:luce 6s ease-in-out infinite}@keyframes luce{0%,46%,50%,100%{opacity:1}48%{opacity:.72}}
+.sbircia{animation:sbircia 7s ease-in-out infinite}@keyframes sbircia{0%,55%,100%{transform:translateY(0)}65%,88%{transform:translateY(16px)}}
+@media(max-height:640px){.testa{min-height:40px}.testa b{font-size:24px}.tav{gap:7px}.c{font-size:min(calc(31vw / var(--n)),19px)}.ind{gap:6px}.fine .griglia{height:250px}}
+
+/* le parole si posano una dopo l'altra; il cane fa tremare il tavolo */
+.griglia .c{animation:posa .34s calc(var(--i)*16ms) cubic-bezier(.2,1,.3,1) both}.fermo .griglia .c:not(.gira){animation:none}@keyframes posa{from{opacity:0;transform:translateY(14px) scale(.92)}}
+.fermo .griglia .c.gira{animation:gira .5s var(--e)}
+.trema{animation:trema .5s .3s linear}@keyframes trema{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}

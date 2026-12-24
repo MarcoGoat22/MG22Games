@@ -1,0 +1,56 @@
+:root{color-scheme:dark;--titoli:"Limelight","Georgia",serif;--testo:"Albert Sans",system-ui,sans-serif;
+--fondo:#101d42;--ink:#f8ecd3;--tenue:#aab6da;--campo:#1c2d5e;--carta:#f8ecd3;--carta-ink:#251a2e;--fuoco:#ffb53c;--tondo:rgba(10,18,44,.82);--tondo-ink:#f8ecd3;
+--tasto:#a02a3b;--tasto-ink:#fff4df;--tasto-sotto:#661423;--tasto2:#e6d2a9;--tasto2-ink:#3a2433;--tasto2-sotto:#bfa673;--fig:#1c2d5e;--premio:#101d42;--premio-ink:#ffcf77}
+#carta .tenue,.foglio .tenue{color:#6d5b60}
+h1{font-size:clamp(42px,12.500vw,60px)}h2{font-size:clamp(25px,7vw,32px);line-height:1.1}
+#app{background:#101d42}
+#scena{overflow:hidden;background:linear-gradient(#0c1737,#23386f 70%,#4a5f9d)}
+#carta{margin-top:-16px}
+.fuori{position:absolute;inset:0;transition:opacity .4s}.fuori img{position:absolute;left:50%;bottom:-2%;min-width:100%;min-height:104%;transform:translateX(-50%);object-fit:cover;width:100%;height:104%;object-position:50% 40%}
+.neve{position:absolute;inset:0;pointer-events:none;z-index:3}
+/* l'albergo tagliato a metà */
+.casa{position:absolute;inset:0;padding:60px 10px 24px;display:flex;flex-direction:column;transition:opacity .3s}
+.casa::before{content:"";flex:none;height:26px;margin:0 2px -1px;background:#2c3866;clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);box-shadow:none}
+.casa::after{content:"";position:absolute;top:57px;left:calc(8% + 6px);right:calc(8% + 6px);height:9px;border-radius:9px;background:#e6eeff}
+.stanze{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:5px;background:#6f2430;border-radius:0 0 6px 6px;padding:6px}
+.stanza{position:relative;border-radius:5px;background:#17264f;overflow:hidden;container-type:size;transition:background .2s,filter .3s}
+[data-k="5"] .stanza:first-child{grid-column:1/3;justify-self:center;width:calc(50% + 40px)}
+.stanza>img{position:absolute;left:50%;top:3cqh;height:97cqh;width:auto;transform:translateX(-50%);transition:opacity .3s}
+.stanza>small{position:absolute;left:7px;top:5px;font-size:13px;line-height:1.1;font-weight:700;color:#f8ecd3;background:rgba(10,18,44,.74);padding:3px 8px;border-radius:9px;z-index:2}
+.scegli .stanza,.stanza.mira{background:#8a6a22}
+.stanza .pd{position:absolute;bottom:3cqh;left:calc(50% - 40cqh);height:72cqh;width:44cqh;z-index:3}
+.stanza .cs{position:absolute;bottom:5cqh;left:calc(50% + 8cqh);height:40cqh;width:44cqh;z-index:3;min-width:40px}
+.pz{touch-action:none;display:grid;place-items:end center}.pz img{height:100%;width:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
+.pz.presa img{transform:translateY(-6px) scale(1.12);filter:drop-shadow(0 0 5px #ffcf5a) drop-shadow(0 0 2px #ffcf5a)}
+.pz img{transition:transform .16s cubic-bezier(.3,1.500,.5,1)}
+.volo{position:fixed;z-index:30;pointer-events:none;height:92px;width:70px;margin:-74px 0 0 -35px}.volo img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 9px 6px rgba(0,0,0,.5))}
+.buio .stanza{filter:brightness(.28)}.buio .stanza.luce{filter:none;background:#8a6a22}
+/* tavolo */
+.vassoio{display:grid;grid-template-columns:repeat(var(--k),minmax(0,1fr));gap:4px;background:#e6d2a9;border-radius:14px;padding:6px 6px 5px;box-shadow:inset 0 3px 7px rgba(80,50,20,.28)}
+.vassoio .pz{height:62px;border-radius:10px;position:relative}.vassoio .pz.c{height:42px}.vassoio .pz img{position:absolute;inset:0}
+.vassoio .via{opacity:.2;pointer-events:none}
+.vassoio .reo::after{content:"";position:absolute;inset:-2px 0;border:2px dashed #a02a3b;border-radius:10px}
+.stelle{display:inline-flex;gap:3px}.stelle svg{width:20px;height:20px;fill:#ffcf5a}.stelle svg.no{fill:none;stroke:#7d8ab5;stroke-width:1.600}
+#carta .stelle svg{width:44px;height:44px;fill:#e09a1d}#carta .stelle svg.no{stroke:#c0a77a;fill:none}#carta .stelle{justify-content:center}
+.ind{display:grid;gap:7px;text-align:left}
+.ind li,.ind button{background:#fffaf0;border-radius:10px;padding:9px 12px;font-weight:600;font-size:17px;line-height:1.28;list-style:none;box-shadow:0 2px 0 #dcc79b;text-align:left}
+ul.ind{margin:0;padding:0}.ind .falso{background:#a02a3b;color:#fff4df}.ind .falso::after{content:"Era il falso";display:block;font-size:14px;font-weight:700}
+.coperto{min-height:150px;border-radius:16px;background:#251a2e;color:#f8ecd3;display:grid;place-items:center;font-weight:700;padding:16px;touch-action:none;width:100%}
+.facce{display:grid;grid-template-columns:repeat(var(--k),minmax(0,1fr));gap:5px}.facce button{border-radius:12px;background:#e6d2a9;height:84px;padding:5px 2px 3px}.facce img{width:100%;height:100%;object-fit:contain}.facce [aria-pressed=true]{background:#a02a3b}
+.luoghi{display:grid;grid-template-columns:1fr 1fr;gap:6px}.luoghi button{min-height:44px;border-radius:11px;background:#e6d2a9;font-weight:600;padding:4px 6px}.luoghi [aria-pressed=true]{background:#a02a3b;color:#fff4df}.luoghi button:disabled{opacity:.35}
+[data-k="5"].luoghi button:first-child{grid-column:1/3}
+.furto{display:flex;align-items:center;gap:14px;text-align:left}.furto img{height:92px;width:92px;object-fit:contain;flex:none}
+.griglia{display:grid;grid-template-columns:44px repeat(var(--k),minmax(0,1fr));gap:3px;align-items:center}.griglia img{height:44px;width:100%;object-fit:contain}.griglia b{font-size:12px;line-height:1.05;text-align:center;font-weight:700;overflow-wrap:anywhere;hyphens:auto;align-self:end}
+.griglia button{height:42px;border-radius:8px;background:#fffaf0;font:700 21px/1 var(--testo);color:#a02a3b}.griglia .si{background:#2f7a5c;color:#fff}
+.dom button{display:flex;gap:10px;align-items:center;min-height:50px;width:100%;padding:3px 12px}.dom{display:grid;gap:6px;text-align:left;grid-template-columns:1fr 1fr}.dom button{border-radius:11px;background:#e6d2a9;font-weight:600;line-height:1.15}.dom img{width:32px;height:42px;object-fit:contain;flex:none}.dom [aria-pressed=true]{background:#a02a3b;color:#fff4df}.dom button:disabled{opacity:.4}
+.risp{display:flex;align-items:center;gap:10px;background:#fffaf0;border-radius:11px;padding:4px 10px;box-shadow:0 2px 0 #dcc79b;text-align:left;font-weight:600;line-height:1.2;min-height:50px}.risp img{width:32px;height:42px;object-fit:contain;flex:none}.risp span{flex:1}.risp button{flex:none;min-height:40px;padding:0 13px;border-radius:10px;background:#251a2e;color:#f8ecd3;font-weight:700;font-size:15px}.risp.v{background:#cfe6cf}.risp.f{background:#f1c3bd}
+.lista{display:grid;gap:6px}
+.f1,.f2,.f3{position:absolute;inset:0}.f1 img{position:absolute;width:62%;left:19%;top:7%}.f1 img+img{width:auto;height:58%;left:27%;top:36%}.f1 img+img+img{height:32%;left:56%;top:58%}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:20px 14px;align-items:center}.f2 b{background:#fffaf0;color:#251a2e;border-radius:12px;padding:14px 12px;line-height:1.25;box-shadow:0 3px 0 #dcc79b}.f2 b:first-child{transform:rotate(-3deg)}.f2 b:last-child{transform:rotate(2.500deg)}
+.f3 img{position:absolute;height:82%;bottom:3%;left:50%;translate:-50%}.f3::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 34% 60% at 50% 60%,#ffcf5a,rgba(255,207,90,0))}.f3 img:nth-child(2),.f3 img:nth-child(3){left:18%;height:66%;filter:brightness(.4)}.f3 img:nth-child(3){left:82%}
+.x2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.x2 .b{min-height:50px;font-size:16px;padding:7px 8px}
+@media(max-height:600px){.vassoio .pz{height:52px}.vassoio .pz.c{height:36px}.facce button{height:66px}.furto img{height:70px;width:70px}.casa{padding-top:56px}.casa::before{height:16px}.casa::after{top:53px}.luoghi button{min-height:40px}.ind li{font-size:16px;padding:7px 11px}}
+#segna b{font:700 18px/1 var(--testo)}
+.x3{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.x3 .b{font-size:15px;padding:6px 4px}
+.fitti li{font-size:16px;padding:6px 11px;line-height:1.22}.fitti{gap:5px}
+.stanze.stretta .stanza{visibility:hidden}

@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Oggi nella storia</title>
+<link rel="stylesheet" href="../../font/4c0413833342.css">
+<style>
+/* Base comune delle app: antracite, Playfair Display per i titoli, DM Sans per il resto.
+   Ogni app cambia solo --acc (il suo colore) e aggiunge le sue parti. */
+:root{color-scheme:dark;--bg:#161718;--panel:#1f2022;--up:#27282b;--line:#2f3034;--ink:#ecece9;--mut:#9a9ca2;--acc:#d9d9d6;--bad:#e58a7b;--ok:#93bf9d;
+--serif:"Playfair Display","Didot","Bodoni 72",Georgia,serif;--sans:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--e:cubic-bezier(.2,0,0,1);--navh:64px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100dvh}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1,h2,h3,p{margin:0;font-weight:400}
+h2{font-family:var(--serif);font-size:22px;line-height:1.2;letter-spacing:-.01em}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.num{font-family:var(--serif);font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum","tnum"}
+.mut{color:var(--mut)}.sm{font-size:14px}.row{display:flex;align-items:center;gap:12px}.grow{flex:1}.wrap{flex-wrap:wrap}
+
+/* testata */
+.top{max-width:1120px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.top h1{font-family:var(--serif);font-size:23px;line-height:1.2;letter-spacing:-.01em}
+.tabs{display:flex;gap:4px;margin-left:18px}
+.tabs button{border:0;background:none;color:var(--mut);padding:0 14px;height:44px;border-radius:12px;display:flex;align-items:center;gap:8px;font-size:15px;transition:color .15s,background .15s}
+.tabs svg.i{width:19px;height:19px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-current=page]{color:var(--ink);background:var(--panel)}
+main{max-width:1120px;margin:0 auto;padding:14px 20px 72px;display:block;outline:none}
+main.entra{animation:entra .28s var(--e)}
+@keyframes entra{from{opacity:.2;transform:translateY(6px)}}
+.sec{margin-top:40px}
+.sech{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;min-height:44px}
+.cols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:56px;align-items:start}
+
+/* pulsanti */
+.btn,.ghost{border-radius:12px;min-height:44px;padding:0 18px;font-size:15px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,border-color .15s,color .15s,transform .12s,opacity .15s;white-space:nowrap}
+.btn{border:0;background:var(--acc);color:#161718}
+.btn:hover{opacity:.9}.btn:active,.ghost:active{transform:scale(.97)}
+.btn:disabled{opacity:.4;cursor:default}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink);font-weight:400}
+.ghost:hover{border-color:var(--mut)}
+.ghost.bad{color:var(--bad)}
+.ico{width:44px;height:44px;border:0;background:none;border-radius:50%;display:grid;place-items:center;color:var(--mut);flex:none;transition:color .15s,background .15s}
+.ico:hover{color:var(--ink);background:var(--panel)}
+.link{border:0;background:none;color:var(--mut);padding:0;min-height:44px;font-size:15px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.link:hover{color:var(--ink)}
+.wide{width:100%}
+
+/* campi */
+.f{display:block;margin-top:18px}
+.f>span,.lab{display:block;color:var(--mut);font-size:14px;margin-bottom:7px}
+.in{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:0 14px;font-size:16px;outline:none;transition:border-color .15s;appearance:none}
+textarea.in{padding:12px 14px;min-height:92px;resize:vertical;line-height:1.5}
+select.in{background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(-45deg,transparent 50%,var(--mut) 50%);background-size:6px 6px;background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px;background-repeat:no-repeat;padding-right:38px}
+.in:focus{border-color:var(--acc)}
+.in::placeholder{color:#75777d}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:none;border-radius:99px;min-height:44px;padding:0 16px;font-size:15px;display:inline-flex;align-items:center;gap:8px;transition:background .15s,border-color .15s,color .15s}
+.chip:hover{border-color:var(--mut)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#161718}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1 1 auto;border:0;background:none;color:var(--mut);min-height:40px;border-radius:9px;font-size:15px;padding:0 12px;transition:background .15s,color .15s}
+.seg button[aria-pressed=true]{background:var(--up);color:var(--ink)}
+.sw{appearance:none;width:50px;height:30px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;flex:none;margin:0;transition:background .2s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:var(--ink);transition:transform .2s var(--e)}
+.sw:checked{background:var(--acc)}.sw:checked::after{transform:translateX(20px);background:#161718}
+
+/* righe di elenco */
+.li{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
+button.li:hover .t{color:var(--acc)}
+.li .t{flex:1;overflow-wrap:anywhere;transition:color .15s}
+.li .t small{display:block;color:var(--mut);font-size:14px;line-height:1.35}
+.nil{color:var(--mut);padding:14px 0;max-width:46ch}
+.bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--acc);transition:width .5s var(--e)}
+
+/* finestra: dal basso sul telefono, al centro sul computer */
+dialog{border:0;padding:0;background:var(--panel);color:var(--ink);border-radius:22px;width:min(480px,calc(100vw - 32px));max-height:min(88dvh,820px);overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 70px rgba(0,0,0,.5);outline:none}
+dialog:focus-visible{outline:none}
+dialog[open]{animation:pop .26s var(--e)}
+@keyframes pop{from{opacity:0;transform:translateY(18px)}}
+dialog::backdrop{background:rgba(8,8,9,.62)}
+.shh{position:sticky;top:0;background:var(--panel);z-index:2;display:flex;align-items:center;justify-content:space-between;padding:14px 12px 6px 24px}
+.shb{padding:0 24px 24px}
+.shf{display:flex;gap:10px;margin-top:26px}
+.shf .btn{flex:1}
+
+#toast{position:fixed;left:50%;bottom:26px;translate:-50% 0;z-index:60;background:var(--ink);color:#161718;border-radius:14px;padding:4px 6px 4px 18px;min-height:48px;display:flex;align-items:center;gap:10px;font-size:15px;max-width:calc(100vw - 32px);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .25s var(--e);inset-block-start:auto;margin:0;border:0;width:max-content}
+#toast.on{opacity:1;transform:none;pointer-events:auto}
+#toast button{border:0;background:none;color:#161718;font-weight:600;min-height:40px;padding:0 12px}
+#toast span{padding:8px 12px 8px 0}
+#avviso{max-width:1120px;margin:0 auto;padding:0 20px;color:var(--mut);font-size:14px}
+.load{display:grid;place-items:center;min-height:50vh;color:var(--mut)}
+
+@media(max-width:820px){
+  .top{padding:10px 8px 6px 20px}.top h1{font-size:22px}
+  main{padding:8px 20px calc(var(--navh) + 56px)}
+  .tabs{position:fixed;inset:auto 0 0 0;z-index:20;margin:0;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom));gap:0}
+  .tabs button{flex:1;flex-direction:column;gap:3px;font-size:13px;height:54px;padding:0;justify-content:center;border-radius:12px}
+  .tabs svg.i{width:22px;height:22px}
+  .tabs button[aria-current=page]{background:none;color:var(--acc)}
+  .cols{grid-template-columns:minmax(0,1fr);gap:0}
+  dialog{margin:auto 0 0;width:100vw;max-width:100vw;border-radius:22px 22px 0 0;max-height:92dvh}
+  @keyframes pop{from{transform:translateY(60px);opacity:0}}
+  .shb{padding:0 20px calc(22px + env(safe-area-inset-bottom))}.shh{padding-left:20px}
+  #toast{bottom:calc(var(--navh) + 16px)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
+/* Claude al lavoro */
+.lavora{display:flex;align-items:center;gap:14px;min-height:52px;color:var(--mut)}
+.lavora i{width:10px;height:10px;border-radius:50%;background:var(--acc);flex:none;animation:batte 1.5s ease-in-out infinite}
+@keyframes batte{50%{transform:scale(.55);opacity:.5}}
+.mic[aria-pressed=true]{background:var(--acc);color:#161718}
+.indietro{display:inline-flex;align-items:center;gap:4px;margin-left:-6px;border:0;background:none;color:var(--mut);min-height:44px;padding:0 10px 0 0}
+.indietro:hover{color:var(--ink)}
+.titolo{font-family:var(--serif);font-size:clamp(32px,8vw,48px);line-height:1.08;letter-spacing:-.02em;overflow-wrap:anywhere;text-wrap:balance}
+:root{--acc:#a8bdea}
+.pag{max-width:680px;margin:0 auto}
+.giorno{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 -12px}
+.giorno button.d{border:0;background:none;min-height:44px;padding:0 12px;font-size:17px;border-radius:12px}
+.giorno button.d:hover{color:var(--acc)}
+.anno{font-family:var(--serif);font-variant-numeric:lining-nums;font-feature-settings:"lnum";font-size:clamp(92px,30vw,190px);line-height:.95;letter-spacing:-.04em;color:var(--acc);margin:10px 0 0 -4px}
+.anno small{font-size:.22em;letter-spacing:0;margin-left:.3em}
+.fa{color:var(--mut);margin-top:8px}
+.riga{position:relative;height:26px;margin:22px 0 26px}
+.riga::before{content:"";position:absolute;left:0;right:0;top:12px;height:1px;background:var(--line)}
+.riga i{position:absolute;top:9px;width:7px;height:7px;margin-left:-3px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 22%,transparent)}
+.riga b{position:absolute;top:10px;width:1px;height:5px;background:#55575e}
+.pag .titolo{font-size:clamp(28px,7.5vw,42px)}
+.testo{font-size:19px;line-height:1.65;margin-top:18px;overflow-wrap:anywhere}
+.azz{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.azz [aria-pressed=true]{color:var(--acc);border-color:var(--acc)}
+.azz [aria-pressed=true] path{fill:currentColor}
+.dopo{margin-top:36px;border-top:1px solid var(--line);padding-top:22px}
+.dopo p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
+.dopo .dom{font-family:var(--serif);font-size:20px;margin:26px 0 8px;white-space:normal}
+.sec0{margin-top:34px}.sec0 h2{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:1}
+.st{display:grid;grid-template-columns:82px 1fr;gap:12px;width:100%;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;padding:12px 0;min-height:58px;align-items:baseline}
+.st .num{font-size:19px;white-space:nowrap;color:var(--acc)}.st small{display:block;color:var(--mut);font-size:14px}.st:hover span:last-child{color:var(--acc)}
+</style></head><body><script>
+/* Base comune delle app: elementi, date, dati, finestre, schede. */
+const $=s=>document.querySelector(s);
+
+/* crea un elemento: el('button',{class:'btn',onclick:f},'Testo'). Il testo entra sempre come testo, mai come HTML */
+function el(tag,at,...kids){
+  const n=document.createElement(tag);
+  for(const k in at||{}){const v=at[k];if(v==null||v===false)continue;
+    if(k.startsWith('on'))n.addEventListener(k.slice(2),v);
+    else if(k==='style')n.style.cssText=v;
+    else if(k==='value')n.value=v;
+    else if(k==='checked')n.checked=v;
+    else n.setAttribute(k,v===true?'':v)}
+  n.append(...kids.flat(9).filter(x=>x!=null&&x!==false));
+  return n}
+const SVG='http://www.w3.org/2000/svg';
+function sv(tag,at,...kids){const n=document.createElementNS(SVG,tag);for(const k in at||{})if(at[k]!=null)k.startsWith('on')?n.addEventListener(k.slice(2),at[k]):n.setAttribute(k,at[k]);n.append(...kids.flat(9).filter(x=>x!=null&&x!==false));return n}
+const ICONE={
+  piu:'M12 5v14M5 12h14',meno:'M5 12h14',chiudi:'M6 6l12 12M18 6L6 18',ok:'M5 12.5l4.5 4.5L19 7.5',sx:'M15 5l-7 7 7 7',dx:'M9 5l7 7-7 7',giu:'M5 9l7 7 7-7',su:'M5 15l7-7 7 7',
+  opz:'M4 7h9M19 7h1M4 17h1M11 17h9M16 4.5v5M8 14.5v5',cal:'M5 6h14v14H5zM5 10.5h14M9 3.5V7M15 3.5V7',lista:'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',
+  oggi:'M12 4a8 8 0 100 16 8 8 0 000-16zM12 8v4.5l3 2',grafo:'M5 20V11M12 20V4M19 20v-6',matita:'M4 20l1-4L16.5 4.5l3 3L8 19zM14 7l3 3',cestino:'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',
+  play:'M8 5l11 7-11 7z',pausa:'M8.5 5v14M15.5 5v14',avanti:'M6 5l9 7-9 7zM18.5 5v14',stop:'M7 7h10v10H7z',cerca:'M11 5a6 6 0 100 12 6 6 0 000-12zM15.5 15.5L20 20',copia:'M9 9h11v11H9zM15 9V4H4v11h5',
+  dado:'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.500'};
+const ic=(n,at)=>sv('svg',{class:'i',viewBox:'0 0 24 24','aria-hidden':'true',...at},sv('path',{d:ICONE[n]||n}));
+
+/* ---------- date (sempre ora locale) ---------- */
+const p2=n=>String(n).padStart(2,'0');
+const dk=(d=new Date())=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const kd=k=>new Date(k+'T12:00');
+const piuG=(k,n)=>{const d=kd(k);d.setDate(d.getDate()+n);return dk(d)};
+const diffG=(a,b)=>Math.round((kd(b)-kd(a))/864e5);
+const lun=k=>piuG(k,-((kd(k).getDay()+6)%7));
+const fdata=(k,o)=>kd(k).toLocaleDateString('it-IT',o||{weekday:'long',day:'numeric',month:'long'});
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const quando=k=>{const d=diffG(dk(),k);return d===0?'Oggi':d===-1?'Ieri':d===1?'Domani':cap(fdata(k,{weekday:'short',day:'numeric',month:'short'}))};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const pl=(n,uno,tanti)=>n+' '+(n===1?uno:tanti);
+
+/* ---------- memoria del solo dispositivo: può mancare ---------- */
+const loc={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- dati ----------
+   D.c.<raccolta> = {id: documento}. D.set / D.del salvano subito sullo schermo e poi nel database.
+   Finché il database non risponde le modifiche aspettano in coda (anche se si chiude la pagina).
+   Senza database (copia aperta dal computer) tutto resta su questo dispositivo. */
+const D={c:{},app:'',modo:'attesa',pronto:false,coda:{},corso:{},base:{},noto:{},
+  async avvia(app,raccolte,{comune=false}={}){
+    this.app=app;this.racc=raccolte;for(const r of raccolte){this.c[r]={};this.base[r]={}}
+    this.coda=loc.get(app+':coda',{});
+    const timer=setTimeout(()=>{if(!this.pronto){avviso('Non riesco ancora a leggere i dati salvati. Puoi iniziare: appena si collega salvo tutto.');this.vai()}},10000);
+    let db=null,id=null;
+    try{if(self.claude?.use){db=await claude.use('db');if(db&&!comune){id=await (await claude.use('user'))?.id();if(!id)db=null}}}catch(e){db=null}
+    if(!db){clearTimeout(timer);this.modo='locale';for(const r of raccolte)this.base[r]=loc.get(app+':'+r,{});this.svuota();
+      avviso(self.claude?'I dati restano solo su questo dispositivo.':'');this.vai();return}
+    this.db=db;this.radice=comune?'':'data/users/'+id+'/'+app+'/';
+    let mancano=raccolte.length;
+    for(const r of raccolte)db.collection(this.radice+r).onSnapshot(s=>{
+      const o={};s.docs.forEach(d=>o[d.id]=d.data());this.base[r]=o;
+      if(!s.metadata?.fromCache&&!this.noto[r]){this.noto[r]=1;if(!--mancano){clearTimeout(timer);avviso('');this.modo='db';this.svuota();this.vai();return}}
+      if(this.pronto)this.ricalcola(r);
+    },e=>{clearTimeout(timer);avviso('Collegamento ai dati perso. Riapri la pagina per continuare.');this.vai()});
+  },
+  vai(){for(const r of this.racc)this.fondi(r);this.pronto=true;this.cambia?.()},
+  fondi(r){const o={...this.base[r]};for(const k in this.coda)if(k.startsWith(r+'/')){const id=k.slice(r.length+1),v=this.coda[k];if(v===null)delete o[id];else o[id]=v}
+    for(const k in this.corso)if(k.startsWith(r+'/')&&!(k in this.coda)){const id=k.slice(r.length+1),v=this.corso[k];if(v===null)delete o[id];else o[id]=v}
+    this.c[r]=o},
+  ricalcola(r){this.fondi(r);this.cambia?.(r)},
+  set(r,id,v){this.coda[r+'/'+id]=JSON.parse(JSON.stringify(v));this.dopo(r)},
+  del(r,id){this.coda[r+'/'+id]=null;this.dopo(r)},
+  dopo(r){this.fondi(r);loc.set(this.app+':coda',this.coda);clearTimeout(this.t);this.t=setTimeout(()=>this.cambia?.(r),0);this.svuota()},
+  svuota(){
+    if(this.modo==='locale'){const t=new Set();for(const k in this.coda){const i=k.indexOf('/'),r=k.slice(0,i),id=k.slice(i+1);if(!this.base[r])continue;if(this.coda[k]===null)delete this.base[r][id];else this.base[r][id]=this.coda[k];t.add(r)}
+      this.coda={};loc.set(this.app+':coda',null);t.forEach(r=>loc.set(this.app+':'+r,this.base[r]));return}
+    if(this.modo!=='db')return;
+    for(const k in this.coda)if(!(k in this.corso))this.invia(k)},
+  /* un salvataggio alla volta per documento */
+  async invia(k,prova=0){
+    const v=this.coda[k];delete this.coda[k];this.corso[k]=v;
+    try{const d=this.db.doc(this.radice+k);await(v===null?d.delete():d.set(v));
+      const i=k.indexOf('/'),r=k.slice(0,i),id=k.slice(i+1);if(v===null)delete this.base[r][id];else this.base[r][id]=v;
+      delete this.corso[k];loc.set(this.app+':coda',Object.keys(this.coda).length?this.coda:null);
+      if(k in this.coda)this.invia(k)}
+    catch(e){delete this.corso[k];const c=e?.code;
+      if(prova<6&&(!c||c==='unavailable'||c==='resource_exhausted')){if(!(k in this.coda))this.coda[k]=v;this.corso[k]=this.coda[k];
+        setTimeout(()=>{delete this.corso[k];this.invia(k,prova+1)},1200*2**prova)}
+      else{const r=k.slice(0,k.indexOf('/'));this.ricalcola(r);
+        toast(c==='quota_exceeded'?'Spazio pieno: questa modifica non è stata salvata.':'Questa modifica non è stata salvata.')}}},
+  lista(r){return Object.entries(this.c[r]).map(([id,v])=>({...v,id}))},
+  /* impostazioni: un solo documento */
+  imp(){return this.c.imp?.main||{}},
+  setImp(o){this.set('imp','main',{...this.imp(),...o})}
+};
+function avviso(t){const a=$('#avviso');if(a){a.textContent=t;a.hidden=!t}}
+
+/* ---------- messaggio in basso, con "Annulla" ---------- */
+let toT;
+function toast(t,az,f){
+  let n=$('#toast');if(!n){n=el('div',{id:'toast',role:'status'});document.body.append(n)}
+  const casa=$('dialog[open]')||document.body;if(n.parentNode!==casa)casa.append(n);
+  n.replaceChildren(el('span',{},t),...(az?[el('button',{onclick:()=>{f();n.classList.remove('on')}},az)]:[]));
+  void n.offsetWidth;n.classList.add('on');clearTimeout(toT);toT=setTimeout(()=>n.classList.remove('on'),az?6000:2800)}
+
+/* elimina con "Annulla" */
+function elimina(r,id,testo){const v=D.c[r][id];D.del(r,id);toast(testo||'Eliminato','Annulla',()=>D.set(r,id,v))}
+
+/* ---------- finestre ----------
+   finestre.nome=(b)=>({titolo, corpo:[...], salva}) ; b è la bozza: JSON semplice, sopravvive a un aggiornamento della pagina */
+const finestre={};
+let fin=null;
+function apri(nome,b={}){
+  let d=$('#fin');if(!d){d=el('dialog',{id:'fin'});document.body.append(d);
+    d.addEventListener('close',()=>{const c=fin?.chiusa;fin=null;const t=$('#toast');if(t)document.body.append(t);d.replaceChildren();c?.();D.cambia?.()});
+    let giu=false;d.addEventListener('pointerdown',e=>giu=e.target===d);d.addEventListener('click',e=>{if(e.target===d&&giu)d.close()})}
+  fin={nome,b};disegnaFin();if(!d.open)d.showModal();d.scrollTop=0;
+  const a=d.querySelector('[data-primo]');if(a)a.focus();else d.focus()}
+function disegnaFin(){
+  const d=$('#fin'),v=finestre[fin.nome](fin.b),y=d.scrollTop;fin.chiusa=v.chiusa;d.setAttribute('aria-label',v.titolo);
+  const corpo=v.salva?el('form',{class:'shb',novalidate:true,onsubmit:e=>{e.preventDefault();v.salva()}},v.corpo):el('div',{class:'shb'},v.corpo);
+  tieni(d,()=>d.replaceChildren(el('div',{class:'shh'},el('h2',{},v.titolo),el('button',{class:'ico',type:'button','aria-label':'Chiudi',onclick:chiudi},ic('chiudi'))),corpo));
+  d.scrollTop=y}
+const chiudi=()=>$('#fin')?.close();
+/* ridisegna senza perdere il campo in cui si sta scrivendo (serve data-k) */
+function tieni(box,f){
+  const a=document.activeElement,k=a&&box.contains(a)?a.dataset?.k:null,s=k&&'selectionStart'in a?[a.selectionStart,a.selectionEnd]:null,val=k?a.value:null;f();
+  if(k){const n=[...box.querySelectorAll('[data-k]')].find(x=>x.dataset.k===k);if(n){if(val!=null&&n.value!==val&&/INPUT|TEXTAREA/.test(n.tagName)&&n.type!=='checkbox')n.value=val;n.focus({preventScroll:true});try{if(s&&s[0]!=null)n.setSelectionRange(...s)}catch(e){}}}}
+
+/* pezzi per le finestre: scrivono nella bozza b */
+const campo=(lab,b,k,at={})=>el('label',{class:'f'},el('span',{},lab),el(at.righe?'textarea':'input',{class:'in',id:'f-'+k,'data-k':k,autocomplete:'off',...at,righe:null,value:b[k]??'',oninput:e=>{b[k]=e.target.value;at.poi?.()},poi:null}));
+const scelta=(lab,b,k,op,poi)=>el('div',{class:'f',role:'group','aria-label':lab||null},lab?el('span',{},lab):null,el('div',{class:'chips'},op.map(o=>{const[v,t,x]=Array.isArray(o)?o:[o,o];return el('button',{type:'button',class:'chip','data-k':k+':'+v,'aria-pressed':String(b[k]===v),onclick:()=>{b[k]=v;poi?.();disegnaFin()}},x||null,t)})));
+const segm=(op,val,f,lab)=>el('div',{class:'seg',role:'group','aria-label':lab||null},op.map(([v,t])=>el('button',{type:'button','aria-pressed':String(v===val),'data-k':'seg:'+v,onclick:()=>f(v)},t)));
+const piede=(testo,via)=>el('div',{class:'shf'},via?el('button',{type:'button',class:'ghost bad',onclick:via},'Elimina'):null,el('button',{class:'btn',type:'submit'},testo));
+function errore(b,t){b._err=t;disegnaFin()}
+const err=b=>b._err?el('p',{class:'f',role:'alert',style:'color:var(--bad)'},b._err):null;
+
+/* ---------- schede ---------- */
+const App={vista:'',viste:{},
+  avvia({nome,viste,raccolte,comune,prima}){
+    this.viste=viste;this.nome=nome;
+    const h=location.hash.slice(1);this.vista=viste[h]?h:Object.keys(viste)[0];
+    const nav=el('nav',{class:'tabs','aria-label':'Sezioni'},Object.entries(viste).filter(([,v])=>v.titolo).map(([k,v])=>el('button',{'data-v':k,onclick:()=>this.vai(k)},ic(v.icona),v.titolo)));
+    document.body.prepend(el('header',{class:'top'},el('h1',{},nome),nav,el('span',{class:'grow'}),el('div',{id:'az',class:'row',style:'gap:0'}),el('button',{class:'ico','aria-label':'Impostazioni',onclick:()=>apri('imp',{...D.imp()})},ic('opz'))),el('p',{id:'avviso',role:'status',hidden:true}),el('main',{tabindex:'-1'},el('div',{class:'load'},'Apro i tuoi dati')));
+    if(Object.values(viste).filter(v=>v.titolo).length<2){nav.hidden=true;document.body.style.setProperty('--navh','0px')}
+    addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(viste[v]&&v!==this.vista)this.vai(v)});
+    D.cambia=()=>{if(D.pronto)this.disegna()};
+    /* a mezzanotte la pagina passa al giorno nuovo da sola */
+    let g=dk();setInterval(()=>{if(dk()!==g){g=dk();this.giorno?.();this.disegna()}},20000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dk()!==g){g=dk();this.giorno?.();this.disegna()}});
+    const parti=(s)=>{if(s?.vista&&viste[s.vista])this.vista=s.vista;prima?.(s?.extra);D.avvia(nome.toLowerCase().replace(/[^a-z]/g,''),raccolte,{comune}).catch(e=>{console.error(e)});
+      if(s?.fin&&finestre[s.fin.nome]){const c=D.cambia;D.cambia=r=>{D.cambia=c;c(r);apri(s.fin.nome,s.fin.b)}}};
+    const hot=self.claude?.hot;hot?.snapshot?.(()=>({vista:this.vista,fin:fin&&{nome:fin.nome,b:fin.b},extra:this.extra?.()}));
+    hot?.ready?hot.ready(parti):parti(hot?.data)},
+  vai(v){this.vista=v;try{history.replaceState(null,'','#'+v)}catch(e){}this.disegna();scrollTo(0,0);const m=$('main');m.classList.remove('entra');void m.offsetWidth;m.classList.add('entra')},
+  disegna(){if(fin&&fin.viva)disegnaFin();
+    const m=$('main'),v=this.viste[this.vista];
+    document.querySelectorAll('.tabs [data-v]').forEach(b=>b.dataset.v===this.vista?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+    tieni(m,()=>m.replaceChildren(...[v.vista()].flat(9).filter(Boolean)));v.dopo?.()}};
+
+/* ---------- impostazioni comuni: copia dei dati, installazione ---------- */
+async function salvaFile(nome,testo){
+  const f=new File([testo],nome,{type:nome.endsWith('.ics')?'text/calendar':'application/json'});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch(e){if(e?.name!=='AbortError')toast('Non riesco a salvare il file')}return}
+  const a=el('a',{href:URL.createObjectURL(f),download:nome});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
+function impComuni(){
+  return el('div',{class:'f'},el('button',{type:'button',class:'li',onclick:()=>salvaFile(D.app+'-'+dk()+'.json',JSON.stringify(D.c,null,1))},el('span',{class:'t'},'Salva una copia dei dati',el('small',{},'Un file con tutto quello che hai scritto'))))}
+const str=(x,n=4000)=>typeof x==='string'?x.trim().slice(0,n):typeof x==='number'?String(x):'';
+const arr=(x,n=12)=>Array.isArray(x)?x.slice(0,n):[];
+async function copia(t,ok){try{await navigator.clipboard.writeText(t);return ok?.(),true}catch(e){
+  const a=el('textarea',{style:'position:fixed;opacity:0;top:0',value:t});($('dialog[open]')||document.body).append(a);a.select();let r=false;try{r=document.execCommand('copy')}catch(e){}a.remove();r?ok?.():toast('Non riesco a copiare: tieni premuto sul testo');return r}}
+const alto=t=>{if(!t)return;t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};
+/* Un racconto per ogni giorno: [giorno, anno (negativo = avanti Cristo), titolo, racconto]. Date controllate il 22/12/2026. */
+const STORIE=[
+["01-01", 1801, "Il pianeta scoperto la notte di Capodanno", "A Palermo il monaco Giuseppe Piazzi, mentre gli altri festeggiano, nota un puntino che non dovrebbe esserci. Lo segue per settimane, poi si ammala e lo perde. A ritrovarlo ci pensa il giovane matematico Gauss, con un calcolo mai fatto prima. Era Cerere, il primo degli asteroidi."],
+["01-02", 1959, "La sonda che mancò la Luna", "L'Unione Sovietica lancia Luna 1, che doveva schiantarsi sulla Luna. La manca di circa seimila chilometri e diventa il primo oggetto umano a finire in orbita attorno al Sole. Un errore di mira che entra nella storia: è ancora lassù."],
+["01-03", 1954, "La televisione arriva in Italia", "La Rai comincia le trasmissioni regolari. Un televisore costa più dello stipendio di mesi, così la gente si ritrova nei bar e nelle case dei vicini, con la sedia portata da casa. In pochi anni la televisione insegna l'italiano a un paese che parlava soprattutto dialetto."],
+["01-04", 2004, "Un piccolo robot atterra su Marte", "Il rover Spirit della NASA rimbalza sulla sabbia rossa chiuso nei suoi airbag. Era progettato per durare novanta giorni: lavorerà per più di sei anni, trascinandosi anche con una ruota rotta. Quella ruota, scavando, porterà alla luce tracce di antiche acque calde."],
+["01-05", 1896, "I raggi che vedono attraverso la pelle", "Un giornale di Vienna annuncia la scoperta di Wilhelm Röntgen: raggi sconosciuti che attraversano la carne. La prima radiografia famosa è la mano di sua moglie, con l'anello al dito. Si racconta che lei, vedendola, abbia detto di aver visto la propria morte."],
+["01-06", 1907, "La scuola a misura di bambino", "A Roma, nel quartiere popolare di San Lorenzo, Maria Montessori apre la prima Casa dei Bambini. Mobili piccoli, oggetti da toccare, libertà di scegliere. I bambini che nessuno voleva imparano a leggere quasi da soli, e il metodo fa il giro del mondo."],
+["01-07", 1610, "Tre stelline accanto a Giove", "Galileo punta il cannocchiale su Giove e vede tre stelline in fila. Le notti dopo si sono spostate, e presto ne compare una quarta. Sono lune: girano intorno a Giove e non alla Terra. Allora non tutto gira intorno a noi."],
+["01-08", 1642, "Muore Galileo", "Nella villa di Arcetri, dove è costretto agli arresti, muore Galileo Galilei, ormai cieco. La Chiesa non permette un monumento solenne. Nello stesso anno, secondo il calendario inglese di allora, nasce Isaac Newton: sembra un passaggio di testimone."],
+["01-09", 2007, "Un telefono senza tasti", "Steve Jobs sale sul palco a San Francisco e dice che presenterà tre prodotti: un iPod, un telefono e un apparecchio per internet. Poi ride: è uno solo. Molti concorrenti lo prendono in giro perché non ha la tastiera. Si chiamava iPhone."],
+["01-10", 1863, "Il treno sotto la città", "A Londra apre la prima metropolitana del mondo. I treni vanno a vapore, dentro le gallerie, e il fumo fa tossire tutti. Eppure il primo giorno salgono quasi quarantamila persone: meglio il fumo del traffico di carrozze."],
+["01-11", 1922, "La prima iniezione di insulina", "A Toronto un ragazzo di quattordici anni, Leonard Thompson, sta morendo di diabete. I medici gli iniettano un estratto mai provato su un malato. La prima dose è impura, la seconda, pochi giorni dopo, funziona. Fino a quel momento il diabete era una condanna."],
+["01-12", 1967, "L'uomo che si fece congelare", "Muore lo psicologo americano James Bedford e il suo corpo viene congelato, nella speranza che un giorno la medicina possa risvegliarlo. È il primo al mondo. Il suo corpo è ancora conservato a bassissima temperatura."],
+["01-13", 1898, "J'accuse", "Lo scrittore Émile Zola pubblica in prima pagina una lettera aperta al presidente francese. Accusa l'esercito di aver condannato un innocente, il capitano Dreyfus, perché ebreo. Zola viene processato e fugge a Londra, ma quella pagina riapre il caso e alla fine la verità vince."],
+["01-14", 2005, "Atterrare su una luna di Saturno", "La sonda europea Huygens scende col paracadute su Titano, a oltre un miliardo di chilometri da noi. Trova ciottoli di ghiaccio, nebbia arancione e letti di fiumi in cui scorre metano. Mai niente di umano era atterrato così lontano."],
+["01-15", 2009, "L'aereo sul fiume", "Poco dopo il decollo da New York uno stormo di oche spegne entrambi i motori. Il comandante Sullenberger ha circa tre minuti e nessuna pista vicina. Posa l'aereo sul fiume Hudson, gelido. Sono in 155: si salvano tutti."],
+["01-16", 1920, "L'America smette di bere", "A mezzanotte, tra il 16 e il 17, entra in vigore il proibizionismo: vietato produrre e vendere alcolici in tutti gli Stati Uniti. Invece di sparire, il bere si sposta nei locali segreti e arricchisce gangster come Al Capone. Tredici anni dopo la legge viene cancellata."],
+["01-17", 1912, "Arrivare secondi", "Robert Scott raggiunge il Polo Sud dopo mesi di fatica e trova una tenda con la bandiera norvegese: Amundsen è arrivato cinque settimane prima. Sulla via del ritorno muoiono tutti e cinque. I suoi diari verranno ritrovati nella tenda, a pochi chilometri dal deposito dei viveri."],
+["01-18", 1778, "Il capitano Cook trova le Hawaii", "Cercando un passaggio a nord, James Cook avvista delle isole che nessuna mappa europea segna. Gli abitanti salgono a bordo stupiti, e i marinai scoprono che la lingua somiglia a quella di Tahiti, a migliaia di chilometri. L'anno dopo Cook ci torna e viene ucciso in una lite sulla spiaggia."],
+["01-19", 2006, "In viaggio verso Plutone", "Parte la sonda New Horizons, grande come un pianoforte. Passerà vicino a Plutone nove anni dopo, trovando un cuore di ghiaccio grande più dell'Italia. A bordo ci sono anche le ceneri di Clyde Tombaugh, l'uomo che aveva scoperto Plutone."],
+["01-20", 1961, "Chiedete cosa potete fare voi", "John Fitzgerald Kennedy, 43 anni, giura come presidente degli Stati Uniti in una giornata gelida. Dice: non chiedete cosa può fare il vostro paese per voi, chiedete cosa potete fare voi per il vostro paese. È uno dei discorsi più citati di sempre."],
+["01-21", 1793, "La testa del re", "A Parigi, davanti a una folla immensa, Luigi XVI viene ghigliottinato. Cerca di parlare, ma i tamburi coprono la sua voce. Per secoli i re erano stati considerati scelti da Dio: da quel mattino in Europa niente sembra più intoccabile."],
+["01-22", 1506, "Le guardie svizzere arrivano a Roma", "Centocinquanta soldati svizzeri entrano in Vaticano al servizio di papa Giulio II, dopo un lungo viaggio a piedi. Ventuno anni dopo, durante il sacco di Roma, si faranno uccidere quasi tutti per far scappare il papa. Sono ancora lì."],
+["01-23", 1556, "Il terremoto più mortale", "Nella regione cinese dello Shaanxi la terra trema prima dell'alba. Molti vivono in grotte scavate nella terra morbida, che crollano. Le cronache parlano di circa 830 mila morti: è considerato il terremoto più mortale di cui abbiamo notizia."],
+["01-24", 1848, "L'oro in California", "Un falegname, James Marshall, vede luccicare qualcosa nel canale di una segheria. Prova a tenerlo segreto ma non ci riesce: in pochi anni arrivano trecentomila persone. San Francisco diventa una città. Lui e il proprietario della segheria finiranno in povertà."],
+["01-25", 1077, "L'imperatore nella neve", "Enrico IV, scomunicato, arriva a Canossa per chiedere perdono a papa Gregorio VII, ospite della contessa Matilde. Secondo il racconto resta tre giorni fuori dalle mura, scalzo, nella neve. Da allora andare a Canossa vuol dire umiliarsi."],
+["01-26", 1788, "Una colonia di carcerati", "Undici navi inglesi entrano nella baia di Sydney con più di settecento detenuti, molti condannati per piccoli furti. Nasce così l'Australia europea. Per gli aborigeni, che erano lì da decine di migliaia di anni, è l'inizio di una tragedia."],
+["01-27", 1945, "I cancelli di Auschwitz", "I soldati sovietici arrivano al campo e trovano circa settemila persone ancora vive, troppo deboli per la marcia a cui i nazisti avevano costretto gli altri. Tra loro c'è Primo Levi, che racconterà lo sguardo pieno di vergogna di quei soldati. Oggi è il Giorno della Memoria."],
+["01-28", 1986, "Settantatré secondi", "Lo shuttle Challenger si spezza poco dopo il decollo, davanti a milioni di persone. Muoiono sette astronauti, tra cui la maestra Christa McAuliffe. La causa è una guarnizione di gomma indurita dal freddo. Alcuni ingegneri, la sera prima, avevano chiesto di rimandare."],
+["01-29", 1886, "L'automobile ha un brevetto", "Karl Benz deposita a Berlino il brevetto per un veicolo a tre ruote con motore a benzina. La gente ride. Due anni dopo sua moglie Bertha, senza dirglielo, prende i figli e guida per un centinaio di chilometri: è la prima gita in auto della storia."],
+["01-30", 1948, "Tre colpi in giardino", "Gandhi sta andando alla preghiera della sera, appoggiato alle nipoti, quando un estremista indù gli spara. Aveva appena digiunato perché indù e musulmani smettessero di uccidersi. L'India era libera da meno di sei mesi."],
+["01-31", 1961, "Uno scimpanzé nello spazio", "Ham, tre anni, viene lanciato dalla Florida e resta in volo circa sedici minuti. Deve tirare delle leve quando si accende una luce, e lo fa quasi veloce come a terra. Torna vivo, prende una mela, e tre mesi dopo tocca agli uomini."],
+["02-01", 1896, "La Bohème", "Al Teatro Regio di Torino debutta l'opera di Giacomo Puccini, diretta da un giovane Arturo Toscanini. La critica è tiepida e un giornale scrive che lascerà poca traccia. Oggi è una delle opere più rappresentate al mondo."],
+["02-02", 1709, "Il vero Robinson Crusoe", "Una nave inglese si ferma su un'isola deserta del Pacifico e trova un uomo vestito di pelli di capra. È Alexander Selkirk, solo da più di quattro anni. Aveva quasi dimenticato come si parla. La sua storia ispirerà probabilmente Robinson Crusoe."],
+["02-03", 1966, "La prima foto dalla Luna", "La sonda sovietica Luna 9 si posa dolcemente sulla Luna: si temeva che affondasse in un mare di polvere. Mentre trasmette le immagini, un osservatorio inglese le intercetta, e un giornale le pubblica prima dei russi."],
+["02-04", 2004, "Un sito fatto in dormitorio", "Mark Zuckerberg, 19 anni, mette online dalla sua stanza di Harvard thefacebook.com. È riservato agli studenti dell'università: in un mese si iscrive più della metà. In meno di nove anni avrà un miliardo di persone."],
+["02-05", 1887, "Otello, a 73 anni", "Tutti pensavano che Giuseppe Verdi, dopo sedici anni senza un'opera nuova, avesse smesso. Alla Scala di Milano presenta l'Otello. Alla fine la folla stacca i cavalli dalla sua carrozza e la tira a mano fino all'albergo. Tra i violoncelli, quella sera, suona Toscanini."],
+["02-06", 1952, "Regina in vacanza", "Elisabetta è in Kenya, in un albergo costruito tra gli alberi, quando suo padre Giorgio VI muore nel sonno. Parte principessa e torna regina, a 25 anni, vestita di nero. Regnerà per settant'anni."],
+["02-07", 1497, "Il rogo delle vanità", "A Firenze, il giorno di carnevale, i seguaci di Savonarola accendono un'enorme catasta di specchi, vestiti, trucchi, strumenti, libri e quadri. Si dice che anche Botticelli abbia portato i suoi. L'anno dopo, nella stessa piazza, bruciarono Savonarola."],
+["02-08", 1587, "La regina senza testa", "Maria Stuarda, regina di Scozia, viene decapitata dopo diciannove anni di prigionia, per ordine della cugina Elisabetta I. Sale sul patibolo vestita di rosso, il colore dei martiri. Suo figlio diventerà re di Scozia e d'Inghilterra."],
+["02-09", 1964, "I Beatles in America", "I quattro di Liverpool suonano in diretta da Ed Sullivan. Li guardano circa 73 milioni di americani, più di un terzo del paese. Le urla del pubblico coprono quasi la musica. Il giorno dopo molti ragazzi vanno a comprare una chitarra."],
+["02-10", 1996, "La macchina batte il campione", "Per la prima volta un computer vince una partita a scacchi contro il campione del mondo in carica, a tempo regolare. È Deep Blue, contro Garri Kasparov. Kasparov si riprende e vince l'incontro. L'anno dopo, però, lo perderà."],
+["02-11", 1990, "Ventisette anni dopo", "Nelson Mandela esce dal carcere tenendo per mano la moglie, con il pugno alzato. Era entrato a 44 anni, ne ha 71. Molti si aspettano parole di vendetta. Quattro anni dopo sarà presidente, e inviterà uno dei suoi carcerieri alla cerimonia."],
+["02-12", 1809, "Due neonati lo stesso giorno", "In una casa agiata in Inghilterra nasce Charles Darwin. In una capanna di tronchi nel Kentucky nasce Abraham Lincoln. Uno cambierà il modo in cui vediamo la natura, l'altro abolirà la schiavitù negli Stati Uniti. Tutti e due la odiavano."],
+["02-13", 1633, "Galileo arriva a Roma", "Malato e quasi settantenne, Galileo Galilei entra in città per essere processato dall'Inquisizione. L'accusa: sostenere che la Terra gira intorno al Sole. Quattro mesi dopo dovrà abiurare in ginocchio."],
+["02-14", 1990, "Un puntino azzurro", "A sei miliardi di chilometri da casa la sonda Voyager 1 si gira e fotografa la Terra. È grande meno di un pixel. L'astronomo Carl Sagan, che aveva insistito per quella foto, scriverà: lì c'è chiunque tu ami, chiunque tu conosca."],
+["02-15", 1564, "Nasce Galileo", "A Pisa nasce il figlio di un musicista, che lo vorrebbe medico. Lui lascia gli studi, si innamora della matematica e misura i pendoli. Tre giorni dopo, a Roma, muore Michelangelo."],
+["02-16", 1923, "La camera del faraone", "Nella Valle dei Re, Howard Carter apre la stanza sigillata dove riposa Tutankhamon. Nessuno ci entrava da più di tremila anni. Dentro ci sono santuari dorati uno dentro l'altro e, alla fine, una bara d'oro massiccio."],
+["02-17", 1600, "Il rogo in Campo de' Fiori", "Giordano Bruno viene bruciato vivo a Roma, con la lingua bloccata perché non parli. Sosteneva che l'universo è infinito e pieno di mondi. Oggi la sua statua sta nello stesso punto, in mezzo al mercato."],
+["02-18", 1930, "Il pianeta della ragazzina", "Clyde Tombaugh, 24 anni, confronta due foto del cielo e trova un puntino che si muove. È Plutone. Il nome lo propone una bambina inglese di undici anni, Venetia Burney, a colazione col nonno. Nel 2006 verrà declassato a pianeta nano."],
+["02-19", 1878, "La macchina che ripete la voce", "Thomas Edison ottiene il brevetto del fonografo. Le prime parole registrate erano state una filastrocca, Mary aveva un agnellino. Quando la macchina gliela ripeté, disse di non essere mai stato così sorpreso in vita sua."],
+["02-20", 1962, "Tre giri intorno alla Terra", "John Glenn è il primo americano in orbita. Prima di partire aveva chiesto che una matematica, Katherine Johnson, controllasse a mano i conti del computer: se lei dice che vanno bene, sono pronto. Tornerà nello spazio a 77 anni."],
+["02-21", 1848, "Uno spettro si aggira per l'Europa", "A Londra esce un libretto di una ventina di pagine: il Manifesto del partito comunista, di Karl Marx e Friedrich Engels. All'inizio lo leggono in pochi. Nello stesso anno le rivoluzioni scoppiano in mezza Europa, ma non per merito suo."],
+["02-22", 1943, "La Rosa Bianca", "A Monaco vengono ghigliottinati Sophie Scholl, 21 anni, suo fratello Hans e Christoph Probst. Avevano distribuito volantini contro Hitler all'università. Il processo e l'esecuzione avvengono nello stesso giorno."],
+["02-23", 1455, "La Bibbia stampata", "È la data che la tradizione indica per la Bibbia di Gutenberg, il primo grande libro stampato in Europa con caratteri mobili. Un copista ci metteva anni, la macchina ne fa circa centottanta copie. Gutenberg intanto perde tutto in tribunale."],
+["02-24", 1582, "Dieci giorni spariti", "Papa Gregorio XIII firma la riforma del calendario: quello vecchio era rimasto indietro rispetto al Sole. In ottobre si salta dal 4 al 15. Chi va a dormire giovedì 4 si sveglia venerdì 15. È il calendario che usiamo ancora."],
+["02-25", 1964, "Sono il più grande", "Cassius Clay ha 22 anni e nessuno scommette su di lui contro il terribile Sonny Liston. Dopo sei riprese Liston resta seduto. Clay urla che ha scosso il mondo. Pochi giorni dopo cambia nome: Muhammad Ali."],
+["02-26", 1815, "Napoleone scappa dall'Elba", "Era imperatore di un'isola di dodicimila abitanti. Dopo meno di un anno si imbarca di nascosto con un migliaio di uomini. I soldati mandati ad arrestarlo passano dalla sua parte. Durerà cento giorni, fino a Waterloo."],
+["02-27", 1933, "Il Reichstag in fiamme", "Il parlamento tedesco brucia nella notte. Viene arrestato un giovane olandese, Marinus van der Lubbe. Hitler, cancelliere da quattro settimane, il giorno dopo fa sospendere le libertà di tutti. Non torneranno per dodici anni."],
+["02-28", 1953, "Il segreto della vita", "Francis Crick entra in un pub di Cambridge e annuncia che lui e James Watson hanno trovato il segreto della vita: la doppia elica del DNA. Decisiva era stata una foto ai raggi X fatta nel laboratorio di Rosalind Franklin, che non sapeva di averli aiutati."],
+["02-29", 1504, "L'eclissi di Colombo", "Bloccato in Giamaica e senza cibo, Cristoforo Colombo sa dalle sue tavole che quella notte ci sarà un'eclissi di Luna. Dice agli indigeni che il suo Dio è arrabbiato e la Luna si farà rossa. Succede. I viveri tornano subito."],
+["03-01", 1896, "La sconfitta di Adua", "In Etiopia l'esercito italiano, diviso in colonne che si perdono tra le montagne con mappe sbagliate, viene travolto dagli uomini dell'imperatore Menelik II. È la più grande sconfitta di un esercito coloniale europeo in Africa. A Roma cade il governo Crispi."],
+["03-02", 1939, "Il papa eletto nel giorno del compleanno", "Eugenio Pacelli compie 63 anni e nello stesso giorno viene eletto papa: è Pio XII. Il conclave dura appena un giorno, uno dei più rapidi di sempre. Sei mesi dopo comincia la seconda guerra mondiale."],
+["03-03", 1875, "Il fiasco di Carmen", "A Parigi debutta la Carmen di Georges Bizet. Il pubblico è gelido: una protagonista che fuma, ama chi vuole e muore in scena è troppo. Bizet muore tre mesi dopo, a 36 anni, convinto di aver fallito. È una delle opere più amate di sempre."],
+["03-04", 1933, "La paura della paura", "Gli Stati Uniti sono in ginocchio per la crisi e un lavoratore su quattro è disoccupato. Franklin Roosevelt giura come presidente e dice che l'unica cosa di cui aver paura è la paura stessa. Verrà rieletto altre tre volte."],
+["03-05", 1953, "La morte di Stalin", "Il dittatore sovietico era rimasto a terra per ore, colpito da un ictus: nessuno osava entrare nella stanza senza permesso. Muore quattro giorni dopo. Lo stesso giorno muore il compositore Prokof'ev, e quasi nessuno se ne accorge."],
+["03-06", 1869, "La tavola con i buchi", "A San Pietroburgo viene presentata la tavola periodica degli elementi del chimico Dmitrij Mendeleev. Lui lascia dei posti vuoti e predice come saranno gli elementi che mancano. Nel giro di pochi anni li trovano davvero, quasi identici a come li aveva descritti."],
+["03-07", 1876, "Il brevetto del telefono", "Alexander Graham Bell ottiene il brevetto del telefono. Anni prima l'italiano Antonio Meucci aveva costruito il suo, ma non aveva i soldi per rinnovare la domanda. Tre giorni dopo Bell fa la prima chiamata: signor Watson, venga qui, ho bisogno di lei."],
+["03-08", 1917, "Il pane e la rivoluzione", "A Pietrogrado le operaie tessili scendono in strada chiedendo pane e la fine della guerra. Nei giorni seguenti i soldati si rifiutano di sparare. In una settimana lo zar abdica. In Russia, col vecchio calendario, era il 23 febbraio."],
+["03-09", 1959, "Nasce Barbie", "Alla fiera del giocattolo di New York compare una bambola adulta in costume a righe. I negozianti sono scettici: le bambine giocano con i neonati. Ruth Handler, che l'ha inventata, le dà il nome di sua figlia Barbara. Il primo anno se ne vendono trecentomila."],
+["03-10", 1946, "Le donne votano", "Comincia il turno di elezioni comunali in cui, per la prima volta, le italiane possono votare ed essere elette. Molte ci vanno col vestito buono. Qualcuno consiglia di togliersi il rossetto, per non macchiare la scheda da sigillare con le labbra."],
+["03-11", 1851, "La donna è mobile", "A Venezia, al Teatro La Fenice, va in scena il Rigoletto di Verdi. La censura aveva già imposto dei cambiamenti. Si racconta che Verdi tenga segreta l'aria La donna è mobile fino all'ultimo, perché sa che la canteranno per strada. Il giorno dopo, dicono, la fischiettavano i gondolieri."],
+["03-12", 1930, "La marcia del sale", "Gandhi, 60 anni, parte a piedi verso il mare con 78 compagni. Gli inglesi vietano agli indiani di raccogliere il sale. Dopo quasi quattrocento chilometri si china e ne prende un pugno. Con lui milioni di persone violano la legge."],
+["03-13", 1781, "Un pianeta dal giardino di casa", "William Herschel, musicista di mestiere, osserva il cielo dal giardino di Bath con un telescopio fatto da sé. Vede un disco che si muove: è Urano, il primo pianeta scoperto con un telescopio. Lui voleva chiamarlo Giorgio, come il re."],
+["03-14", 1879, "Nasce Einstein", "A Ulma, in Germania, nasce un bambino che tarda a parlare e preoccupa i genitori. A cinque anni il padre gli mostra una bussola e lui resta incantato: dev'esserci qualcosa di nascosto dietro le cose. Lo cercherà per tutta la vita."],
+["03-15", -44, "Le idi di marzo", "Giulio Cesare entra in Senato nonostante gli avvertimenti. Lo circondano in tanti e lo colpiscono ventitré volte. Tra loro c'è Bruto, che gli era caro. Volevano salvare la repubblica: invece arrivano la guerra civile e l'impero."],
+["03-16", 1978, "Via Fani", "A Roma le Brigate Rosse rapiscono Aldo Moro e uccidono i cinque uomini della scorta: Raffaele Iozzino, Oreste Leonardi, Domenico Ricci, Giulio Rivera e Francesco Zizzi. Quel giorno doveva nascere un nuovo governo. Moro verrà ucciso dopo 55 giorni."],
+["03-17", 1861, "Nasce l'Italia", "A Torino il parlamento proclama Vittorio Emanuele II re d'Italia. Mancano ancora Roma e Venezia, e solo pochi italiani parlano italiano. Lui continua a chiamarsi secondo, come se il regno fosse sempre esistito."],
+["03-18", 1965, "Fluttuare nello spazio", "Aleksej Leonov esce dalla capsula ed è il primo uomo a camminare nello spazio. La tuta si gonfia e non riesce più a rientrare: deve sfiatare l'aria di nascosto da Terra. Poi la capsula atterra in una foresta innevata, tra i lupi."],
+["03-19", 1895, "Gli operai escono dalla fabbrica", "A Lione Louis Lumière prova la sua nuova macchina e riprende gli operai che escono dallo stabilimento di famiglia. Dura meno di un minuto. È considerato uno dei primi film della storia, e passa anche un cane."],
+["03-20", 1815, "Napoleone torna a Parigi", "Partito dall'Elba con mille uomini, Napoleone attraversa la Francia quasi senza sparare. Il re Luigi XVIII è scappato la sera prima. Si racconta che i giornali, partiti chiamandolo mostro, alla fine scrivessero Sua Maestà."],
+["03-21", 1960, "Il massacro di Sharpeville", "In Sudafrica migliaia di neri protestano davanti a una stazione di polizia contro i lasciapassare che controllano ogni loro passo. La polizia spara e uccide 69 persone, molte colpite alla schiena. Per questo oggi è la giornata contro il razzismo."],
+["03-22", 1963, "Un disco in un giorno", "Esce in Inghilterra Please Please Me, il primo album dei Beatles. Dieci canzoni le avevano registrate in una sola giornata. Per ultima lasciarono Twist and Shout, perché John Lennon era raffreddato e sapeva che gli avrebbe distrutto la voce. La fece in una volta sola."],
+["03-23", 1919, "Piazza San Sepolcro", "A Milano Benito Mussolini fonda i Fasci di combattimento, davanti a un centinaio di persone tra reduci, futuristi e sindacalisti. I giornali ne parlano appena. Tre anni e mezzo dopo sarà capo del governo."],
+["03-24", 1882, "Il nemico invisibile", "A Berlino il medico Robert Koch annuncia di aver trovato il batterio della tubercolosi, che allora uccideva una persona su sette. Alla fine nessuno applaude: sono tutti in piedi a guardare nei microscopi. Oggi è la giornata mondiale contro la malattia."],
+["03-25", 1957, "L'Europa in Campidoglio", "A Roma sei paesi che si erano appena fatti la guerra firmano i trattati da cui nascerà l'Unione europea. Fuori piove a dirotto. Si racconta che le pagine non fossero pronte e che molti fogli firmati fossero bianchi."],
+["03-26", 1827, "Muore Beethoven", "A Vienna, durante un temporale, muore Ludwig van Beethoven. Era sordo da anni e aveva scritto le opere più grandi senza sentirle. Al funerale ci sono migliaia di persone, e tra chi porta le torce c'è Franz Schubert, che morirà l'anno dopo."],
+["03-27", 1977, "Due aerei nella nebbia", "A Tenerife, nelle Canarie, due Boeing 747 si scontrano sulla pista avvolta dalla nebbia. Muoiono 583 persone: è il più grave incidente della storia dell'aviazione. Da allora sono cambiate le parole che piloti e torri possono usare."],
+["03-28", 1979, "La paura di Three Mile Island", "In una centrale nucleare della Pennsylvania una valvola resta aperta e il nocciolo si fonde in parte. Gli strumenti dicono cose confuse. Nessuno muore, ma la fiducia crolla. Dodici giorni prima era uscito un film su un incidente quasi uguale."],
+["03-29", 1974, "I soldati sottoterra", "Alcuni contadini cinesi scavano un pozzo vicino a Xi'an e trovano una testa di terracotta. Sotto ci sono migliaia di soldati a grandezza naturale, tutti con facce diverse, messi a guardia del primo imperatore più di duemila anni prima."],
+["03-30", 1282, "I Vespri siciliani", "A Palermo, davanti a una chiesa, all'ora del vespro, un soldato francese manca di rispetto a una donna. Il marito lo uccide e la città esplode. In poche settimane la Sicilia caccia gli Angiò. Si diceva riconoscessero i francesi facendogli dire ciciri."],
+["03-31", 1889, "La torre che tutti odiavano", "Gustave Eiffel sale a piedi i 1.710 gradini e pianta la bandiera in cima alla sua torre. Artisti e scrittori l'avevano chiamata un lampione tragico. Doveva restare vent'anni. La salvò la radio, che aveva bisogno di un'antenna."],
+["04-01", 1976, "Nasce la Apple", "In California Steve Jobs, Steve Wozniak e Ronald Wayne fondano una piccola società di computer. Dodici giorni dopo Wayne ha paura dei debiti e rivende il suo dieci per cento per 800 dollari. Oggi varrebbe centinaia di miliardi."],
+["04-02", 2005, "Muore Giovanni Paolo II", "In piazza San Pietro migliaia di persone guardano le finestre accese. Alle 21.37 muore Karol Wojtyła, papa per quasi ventisette anni e primo non italiano dopo oltre quattro secoli. Nei giorni dopo la fila per salutarlo dura anche un giorno intero."],
+["04-03", 1973, "La prima chiamata col cellulare", "In una strada di New York Martin Cooper, della Motorola, telefona con un apparecchio da oltre un chilo. Chiama il suo rivale dei laboratori Bell per dirgli che ce l'hanno fatta prima loro. La batteria durava circa mezz'ora."],
+["04-04", 1968, "Il balcone di Memphis", "Martin Luther King è affacciato al Lorraine Motel quando un colpo di fucile lo uccide. Ha 39 anni. La sera prima aveva detto: ho visto la terra promessa, forse non ci arriverò con voi. Era lì per sostenere lo sciopero dei netturbini."],
+["04-05", 1722, "L'isola dei giganti di pietra", "La domenica di Pasqua il navigatore olandese Jacob Roggeveen avvista un'isola sperduta nel Pacifico e la chiama Isola di Pasqua. Sulla costa ci sono enormi statue di pietra. Come le abbiano spostate resta un mistero discusso ancora oggi."],
+["04-06", 1896, "Le Olimpiadi tornano", "Ad Atene si aprono i primi Giochi moderni, millecinquecento anni dopo quelli antichi. Ci sono 14 nazioni e nessuna donna. Il primo campione è James Connolly, che per andarci aveva lasciato Harvard. La maratona la vince un portatore d'acqua greco, Spiridon Louis."],
+["04-07", 1906, "Il Vesuvio esplode", "Dopo mesi di brontolii il Vesuvio erutta con violenza e la cenere fa crollare i tetti di paesi interi. La cima perde più di cento metri. Roma, che doveva ospitare le Olimpiadi del 1908, rinuncia: andranno a Londra."],
+["04-08", 1820, "La Venere nel campo", "Sull'isola di Milo un contadino che cerca pietre trova una statua di marmo in pezzi. Un ufficiale francese capisce che è un capolavoro. Le braccia mancano da allora, e nessuno sa con certezza cosa facessero. È la Venere di Milo."],
+["04-09", 1865, "La resa di Appomattox", "Il generale Lee, in divisa perfetta, si arrende al generale Grant, coperto di fango. Finisce in pratica la guerra civile americana. Grant lascia ai vinti i cavalli per arare i campi e fa smettere i suoi che festeggiano: ora sono di nuovo nostri compatrioti."],
+["04-10", 1912, "Il Titanic parte", "Da Southampton salpa la nave più grande del mondo. Uscendo dal porto il risucchio stacca gli ormeggi di un'altra nave e per poco non si scontrano. Qualcuno lo prende per un cattivo segno. Mancano quattro giorni."],
+["04-11", 1970, "Houston, abbiamo avuto un problema", "Parte Apollo 13. Due giorni dopo esplode un serbatoio di ossigeno: niente Luna, bisogna tornare vivi. A Terra inventano un filtro usando calzini, cartone e nastro adesivo. I tre astronauti rientrano sani e salvi."],
+["04-12", 1961, "Un uomo nello spazio", "Jurij Gagarin, figlio di un falegname, 27 anni, parte dicendo: andiamo! Fa un giro della Terra in 108 minuti. Atterra in un campo, davanti a una contadina e a sua nipote. Hanno paura della sua tuta arancione: sono uno di voi, dice."],
+["04-13", 1909, "Undici giorni di rivolta a Istanbul", "A Istanbul una parte dei soldati si ribella e chiede il ritorno alla legge religiosa. La rivolta dura undici giorni. Un esercito arriva da Salonicco e la spegne; tra gli ufficiali c'è un giovane, Mustafa Kemal, il futuro Atatürk."],
+["04-14", 1865, "A teatro con Lincoln", "Cinque giorni dopo la fine della guerra Abraham Lincoln va a vedere una commedia. L'attore John Wilkes Booth aspetta la battuta che fa ridere di più, per coprire lo sparo. Il presidente muore la mattina dopo."],
+["04-15", 1912, "Affonda il Titanic", "Alle 2.20 la nave che si credeva inaffondabile va a fondo. C'erano scialuppe solo per la metà delle persone, e alcune partono mezze vuote. Muoiono circa millecinquecento persone. L'orchestra, raccontano i superstiti, continuò a suonare."],
+["04-16", 1943, "Un viaggio in bicicletta", "A Basilea il chimico Albert Hofmann assorbe per caso una piccola quantità di una sostanza che studiava e vede colori e forme strane. Era l'LSD. Tre giorni dopo la prova apposta e torna a casa in bicicletta: gli sembra di non muoversi mai."],
+["04-17", 1961, "La baia dei Porci", "Circa millequattrocento esuli cubani, addestrati dalla CIA, sbarcano a Cuba per rovesciare Fidel Castro. In tre giorni è finita: più di mille prigionieri. Kennedy, presidente da tre mesi, si chiede come abbia potuto essere così stupido."],
+["04-18", 1906, "San Francisco trema", "Alle 5.12 un terremoto scuote la città per meno di un minuto. Il peggio viene dopo: gli incendi durano giorni, perché si sono rotti i tubi dell'acqua. Muoiono circa tremila persone. Il tenore Caruso, che era lì, giurò di non tornarci più."],
+["04-19", 1943, "Il ghetto si ribella", "I nazisti entrano nel ghetto di Varsavia per svuotarlo e trovano una resistenza che non si aspettavano. Qualche centinaio di giovani ebrei, con pistole e bottiglie incendiarie, resiste quasi un mese. Sapevano di non poter vincere."],
+["04-20", 1902, "Una luce azzurra nel capannone", "Dopo anni passati a mescolare tonnellate di minerale in una baracca, Marie e Pierre Curie isolano una piccola quantità di sale di radio. La notte tornavano a guardarlo brillare. I quaderni di Marie sono ancora radioattivi."],
+["04-21", -753, "Nasce Roma", "Secondo la tradizione, in questo giorno Romolo traccia il solco della città sul Palatino e uccide il fratello Remo che lo scavalca. La data fu calcolata secoli dopo da studiosi romani. Roma la festeggia ancora ogni anno."],
+["04-22", 1500, "Il Brasile, per caso", "Il portoghese Pedro Álvares Cabral, diretto in India, si allarga troppo verso ovest e avvista una montagna. È il Brasile. Per questo oggi in Sudamerica più di duecento milioni di persone parlano portoghese."],
+["04-23", 1616, "Muore Shakespeare", "A Stratford muore William Shakespeare, che nel testamento lascia alla moglie il suo secondo miglior letto. Negli stessi giorni muore Cervantes, l'autore di Don Chisciotte. Per questo oggi è la giornata mondiale del libro."],
+["04-24", 1990, "Il telescopio con gli occhiali", "Lo shuttle Discovery porta in orbita il telescopio Hubble. Le prime immagini sono sfocate: lo specchio è sbagliato di una frazione dello spessore di un capello. Tre anni dopo gli astronauti gli montano una specie di occhiali. Vede ancora oggi."],
+["04-25", 1945, "La Liberazione", "Il comitato che guida la Resistenza proclama l'insurrezione generale. I partigiani liberano Milano, e nei giorni dopo Torino, mentre i tedeschi si ritirano. In quei giorni finiscono vent'anni di dittatura. Il paese è da ricostruire, ma è libero."],
+["04-26", 1986, "Chernobyl", "All'una e ventitré di notte esplode il reattore numero 4, durante una prova di sicurezza. I pompieri arrivano senza sapere delle radiazioni. Le autorità tacciono: se ne accorge per prima una centrale in Svezia, due giorni dopo."],
+["04-27", 1937, "Muore Antonio Gramsci", "A Roma, dopo più di dieci anni tra carcere e cliniche, muore Antonio Gramsci. Era stato liberato da pochi giorni, troppo tardi. In cella aveva scritto trentatré quaderni, che la cognata Tatiana riuscì a mettere in salvo."],
+["04-28", 1789, "L'ammutinamento del Bounty", "Nel Pacifico il secondo ufficiale Fletcher Christian prende il comando della nave e lascia il capitano Bligh su una scialuppa con diciotto uomini. Bligh naviga per più di seimila chilometri e si salva. I discendenti dei ribelli vivono ancora sull'isola di Pitcairn."],
+["04-29", 1429, "Una ragazza entra a Orléans", "Giovanna d'Arco ha circa 17 anni, è figlia di contadini e dice di sentire delle voci. Entra nella città assediata dagli inglesi con viveri e soldati. In nove giorni l'assedio è finito. Due anni dopo la bruceranno come eretica."],
+["04-30", 1993, "Il web è di tutti", "Il CERN di Ginevra annuncia che il World Wide Web è libero: chiunque può usarlo senza pagare. Tim Berners-Lee, che lo ha inventato, non diventa miliardario. In quel momento i siti nel mondo erano meno di duecento."],
+["05-01", 1886, "Otto ore", "Negli Stati Uniti centinaia di migliaia di operai scioperano per lavorare otto ore al giorno invece di dieci o dodici. A Chicago, tre giorni dopo, una bomba e gli spari in piazza Haymarket finiscono in tragedia. Per questo il Primo maggio è la festa dei lavoratori."],
+["05-02", 1519, "Muore Leonardo", "Ad Amboise, in Francia, muore Leonardo da Vinci, ospite del re Francesco I. Aveva con sé la Gioconda, mai consegnata a chi l'aveva ordinata. Lascia migliaia di pagine scritte al contrario, da destra a sinistra, e pochissimi quadri finiti."],
+["05-03", 1808, "Le fucilazioni di Madrid", "I soldati di Napoleone fucilano centinaia di persone che il giorno prima si erano ribellate. Sei anni dopo Goya dipinge un uomo in camicia bianca con le braccia aperte davanti ai fucili. Dei soldati non si vede nessun volto."],
+["05-04", 1949, "Superga", "L'aereo che riporta a casa il Grande Torino si schianta nella nebbia contro la basilica di Superga. Muoiono in 31: giocatori, tecnici, giornalisti, equipaggio. Quella squadra era quasi tutta la Nazionale. Ai funerali c'è mezzo milione di persone."],
+["05-05", 1821, "Ei fu", "A Sant'Elena, un'isola in mezzo all'Atlantico, muore Napoleone. Ha 51 anni ed è prigioniero da quasi sei. La notizia arriva a Milano dopo più di due mesi. Alessandro Manzoni in pochi giorni scrive Il cinque maggio."],
+["05-06", 1889, "L'esposizione di Parigi", "Apre l'Esposizione universale per i cento anni della Rivoluzione. Tutti vogliono salire sulla nuova torre di Eiffel. Nei padiglioni di Giava un giovane musicista, Claude Debussy, ascolta suoni mai sentiti, e la sua musica non sarà più la stessa."],
+["05-07", 1824, "La Nona per un uomo che non sente", "A Vienna va in scena la Nona sinfonia. Beethoven, sordo, sta sul palco accanto al direttore. Alla fine continua a voltare le spalle al pubblico: una cantante lo prende per un braccio e lo gira, perché veda gli applausi."],
+["05-08", 1945, "È finita", "La Germania si è arresa e in Europa finisce la guerra. A Londra e a Parigi si balla per strada. La principessa Elisabetta, 19 anni, esce in incognito tra la folla. Nel Pacifico, però, si combatterà ancora per più di tre mesi."],
+["05-09", 1978, "Aldo Moro e Peppino Impastato", "In una Renault rossa, nel centro di Roma, viene trovato il corpo di Aldo Moro. Nella stessa notte, a Cinisi, la mafia uccide Peppino Impastato, che la prendeva in giro alla radio. Per anni quasi nessuno parlò di lui."],
+["05-10", 1933, "Il rogo dei libri", "A Berlino studenti e nazisti bruciano più di ventimila libri: Freud, Mann, Einstein, Remarque. Lo scrittore Erich Kästner guarda bruciare i suoi in mezzo alla folla. Un secolo prima Heine aveva scritto: dove si bruciano i libri, si finisce per bruciare gli uomini."],
+["05-11", 1860, "I Mille sbarcano a Marsala", "Due vecchi piroscafi arrivano in Sicilia con circa mille volontari guidati da Garibaldi: avvocati, studenti, medici, una sola donna. Alcune navi inglesi in porto fanno esitare i cannoni borbonici. In pochi mesi crolla un regno."],
+["05-12", 1820, "Nasce la signora della lampada", "A Firenze nasce Florence Nightingale, che prende il nome dalla città. In guerra scoprirà che i soldati morivano più di sporcizia che di ferite, e lo dimostrerà con dei grafici. Oggi è la giornata degli infermieri."],
+["05-13", 1981, "Spari in piazza San Pietro", "Il turco Ali Ağca spara a Giovanni Paolo II mentre saluta la folla dalla macchina scoperta. Il papa sopravvive dopo ore di operazione. Due anni dopo va a trovarlo in carcere e gli parla a lungo, seduto accanto a lui."],
+["05-14", 1796, "Il primo vaccino", "Il medico inglese Edward Jenner aveva sentito dire che chi munge le mucche non prende il vaiolo. Prende un po' di pus dalla mano di una mungitrice e lo inocula al figlio del giardiniere. Funziona. Vaccino viene da vacca."],
+["05-15", 1940, "Un hamburger a San Bernardino", "In California i fratelli Dick e Mac McDonald aprono un ristorante per automobilisti. Otto anni dopo tolgono camerieri e piatti e puntano tutto sulla velocità. A farne una catena mondiale sarà un venditore di frullatori, Ray Kroc."],
+["05-16", 1929, "Quindici minuti di Oscar", "A Hollywood si consegnano i primi premi Oscar durante una cena. La cerimonia dura circa un quarto d'ora e i vincitori si sapevano già da tre mesi. Il biglietto costava cinque dollari."],
+["05-17", 1861, "La prima foto a colori", "A Londra lo scienziato James Clerk Maxwell proietta tre immagini dello stesso nastro scozzese, una rossa, una verde e una blu. Sovrapposte diventano una foto a colori. Gli schermi che guardi ogni giorno funzionano ancora con quei tre colori."],
+["05-18", 1980, "La montagna che esplode", "Negli Stati Uniti il vulcano St. Helens esplode di lato e perde quattrocento metri di altezza. Un anziano albergatore, Harry Truman, si era rifiutato di andarsene: diceva che la montagna e lui si conoscevano. Muoiono 57 persone."],
+["05-19", 1536, "Anna Bolena", "A Londra viene decapitata Anna Bolena, seconda moglie di Enrico VIII, accusata quasi certamente a torto. Per lei il re aveva rotto con il papa. Undici giorni dopo lui si risposa. La loro bambina di due anni diventerà Elisabetta I."],
+["05-20", 1927, "Da solo sull'oceano", "Charles Lindbergh, 25 anni, decolla da New York con cinque panini. Per 33 ore e mezza lotta contro il sonno, volando a volte a pochi metri dalle onde. Quando atterra a Parigi lo aspettano in più di centomila."],
+["05-21", 1972, "Il martello sulla Pietà", "In San Pietro un uomo scavalca la balaustra e colpisce la Pietà di Michelangelo con quindici martellate. Il braccio della Madonna si spezza, il naso si rompe. Alcuni visitatori si portano via i frammenti. Oggi la statua sta dietro un vetro."],
+["05-22", 1978, "La legge 194", "In Italia viene approvata la legge che regola l'interruzione di gravidanza. Fino ad allora era un reato e moltissime donne rischiavano la vita di nascosto. Tre anni dopo un referendum la conferma. Nello stesso mese, con la legge Basaglia, si chiudono i manicomi."],
+["05-23", 1992, "Capaci", "Mezza tonnellata di esplosivo sotto l'autostrada uccide il giudice Giovanni Falcone, sua moglie Francesca Morvillo e gli agenti Vito Schifani, Rocco Dicillo e Antonio Montinaro. Gli abitanti di Palermo appendono lenzuola bianche ai balconi. Qualcosa cambia."],
+["05-24", 1844, "Il primo messaggio del telegrafo", "Samuel Morse invia da Washington a Baltimora la frase: cosa ha operato Dio. Morse era un pittore: anni prima la moglie era morta mentre lui era lontano, e la lettera era arrivata troppo tardi. Voleva messaggi più veloci."],
+["05-25", 1977, "Una galassia lontana lontana", "Guerre stellari esce in poche decine di cinema americani. George Lucas è così convinto del fiasco che va in vacanza alle Hawaii. Le file girano intorno agli isolati. In cambio di una paga più bassa aveva tenuto per sé i diritti sui giocattoli."],
+["05-26", 1896, "Una pagina di numeri", "Il giornalista Charles Dow pubblica per la prima volta un indice con la media di dodici grandi aziende americane. È il Dow Jones, che ancora oggi apre i telegiornali. Delle dodici società di allora non ne è rimasta nessuna."],
+["05-27", 1703, "Una città nella palude", "Lo zar Pietro il Grande fonda San Pietroburgo su un terreno di fango e zanzare strappato agli svedesi. Decine di migliaia di operai ci moriranno. Lui voleva una finestra sull'Europa, e la fece diventare capitale."],
+["05-28", 1987, "Un aereo sulla Piazza Rossa", "Mathias Rust, tedesco di 18 anni con una cinquantina di ore di volo, parte con un aereo da turismo, supera le difese sovietiche e atterra accanto al Cremlino. Firma autografi. Gorbačëv ne approfitta per cacciare i generali."],
+["05-29", 1953, "In cima al mondo", "Il neozelandese Edmund Hillary, apicoltore, e lo sherpa Tenzing Norgay arrivano in vetta all'Everest. Restano un quarto d'ora. Tenzing seppellisce nella neve dei dolci come offerta. Per anni si rifiutarono di dire chi era salito per primo."],
+["05-30", 1431, "Giovanna sul rogo", "A Rouen gli inglesi bruciano Giovanna d'Arco, 19 anni. Tra le accuse c'è quella di portare vestiti da uomo. Venticinque anni dopo un nuovo processo la dichiara innocente. Nel 1920 la Chiesa la fa santa."],
+["05-31", 1902, "Diamanti e dolore", "A Pretoria si firma la pace che chiude la guerra tra inglesi e boeri in Sudafrica. Gli inglesi hanno rinchiuso donne e bambini nei campi di concentramento, dove ne sono morti decine di migliaia. A raccontarlo al mondo era stata un'inglese, Emily Hobhouse."],
+["06-01", 1967, "Sgt. Pepper", "I Beatles pubblicano l'album con la copertina più famosa del mondo, piena di facce. Ci avevano lavorato per mesi, in un tempo in cui un disco si faceva in pochi giorni. È tra i primi dischi pop con i testi delle canzoni stampati sulla copertina."],
+["06-02", 1946, "Repubblica", "Gli italiani scelgono tra monarchia e repubblica, e per la prima volta a una votazione nazionale ci sono anche le donne. Vince la repubblica con circa due milioni di voti in più. Undici giorni dopo Umberto II, re da un mese, parte per il Portogallo."],
+["06-03", 1963, "Muore il papa buono", "A Roma, dopo una lunga agonia seguita da tutto il mondo, muore Giovanni XXIII. Era papa da meno di cinque anni e lo credevano di passaggio. Invece aveva aperto il Concilio e detto alla gente di portare una carezza ai bambini."],
+["06-04", 1989, "Tienanmen", "A Pechino i carri armati entrano nella notte e sparano sugli studenti che chiedevano libertà. Il giorno dopo un uomo con due buste della spesa si mette da solo davanti a una fila di carri. Nessuno sa chi fosse."],
+["06-05", 1981, "Una malattia senza nome", "Un bollettino medico americano segnala cinque giovani di Los Angeles con una polmonite rarissima. Sono poche righe. È la prima notizia di quella che verrà chiamata AIDS. Per quindici anni non ci sarà una vera cura."],
+["06-06", 1944, "Il giorno più lungo", "All'alba più di centocinquantamila soldati alleati sbarcano sulle spiagge della Normandia. Il meteo aveva dato poche ore buone. Il generale Eisenhower tiene in tasca un biglietto già scritto in caso di sconfitta: la colpa è soltanto mia."],
+["06-07", 1929, "Nasce il Vaticano", "Entrano in vigore i Patti Lateranensi e nasce lo stato più piccolo del mondo: meno di mezzo chilometro quadrato. Per quasi sessant'anni i papi si erano considerati prigionieri. La piccola ferrovia vaticana arriverà pochi anni dopo."],
+["06-08", 1949, "1984", "Esce il romanzo di George Orwell sul Grande Fratello che ti guarda sempre. L'aveva scritto malato di tubercolosi, su un'isola scozzese isolata, battendo a macchina a letto. Morirà sette mesi dopo. Il titolo forse è 1948 rovesciato."],
+["06-09", 68, "La fine di Nerone", "Abbandonato da tutti, Nerone si nasconde nella villa di un liberto e si fa aiutare a morire. Secondo Svetonio ripete: quale artista muore con me. Aveva trent'anni e regnava da quasi quattordici. L'anno dopo Roma avrà quattro imperatori."],
+["06-10", 1924, "Il delitto Matteotti", "A Roma il deputato Giacomo Matteotti viene caricato a forza su un'auto e ucciso. Undici giorni prima aveva denunciato in parlamento i brogli dei fascisti, e poi aveva detto ai suoi: ora preparate il discorso funebre per me."],
+["06-11", 1982, "E.T. torna a casa", "Negli Stati Uniti esce E.T., la storia di un bambino e di un extraterrestre dimenticato. Spielberg l'aveva pensata ricordando l'amico immaginario che si era inventato dopo il divorzio dei suoi. Per undici anni è il film che ha incassato di più al mondo."],
+["06-12", 1942, "Un diario per il compleanno", "Ad Amsterdam Anna Frank compie 13 anni e riceve un quadernetto a quadri. Tre settimane dopo deve nascondersi con la famiglia. Ci scriverà per due anni. Il padre, unico sopravvissuto, lo farà pubblicare."],
+["06-13", 1231, "Muore Antonio di Padova", "Alle porte di Padova muore frate Antonio, 36 anni circa. Era nato a Lisbona, e in Italia ci era finito per una tempesta. Meno di un anno dopo è già santo: uno dei processi più veloci della storia."],
+["06-14", 1800, "Marengo", "In Piemonte Napoleone sta perdendo contro gli austriaci. Nel pomeriggio arrivano i rinforzi del generale Desaix, che ribaltano tutto; Desaix muore colpito al petto. Si dice che quella sera sia nato il pollo alla Marengo, con quel che c'era."],
+["06-15", 1215, "La Magna Carta", "In un prato vicino al Tamigi i baroni costringono re Giovanni a mettere il sigillo su una pergamena. C'è scritto che nemmeno il re sta sopra la legge. Lui la fa annullare dopo poche settimane, ma quell'idea non muore più."],
+["06-16", 1963, "La prima donna nello spazio", "Valentina Tereškova, 26 anni, ex operaia tessile, parte da sola con la Vostok 6. Fa 48 giri intorno alla Terra. Alla madre aveva detto che andava a una gara di paracadutismo: la notizia vera la sente alla radio."],
+["06-17", 1885, "La statua smontata", "Nel porto di New York arriva una nave francese con la Statua della Libertà divisa in 350 pezzi, dentro 214 casse. Mancano i soldi per il piedistallo. Un giornale promette di stampare il nome di chiunque dia anche solo un centesimo."],
+["06-18", 1815, "Waterloo", "Ha piovuto tutta la notte e Napoleone aspetta che il fango si asciughi prima di attaccare. Quelle ore bastano ai prussiani per arrivare in aiuto degli inglesi. In un giorno finisce tutto. Lo manderanno su un'isola da cui non si scappa."],
+["06-19", 1865, "Liberi con due anni di ritardo", "A Galveston, in Texas, un generale legge un ordine: gli schiavi sono liberi. Lo erano per legge da due anni e mezzo, ma nessuno glielo aveva detto. Oggi negli Stati Uniti è festa nazionale, si chiama Juneteenth."],
+["06-20", 1837, "Regina a diciotto anni", "Alle sei del mattino svegliano la principessa Vittoria: suo zio è morto, la regina è lei. La prima cosa che chiede è di restare un'ora da sola. Regnerà per più di sessantatré anni e darà il nome a un'epoca."],
+["06-21", 1970, "Il re del calcio", "A Città del Messico il Brasile di Pelé batte l'Italia 4 a 1 e vince la Coppa del mondo per la terza volta. Quattro giorni prima gli azzurri avevano vinto 4 a 3 con la Germania la partita del secolo. Rivera in finale gioca sei minuti."],
+["06-22", 1633, "Galileo in ginocchio", "Vestito di bianco, a 69 anni, Galileo legge l'abiura davanti agli inquisitori: rinnega l'idea che la Terra si muova. La frase eppur si muove quasi certamente non l'ha mai detta. La Chiesa riconoscerà l'errore nel 1992."],
+["06-23", 1868, "La macchina da scrivere", "Negli Stati Uniti Christopher Sholes ottiene un brevetto per una macchina da scrivere. Negli anni dopo, per far funzionare meglio i martelletti, sposta le lettere finché ne esce una tastiera strana, che comincia con QWERTY. È quella che hai ancora sotto le dita."],
+["06-24", 1859, "Il massacro che fece nascere la Croce Rossa", "A Solferino più di duecentomila soldati si affrontano per un giorno intero. Un uomo d'affari svizzero, Henry Dunant, di passaggio, trova migliaia di feriti abbandonati e li cura con le donne del posto. Da quel ricordo nasce la Croce Rossa."],
+["06-25", 1876, "Little Bighorn", "Il generale Custer attacca un accampamento indiano molto più grande di quanto pensasse. Sioux e Cheyenne, con Toro Seduto e Cavallo Pazzo, lo sconfiggono: tutti i circa 210 uomini che ha con sé muoiono. È la loro più grande vittoria, e una delle ultime."],
+["06-26", 1974, "Il primo codice a barre", "In un supermercato dell'Ohio la cassiera passa sul lettore un pacchetto di gomme da masticare. Costa 67 centesimi. È il primo prodotto venduto con il codice a barre. L'idea era venuta anni prima a un ingegnere che disegnava linee sulla sabbia."],
+["06-27", 1980, "Ustica", "Un aereo partito da Bologna e diretto a Palermo scompare in mare vicino a Ustica con 81 persone. Per anni si parla di cedimento, di bomba, di missile. Le famiglie aspettano ancora di sapere con certezza che cosa è successo."],
+["06-28", 1914, "Una strada sbagliata", "A Sarajevo l'attentato all'arciduca Francesco Ferdinando era fallito. Poi l'autista sbaglia strada, si ferma per fare manovra e lì davanti c'è Gavrilo Princip, 19 anni, con la pistola. Un mese dopo comincia la prima guerra mondiale."],
+["06-29", 2007, "In fila per l'iPhone", "Negli Stati Uniti il primo iPhone arriva nei negozi e la gente dorme sui marciapiedi per comprarlo. Costa 499 dollari. Non ha l'App Store, non registra video e non fa nemmeno copia e incolla. Cambia lo stesso tutto."],
+["06-30", 1908, "L'esplosione di Tunguska", "In Siberia qualcosa esplode nel cielo e abbatte circa ottanta milioni di alberi. A sessanta chilometri un uomo viene sbalzato dalla sedia. Non c'è nessun cratere: era forse un asteroide disintegrato in aria. La prima spedizione arriva dopo diciannove anni."],
+["07-01", 1979, "La musica in tasca", "In Giappone Sony mette in vendita il Walkman. I negozianti non ci credono: un registratore che non registra? Il capo voleva ascoltare l'opera durante i voli lunghi. Il primo modello aveva due prese per le cuffie, per non sembrare maleducati."],
+["07-02", 1937, "Amelia Earhart scompare", "L'aviatrice americana sta facendo il giro del mondo e cerca un'isoletta nel Pacifico per fare benzina. Dice alla radio che il carburante sta finendo. Poi più niente. La cercano ancora oggi."],
+["07-03", 1863, "Gettysburg", "Al terzo giorno di battaglia dodicimila sudisti attraversano a piedi un campo aperto sotto il fuoco. Ne torna la metà. È il punto di svolta della guerra civile americana. Il generale Lee va incontro ai superstiti e dice: è tutta colpa mia."],
+["07-04", 1776, "L'indipendenza americana", "A Filadelfia il Congresso approva la Dichiarazione di indipendenza: tutti gli uomini sono creati uguali, scrive Jefferson, che possedeva degli schiavi. Lui e John Adams, amici e rivali, moriranno lo stesso giorno, esattamente cinquant'anni dopo."],
+["07-05", 1996, "La pecora con il nome di una cantante", "In Scozia nasce Dolly, il primo mammifero clonato da una cellula adulta. Viene da una cellula di ghiandola mammaria, e per questo le danno il nome di Dolly Parton. La notizia resta segreta per mesi."],
+["07-06", 1885, "Il bambino morso dal cane", "Una madre porta a Parigi il figlio Joseph Meister, 9 anni, morso da un cane rabbioso. Louis Pasteur non è medico e il suo vaccino non è mai stato provato così. Rischia. Il bambino si salva e da grande farà il custode del suo istituto."],
+["07-07", 1928, "La cosa più bella dopo il pane a fette", "In una cittadina del Missouri una panetteria mette in vendita per la prima volta il pane già affettato da una macchina. L'inventore, Otto Rohwedder, ci lavorava da anni e aveva perso il primo prototipo in un incendio. In inglese si dice ancora: la cosa più bella dopo il pane a fette."],
+["07-08", 1497, "Vasco da Gama parte", "Da Lisbona salpano quattro navi per cercare la via dell'India girando intorno all'Africa. Ci arrivano dopo dieci mesi. Il viaggio è così duro che torna solo un terzo degli uomini, ma le spezie ripagano le spese molte volte."],
+["07-09", 2006, "Campioni del mondo", "A Berlino l'Italia batte la Francia ai rigori. Zidane segna, Materazzi pareggia, poi Zidane gli dà una testata e viene espulso nella sua ultima partita. L'ultimo rigore è di Fabio Grosso, cresciuto in Abruzzo. Il cielo è azzurro sopra Berlino."],
+["07-10", 1976, "Seveso", "In una fabbrica chimica vicino a Milano si rompe una valvola e una nuvola di diossina scende sui paesi. Per giorni nessuno avverte la gente. Muoiono gli animali, i bambini hanno la pelle bruciata. Da lì nasce la legge europea sui rischi industriali."],
+["07-11", 1982, "Non ci prendono più", "A Madrid l'Italia batte la Germania 3 a 1 ed è campione del mondo. Segnano Rossi, Tardelli, che corre urlando, e Altobelli. In tribuna il presidente Pertini, 85 anni, salta in piedi e fa segno col dito: non ci prendono più."],
+["07-12", 1998, "Una testata, anzi due", "A Parigi la Francia vince il suo primo Mondiale contro il Brasile. Zidane, figlio di immigrati algerini, segna due gol di testa. Ronaldo era stato male poche ore prima della partita. Sugli Champs-Élysées si riversa più di un milione di persone."],
+["07-13", 1985, "Live Aid", "Due concerti in contemporanea, a Londra e a Filadelfia, per aiutare l'Etiopia che muore di fame. Li guardano più di un miliardo di persone. I Queen hanno venti minuti: Freddie Mercury fa cantare lo stadio intero, e molti pensano sia il più grande concerto di sempre."],
+["07-14", 1789, "La Bastiglia", "I parigini assaltano la fortezza cercando soprattutto polvere da sparo. Dentro ci sono solo sette prigionieri. Il re quella sera scrive nel diario: niente. Si riferiva alla caccia. Aveva appena cominciato a crollare il suo mondo."],
+["07-15", 1799, "La pietra che parla", "In Egitto i soldati di Napoleone, scavando vicino a Rosetta, trovano una lastra con lo stesso testo in tre scritture. Una è greca e si legge. Ventitré anni dopo Champollion userà quella pietra per capire i geroglifici."],
+["07-16", 1945, "La prima bomba atomica", "Nel deserto del New Mexico, prima dell'alba, esplode Trinity. La luce è più forte del sole. Oppenheimer dirà di aver pensato a un verso indiano: sono diventato la Morte, il distruttore di mondi. Tre settimane dopo tocca a Hiroshima."],
+["07-17", 1955, "Il giorno disastroso di Disneyland", "In California apre il primo parco Disney. Arrivano migliaia di persone con biglietti falsi, le fontanelle non funzionano e i tacchi affondano nell'asfalto fresco. I dipendenti lo chiameranno la domenica nera. Dopo sette settimane i visitatori sono già un milione."],
+["07-18", 64, "Roma brucia", "Di notte un incendio parte dalle botteghe vicino al Circo Massimo e dura giorni. Distrugge gran parte della città. Nerone non suonava la cetra guardando le fiamme: era ad Anzio, e tornò per organizzare gli aiuti. Poi però costruì lì la sua reggia."],
+["07-19", 1992, "Via D'Amelio", "A Palermo un'auto piena di esplosivo uccide Paolo Borsellino e gli agenti Emanuela Loi, Agostino Catalano, Vincenzo Li Muli, Walter Eddie Cosina e Claudio Traina. Sono passati 57 giorni da Capaci. La sua agenda rossa non è mai stata trovata."],
+["07-20", 1969, "La Luna", "Neil Armstrong posa il modulo con carburante per meno di un minuto e scende la scaletta. In Italia è notte fonda e la gente è sveglia davanti alla televisione. Michael Collins, intanto, gira da solo dietro la Luna, l'uomo più lontano da tutti."],
+["07-21", -356, "Bruciare per essere famosi", "Secondo la tradizione, in questa notte un uomo di nome Erostrato incendia il tempio di Artemide a Efeso, una delle sette meraviglie. Lo fa solo per essere ricordato. Vietarono di pronunciare il suo nome. Come vedi, non è servito."],
+["07-22", 2011, "Oslo e Utøya", "In Norvegia un estremista fa esplodere una bomba a Oslo e poi spara ai ragazzi di un campeggio politico sull'isola di Utøya. Muoiono 77 persone, quasi tutte giovanissime. Il primo ministro risponde: più democrazia, più apertura."],
+["07-23", 1903, "La prima Ford venduta", "Un dentista di Chicago compra la prima automobile della Ford, un Modello A. L'azienda ha poche settimane di vita e quasi più niente in banca. Cinque anni dopo arriverà il Modello T, e l'auto smetterà di essere una cosa da ricchi."],
+["07-24", 1911, "La città tra le nuvole", "Guidato da un bambino del posto, l'americano Hiram Bingham arriva a Machu Picchu, coperta dalla giungla. Alcune famiglie di contadini ci vivevano e ci coltivavano. Per il mondo era una città perduta, per loro era casa."],
+["07-25", 1943, "Cade Mussolini", "Nella notte il Gran Consiglio vota contro il duce. Nel pomeriggio il re lo riceve, gli dice che è l'uomo più odiato d'Italia e lo fa portare via in ambulanza. La gente scende in strada a festeggiare. Ma la guerra, dice Badoglio, continua."],
+["07-26", 1953, "Un assalto fallito", "A Cuba Fidel Castro attacca la caserma Moncada con poco più di cento uomini. È un disastro: molti vengono uccisi, lui è arrestato. Al processo si difende da solo e dice: la storia mi assolverà. Cinque anni e mezzo dopo entra all'Avana."],
+["07-27", 1794, "Tocca a Robespierre", "In Francia chi aveva mandato alla ghigliottina migliaia di persone viene interrotto mentre parla e messo sotto accusa. Il giorno dopo ci finisce lui, con la mascella fasciata per uno sparo. Finisce il periodo che chiamano Terrore."],
+["07-28", 1914, "Un mese di telegrammi", "L'Austria-Ungheria dichiara guerra alla Serbia, con un telegramma. In una settimana, per colpa di alleanze e orgogli, è in guerra mezza Europa. Tutti pensano di tornare per Natale. Dureranno quattro anni e milioni di morti."],
+["07-29", 1900, "L'attentato a Monza", "L'anarchico Gaetano Bresci, tornato apposta dall'America, uccide a colpi di pistola re Umberto I. Voleva vendicare le persone uccise a Milano due anni prima, quando l'esercito aveva sparato con i cannoni sulla folla che chiedeva pane."],
+["07-30", 1930, "Il primo Mondiale", "A Montevideo l'Uruguay batte l'Argentina 4 a 2 e vince la prima Coppa del mondo. Le squadre non si accordano sul pallone: primo tempo con quello argentino, secondo con quello uruguaiano. Il gol finale è di un giocatore senza una mano, Héctor Castro."],
+["07-31", 1944, "Il piccolo aereo del Piccolo Principe", "Antoine de Saint-Exupéry decolla dalla Corsica per una missione di ricognizione e non torna più. Un anno prima era uscito Il piccolo principe. Un pescatore di Marsiglia troverà il suo braccialetto nelle reti nel 1998."],
+["08-01", 1291, "Nasce la Svizzera", "Secondo la tradizione tre valli di montagna, Uri, Svitto e Untervaldo, si promettono aiuto contro chiunque voglia comandarle. Il patto è una pergamena grande quanto un foglio. Dalla stessa leggenda viene anche Guglielmo Tell."],
+["08-02", 1980, "La stazione di Bologna", "Alle 10.25 una bomba dei terroristi neofascisti esplode nella sala d'aspetto piena di gente che parte per le vacanze. Muoiono 85 persone. L'orologio è rimasto fermo a quell'ora, e i bolognesi usarono un autobus, il 37, come ambulanza."],
+["08-03", 1492, "Le tre navi di Colombo", "Prima dell'alba Colombo parte da Palos con circa novanta uomini. È convinto che l'Asia sia vicina, perché ha sbagliato i conti: la Terra gli risulta molto più piccola. I sapienti che non gli credevano avevano ragione loro."],
+["08-04", 1944, "Trovano Anna Frank", "Ad Amsterdam la polizia sale le scale nascoste dietro una libreria e arresta le otto persone che vivono lì da due anni. Chi li abbia traditi non si sa ancora con certezza. Una segretaria, Miep Gies, raccoglie da terra i fogli del diario."],
+["08-05", 1962, "Marilyn", "A Los Angeles Marilyn Monroe viene trovata morta nel suo letto, a 36 anni, accanto a una boccetta di sonniferi. Era cresciuta tra orfanotrofi e famiglie affidatarie. Per vent'anni Joe DiMaggio, che era stato suo marito, le farà portare delle rose."],
+["08-06", 1945, "Hiroshima", "Alle 8.15 una sola bomba distrugge la città. Muoiono subito decine di migliaia di persone. Un uomo, Tsutomu Yamaguchi, ferito, torna a casa sua, a Nagasaki, giusto in tempo per la seconda bomba. Sopravvive a tutte e due."],
+["08-07", 1974, "Camminare tra le torri", "All'alba il francese Philippe Petit tende di nascosto un cavo tra le Torri Gemelle di New York e ci cammina sopra, a più di 400 metri, senza rete. Ci resta quarantacinque minuti, si sdraia, saluta. I poliziotti lo aspettano ai due lati."],
+["08-08", 1956, "Marcinelle", "In una miniera di carbone in Belgio scoppia un incendio e muoiono 262 uomini. Più della metà sono italiani, e tantissimi vengono dall'Abruzzo, molti da Manoppello. Erano partiti per un accordo: braccia in cambio di carbone."],
+["08-09", 1945, "Nagasaki", "La seconda bomba atomica doveva cadere su un'altra città, Kokura, ma c'erano troppe nuvole. L'aereo passa a Nagasaki. Sei giorni dopo il Giappone si arrende. In giapponese avere la fortuna di Kokura vuol dire scampare un pericolo senza saperlo."],
+["08-10", 1792, "L'assalto alle Tuileries", "A Parigi la folla prende d'assalto il palazzo del re. Luigi XVI attraversa il giardino con la famiglia per rifugiarsi in parlamento. Le guardie svizzere, rimaste senza ordini chiari, vengono uccise a centinaia. La monarchia è finita."],
+["08-11", 1999, "Il buio a mezzogiorno", "L'ultima eclissi totale di Sole del secolo attraversa l'Europa. In Italia è parziale, ma la luce diventa strana e gli uccelli smettono di cantare. In tutto il continente milioni di persone guardano in su con occhialini di cartone."],
+["08-12", 1944, "Sant'Anna di Stazzema", "In un paesino della Toscana i soldati delle SS uccidono in poche ore centinaia di persone, circa 560: quasi tutti donne, vecchi e bambini. L'indagine rimarrà dimenticata in un armadio a Roma per cinquant'anni."],
+["08-13", 1961, "Il muro in una notte", "Gli abitanti di Berlino si svegliano e trovano il filo spinato in mezzo alle strade. C'è chi salta dalle finestre, chi resta diviso dai figli. Al filo spinato segue il cemento. Resterà in piedi ventotto anni."],
+["08-14", 2018, "Il ponte Morandi", "A Genova, alle 11.36, sotto una pioggia fortissima, crolla il viadotto sul Polcevera. Muoiono 43 persone. Un furgone verde di un supermercato si ferma a pochi metri dal vuoto. Il nuovo ponte, disegnato da Renzo Piano, è pronto dopo due anni."],
+["08-15", 1969, "Woodstock", "In un campo dello stato di New York si aspettavano cinquantamila persone. Ne arrivano più di quattrocentomila, e i cancelli non sono finiti: il concerto diventa gratis. Piove, manca il cibo, e per tre giorni quasi nessuno litiga."],
+["08-16", 1977, "Muore Elvis", "A Memphis Elvis Presley viene trovato morto in bagno, a 42 anni. Quella sera sarebbe dovuto ripartire in tournée. Era stato povero, poi il cantante più famoso del mondo. C'è ancora chi giura di averlo visto al supermercato."],
+["08-17", 1962, "Morire davanti al muro", "A Berlino Peter Fechter, 18 anni, viene colpito mentre cerca di scavalcare il muro. Resta a terra quasi un'ora, chiedendo aiuto, davanti alla gente dei due lati. Nessuno ha il permesso di avvicinarsi. Diventa il simbolo di quel muro."],
+["08-18", 1227, "Muore Gengis Khan", "È la data più citata per la morte dell'uomo che partendo da una tenda aveva creato un impero dal Pacifico al mar Caspio. Dove sia sepolto non si sa. Si racconta che la scorta uccidesse chiunque incontrava, perché il segreto restasse tale."],
+["08-19", 14, "Applaudite, la commedia è finita", "A Nola muore Augusto, il primo imperatore di Roma, dopo quarant'anni al potere. Secondo Svetonio si fa pettinare, chiede agli amici se ha recitato bene la commedia della vita, e se sì di applaudirlo."],
+["08-20", 1968, "I carri armati a Praga", "Nella notte le truppe del Patto di Varsavia invadono la Cecoslovacchia, che voleva un socialismo dal volto umano. I ragazzi parlano con i soldati sui carri e girano i cartelli stradali per farli perdere. La primavera finisce lì."],
+["08-21", 1911, "Hanno rubato la Gioconda", "È lunedì, il Louvre è chiuso, e un imbianchino italiano, Vincenzo Peruggia, esce con la Gioconda sotto il camice. Se ne accorgono il giorno dopo. Interrogano anche Picasso. Per due anni il quadro resta in una valigia, poi lo ritrovano a Firenze."],
+["08-22", 1864, "Anche in guerra ci sono regole", "A Ginevra dodici stati firmano la prima Convenzione: i soldati feriti vanno curati, da qualunque parte stiano. Il simbolo è la bandiera svizzera con i colori scambiati: una croce rossa su fondo bianco."],
+["08-23", 1973, "La sindrome di Stoccolma", "Un rapinatore si chiude in una banca di Stoccolma con quattro ostaggi per sei giorni. Alla fine loro hanno più paura della polizia che di lui, e lo difendono. Da allora quel legame strano ha un nome."],
+["08-24", 79, "Il Vesuvio seppellisce Pompei", "È la data tramandata dalle lettere di Plinio il Giovane, che vide tutto da lontano. Ma nel 2018 è stata trovata una scritta a carboncino con una data di ottobre: forse la città fu sepolta in autunno. Le case erano piene di melograni e noci."],
+["08-25", 1609, "Il cannocchiale del doge", "Galileo porta i senatori di Venezia in cima al campanile di San Marco e fa vedere loro le navi ore prima che arrivino. Non l'aveva inventato lui, l'aveva migliorato. Gli raddoppiano quasi lo stipendio. Pochi mesi dopo lo punta al cielo."],
+["08-26", 1789, "Liberi e uguali", "A Parigi l'assemblea approva la Dichiarazione dei diritti dell'uomo e del cittadino: gli uomini nascono e restano liberi e uguali. Due anni dopo Olympe de Gouges ne scrive una per le donne. Finirà ghigliottinata."],
+["08-27", 1883, "Il rumore più forte", "In Indonesia esplode il vulcano Krakatoa. Il boato si sente a quasi cinquemila chilometri. Le onde uccidono più di trentaseimila persone. Per mesi i tramonti nel mondo sono rosso fuoco."],
+["08-28", 1963, "I have a dream", "A Washington Martin Luther King sta leggendo il suo discorso quando la cantante Mahalia Jackson gli grida: raccontagli del sogno, Martin! Lui mette da parte i fogli e improvvisa. È la parte che tutti ricordano."],
+["08-29", 1991, "Libero Grassi", "A Palermo la mafia uccide Libero Grassi, imprenditore, che si era rifiutato di pagare il pizzo e lo aveva scritto su un giornale. Molti colleghi lo avevano lasciato solo. Anni dopo dei ragazzi riempirono la città di adesivi ispirati a lui."],
+["08-30", 1918, "Spari a Lenin", "A Mosca Lenin viene colpito da due proiettili uscendo da una fabbrica. Viene accusata Fanja Kaplan, quasi cieca. Sopravvive, ma non si riprenderà mai del tutto. In risposta comincia il terrore rosso, con migliaia di fucilazioni."],
+["08-31", 1997, "La principessa nel tunnel", "A Parigi muore lady Diana, 36 anni, in un incidente d'auto. Davanti ai palazzi di Londra si forma un mare di fiori alto fino al ginocchio. Al funerale i figli, 15 e 12 anni, camminano dietro la bara davanti al mondo intero."],
+["09-01", 1939, "Comincia la seconda guerra mondiale", "All'alba la Germania attacca la Polonia. Hitler racconta che sono stati i polacchi a cominciare: la sera prima i suoi uomini avevano finto un assalto a una radio di confine. Durerà sei anni e costerà decine di milioni di vite."],
+["09-02", 1666, "Il fornaio che bruciò Londra", "Nella bottega di un fornaio di Pudding Lane resta acceso un forno. Il sindaco, svegliato, dice che è una cosa da poco. Il fuoco dura quattro giorni e distrugge più di tredicimila case. I morti accertati, stranamente, sono pochissimi."],
+["09-03", 1982, "Il generale lasciato solo", "A Palermo la mafia uccide il generale Carlo Alberto dalla Chiesa, la moglie Emanuela Setti Carraro e l'agente Domenico Russo. Era lì da cento giorni e aveva chiesto poteri che non arrivarono. Su un muro qualcuno scrive: qui è morta la speranza dei palermitani onesti."],
+["09-04", 476, "L'ultimo imperatore", "Odoacre toglie il trono a Romolo Augustolo, un ragazzino con il nome del primo re e del primo imperatore. Non lo uccide: gli dà una pensione e una villa. Per i libri è la fine dell'impero romano d'Occidente. Forse, quel giorno, quasi nessuno se ne accorse."],
+["09-05", 1972, "Le Olimpiadi di Monaco", "Un commando palestinese entra nel villaggio olimpico e prende in ostaggio gli atleti israeliani. Undici di loro muoiono, insieme a un poliziotto. I Giochi si fermano un giorno, poi riprendono. Da allora le Olimpiadi non sono più state una festa senza guardie."],
+["09-06", 1522, "Il primo giro del mondo", "Torna in Spagna la nave Victoria con diciotto uomini malconci. Erano partiti tre anni prima in circa 240, su cinque navi. Magellano è morto nelle Filippine. A bordo c'è il vicentino Antonio Pigafetta, che ha scritto tutto: per questo sappiamo com'è andata."],
+["09-07", 1822, "Indipendenza o morte", "Sulla riva di un ruscello vicino a San Paolo il principe Pedro, figlio del re del Portogallo, dichiara indipendente il Brasile. Un paese liberato dal figlio di chi lo comandava. Il quadro famoso lo mostra eroico a cavallo; pare che fosse su una mula."],
+["09-08", 1943, "L'armistizio", "Alle 19.42 la radio trasmette la voce del maresciallo Badoglio: l'Italia si è arresa agli Alleati. La gente festeggia, ma nessuno ha dato ordini ai soldati. Il re fugge verso l'Abruzzo e si imbarca a Ortona. I tedeschi occupano il paese."],
+["09-09", 1943, "La nave colpita dal cielo", "La corazzata Roma, la nave più potente della flotta italiana, viene colpita vicino alla Sardegna da una bomba tedesca guidata via radio, una delle prime della storia. Affonda con più di 1.300 marinai. Il relitto è stato ritrovato nel 2012."],
+["09-10", 2008, "Si accende il gigante", "Al CERN di Ginevra parte il più grande acceleratore di particelle del mondo, un anello sotterraneo di 27 chilometri. Qualcuno temeva che creasse un buco nero. Non succede. Quattro anni dopo trova il bosone di Higgs, cercato da mezzo secolo."],
+["09-11", 2001, "Le torri", "Diciannove terroristi dirottano quattro aerei. Due colpiscono le Torri Gemelle di New York, uno il Pentagono, l'ultimo cade in un campo perché i passeggeri si ribellano. Muoiono quasi tremila persone. Chi c'era ricorda ancora dove si trovava."],
+["09-12", 1940, "I ragazzi e la grotta", "In Francia quattro ragazzi si infilano in un buco del terreno, forse seguendo un cane. Alla luce di una lampada vedono tori e cavalli dipinti sulle pareti circa ventimila anni prima. È la grotta di Lascaux. Oggi è chiusa: il nostro respiro la rovinava."],
+["09-13", 1321, "Muore Dante", "Nella notte tra il 13 e il 14, a Ravenna, muore Dante Alighieri, forse di malaria, tornando da un viaggio a Venezia. Aveva appena finito il Paradiso. Firenze, che lo aveva cacciato, chiede da secoli indietro le ossa. Ravenna non le ha mai date."],
+["09-14", 1812, "Mosca brucia", "Napoleone entra a Mosca e la trova quasi vuota. Aspetta una resa che non arriva. Quella notte la città prende fuoco. Resta cinque settimane, poi riparte con l'inverno alle porte. Di più di mezzo milione di uomini ne torneranno poche decine di migliaia."],
+["09-15", 1830, "Il primo treno e il primo incidente", "Si inaugura la ferrovia tra Liverpool e Manchester, la prima tra due città con soli treni a vapore. Durante una sosta il deputato William Huskisson scende a salutare il duca di Wellington e viene travolto dalla locomotiva Rocket. I giornali ne parlano ovunque, e tutti scoprono che esiste il treno."],
+["09-16", 1970, "Il giornalista scomparso", "A Palermo Mauro De Mauro, giornalista de L'Ora, viene portato via sotto casa sua e nessuno lo vede più. Indagava anche sulla morte di Enrico Mattei. Il suo corpo non è mai stato trovato."],
+["09-17", 1978, "La pace di Camp David", "Dopo tredici giorni chiusi in una casa nel bosco, il presidente egiziano Sadat e il primo ministro israeliano Begin firmano un accordo. A un certo punto non si parlavano più: Carter andava da una capanna all'altra a piedi e in bicicletta."],
+["09-18", 1970, "Muore Jimi Hendrix", "A Londra muore a 27 anni il chitarrista che aveva cambiato il suono della chitarra. Era mancino e suonava strumenti da destri girati al contrario. La sua carriera da famoso era durata appena quattro anni."],
+["09-19", 1991, "L'uomo dei ghiacci", "Due escursionisti tedeschi vedono un corpo spuntare dal ghiaccio, al confine tra Italia e Austria. Pensano a un alpinista morto da poco. Ha più di cinquemila anni. È Ötzi: aveva 61 tatuaggi e una punta di freccia nella spalla."],
+["09-20", 1870, "La breccia di Porta Pia", "I bersaglieri aprono un buco nelle mura ed entrano a Roma, che diventa italiana. Papa Pio IX aveva ordinato una resistenza solo simbolica. Per evitare la scomunica, si racconta che l'ordine di sparare lo diede un ufficiale ebreo."],
+["09-21", 1937, "In un buco nella terra viveva uno Hobbit", "Esce Lo Hobbit. Il professor Tolkien aveva scritto la prima frase su un foglio bianco trovato in mezzo ai compiti da correggere. A dare il via libera fu il figlio dell'editore, dieci anni, pagato uno scellino per il suo giudizio."],
+["09-22", 1862, "La libertà a partire da gennaio", "Lincoln annuncia che dal primo gennaio gli schiavi degli stati ribelli saranno liberi. Aveva aspettato una vittoria, per non sembrare disperato. Una guerra nata per tenere unito il paese diventa una guerra contro la schiavitù."],
+["09-23", 1846, "Il pianeta trovato con la penna", "Il francese Le Verrier calcola dove dovrebbe trovarsi un pianeta mai visto e scrive all'osservatorio di Berlino. La sera stessa lo trovano, quasi nel punto esatto. È Nettuno. Galileo l'aveva visto due secoli prima, credendolo una stella."],
+["09-24", 1991, "Nevermind", "Esce il secondo album dei Nirvana. La casa discografica spera di venderne 250 mila copie. In copertina un neonato nuota verso un dollaro. A gennaio toglierà Michael Jackson dal primo posto. Le radio non saranno più le stesse."],
+["09-25", 1513, "L'altro oceano", "Dopo settimane di marcia nella giungla di Panama, Vasco Núñez de Balboa sale da solo su una collina e vede un mare immenso. È il Pacifico visto dall'America. Ci entra con l'armatura e lo dichiara tutto della Spagna."],
+["09-26", 1983, "L'uomo che non premette il bottone", "Un computer sovietico segnala cinque missili americani in arrivo. Il colonnello Stanislav Petrov deve decidere in pochi minuti. Pensa: se attaccassero davvero ne userebbero centinaia. Segnala un guasto. Aveva ragione, erano riflessi del sole sulle nuvole."],
+["09-27", 1905, "L'equazione più famosa", "Una rivista tedesca riceve tre paginette da un impiegato dell'ufficio brevetti di Berna, Albert Einstein, 26 anni. Dicono che massa ed energia sono la stessa cosa. È il ragionamento da cui viene E uguale mc al quadrato."],
+["09-28", 1978, "Il papa dei trentatré giorni", "Giovanni Paolo I muore nella notte, dopo appena trentatré giorni di pontificato. Aveva conquistato tutti con il sorriso e parlando semplice, citando anche Pinocchio. Meno di tre settimane dopo viene eletto Karol Wojtyła."],
+["09-29", 1938, "La pace di carta", "A Monaco Francia e Inghilterra lasciano a Hitler un pezzo di Cecoslovacchia, senza nemmeno invitare i cecoslovacchi. Il giorno dopo Chamberlain torna a Londra sventolando un foglio e parla di pace per il nostro tempo. Dura undici mesi."],
+["09-30", 1955, "Muore James Dean", "Su una strada della California l'attore si schianta con la sua Porsche nuova. Ha 24 anni e ha girato tre film da protagonista: due usciranno dopo la sua morte. Poche ore prima aveva preso una multa per eccesso di velocità."],
+["10-01", 1949, "La Cina rossa", "Dalla porta Tienanmen, a Pechino, Mao Zedong proclama la Repubblica Popolare Cinese. Finisce una guerra civile durata più di vent'anni. Gli sconfitti si rifugiano sull'isola di Taiwan, e quella questione è aperta ancora oggi."],
+["10-02", 1869, "Nasce Gandhi", "In una città di mare dell'India nasce Mohandas Gandhi, un bambino timidissimo che scappa da scuola per non parlare con nessuno. Da avvocato, alla prima causa, resterà muto. In suo onore oggi è la giornata della nonviolenza."],
+["10-03", 1990, "Una sola Germania", "A mezzanotte, davanti al Reichstag, si alza una grande bandiera e la Germania torna un paese solo dopo quarantuno anni. Il muro era caduto da meno di un anno. Quasi nessuno, poco prima, avrebbe creduto di vederlo."],
+["10-04", 1957, "Bip bip", "L'Unione Sovietica mette in orbita Sputnik, una sfera lucida grande come un pallone da spiaggia. Manda solo un segnale: bip bip. I radioamatori di tutto il mondo lo ascoltano. Gli americani si spaventano, e comincia la corsa allo spazio."],
+["10-05", 1962, "Una canzone e una spia", "In Inghilterra escono lo stesso giorno il primo singolo dei Beatles, Love Me Do, e il primo film di James Bond. Il singolo arriva solo al diciassettesimo posto. Quel venerdì nascono due delle cose più inglesi del secolo."],
+["10-06", 1927, "Il cinema impara a parlare", "A New York si proietta Il cantante di jazz, il primo lungometraggio con dialoghi sincronizzati. Al Jolson improvvisa: aspettate, non avete ancora sentito niente. In pochi anni il muto sparisce, e con lui la carriera di tante stelle."],
+["10-07", 1571, "Lepanto", "Nelle acque della Grecia si affrontano più di quattrocento galee, cristiane e ottomane. È la più grande battaglia navale del secolo. Tra i feriti c'è un giovane spagnolo che perde l'uso della mano sinistra: si chiama Miguel de Cervantes."],
+["10-08", 1871, "Chicago brucia", "Il fuoco parte da una stalla e distrugge il centro della città, tutto di legno. Per anni danno la colpa alla mucca della signora O'Leary, che avrebbe rovesciato una lampada: se l'era inventata un giornalista. Sulle ceneri nasceranno i primi grattacieli."],
+["10-09", 1963, "Il Vajont", "Una montagna intera scivola in un lago artificiale. L'onda scavalca la diga, che resta in piedi, e cancella Longarone in pochi minuti. Muoiono quasi duemila persone. Una giornalista, Tina Merlin, aveva avvertito di tutto ed era stata processata."],
+["10-10", 1903, "Le suffragette", "In una casa di Manchester Emmeline Pankhurst fonda un movimento per il voto alle donne. Il motto è: fatti, non parole. Romperanno vetrine, finiranno in prigione, faranno lo sciopero della fame. In Italia il voto arriverà nel 1946."],
+["10-11", 1962, "Il discorso della luna", "A Roma si apre il Concilio Vaticano II. La sera la piazza è piena di fiaccole e papa Giovanni XXIII si affaccia, senza niente di scritto. Dice: tornando a casa troverete i bambini, date loro una carezza e dite che è la carezza del papa."],
+["10-12", 1492, "Terra!", "Alle due di notte un marinaio, Rodrigo de Triana, vede una striscia bianca sotto la luna. Colombo si prende lui il premio promesso. Pensa di essere in Asia e chiama indiani quelli che trova. Morirà convinto, o fingendo di esserlo."],
+["10-13", 1972, "I sopravvissuti delle Ande", "Un aereo con una squadra di rugby uruguaiana cade tra le montagne. Dopo pochi giorni le ricerche si fermano. I ragazzi resistono 72 giorni a trenta sotto zero, mangiando i compagni morti. Due di loro attraversano le Ande a piedi. Si salvano in sedici."],
+["10-14", 1947, "Più veloce del suono", "Nel deserto della California Chuck Yeager supera la velocità del suono con un aereo a razzo. Due notti prima si era rotto due costole cadendo da cavallo e non l'aveva detto a nessuno. Aveva chiuso lo sportello con un pezzo di manico di scopa."],
+["10-15", 1582, "Il giorno dopo il 4 ottobre", "In Italia e in Spagna si va a letto il 4 ottobre e ci si sveglia il 15. È il nuovo calendario di papa Gregorio. Quella notte muore santa Teresa d'Avila. L'Inghilterra si adeguerà nel 1752, la Russia nel 1918."],
+["10-16", 1943, "Il ghetto di Roma", "All'alba di un sabato di pioggia i tedeschi circondano il ghetto e portano via più di mille ebrei, tra cui oltre duecento bambini. Due giorni dopo partono per Auschwitz. Ne torneranno sedici. Una sola donna, Settimia Spizzichino."],
+["10-17", 1931, "Al Capone e le tasse", "Il gangster più temuto d'America viene condannato. Non per gli omicidi: per non aver pagato le tasse. Un ragioniere aveva letto i suoi registri. Prende undici anni e finirà ad Alcatraz, a suonare il banjo nella banda dei detenuti."],
+["10-18", 1867, "L'Alaska in saldo", "Gli Stati Uniti prendono possesso dell'Alaska, comprata dalla Russia per poco più di sette milioni di dollari, meno di cinque dollari al chilometro quadrato. Molti la chiamano la follia di Seward. Poi trovano l'oro, e il petrolio."],
+["10-19", 1987, "Lunedì nero", "La Borsa di New York perde più del 22 per cento in un giorno solo, il crollo peggiore di sempre. Molti danno la colpa ai computer, che vendevano da soli. Eppure due anni dopo i prezzi erano già tornati dov'erano."],
+["10-20", 1973, "La vela di Sydney", "La regina Elisabetta inaugura l'Opera di Sydney. Doveva costare sette milioni di dollari e ne è costata più di cento, con dieci anni di ritardo. L'architetto Jørn Utzon aveva litigato con tutti e se n'era andato: non la vide mai finita."],
+["10-21", 1879, "La lampadina che resta accesa", "Dopo migliaia di prove Thomas Edison accende una lampadina con un filo di cotone bruciato, e quella resta accesa per molte ore. Non era la prima lampadina del mondo, ma la prima che si poteva pensare di vendere."],
+["10-22", 1962, "Tredici giorni di paura", "Kennedy appare in televisione e dice che a Cuba ci sono missili sovietici puntati sull'America. Per giorni il mondo è a un passo dalla guerra atomica. Finisce con un accordo, in parte tenuto segreto per anni."],
+["10-23", 1956, "Budapest si ribella", "Studenti e operai chiedono libertà e buttano giù la statua gigantesca di Stalin: restano in piedi solo gli stivali. Per dodici giorni sembra possibile. Poi tornano i carri armati sovietici, e duecentomila ungheresi scappano all'estero."],
+["10-24", 1917, "Caporetto", "Alle due di notte comincia l'attacco austriaco e tedesco, con i gas. Il fronte italiano crolla e centinaia di migliaia di persone fuggono nella pioggia. Tra gli attaccanti c'è un giovane tenente, Erwin Rommel. Da allora caporetto vuol dire disfatta."],
+["10-25", 1415, "San Crispino", "Ad Azincourt, nel fango, qualche migliaio di inglesi stanchi e malati batte un esercito francese molto più grande. A decidere sono i grandi archi lunghi. Shakespeare metterà in bocca al re la frase: noi pochi, felici pochi, noi banda di fratelli."],
+["10-26", 1860, "L'incontro di Teano", "Garibaldi, che ha conquistato mezza Italia, incontra Vittorio Emanuele II e gliela consegna. Si danno la mano a cavallo. Poi lui parte per Caprera con un sacco di sementi e poche lire, dopo aver rifiutato titoli e terre."],
+["10-27", 1962, "L'aereo di Mattei", "A Bascapè, vicino a Pavia, cade l'aereo di Enrico Mattei, capo dell'ENI, che sfidava le grandi compagnie del petrolio. Si parla di incidente. Molti anni dopo, nuove indagini diranno che a bordo c'era una bomba. Chi l'abbia messa non si sa."],
+["10-28", 1922, "La marcia su Roma", "Migliaia di fascisti si avvicinano alla capitale sotto la pioggia, male armati. L'esercito potrebbe fermarli, ma il re non firma lo stato d'assedio. Mussolini aspetta a Milano, vicino al confine. A Roma ci arriva dopo, in vagone letto."],
+["10-29", 1969, "La prima parola di internet", "Uno studente di Los Angeles cerca di collegarsi al computer di Stanford e scrive LOGIN. Arriva alla O e il sistema si blocca. Così il primo messaggio della rete da cui nascerà internet è LO. Un'ora dopo funziona."],
+["10-30", 1938, "I marziani alla radio", "Orson Welles, 23 anni, trasmette La guerra dei mondi come se fosse un telegiornale. Alcuni ascoltatori ci credono e si spaventano. Il panico di massa, però, lo gonfiarono i giornali, che non sopportavano la concorrenza della radio."],
+["10-31", 1517, "Le novantacinque tesi", "A Wittenberg il monaco Martin Lutero attacca la vendita del perdono in cambio di soldi. Che le abbia inchiodate alla porta della chiesa forse è leggenda. Grazie alla stampa in poche settimane le legge tutta la Germania. La Chiesa si spezza in due."],
+["11-01", 1512, "Aprite la cappella", "La volta della Cappella Sistina viene mostrata al pubblico. Michelangelo ci ha lavorato quattro anni, in piedi sui ponteggi con la testa all'indietro. Scrive a un amico che gli è venuto il gozzo e che lui, tanto, non è un pittore."],
+["11-02", 1975, "Muore Pasolini", "A Ostia viene trovato il corpo di Pier Paolo Pasolini, poeta e regista, ucciso nella notte. Un ragazzo confessa, poi anni dopo ritratta e parla di altre persone. Poche ore prima, in un'intervista, aveva proposto come titolo: siamo tutti in pericolo."],
+["11-03", 1957, "Laika", "Una cagnetta trovata per le strade di Mosca parte con lo Sputnik 2. È il primo essere vivente in orbita. Non era previsto che tornasse. Per anni dissero che era vissuta giorni, invece morì dopo poche ore, per il caldo. Oggi ha un monumento."],
+["11-04", 1966, "L'Arno entra a Firenze", "L'acqua arriva fino a sei metri in alcune strade, coperta di nafta. Il Cristo di Cimabue è rovinato, milioni di libri sono nel fango. Da tutto il mondo arrivano ragazzi a pulirli pagina per pagina: li chiamano gli angeli del fango."],
+["11-05", 1605, "La congiura delle polveri", "Nelle cantine del parlamento inglese trovano Guy Fawkes con trentasei barili di polvere da sparo. Voleva far saltare il re. Ancora oggi gli inglesi accendono falò in questa notte. La sua faccia è diventata una maschera famosa."],
+["11-06", 1860, "Eletto Lincoln", "Abraham Lincoln, figlio di contadini, un anno di scuola in tutto, vince le elezioni negli Stati Uniti. In dieci stati del Sud quasi non era nemmeno sulla scheda. Prima ancora che entri in carica, sette stati se ne vanno."],
+["11-07", 1917, "La rivoluzione d'ottobre, a novembre", "A Pietrogrado i bolscevichi prendono il potere e il Palazzo d'Inverno. In Russia, col vecchio calendario, è il 25 ottobre. Più che una battaglia fu un ingresso confuso: anni dopo, girando il film, si fecero più danni che quella notte."],
+["11-08", 1895, "Una luce che attraversa tutto", "In un laboratorio buio di Würzburg Wilhelm Röntgen vede brillare uno schermo che non dovrebbe. Qualcosa esce dal tubo e attraversa il cartone. Li chiama raggi X, perché non sa cosa siano. Non volle mai brevettarli."],
+["11-09", 1989, "Cade il muro", "In conferenza stampa un funzionario legge un foglio che non ha capito bene. Gli chiedono da quando si può passare. Risponde: per quanto ne so, da subito. La gente corre al muro, le guardie non hanno ordini e aprono. Tutto per una frase."],
+["11-10", 1871, "Il dottor Livingstone, suppongo", "È la data più indicata per l'incontro in Africa tra il giornalista Henry Stanley e l'esploratore David Livingstone, di cui non si sapeva più nulla da anni. La famosa frase forse la inventò dopo, per il giornale."],
+["11-11", 1918, "Le undici del giorno undici", "Alle 11 dell'11 dell'undicesimo mese finisce la prima guerra mondiale. L'accordo era stato firmato all'alba, ma si continua a sparare fino all'ultimo minuto. Quella mattina muoiono ancora migliaia di uomini, per niente."],
+["11-12", 2003, "Nassiriya", "In Iraq un camion pieno di esplosivo si lancia contro la base dei carabinieri. Muoiono diciannove italiani e nove iracheni. Il carabiniere di guardia, Andrea Filippa, spara ai terroristi e impedisce che entrino fino in fondo: salva molti compagni."],
+["11-13", 1985, "La città sepolta dal fango", "In Colombia si risveglia il vulcano Nevado del Ruiz e scioglie i ghiacci. Il fango copre la città di Armero nella notte: più di ventimila morti. Gli esperti avevano consegnato una mappa del pericolo, con Armero in rosso, un mese prima."],
+["11-14", 1889, "In giro per il mondo con una borsa sola", "La giornalista Nellie Bly, 25 anni, parte da New York per battere il record immaginario di Phileas Fogg. Porta un vestito e una borsetta. In Francia incontra Jules Verne. Torna dopo settantadue giorni."],
+["11-15", 1533, "L'oro di Cuzco", "Francisco Pizarro entra nella capitale degli Inca con poche centinaia di uomini. I muri del tempio erano coperti di lastre d'oro, che finiscono fuse. L'imperatore Atahualpa aveva riempito una stanza d'oro per essere liberato. Lo avevano ucciso lo stesso."],
+["11-16", 1945, "Nasce l'UNESCO", "A Londra, tra le macerie della guerra, una quarantina di paesi scrive: le guerre nascono nella mente degli uomini, è lì che vanno costruite le difese della pace. Da questo ufficio verrà la lista dei luoghi patrimonio di tutti."],
+["11-17", 1869, "Il canale di Suez", "Una fila di navi passa per la prima volta dal Mediterraneo al Mar Rosso senza girare intorno all'Africa. La strada per l'India si accorcia di migliaia di chilometri. L'Aida di Verdi, che tutti collegano a quel giorno, arriverà due anni dopo."],
+["11-18", 1928, "Un topo che fischietta", "A New York si proietta Steamboat Willie: Topolino guida un battello e fischia a tempo. Il suono è sincronizzato, una novità. Walt Disney aveva venduto la sua macchina per pagarlo. Per anni la voce di Topolino sarà la sua."],
+["11-19", 1863, "Due minuti", "A Gettysburg l'oratore ufficiale parla per due ore. Poi si alza Lincoln e legge meno di trecento parole. Dice: il mondo noterà appena quello che diciamo qui. Oggi si studia a memoria. Il fotografo non fece in tempo a prepararsi."],
+["11-20", 1945, "Il processo di Norimberga", "Per la prima volta i capi di un paese vengono giudicati da un tribunale internazionale. Ventuno uomini si siedono sul banco degli imputati. Molti rispondono: eseguivo gli ordini. Da allora quella frase non basta più."],
+["11-21", 1783, "Due uomini nel cielo", "A Parigi due francesi, Pilâtre de Rozier e il marchese d'Arlandes, salgono con una mongolfiera e volano per circa venticinque minuti. Sono i primi. Il re voleva mandarci due condannati a morte. Dovettero spegnere le scintille con una spugna."],
+["11-22", 1963, "Dallas", "John Kennedy viene ucciso mentre saluta la folla dalla macchina scoperta. Due giorni dopo, in diretta televisiva, uccidono anche chi è accusato di avergli sparato. Lo stesso giorno muoiono gli scrittori Aldous Huxley e C. S. Lewis, e nessuno se ne accorge."],
+["11-23", 1980, "Il terremoto dell'Irpinia", "Alle 19.34 di una domenica sera la terra trema per novanta secondi tra Campania e Basilicata. Muoiono quasi tremila persone. I soccorsi arrivano dopo giorni. Il giornale Il Mattino titola: Fate presto. Da quella rabbia nascerà la Protezione civile."],
+["11-24", 1859, "L'origine delle specie", "Esce il libro di Charles Darwin. Ci pensava da vent'anni e aveva paura di pubblicarlo: diceva che era come confessare un delitto. Le 1.250 copie vengono prenotate tutte dai librai il primo giorno. Dell'uomo, dentro, quasi non parla."],
+["11-25", 1960, "Le sorelle Mirabal", "Nella Repubblica Dominicana il dittatore Trujillo fa uccidere Patria, Minerva e María Teresa Mirabal, che lottavano contro di lui. Le chiamavano le farfalle. Per loro oggi è la giornata contro la violenza sulle donne. Trujillo cadde sei mesi dopo."],
+["11-26", 1922, "Cose meravigliose", "Howard Carter fa un buco nella porta della tomba e infila una candela. Dietro di lui Lord Carnarvon chiede: vede qualcosa? Sì, risponde, cose meravigliose. È il corredo di Tutankhamon. Ci vorranno dieci anni per svuotarla."],
+["11-27", 1895, "Il testamento di Nobel", "A Parigi Alfred Nobel, inventore della dinamite, lascia quasi tutto il suo patrimonio a chi farà del bene all'umanità. Si racconta che anni prima avesse letto per errore il proprio necrologio: è morto il mercante di morte. I parenti non la presero bene."],
+["11-28", 1520, "Il mare pacifico", "Dopo più di un mese in un labirinto di canali gelati, Magellano esce in un oceano nuovo. È così calmo che lo chiama Pacifico. Non immagina quanto sia grande: per tre mesi non vedranno quasi terra, mangiando cuoio bollito e topi."],
+["11-29", 1890, "Il parlamento del Giappone", "A Tokyo si riunisce per la prima volta la Dieta, il parlamento giapponese. Può votare solo un abitante su cento. Appena trent'anni prima c'erano ancora i samurai con le spade. Pochi paesi sono cambiati così in fretta."],
+["11-30", 1872, "La prima partita tra nazionali", "A Glasgow Scozia e Inghilterra giocano la prima partita ufficiale di calcio tra due nazioni. Ci sono quattromila persone e una corda al posto della traversa. Gli inglesi schierano otto attaccanti. Finisce zero a zero."],
+["12-01", 1955, "Rosa Parks resta seduta", "A Montgomery, in Alabama, l'autista le ordina di alzarsi per lasciare il posto a un bianco. Lei dice no. Non era stanca, scriverà, era stanca di cedere. Per 381 giorni i neri della città vanno a piedi invece di prendere l'autobus. E vincono."],
+["12-02", 1942, "Il primo fuoco atomico", "A Chicago, sotto le tribune di uno stadio, Enrico Fermi controlla con un regolo la prima reazione nucleare a catena. Funziona. Bevono Chianti in bicchieri di carta. Il messaggio in codice è: il navigatore italiano è sbarcato nel nuovo mondo."],
+["12-03", 1967, "Un cuore nuovo", "A Città del Capo il chirurgo Christiaan Barnard mette nel petto di Louis Washkansky il cuore di una ragazza morta in un incidente, Denise Darvall. È il primo trapianto. Il paziente vive diciotto giorni. Oggi se ne fanno migliaia all'anno."],
+["12-04", 1872, "La nave fantasma", "Nell'Atlantico viene trovata la Mary Celeste che naviga da sola. Il carico è quasi intatto, ci sono cibo e acqua per mesi, manca la scialuppa. Delle dieci persone a bordo, tra cui una bambina di due anni, non si è saputo più nulla."],
+["12-05", 1791, "Muore Mozart", "A Vienna, a 35 anni, muore Wolfgang Amadeus Mozart. Stava scrivendo un Requiem ordinato da uno sconosciuto. Non lo avvelenò Salieri. Fu sepolto in una tomba semplice, senza lapide, come usava allora, e il punto preciso non si conosce."],
+["12-06", 1877, "Mary aveva un agnellino", "Thomas Edison recita una filastrocca davanti a un cilindro coperto di stagnola. Gira la manovella e la macchina ripete la sua voce. È la prima volta che un essere umano si riascolta. Lui pensava che servisse per dettare lettere."],
+["12-07", 1941, "Pearl Harbor", "Una domenica mattina centinaia di aerei giapponesi attaccano la flotta americana alle Hawaii. Un radar li aveva visti, ma un ufficiale aveva detto: non preoccupatevi. Muoiono più di 2.400 americani. Il giorno dopo gli Stati Uniti sono in guerra."],
+["12-08", 1980, "Un colpo sotto casa", "A New York John Lennon torna dallo studio di registrazione. Un uomo a cui poche ore prima aveva firmato un disco gli spara. Aveva 40 anni. A mezzanotte la gente si raduna sotto le finestre e canta Imagine."],
+["12-09", 1968, "La madre di tutte le presentazioni", "A San Francisco Douglas Engelbart mostra per la prima volta il mouse, le finestre, i collegamenti da cliccare e una videochiamata. Il mouse è una scatoletta di legno. In un'ora e mezza fa vedere i computer di trent'anni dopo."],
+["12-10", 1948, "Trenta articoli per tutti", "A Parigi l'ONU approva la Dichiarazione universale dei diritti umani. A guidare il lavoro è Eleanor Roosevelt. All'inizio c'era scritto tutti gli uomini: fu l'indiana Hansa Mehta a far cambiare in tutti gli esseri umani."],
+["12-11", 1936, "Un re che rinuncia per amore", "Edoardo VIII parla alla radio e dice che non può fare il re senza la donna che ama, Wallis Simpson, due volte divorziata. Regnava da meno di un anno. Al suo posto sale il fratello balbuziente, e poi la nipotina Elisabetta."],
+["12-12", 1969, "Piazza Fontana", "A Milano una bomba esplode nel salone di una banca piena di agricoltori. Muoiono diciassette persone. Accusano ingiustamente gli anarchici; uno di loro, Giuseppe Pinelli, cade da una finestra della questura. Era stata una mano neofascista."],
+["12-13", 1577, "Il pirata della regina", "Francis Drake parte da Plymouth con cinque navi. Dice di andare in Egitto, invece fa il giro del mondo rubando oro agli spagnoli. Torna quasi tre anni dopo con una nave sola. La regina, che ci aveva messo dei soldi, lo fa cavaliere."],
+["12-14", 1911, "Al Polo Sud", "Il norvegese Roald Amundsen pianta la bandiera nel punto più a sud del mondo. Voleva andare al Polo Nord, e aveva avvertito tutti solo a viaggio iniziato. Lascia una tenda e un biglietto per Scott, che arriverà cinque settimane dopo."],
+["12-15", 1939, "Via col vento", "Ad Atlanta si proietta in anteprima il film più atteso dell'epoca. Hattie McDaniel, che per quel ruolo vincerà l'Oscar, non può entrare: è nera e le leggi della città lo vietano. Clark Gable vuole boicottare, è lei a convincerlo ad andare."],
+["12-16", 1773, "Il tè nel porto", "A Boston un gruppo di coloni, alcuni travestiti da indiani, butta in mare 342 casse di tè inglese per protesta contro una tassa. Dopo spazzano il ponte della nave e chiedono scusa per un lucchetto rotto. Due anni dopo è rivoluzione."],
+["12-17", 1903, "Dodici secondi", "Su una spiaggia ventosa della Carolina del Nord Orville Wright vola per dodici secondi e trentasei metri. Suo fratello Wilbur corre accanto all'ala. Riparavano biciclette. Dei giornali quasi nessuno ci crede. Sessantasei anni dopo si va sulla Luna."],
+["12-18", 1892, "Lo Schiaccianoci non piace", "A San Pietroburgo debutta il balletto di Čajkovskij. Critiche fredde: troppi bambini in scena, poca danza. Lui muore l'anno dopo senza vederlo amato. Oggi non c'è Natale senza."],
+["12-19", 1843, "Il fantasma di Natale", "Esce a Londra Canto di Natale. Charles Dickens l'ha scritto in sei settimane, camminando di notte per la città e piangendo da solo. Ha pagato lui le figure colorate. Le seimila copie finiscono prima della vigilia."],
+["12-20", 1860, "Il primo stato che se ne va", "La Carolina del Sud vota all'unanimità per uscire dagli Stati Uniti: non accetta Lincoln, eletto da un mese e mezzo. Altri dieci la seguiranno. Quattro mesi dopo si spara sul forte Sumter, proprio lì."],
+["12-21", 1968, "Verso la Luna", "Parte Apollo 8, con tre uomini a bordo. Sono i primi a lasciare l'orbita della Terra. La vigilia di Natale girano intorno alla Luna e fotografano la Terra che sorge, azzurra, sopra un orizzonte grigio. È forse la foto più bella di sempre."],
+["12-22", 1849, "Dostoevskij davanti al plotone", "A San Pietroburgo lo scrittore, 28 anni, è legato in attesa della fucilazione. I soldati puntano. Arriva un messaggero: lo zar ha cambiato la pena. Era tutto previsto. Farà quattro anni di lavori forzati, e non dimenticherà mai quei minuti."],
+["12-23", 1947, "Il transistor", "Nei laboratori Bell tre scienziati fanno vedere ai capi un aggeggio fatto con un triangolo di plastica, un po' d'oro e una graffetta. Amplifica la voce senza valvole. Nel telefono che hai in mano ce ne sono miliardi."],
+["12-24", 1914, "La tregua di Natale", "Nelle trincee del Belgio i soldati tedeschi accendono candele e cantano. Dall'altra parte gli inglesi rispondono. Poi escono, si scambiano sigarette e cioccolata, qualcuno gioca a pallone. I generali si infuriano e fanno di tutto perché non succeda più."],
+["12-25", 800, "Carlo Magno, imperatore", "La notte di Natale, a San Pietro, papa Leone III mette la corona in testa a Carlo. Il suo biografo racconta che, se l'avesse saputo, non sarebbe entrato in chiesa. In Occidente non c'era un imperatore da più di trecento anni."],
+["12-26", 2004, "L'onda", "Un terremoto sotto l'oceano Indiano solleva un'onda che colpisce quattordici paesi. Muoiono circa 230 mila persone. In Thailandia Tilly Smith, dieci anni, aveva studiato gli tsunami a scuola due settimane prima: fa scappare tutti dalla spiaggia."],
+["12-27", 1831, "Il viaggio del Beagle", "Charles Darwin, 22 anni, si imbarca per un giro del mondo. Il padre non voleva. Il capitano per poco non lo rifiuta per la forma del naso. Soffre il mal di mare per cinque anni, e torna con le domande che cambieranno la biologia."],
+["12-28", 1895, "Il primo cinema", "A Parigi, nel seminterrato di un caffè, i fratelli Lumière fanno pagare un franco per vedere dieci filmati di meno di un minuto. Arrivano 33 persone. Dopo pochi giorni c'è la fila in strada. La storia della gente in fuga dal treno è quasi certamente leggenda."],
+["12-29", 1890, "Wounded Knee", "Nel Dakota del Sud i soldati circondano un accampamento Lakota per disarmarlo. Parte un colpo, poi sparano anche i cannoni. Muoiono centinaia di persone, molte donne e bambini. È la fine delle guerre contro gli indiani d'America."],
+["12-30", 1922, "Nasce l'Unione Sovietica", "A Mosca quattro repubbliche firmano la nascita dell'URSS. Lenin, malato, non può esserci, e in quei giorni detta delle note in cui mette in guardia da Stalin. Durerà quasi esattamente sessantanove anni."],
+["12-31", 1999, "Il millennio e il baco", "Tutti temono che a mezzanotte i computer impazziscano leggendo 00 come 1900. Non succede quasi niente, anche perché si era lavorato per anni. A Mosca, a sorpresa, Eltsin si dimette e lascia il posto a un uomo poco conosciuto: Vladimir Putin."]
+];
+/* ===== Oggi nella storia =====
+   storie.js: STORIE=[[mese-giorno, anno, titolo, racconto]]
+   cuori/{mm-gg} {at}   storie salvate
+   lette/{mm-gg} {at}
+   dom/{mm-gg}   {l:[{d,r}], at} */
+const IND=Object.fromEntries(STORIE.map((s,i)=>[s[0],i])),oggiG=()=>dk().slice(5);
+let g=oggiG(),dom='',cerca='',solo=false,voce=false;
+App.extra=()=>({g:g===oggiG()?null:g,dom,cerca,solo});
+const S=k=>{const[a,b,c,d]=STORIE[IND[k]];return{k:a,anno:b,t:c,x:d}};
+const nomeG=k=>fdata('2024-'+k,{day:'numeric',month:'long'}),annoT=a=>a<0?-a+' a.C.':String(a);
+const fa=a=>{const n=new Date().getFullYear()-a-(a<0?1:0);return pl(n,'anno','anni')+' fa'};
+/* linea del tempo: gli ultimi secoli occupano più spazio */
+const px=a=>{const n=new Date().getFullYear()-a+12;return 100*(1-Math.log(n/12)/Math.log(2900/12))};
+const vai=k=>{if(!(k in IND))return;zitto();g=k;dom='';App.vista==='oggi'?(App.disegna(),scrollTo(0,0)):App.vai('oggi')};
+const sposta=n=>vai(STORIE[(IND[g]+n+STORIE.length)%STORIE.length][0]);
+App.giorno=()=>{g=oggiG()};
+
+/* lettura ad alta voce, dove il telefono ha una voce italiana */
+const zitto=()=>{if(voce){voce=false;speechSynthesis.cancel()}};
+const vociIt=()=>self.speechSynthesis?speechSynthesis.getVoices().filter(v=>/^it/i.test(v.lang)):[];
+self.speechSynthesis?.addEventListener?.('voiceschanged',()=>{if(D.pronto&&!voce)App.disegna()});
+function ascolta(s){if(voce){zitto();App.disegna();return}const v=vociIt(),u=new SpeechSynthesisUtterance(`${nomeG(s.k)}, ${s.anno<0?-s.anno+' avanti Cristo':'anno '+s.anno}. ${s.t}. ${s.x}`);u.lang='it-IT';u.voice=v.find(x=>/enhanced|premium|natural|alice|google/i.test(x.name))||v[0]||null;u.rate=.98;u.onend=u.onerror=()=>{voce=false;App.disegna()};voce=true;speechSynthesis.speak(u);App.disegna()}
+
+function vistaOggi(){const s=S(g),c=!!D.c.cuori[g],o=g===oggiG();
+  if(o&&!D.c.lette[g])setTimeout(()=>{if(App.vista==='oggi'&&g===s.k&&!D.c.lette[s.k])D.set('lette',s.k,{at:Date.now()})},4000);
+  return el('article',{class:'pag'},el('div',{class:'giorno'},el('button',{class:'ico','aria-label':'Giorno prima',onclick:()=>sposta(-1)},ic('M15 6l-6 6 6 6')),el('button',{class:'d',onclick:()=>apri('data',{m:g.slice(0,2),d:String(+g.slice(3))}),'aria-label':'Scegli un giorno, adesso '+nomeG(g)},o?'Oggi, '+nomeG(g):cap(nomeG(g))),el('button',{class:'ico','aria-label':'Giorno dopo',onclick:()=>sposta(1)},ic('M9 6l6 6-6 6'))),
+    el('div',{class:'anno'},String(Math.abs(s.anno)),s.anno<0?el('small',{},'a.C.'):s.anno<200?el('small',{},'d.C.'):null),el('p',{class:'fa'},fa(s.anno)),
+    el('div',{class:'riga','aria-hidden':'true'},[-500,1,500,1000,1500,1800,1900,2000].map(a=>el('b',{style:`left:${px(a)}%`})),el('i',{style:`left:${px(s.anno)}%`})),
+    el('h2',{class:'titolo'},s.t),el('p',{class:'testo'},s.x),
+    el('div',{class:'azz'},self.speechSynthesis?el('button',{class:'ghost','aria-pressed':String(voce),onclick:()=>ascolta(s)},voce?'Ferma':'Ascolta'):null,el('button',{class:'ghost','aria-pressed':String(c),onclick:()=>c?D.del('cuori',g):D.set('cuori',g,{at:Date.now()})},ic('M12 20s-7.500-4.600-7.500-10A4.300 4.300 0 0112 7.200 4.300 4.300 0 0119.500 10c0 5.400-7.500 10-7.500 10z'),c?'Salvata':'Salva'),el('button',{class:'ghost',onclick:()=>copia(`${cap(nomeG(g))} ${annoT(s.anno)}: ${s.t}\n\n${s.x}`,()=>toast('Copiata, mandala a chi vuoi'))},'Copia'),o?null:el('button',{class:'ghost',onclick:()=>vai(oggiG())},'Torna a oggi')))}
+const EPOCHE=[[-3000,476,'Antichità'],[477,1491,'Medioevo'],[1492,1788,'Età moderna'],[1789,1899,'Ottocento e rivoluzioni'],[1900,1945,'Primo Novecento'],[1946,1999,'Secondo Novecento'],[2000,3000,'Anni Duemila']];
+function vistaLinea(){const q=cerca.trim().toLowerCase(),n=D.lista('cuori').length,l=STORIE.filter(s=>(!solo||D.c.cuori[s[0]])&&(!q||(s[1]+' '+s[2]+' '+s[3]+' '+nomeG(s[0])).toLowerCase().includes(q))).sort((a,b)=>a[1]-b[1]||a[0].localeCompare(b[0]));
+  return el('div',{class:'pag'},el('input',{class:'in',type:'search',id:'cerca','data-k':'cerca','aria-label':'Cerca',placeholder:'Cerca: Roma, luna, Napoleone, 1969',value:cerca,oninput:e=>{cerca=e.target.value;App.disegna()}}),el('div',{class:'row wrap',style:'margin-top:12px'},el('button',{class:'chip','aria-pressed':String(solo),onclick:()=>{solo=!solo;App.disegna()}},'Solo le salvate'+(n?' ('+n+')':'')),el('span',{class:'mut sm'},pl(l.length,'storia','storie'))),
+    l.length?EPOCHE.map(([a,b,t])=>{const e=l.filter(s=>s[1]>=a&&s[1]<=b);return e.length?el('section',{class:'sec0'},el('h2',{},t),e.map(s=>el('button',{class:'st',onclick:()=>vai(s[0])},el('span',{class:'num'},annoT(s[1])),el('span',{},s[2],el('small',{},nomeG(s[0])))))):null}):el('p',{class:'nil',style:'margin-top:20px'},solo&&!q?'Le storie che salvi le ritrovi qui, in ordine di tempo.':'Nessuna storia con queste parole.'))}
+finestre.data=b=>{const n=new Date(2024,+b.m,0).getDate();if(+b.d>n)b.d=String(n);const sel=(lab,k,op)=>el('label',{class:'f'},el('span',{},lab),el('select',{class:'in','data-k':k,id:'f-'+k,onchange:e=>{b[k]=e.target.value;disegnaFin()}},op.map(([v,t])=>el('option',{value:v,selected:b[k]===v},t))));
+  return{titolo:'Che giorno vuoi?',corpo:[el('p',{class:'f mut'},'Prova il tuo compleanno, o quello di qualcuno a cui vuoi bene.'),el('div',{class:'two'},sel('Giorno','d',Array.from({length:n},(_,i)=>[String(i+1),String(i+1)])),sel('Mese','m',Array.from({length:12},(_,i)=>{const m=String(i+1).padStart(2,'0');return[m,fdata('2024-'+m+'-01',{month:'long'})]}))),piede('Vai a quel giorno')],salva(){chiudi();vai(b.m+'-'+b.d.padStart(2,'0'))}}};
+finestre.imp=()=>({titolo:'Impostazioni',corpo:[el('p',{class:'f mut'},'Le date sono state confrontate con Wikipedia, tranne poche; i racconti sono stati riletti uno per uno, ma un dettaglio può sfuggire. Per i fatti antichi alcune sono quelle della tradizione, e il racconto lo dice. Per una ricerca seria controlla sempre una fonte.'),impComuni()]});
+addEventListener('keydown',e=>{if(fin||App.vista!=='oggi'||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName))return;if(e.key==='ArrowLeft')sposta(-1);if(e.key==='ArrowRight')sposta(1)});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches.length===1&&!fin&&App.vista==='oggi'&&!e.target.closest('input,.chips')?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});addEventListener('touchend',e=>{if(!tx)return;const t=e.changedTouches[0],dx=t.clientX-tx.x,dy=t.clientY-tx.y;tx=null;if(Math.abs(dx)>70&&Math.abs(dy)<45&&!String(getSelection()))sposta(dx<0?1:-1)},{passive:true});
+App.avvia({nome:'Oggi nella storia',comune:true,raccolte:['cuori','lette','dom','imp'],prima:s=>{if(s){dom=s.dom||'';cerca=s.cerca||'';solo=!!s.solo;if(s.g)g=s.g}},viste:{oggi:{titolo:'Oggi',icona:'oggi',vista:vistaOggi},linea:{titolo:'Linea del tempo',icona:'lista',vista:vistaLinea}}});
+</script></body></html>

@@ -1,0 +1,30 @@
+:root{color-scheme:light;--fondo:#ddd4c6;--ink:#1d3234;--tenue:#46595a;--b:#fbf5ea;--bi:#1d3234;--b2:#24474b;--b2i:#f3efe6;--sel:#24474b;--seli:#f6f1e6;--fb:#24474b;--fbi:#f6f1e6;--fb2:#c9bfaf;--fb2i:#1d3234;--piede:#3b676b;--riga:#b3aa9b;--solco:#c5bbab;--foglio:#e9e1d4;--fi:#1d3234;--campo:#f8f3ea;--velo:rgba(251,245,234,.75);--vivo:#c4502d;--titolo:"Yeseva One",Georgia,serif;--testo:Gabarito,system-ui,sans-serif;--e:cubic-bezier(.3,0,.1,1)}
+h1{font-size:clamp(56px,17vw,92px)}
+#acqua{will-change:transform}
+.onda{animation:onda 7s linear infinite}@keyframes onda{to{transform:translateX(-240px)}}.onda.b2o{animation-duration:11s;animation-direction:reverse}
+.barca{animation:barca 3.600s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 90%}@keyframes barca{from{transform:rotate(-4deg)}to{transform:rotate(5deg) translateY(-4px)}}
+.pesce{animation:nuota 16s linear infinite}@keyframes nuota{from{transform:translateX(-120px)}to{transform:translateX(calc(100vw + 260px))}}
+.pesce.due2{animation:nuota2 21s linear infinite}@keyframes nuota2{from{transform:translateX(calc(100vw + 260px)) scaleX(-1)}to{transform:translateX(-160px) scaleX(-1)}}
+.bolla{animation:bolla 5s ease-in infinite}@keyframes bolla{from{transform:translateY(0);opacity:.7}to{transform:translateY(-300px);opacity:0}}
+body:not([data-f=home]):not([data-f=passa]) .f{padding-bottom:20px}
+.carta{background:#fbf5ea;border-radius:20px;padding:20px 18px 16px;box-shadow:0 10px 0 -3px rgba(18,42,45,.28);margin:auto 0;color:#1d3234;animation:arriva .3s var(--e)}
+@keyframes arriva{from{transform:translateX(60px) rotate(3deg);opacity:0}}
+.carta .parola{font-family:var(--titolo);font-size:min(clamp(36px,11vw,54px),calc(122vw / var(--n)));line-height:1.05;padding-bottom:14px;overflow-wrap:anywhere}
+.carta ul{list-style:none;margin:0;padding:10px 0 0;border-top:2px solid #1d3234}
+.carta li{font-size:21px;line-height:1.75;font-weight:500;color:#a63d1f}
+.tempo{position:absolute;left:0;right:0;top:13px;font-weight:700;font-size:30px;line-height:40px;font-variant-numeric:tabular-nums;z-index:6;pointer-events:none}.tempo span{display:inline-block;min-width:70px;background:#fbf5ea;border-radius:20px}
+.tre{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tre .ok{grid-column:1/-1;min-height:76px;font-size:23px;background:#fbf5ea}
+.tre .no{background:#a63d1f;color:#fff3e6}
+.lista{list-style:none;margin:18px 0 0;padding:0;text-align:left}
+.lista li{border-bottom:1px solid var(--riga)}.lista button{display:grid;grid-template-columns:1fr auto;gap:10px;width:100%;min-height:52px;align-items:center;text-align:left}
+.lista .g{font-weight:700}.lista .v{color:#a63d1f;font-weight:700}.lista .s{color:var(--tenue)}
+.punti{font-family:var(--titolo);font-size:clamp(84px,26vw,120px);line-height:1}
+.fine .scorri,.esito .scorri{text-align:center}
+body[data-f=esito] #scena{visibility:hidden;opacity:0}
+@media(max-height:640px){.carta{padding:14px 16px 10px}.carta li{font-size:18px;line-height:1.6}.carta .parola{font-size:min(34px,calc(122vw / var(--n)));padding-bottom:8px}.tre .ok{min-height:60px}}
+
+/* la carta risolta scivola via, a destra se indovinata, giù se vietata, a sinistra se saltata */
+.fuori{position:absolute!important;margin:0!important;z-index:2;pointer-events:none;animation:viaG .34s cubic-bezier(.5,0,.9,.6) forwards!important}.fuori.v{animation-name:viaV!important}.fuori.s{animation-name:viaS!important}
+@keyframes viaG{to{transform:translateX(115vw) rotate(12deg)}}@keyframes viaV{to{transform:translateY(70px) rotate(-5deg) scale(.92);opacity:0}}@keyframes viaS{to{transform:translateX(-115vw) rotate(-9deg)}}
+.fuori+.f .carta,.carta.dopo{animation:sotto .32s .06s cubic-bezier(.2,1.1,.4,1) both!important}@keyframes sotto{from{transform:scale(.9) translateY(14px);opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}

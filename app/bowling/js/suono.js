@@ -1,0 +1,17 @@
+// Suoni fatti in casa, spenti all'avvio.
+const Suono = (() => {
+  let ac, su = false, folla, rum, base = .1;
+  function apri() { ac = new AudioContext(); rum = ac.createBuffer(1, ac.sampleRate * 3, ac.sampleRate); const d = rum.getChannelData(0); let l = 0; for (let i = 0; i < d.length; i++) { l = l * .96 + (Math.random() * 2 - 1) * .22; d[i] = l; } const s = ac.createBufferSource(), f = ac.createBiquadFilter(); s.buffer = rum; s.loop = true; f.type = 'bandpass'; f.frequency.value = 640; f.Q.value = .5; folla = ac.createGain(); folla.gain.value = 0; s.connect(f).connect(folla).connect(ac.destination); s.start(); }
+  const nota = (a, b, d, v, tipo = 'sine', t = 0) => { const o = ac.createOscillator(), g = ac.createGain(), k = ac.currentTime + t; o.type = tipo; o.frequency.setValueAtTime(a, k); o.frequency.exponentialRampToValueAtTime(b, k + d); g.gain.setValueAtTime(.0001, k); g.gain.exponentialRampToValueAtTime(Math.max(.0006, v), k + .004); g.gain.exponentialRampToValueAtTime(.0005, k + d); o.connect(g).connect(ac.destination); o.start(k); o.stop(k + d + .02); };
+  const soffio = (tipo, fr, d, v, q = .7, t = 0, fr2) => { const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(), k = ac.currentTime + t; s.buffer = rum; f.type = tipo; f.frequency.setValueAtTime(fr, k); if (fr2) f.frequency.exponentialRampToValueAtTime(fr2, k + d); f.Q.value = q; g.gain.setValueAtTime(v, k); g.gain.exponentialRampToValueAtTime(.0005, k + d); s.connect(f).connect(g).connect(ac.destination); s.start(k, Math.random() * 2); s.stop(k + d); };
+  const X = {
+    palleggio(v = .7) { nota(150, 62, .13, .34 * v); soffio('bandpass', 420, .05, .5 * v); }, rete(v = 1) { soffio('highpass', 2300, .3, .75 * v, .8, 0, 5200); soffio('bandpass', 1300, .22, .5 * v, 1.2, .03); }, ferro(v = .6) { nota(415, 402, .5, .16 * v, 'triangle'); nota(1012, 996, .34, .09 * v); nota(1730, 1712, .2, .05 * v); }, tab(v = .6) { nota(190, 120, .14, .4 * v, 'triangle'); soffio('bandpass', 700, .06, .5 * v); },
+    scarpe() { nota(1900, 2500, .06, .018, 'sawtooth'); }, sirena() { for (const f of [233, 294, 311]) nota(f, f * .995, 1.05, .07, 'sawtooth'); }, si() { nota(660, 660, .12, .1, 'triangle'); nota(990, 990, .22, .1, 'triangle', .08); }, bene() { [523, 659, 784, 1046].forEach((f, i) => nota(f, f, .24, .09, 'triangle', i * .08)); }, no() { nota(240, 150, .26, .11, 'triangle'); }, tic() { nota(1250, 1200, .035, .04, 'square'); }, boom() { nota(120, 36, .4, .6); soffio('lowpass', 900, .2, .9); nota(415, 398, .6, .14, 'triangle'); }, vento() { soffio('bandpass', 500, .28, .4, .8, 0, 1700); },
+    calcio(v = .7) { nota(230, 95, .09, .42 * v); soffio('bandpass', 900, .045, .5 * v); }, testa() { nota(320, 170, .08, .32, 'triangle'); }, fischio() { nota(2350, 2300, .25, .03, 'square'); },
+    boato() { onda(.62, 1.4); }, ohh() { onda(.3, .5); }
+  };
+  const onda = (v, t) => { const k = ac.currentTime, g = folla.gain; g.cancelScheduledValues(k); g.setTargetAtTime(v, k, .09); g.setTargetAtTime(base, k + t, .8); };
+  return { get acceso() { return su; }, di(n, v) { if (su && ac) try { X[n](v); } catch { } }, folla(v) { base = v; if (su && ac) folla.gain.setTargetAtTime(v, ac.currentTime, .5); },
+    cambia() { su = !su; try { if (su) { ac || apri(); ac.resume(); folla.gain.setTargetAtTime(base, ac.currentTime, .4); } else ac.suspend(); } catch { su = false; } return su; }, pausa(p) { if (ac && su) p ? ac.suspend() : ac.resume(); } };
+})();
+document.addEventListener('visibilitychange', () => Suono.pausa(document.hidden));

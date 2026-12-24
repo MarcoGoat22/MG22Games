@@ -1,0 +1,20 @@
+:root{color-scheme:light;--fondo:#b4bba0;--ink:#262b20;--tenue:#4b523f;--b:#262b20;--bi:#f5f0df;--b2:#d6d9c4;--b2i:#262b20;--piede:#9fa88a;--riga:#8f987b;--solco:#a0a98b;--foglio:#cdd1ba;--fi:#262b20;--campo:#f5f0df;--velo:rgba(245,240,223,.68);--vivo:#a5402c;--titolo:Chonburi,Georgia,serif;--testo:Figtree,system-ui,sans-serif;--e:cubic-bezier(.3,0,.1,1)}
+h1{font-size:clamp(54px,16.500vw,90px)}
+.giro{display:inline-block;margin-top:14px;font-size:20px;font-weight:600;max-width:17em;text-wrap:balance}
+.tempo{position:absolute;left:0;right:0;top:12px;font-weight:700;font-size:32px;line-height:42px;font-variant-numeric:tabular-nums;z-index:6;pointer-events:none}
+.modo{font-weight:600;color:var(--tenue)}
+.biglietto{position:relative;background:#fbf6e6;margin:auto 6px;padding:34px 18px 38px;min-height:190px;display:grid;place-items:center;color:#262b20;font-family:var(--titolo);font-size:min(clamp(34px,10.500vw,52px),calc(102vw / var(--n)));line-height:1.12;overflow-wrap:anywhere;text-wrap:balance;box-shadow:0 9px 0 -3px rgba(38,43,32,.22);transform:rotate(-1.500deg);animation:esce .42s var(--e)}
+.biglietto::before{content:"";position:absolute;left:0;right:0;top:50%;height:50%;background:rgba(38,43,32,.045);pointer-events:none}
+@keyframes esce{from{transform:translateY(46vh) rotate(9deg) scale(.4)}}
+.via{position:absolute;left:28px;right:28px;z-index:3;pointer-events:none;animation:volato .4s cubic-bezier(.4,0,1,.7) forwards!important}.via.giu2{animation-name:tornato!important}
+@keyframes volato{to{transform:translate(70vw,-60vh) rotate(28deg)}}@keyframes tornato{to{transform:translateY(60vh) rotate(-8deg) scale(.4)}}
+.tasti{display:grid;gap:10px}.tasti .ok{min-height:78px;font-size:23px}
+.punti{font-family:var(--titolo);font-size:clamp(84px,26vw,120px);line-height:1.1}
+.lista{list-style:none;margin:18px 0 0;padding:0;text-align:left}.lista li{border-bottom:1px solid var(--riga)}
+.lista button{display:grid;grid-template-columns:1fr auto;gap:10px;width:100%;min-height:52px;align-items:center;text-align:left}.lista .g{font-weight:700}.lista .s{color:var(--tenue)}
+.fine .scorri,.esito .scorri{text-align:center}
+.class .giri{color:var(--tenue);font-size:15px}
+body[data-f=esito] #scena,body[data-f=scrivi] #scena,body[data-f=gioca] #scena{visibility:hidden;opacity:0}
+.scrivi input{background:var(--campo);margin-top:10px;height:56px;border-radius:4px;padding:0 14px}
+.dentro{animation:dondola 5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}@keyframes dondola{from{transform:rotate(-2deg)}to{transform:rotate(2.500deg)}}
+@media(max-height:640px){.biglietto{min-height:150px;padding:22px 14px}.tasti .ok{min-height:64px}.lista button{min-height:48px}}
