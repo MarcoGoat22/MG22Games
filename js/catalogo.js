@@ -133,6 +133,52 @@ const CATALOGO = [
   ]
  },
  {
+  "id": "calcio",
+  "nome": "Calcio",
+  "app": [
+   {
+    "id": "undici",
+    "tinta": "#1f9a55",
+    "nome": "Ne mancano undici",
+    "dice": "Una partita famosa, undici nomi da ritrovare",
+    "url": "app/undici/",
+    "come": "Missing 11"
+   },
+   {
+    "id": "arrivi",
+    "tinta": "#ffc917",
+    "nome": "Arrivi e partenze",
+    "dice": "Tutti i trasferimenti di un calciatore: chi è?",
+    "url": "app/arrivi/",
+    "come": "Career Path"
+   },
+   {
+    "id": "chie",
+    "tinta": "#f4f8fb",
+    "nome": "E questo chi è?",
+    "dice": "Ruolo, squadra, nazione: ricostruisci il calciatore",
+    "url": "app/chie/",
+    "come": "Who Are Ya?"
+   },
+   {
+    "id": "incroci",
+    "tinta": "#22b8b4",
+    "nome": "Incrocio dei pali",
+    "dice": "Un calciatore per ogni incrocio della porta",
+    "url": "app/incroci/",
+    "come": "Tiki Taka Toe"
+   },
+   {
+    "id": "spogliatoio",
+    "tinta": "#7fc4b0",
+    "nome": "Dimmi con chi giochi",
+    "corto": "Con chi giochi",
+    "dice": "Indovina il calciatore dai suoi compagni",
+    "url": "app/spogliatoio/"
+   }
+  ]
+ },
+ {
   "id": "relax",
   "nome": "Relax",
   "app": [

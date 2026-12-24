@@ -1,0 +1,69 @@
+/* Diretta di una partita di sera: prato rigato, gesso, grafica del tabellino in viola e giallo */
+:root{--fondo:#1e6b3c;--ink:#fff;--testo:"Saira Semi Condensed",system-ui,sans-serif;--viola:#33206b;--viola2:#4a3192;--giallo:#ffd62e;--prato1:#2f8a4c;--prato2:#287d43;--foglio:#fff;--foglioi:#221447;--velo:rgba(20,10,50,.55);--rc:6px;--bolla:#33206b;--riga:#ddd6ee;--fuoco:#ffd62e;--tondo:rgba(20,10,50,.42)}
+body{background:repeating-linear-gradient(180deg,var(--prato1) 0 9vh,var(--prato2) 9vh 18vh)}
+.b{background:var(--giallo);color:var(--viola);border-radius:6px}.b.sec{background:#ece7f8;color:var(--viola)}
+h1{font-weight:800;font-size:clamp(50px,15.5vw,72px);line-height:.9;letter-spacing:-.02em}
+h2{font-weight:800;font-size:29px;line-height:1.05}
+.foglio{border-radius:14px 14px 0 0}
+/* prima schermata */
+.casa{gap:0;padding-top:calc(max(10px,env(safe-area-inset-top)) + 40px)}
+.casa .campetto{margin:0 -18px 6px;height:34vh;min-height:190px;position:relative}
+.casa>p{margin:12px 0 18px;font-size:18px;max-width:19em}
+.modi{display:grid;gap:8px;margin-top:auto}
+.modi button{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;text-align:left;background:#fff;color:var(--viola);border-radius:6px;padding:10px 14px;min-height:60px;transition:transform .13s}
+.modi button:active{transform:scale(.98)}
+.modi b{font-size:20px;font-weight:700;line-height:1.1}.modi span{grid-column:1;font-size:15px;color:#5d5180;line-height:1.25}.modi i{grid-row:1/3;grid-column:2;font-style:normal;font-weight:700;font-size:16px;color:var(--viola2)}
+.modi .oggi{background:var(--giallo)}.modi .oggi span{color:#4e3f12}
+.casa .link{margin-top:6px;align-self:center;font-weight:600}
+/* scelta della partita */
+.scelta{padding-left:0;padding-right:0;background:#f3f0fa;color:var(--viola)}
+body[data-f=scegli]{background:#f3f0fa;--tondoi:#33206b;--tondo:#e2dbf3}
+.scelta .capo{padding:0 18px 12px;display:grid;gap:12px}
+.gruppi{display:flex;gap:6px;overflow-x:auto;margin:0 -18px;padding:0 18px;scrollbar-width:none}.gruppi::-webkit-scrollbar{display:none}
+.gruppi button{flex:none;min-height:44px;padding:0 15px;border-radius:6px;background:#e2dbf3;font-weight:600}.gruppi [aria-pressed=true]{background:var(--viola);color:#fff}
+.lista button{display:grid;grid-template-columns:46px 1fr auto;gap:2px 12px;align-items:center;width:100%;text-align:left;padding:10px 18px;min-height:70px;border-bottom:1px solid #dcd4ef;background:#fff}
+.lista .maglia{width:46px;grid-row:1/3}.lista b{font-size:19px;font-weight:700;line-height:1.1}.lista span{font-size:15px;color:#5d5180;line-height:1.2;grid-column:2}
+.lista i{grid-row:1/3;grid-column:3;font-style:normal;font-weight:700;font-size:16px;text-align:right}.lista .tutti{color:#1c7a42}
+/* partita */
+.gara{padding:calc(max(10px,env(safe-area-inset-top)) + 50px) 0 0;overflow:hidden}
+.scritta{margin:0 14px;display:grid;grid-template-columns:auto 1fr;border-radius:5px;overflow:hidden;background:#fff;color:var(--viola);animation:scritta .4s cubic-bezier(.05,.7,.1,1);flex:none}
+@keyframes scritta{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.scritta b{background:var(--viola);color:#fff;padding:7px 12px;font-size:19px;font-weight:700;display:flex;align-items:center;gap:9px;grid-column:1/3;justify-content:space-between}
+.scritta b em{font-style:normal;color:var(--giallo);white-space:nowrap}.scritta .maglia{width:26px;flex:none}
+.scritta span{grid-column:1/3;padding:5px 12px 6px;font-size:15px;font-weight:500;line-height:1.25}
+.campo{position:relative;flex:1;min-height:0;margin-top:8px}
+.campo>svg{position:absolute;inset:0;width:100%;height:100%}
+.uomo{position:absolute;width:62px;margin-left:-31px;transform:translateY(-50%) scale(var(--s));display:grid;justify-items:center;transition:opacity .2s;z-index:1}
+.uomo .maglia{width:46px;filter:drop-shadow(0 4px 2px rgba(0,30,10,.35));transition:transform .15s}
+.uomo:active .maglia{transform:scale(.92)}
+.uomo span{margin-top:-1px;padding:1px 6px 2px;font-size:15px;font-weight:700;line-height:1.15;background:var(--viola);color:#fff;border-radius:3px;white-space:nowrap;max-width:108px;overflow:hidden;text-overflow:ellipsis}
+.uomo .trat{background:rgba(255,255,255,.92);color:var(--viola);letter-spacing:.12em;font-weight:600}
+.uomo.si span{background:var(--giallo);color:var(--viola)}.uomo.no2 span{background:#fff;color:#a3243b}
+.uomo.p0 span{background:#fff;color:#0d5cb6}.uomo.p1 span{background:#ff7a3d;color:#2a0d00}
+.uomo.nuovo .maglia{animation:salta .45s cubic-bezier(.175,.885,.32,1.275)}.uomo.nuovo span{animation:scritta .35s .1s both}
+@keyframes salta{30%{transform:translateY(-14px) scale(1.12)}}
+.piede{flex:none;display:flex;gap:10px;align-items:center;padding:8px 14px max(12px,env(safe-area-inset-bottom));font-weight:600}
+.piede .b{width:auto;flex:1;min-height:48px;font-size:17px}.piede p{flex:1.2;font-size:17px;line-height:1.2}
+.turno{background:#fff;color:#0d5cb6;padding:8px 12px;border-radius:5px;font-weight:700}.turno.t1{background:#ff7a3d;color:#2a0d00}
+/* lettere */
+.lettere{padding:16px 10px max(12px,env(safe-area-inset-bottom));gap:10px}
+.lettere .chi{display:flex;align-items:center;gap:12px;padding:0 8px;font-weight:600;line-height:1.2}.lettere .chi .maglia{width:42px;flex:none}.lettere .chi p{flex:1}.lettere .chi b{display:block;font-size:20px;font-weight:700}
+.lettere .chi .tondo{--tondo:#ece7f8;--tondoi:#33206b}
+.righe{display:grid;gap:4px;justify-content:center}
+.r{display:flex;gap:3px;justify-content:center}
+.r i{width:var(--w);height:min(calc(var(--w)*1.18),42px);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:min(calc(var(--w)*.78),25px);border:2px solid #cfc5e6;border-radius:4px;line-height:1}
+.r i.sp{border:0;width:calc(var(--w)*.5)}.r i.pieno{border-color:var(--viola2)}
+.r i.g{background:#1f9d55;border-color:#1f9d55;color:#fff}.r i.y{background:#f4b400;border-color:#f4b400;color:#2a1c00}.r i.x{background:#8d86a3;border-color:#8d86a3;color:#fff}
+.r.svela i{animation:gira .38s cubic-bezier(.2,0,0,1) both;animation-delay:calc(var(--k)*35ms)}@keyframes gira{from{transform:rotateX(90deg)}}
+.tasti{display:grid;gap:5px;margin-top:2px}.tasti div{display:flex;gap:4px;justify-content:center}
+.tasti button{flex:1;max-width:40px;height:48px;border-radius:5px;background:#ece7f8;font-weight:700;font-size:20px;transition:transform .08s}.tasti button:active{transform:scale(.92)}
+.tasti .largo{max-width:62px;flex:1.6;font-size:16px;background:var(--viola);color:#fff}
+.tasti .g{background:#1f9d55;color:#fff}.tasti .y{background:#f4b400;color:#2a1c00}.tasti .x{background:#b9b3c9;color:#fff}
+/* a memoria */
+.scrivi{display:flex;gap:8px;margin:8px 14px 0;flex:none}.scrivi input{flex:1;height:50px;border:0;border-radius:6px;background:#fff;color:var(--viola);font-size:20px;font-weight:600;padding:0 14px;-webkit-user-select:text;user-select:text}.scrivi input::placeholder{color:#7a6da0}
+.scrivi time{display:grid;place-items:center;min-width:72px;background:var(--viola);border-radius:6px;font-weight:700;font-size:23px;font-variant-numeric:tabular-nums}.scrivi time.poco{background:#c92a4b}
+.stretto .uomo .maglia{width:34px}.stretto .uomo span{font-size:15px}
+/* risultato */
+.esito h2{font-size:34px}.esito .due{margin-top:4px}
+.perle{display:flex;gap:5px}.perle i{flex:1;height:12px;border-radius:2px;background:#d9d2ea}.perle .s{background:#1f9d55}.perle .p0{background:#0d5cb6}.perle .p1{background:#ff7a3d}
+@media (max-height:700px){.casa .campetto{height:26vh;min-height:150px}.uomo .maglia{width:40px}.tasti button{height:42px}}

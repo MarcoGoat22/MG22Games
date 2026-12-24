@@ -1,0 +1,54 @@
+/* Spogliatoio: armadietti smaltati verde menta, piastrelle, panca di legno, nomi su nastro di carta */
+:root{--fondo:#dfe9e4;--ink:#3a1521;--testo:"Karla",system-ui,sans-serif;--titolo:"Graduate",Georgia,serif;--menta:#7fc4ae;--menta2:#5da892;--menta3:#3d7f6d;--granata:#8c1c3a;--legno:#c88a4a;--legno2:#a66c31;--nastro:#fff6d6;--foglio:#fff;--velo:rgba(45,15,25,.5);--rc:6px;--bolla:#3a1521;--riga:#e3dcd9;--fuoco:#8c1c3a;--tondo:#fff}
+body{background:linear-gradient(#c9d8d1 2px,transparent 2px) 0 0/100% 58px,linear-gradient(90deg,#c9d8d1 2px,transparent 2px) 0 0/58px 100%,var(--fondo)}
+.b{background:var(--granata);color:#fff;border-radius:6px;font-weight:800}.b.sec{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+h1{font:400 clamp(40px,11.4vw,56px)/1 var(--titolo);letter-spacing:-.03em;color:var(--granata)}h2{font:400 27px/1.15 var(--titolo);letter-spacing:-.02em}
+.maglia .num{font-family:var(--titolo)}
+/* casa */
+.casa .fila{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin:-54px -18px 0;height:clamp(140px,21vh,230px);flex:none}
+.casa .panca{height:16px;background:var(--legno);border-top:4px solid #dba465;border-bottom:4px solid var(--legno2);margin:0 -18px 14px;flex:none}
+.casa>p{margin:7px 0 11px;font-size:17px;font-weight:500;line-height:1.35}
+.modi{margin-top:auto;display:grid;gap:7px}
+.modi button{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px;text-align:left;padding:10px 14px 10px 20px;min-height:56px;background:var(--nastro);position:relative;clip-path:polygon(0 0,100% 0,calc(100% - 5px) 14%,100% 28%,calc(100% - 5px) 42%,100% 57%,calc(100% - 5px) 71%,100% 85%,calc(100% - 4px) 100%,0 100%,5px 86%,0 72%,5px 58%,0 43%,5px 29%,0 15%);transition:transform .13s}
+.modi button:active{transform:translateX(5px)}
+.modi b{font-size:19px;font-weight:800;line-height:1.15}.modi span{grid-column:1;font-size:16px;line-height:1.2}.modi em{grid-area:1/2/3;font-style:normal;font-weight:800;font-size:16px;color:var(--granata);padding-right:8px}
+.modi .primo{background:var(--granata);color:#fff}.modi .primo em{color:#fff}
+.seg{margin-top:12px;background:#fff;border-radius:7px;padding:4px;box-shadow:inset 0 0 0 2px var(--ink)}.seg button{border-radius:4px;font-weight:700}.seg [aria-pressed=true]{background:var(--ink);color:#fff}
+.casa .link{align-self:center;margin-top:4px;font-weight:700}
+/* armadietto */
+.arm{position:relative;background:#254f44;border-radius:3px;overflow:hidden;perspective:500px;display:block;width:100%;height:100%;text-align:center;box-shadow:inset 0 9px 0 #1b3b33}
+.arm .den{position:absolute;inset:9px 4px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.arm .den::before{content:"";position:absolute;top:5px;left:0;right:0;height:3px;background:#b9c9c3;border-radius:2px}
+.arm .maglia{width:min(62px,74%);margin-top:3px;transform-origin:50% 0}.arm .nas{background:var(--nastro);color:var(--ink);font-weight:800;font-size:15px;line-height:1.1;padding:3px 4px;width:100%;overflow-wrap:anywhere}
+.arm .den small{font-size:15px;line-height:1.1;color:#e5f3ee;font-weight:500}
+.arm .porta{position:absolute;inset:0;background:var(--menta);border:2px solid var(--menta3);border-radius:3px;transform-origin:0 50%;transition:transform .5s cubic-bezier(.3,.9,.3,1);backface-visibility:hidden}
+.arm .porta::before{content:"";position:absolute;left:24%;right:24%;top:12%;height:26px;background:repeating-linear-gradient(var(--menta3) 0 4px,transparent 4px 9px)}
+.arm .porta::after{content:"";position:absolute;right:9%;top:50%;width:7px;height:24px;border-radius:4px;background:#f3f6f5;box-shadow:0 0 0 2px var(--menta3)}
+.arm .porta b{position:absolute;left:0;right:0;bottom:10%;font:400 26px/1 var(--titolo);color:#1f4a3e}
+.arm.ap .porta{transform:rotateY(-108deg)}.arm.ap .maglia{animation:dondola .8s .16s ease-in-out}@keyframes dondola{0%{transform:rotate(11deg)}35%{transform:rotate(-7deg)}70%{transform:rotate(3deg)}}
+.fermo .arm.ap .maglia{animation:none}
+/* partita */
+.gara{gap:12px}.capo{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:400 21px/1.15 var(--titolo)}.capo span{font:500 17px/1.2 var(--testo);white-space:nowrap}
+.stanza{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(150px,24vh,200px);gap:3px;margin:0 -12px}
+.panca{height:14px;background:var(--legno);border-top:4px solid #dba465;border-bottom:3px solid var(--legno2);margin:-9px -18px 0;flex:none}
+.giu{display:grid;gap:9px}
+.sbagli s{margin-right:12px;color:var(--granata)}
+.turno{padding:10px 14px;border-radius:6px;font-weight:800;background:#1c5fa8;color:#fff}.turno.t1{background:var(--granata)}
+/* quattro spogliatoi */
+.sedici{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 -10px}
+.sedici button{min-height:74px;background:var(--nastro);border-radius:3px;font-weight:800;font-size:15px;line-height:1.1;padding:4px 1px;letter-spacing:-.025em;overflow-wrap:anywhere;transition:transform .13s,background .13s,color .13s}
+.sedici button[aria-pressed=true]{background:var(--granata);color:#fff;transform:translateY(-3px)}
+.sedici .lungo{font-size:13px}
+.sedici.no{animation:no .36s}
+.trovato{display:grid;grid-template-columns:58px 1fr;gap:12px;align-items:center;margin:0 -10px;padding:8px 12px;background:var(--menta);border-radius:4px;font-size:16px;line-height:1.25;animation:entra .35s cubic-bezier(.05,.7,.1,1)}.trovato .maglia{width:56px}.trovato b{display:block;font:400 20px/1.15 var(--titolo)}
+.trovato.perso{background:#fff}
+.vite{display:inline-flex;gap:5px;vertical-align:middle}.vite i{width:15px;height:15px;border-radius:50%;background:var(--granata)}.vite .no2{background:transparent;box-shadow:inset 0 0 0 2px var(--granata);opacity:.5}
+/* mai insieme */
+.coppia{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:auto 0}
+.gancio{display:grid;justify-items:center;text-align:center;gap:8px;animation:entra .3s cubic-bezier(.05,.7,.1,1)}.gancio::before{content:"";width:16px;height:16px;border-radius:50%;background:#8a9b95;box-shadow:0 5px 0 -5px #000}
+.gancio .maglia{width:min(36vw,150px);transform-origin:50% 0;animation:dondola .9s ease-in-out}.gancio b{font-size:21px;font-weight:800;line-height:1.1;background:var(--nastro);padding:6px 9px}
+.gancio p{font-size:16px;line-height:1.25}
+.verd{text-align:center;font-size:18px;line-height:1.3;min-height:72px;font-weight:500}.verd b{display:block;font:400 25px/1.2 var(--titolo)}.verd .ok{color:#1d6b4f}.verd .ko{color:var(--granata)}
+.esito{display:grid;gap:12px}.esito .chi{display:flex;gap:16px;align-items:center}.esito .chi .maglia{width:88px;flex:none}.esito .nome{overflow-wrap:anywhere;font-weight:800;font-size:31px;line-height:1.05;letter-spacing:-.02em}
+@media (max-width:350px){.esito .chi .maglia{width:60px}.esito .nome{font-size:25px}}
+@media (max-height:700px){.casa .fila{height:120px}.casa>p{margin:6px 0 9px}.modi{gap:6px}.modi button{min-height:50px;padding-top:6px;padding-bottom:6px}.seg{margin-top:8px}.sedici button{min-height:60px}.casa .panca{margin-bottom:8px}}

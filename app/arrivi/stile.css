@@ -1,0 +1,41 @@
+/* Aeroporto: segnaletica gialla dappertutto, tabellone a palette nel mezzo */
+:root{--fondo:#ffc915;--ink:#1d1e20;--testo:"B612",system-ui,sans-serif;--mono:"B612 Mono",ui-monospace,monospace;--nero:#26282b;--paletta:#34373b;--lettera:#f6f3e6;--foglio:#fff;--foglioi:#1d1e20;--velo:rgba(40,30,0,.5);--rc:4px;--bolla:#1d1e20;--riga:#e3e0d5;--fuoco:#0b5bd3;--tondo:#1d1e20;--tondoi:#ffc915;--verde:#0c7a43}
+.b{background:var(--ink);color:var(--fondo);border-radius:4px}.b.sec{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+h1{font:700 clamp(38px,11.6vw,54px)/1 var(--testo);letter-spacing:-.03em}h2{font-weight:700;font-size:26px;line-height:1.15;letter-spacing:-.02em}
+.casa h1{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.casa h1 svg{width:74px;height:74px;flex:none}
+/* tabellone */
+.tab{background:var(--nero);border-radius:6px;padding:8px 8px 10px;box-shadow:0 0 0 3px #111 inset,0 10px 0 -4px rgba(120,85,0,.35)}
+.tab .riga{display:grid;grid-template-columns:auto 1fr;column-gap:9px;padding:6px 2px 5px;border-bottom:2px solid #1a1b1d;min-height:52px;align-items:center}
+.tab .riga:last-child{border:0}
+.pal{display:inline-flex;gap:1px}.pal i{font:700 var(--c,17px)/1 var(--mono);font-style:normal;width:calc(var(--c,17px)*.74);height:calc(var(--c,17px)*1.42);display:grid;place-items:center;color:var(--lettera);border-radius:2px;background:linear-gradient(#3d4045 0 48%,#17181a 48% 52%,#33363a 52%)}
+.anni{--c:13px;display:grid;gap:2px}
+.anni .pal i{color:#ffc915}
+.dove{display:grid;gap:4px;align-content:center}
+.dove small{font:400 15px/1.2 var(--testo);color:#c9c7bd}
+.vuota .pal i{color:transparent}
+.gira i{animation:cade .13s linear var(--n) both;animation-delay:calc(var(--k)*16ms)}
+@keyframes cade{0%{transform:rotateX(0)}50%{transform:rotateX(-88deg)}51%{transform:rotateX(88deg)}100%{transform:rotateX(0)}}
+.nuova{animation:luce .8s}@keyframes luce{0%,60%{background:#4a4226}}
+/* casa */
+.modi{display:grid;margin-top:14px;border-top:3px solid var(--ink)}
+.modi button{display:grid;grid-template-columns:46px 1fr auto;column-gap:12px;align-items:center;text-align:left;padding:10px 0;min-height:66px;border-bottom:3px solid var(--ink)}
+.modi button:active{background:#ffdb63}
+.modi .c{grid-row:1/3;width:46px;height:46px;background:var(--ink);color:var(--fondo);display:grid;place-items:center;font-weight:700;font-size:24px;border-radius:3px}
+.modi b{font-size:19px;line-height:1.15}.modi span{grid-column:2;font-size:15px;line-height:1.25}.modi em{grid-column:3;grid-row:1/3;font-style:normal;font-weight:700;font-size:15px;text-align:right}
+.casa .seg{margin-top:14px}.seg{background:var(--ink);padding:4px;border-radius:5px}.seg button{color:var(--fondo);border-radius:3px}.seg [aria-pressed=true]{background:var(--fondo);color:var(--ink)}
+.casa .link{align-self:center;margin-top:8px}
+/* partita */
+.gara{gap:12px}.gara .capo{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-weight:700;font-size:19px;line-height:1.2}
+.gara .capo span{font-weight:400;font-size:16px;text-align:right}
+.gara .tab{flex:0 1 auto;overflow-y:auto;overscroll-behavior:contain;min-height:180px}
+.gara .giu{display:grid;gap:9px;padding-top:4px}
+.sbagli{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:16px}.sbagli s{opacity:.75}
+.scelte{display:grid;gap:8px}.scelte button{min-height:54px;padding:8px 14px;background:#fff;border-radius:4px;font-weight:700;font-size:18px;text-align:left;line-height:1.15;transition:transform .12s}
+.scelte button:active{transform:scale(.98)}.scelte .ok{background:var(--verde);color:#fff}.scelte .ko{background:#c8261d;color:#fff}
+.tempo{height:10px;background:rgba(0,0,0,.16);border-radius:2px;overflow:hidden;flex:none}.tempo i{display:block;height:100%;background:var(--ink);transform-origin:left;transition:transform 1s linear}
+.turno{padding:9px 12px;background:var(--ink);color:#fff;border-radius:4px;font-weight:700}.turno.t1{background:#0b5bd3}
+.nomefin{--c:20px;background:var(--nero);padding:14px 8px;border-radius:6px;text-align:center;overflow:hidden}.nomefin .pal{justify-content:center}.nomefin .pal i{color:#ffc915}
+.nomefin p{margin-top:9px;color:#fff;font-size:16px}
+.esito{display:grid;gap:12px}.punti{font-size:19px}
+@media (max-height:700px){.modi button{min-height:58px;padding:6px 0}.casa h1{margin-bottom:10px}.casa .tab .riga:nth-child(n+3){display:none}.tab .riga{min-height:46px;padding:4px 2px 3px}}

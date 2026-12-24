@@ -1,0 +1,39 @@
+/* Manifesto estivo: cielo turchese, porta bianca, pallone arancio, carta piatta a colori pieni */
+:root{--fondo:#19b5c9;--ink:#0c2f4a;--testo:"Figtree",system-ui,sans-serif;--titolo:"Bowlby One",Impact,sans-serif;--arancio:#ff7a1a;--rosa:#ff5d7e;--panna:#fffaf0;--prato:#7ec843;--foglio:#fffaf0;--velo:rgba(6,50,75,.5);--rc:14px;--bolla:#0c2f4a;--riga:#dfe6e2;--fuoco:#0c2f4a;--tondo:#fffaf0;--p0:#ff7a1a;--p1:#6a3fc4}
+body{background:linear-gradient(180deg,#19b5c9 0,#19b5c9 72%,var(--prato) 72%)}
+body[data-f=home]{background:#19b5c9}
+.b{background:var(--arancio);color:#2b1000;border-radius:14px;font-weight:800;box-shadow:0 4px 0 #c4540a}.b:active{transform:translateY(3px);box-shadow:0 1px 0 #c4540a}.b.sec{background:var(--panna);color:var(--ink);box-shadow:0 4px 0 #b9cfca}.b.sec:active{box-shadow:0 1px 0 #b9cfca}
+h1{font:400 clamp(44px,13.4vw,64px)/.95 var(--titolo);color:var(--panna)}h2{font:400 26px/1.12 var(--titolo)}
+.casa{overflow-x:hidden}.casa .scena{margin:-46px -18px 8px;flex:none}.casa .scena svg{display:block;width:100%}
+.casa>p{margin:10px 0 16px;font-size:18px;font-weight:600;color:#06293f}
+.modi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
+.modi button{text-align:left;background:var(--panna);border-radius:16px;padding:12px 13px;min-height:100px;display:flex;flex-direction:column;gap:3px;transition:transform .13s}.modi button:active{transform:scale(.97)}
+.modi b{font-weight:800;font-size:19px;line-height:1.1}.modi span{font-size:15px;line-height:1.25}.modi em{margin-top:auto;font-style:normal;font-weight:800;font-size:15px;color:#a83c00}
+.modi .primo{background:#ffd84a}.modi .largo{grid-column:1/3;min-height:0}
+.seg{margin-top:12px;background:rgba(6,50,75,.22);border-radius:14px;padding:4px}.seg button{border-radius:11px;color:#06293f}.seg [aria-pressed=true]{background:var(--panna)}
+.casa .link{align-self:center;margin-top:4px;font-weight:600}
+.gara{padding-left:10px;padding-right:10px;gap:12px}
+.capo{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800;font-size:19px;line-height:1.15;padding:0 6px;min-height:44px}
+.capo span{font-weight:600;font-size:17px}
+/* la porta */
+.porta{display:grid;grid-template-columns:74px repeat(3,1fr);gap:0;position:relative}
+.porta .t{display:grid;justify-items:center;align-content:center;gap:3px;text-align:center;font-weight:800;font-size:15px;line-height:1.08;padding:4px 2px;hyphens:auto;overflow-wrap:anywhere}
+.porta .t .maglia{width:42px}.porta .t .ban{font-size:36px;line-height:1.1}.porta .t.r{padding-right:8px}.porta .t.lu{font-size:15px;letter-spacing:-.02em}
+.rete{grid-column:2/5;grid-row:2/5;display:grid;grid-template-columns:repeat(3,1fr);border:9px solid #fff;border-bottom:0;border-radius:7px 7px 0 0;box-shadow:0 0 0 2px var(--ink),inset 0 0 0 2px var(--ink);background:repeating-linear-gradient(45deg,transparent 0 9px,rgba(255,255,255,.5) 9px 10.500px),repeating-linear-gradient(-45deg,transparent 0 9px,rgba(255,255,255,.5) 9px 10.500px),#0f96ab}
+.sq{height:clamp(84px,min(27vw,14.500vh),124px);border:0 dashed rgba(12,47,74,.55);border-width:0 2px 2px 0;display:grid;align-content:center;justify-items:center;gap:2px;padding:3px;font-weight:800;font-size:15px;line-height:1.08;text-align:center;color:var(--ink);transition:background .15s;overflow:hidden;overflow-wrap:anywhere}
+.sq:nth-child(3n){border-right-width:0}.sq:nth-child(n+7){border-bottom-width:0}
+.sq:active:not(:disabled){background:rgba(255,255,255,.4)}
+.sq.pieno{background:var(--panna)}.sq.p0{background:var(--p0);color:#2b1000}.sq.p1{background:var(--p1);color:#fff}.sq .pal{width:34px;height:34px}
+.sq.svelato{background:rgba(255,250,240,.82);font-weight:600}
+.sq.nuovo{animation:gonfia .5s cubic-bezier(.175,.885,.32,1.275)}.sq.nuovo .pal{animation:tiro .42s cubic-bezier(.05,.7,.1,1)}
+@keyframes gonfia{40%{transform:scale(1.07)}}@keyframes tiro{from{transform:translateY(46vh) scale(3.400) rotate(240deg)}}
+.sq.ko{animation:no .36s}
+.vince{box-shadow:inset 0 0 0 5px #ffd84a}
+.terra{height:13px;grid-column:1/5;margin:0 -10px;background:var(--prato);border-top:3px solid #fff}
+.gara .giu{display:grid;gap:10px;padding:12px 6px 4px;background:var(--prato);margin:0 -10px calc(-1*max(18px,env(safe-area-inset-bottom)));padding:12px 16px max(18px,env(safe-area-inset-bottom));flex:1;align-content:end}
+.gara{gap:0}.gara .capo{margin-bottom:8px}.gara .giu{margin-top:0}
+.palloni{display:flex;gap:5px;flex-wrap:wrap}.palloni svg{width:26px;height:26px}.palloni .via{opacity:.28}
+.turno{border-radius:12px;padding:10px 14px;font-weight:800;background:var(--p0);color:#2b1000}.turno.t1{background:var(--p1);color:#fff}
+.due2{gap:12px;padding-left:18px;padding-right:18px}.due2 .giu{all:unset;margin-top:auto;display:grid;gap:10px}
+.risp{display:grid;gap:8px;font-size:16px;line-height:1.3}.risp b{font-weight:800}
+@media (max-height:700px){.casa .scena{margin-top:-70px}.modi button{min-height:80px;padding:9px 12px}.porta .t .maglia{width:34px}.porta .t .ban{font-size:29px}.casa>p{margin:6px 0 10px}}
