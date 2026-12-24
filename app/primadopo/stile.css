@@ -1,0 +1,5 @@
+:root{--campo:#d9472f;--su:#fff}
+.anno{text-align:center;font-weight:850;font-stretch:66%;letter-spacing:-.02em;line-height:.8;font-size:clamp(96px,min(35vw,21vh),176px);font-variant-numeric:tabular-nums;padding:2px 0 10px;flex:none;white-space:nowrap}.anno.ac{font-size:clamp(70px,min(23vw,16vh),120px);padding-block:10px 14px}
+.campo>.bollo{flex:1;min-height:0;width:min(100%,400px);margin:auto}.campo .timbro{right:-4px;top:22%;width:176px;height:113px}
+.campo>.mezzo{margin:0 auto}.mezzo .dice{font-size:clamp(18px,5.4vw,24px);padding:.45em .2em .25em}.mezzo .timbro{top:2px;width:150px;height:96px}
+.frase{font-size:20px}

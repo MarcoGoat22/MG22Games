@@ -1,0 +1,9 @@
+:root{--campo:#f29bb2;--su:#1b2440}
+.duello{flex:1;min-height:0;display:grid;grid-template-rows:1fr 1fr;gap:12px;width:min(100%,460px);margin:auto}
+.duello .bollo{height:100%;min-height:0}.tocca{padding:0;display:block;width:100%;height:100%;transition:transform .14s var(--e);min-height:0}.tocca:active{transform:scale(.98)}
+.sagoma svg{inset:5%!important;width:90%!important;height:90%!important;overflow:visible}
+.svelato .sagoma svg{scale:var(--k);translate:-15% 0}.svelato .band .ban{translate:-12% 0}.batte .sagoma svg{animation:scala .7s .4s cubic-bezier(.3,0,.2,1) both}@keyframes scala{from{scale:1;translate:0 0}to{scale:var(--k);translate:-15% 0}}.batte .band .ban{animation:lato .5s .3s var(--e) both}@keyframes lato{from{translate:0 0}}
+.band .arte{background:#e9edf2}.band .arte>.ban{padding:10px;filter:drop-shadow(0 1px 2px rgba(20,24,48,.4))}
+.duello .dice{padding:.35em .2em .1em;font-size:clamp(20px,6vw,27px);flex:none}
+.duello .timbro{right:-60px;top:10px;width:181px;height:116px}.duello .timbro path{display:none}
+.piede .nota{text-align:center;margin:0;align-self:center;font-size:17px}

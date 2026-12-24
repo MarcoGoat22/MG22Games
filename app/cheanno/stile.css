@@ -1,0 +1,13 @@
+:root{--campo:#f2b430;--su:#1b2440}
+.indizi{flex:1;min-height:0;display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:9px;max-height:460px}
+.indizio{--d:10px;min-height:0}.indizio .dent{flex-direction:row;align-items:stretch;gap:10px}.indizio .arte{flex:0 0 31%}.indizio .dice{flex:1;padding:0 6px 0 2px;display:grid;align-items:center;text-align:left;font-size:clamp(16px,4.7vw,20px)}
+.vuoto{border:2px dashed color-mix(in srgb,var(--su) 40%,transparent);border-radius:4px;display:grid;place-items:center;font-weight:650;opacity:.75}
+.nuovo.bollo{animation:arriva .34s var(--e) both}.fermo .nuovo.bollo:not(.adesso){animation:none}
+.campo>.timbro{left:-6px;top:calc(50% - 44px);width:184px;height:118px}.campo>.timbro path{display:none}
+.scelta{display:grid;gap:2px}.scelta output{text-align:center;font-weight:850;font-size:62px;line-height:.9;font-stretch:72%;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.riga{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:4px}.riga .tondo svg{width:22px;height:22px}
+.regolo{overflow-x:scroll;overscroll-behavior-x:contain;scrollbar-width:none;height:56px;position:relative;-webkit-mask:linear-gradient(90deg,#0000,#000 18%,#000 82%,#0000);mask:linear-gradient(90deg,#0000,#000 18%,#000 82%,#0000);touch-action:pan-x;cursor:grab}.regolo::-webkit-scrollbar{display:none}
+.nastro{height:100%;position:relative;margin:0 50%;background:repeating-linear-gradient(90deg,var(--su) 0 1.500px,#0000 1.500px 10px) -.75px 0/100% 12px no-repeat}.nastro i{position:absolute;top:0;font-style:normal;font-weight:700;font-size:15px;width:60px;margin-left:-30px;text-align:center;padding-top:24px}.nastro i::before{content:"";position:absolute;left:29px;top:0;width:2.500px;height:22px;background:var(--su)}
+.lancia{position:relative}.lancia::after{content:"";position:absolute;left:50%;top:-2px;width:4px;height:32px;margin-left:-2px;border-radius:2px;background:#c8321f;pointer-events:none}
+.risposte{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 18px}.risposte li{display:flex;justify-content:space-between;gap:8px;font-weight:650;border-bottom:1px solid var(--riga);padding:3px 0}.risposte b{font-weight:800}
+@media(max-height:640px){.scelta output{font-size:48px}}

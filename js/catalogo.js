@@ -179,6 +179,56 @@ const CATALOGO = [
   ]
  },
  {
+  "id": "sapere",
+  "nome": "Storia e geografia",
+  "app": [
+   {
+    "id": "primadopo",
+    "tinta": "#d9472f",
+    "nome": "Prima o dopo?",
+    "dice": "Un anno, un fatto: è successo prima o dopo?",
+    "url": "app/primadopo/",
+    "come": "Timeline"
+   },
+   {
+    "id": "cheanno",
+    "tinta": "#f2b430",
+    "nome": "Che anno era?",
+    "dice": "Quattro indizi per trovare l'anno",
+    "url": "app/cheanno/"
+   },
+   {
+    "id": "incrociati",
+    "tinta": "#5a4691",
+    "nome": "Si sono incrociati?",
+    "dice": "Due personaggi: erano vivi insieme?",
+    "url": "app/incrociati/"
+   },
+   {
+    "id": "dovesta",
+    "tinta": "#1c6f9c",
+    "nome": "Dove sta?",
+    "dice": "Metti lo spillo sulla carta muta",
+    "url": "app/dovesta/",
+    "come": "GeoGuessr"
+   },
+   {
+    "id": "chepaese",
+    "tinta": "#1e7a50",
+    "nome": "Che Paese è?",
+    "dice": "Sagome, bandiere e capitali",
+    "url": "app/chepaese/"
+   },
+   {
+    "id": "piugrande",
+    "tinta": "#f29bb2",
+    "nome": "Chi è più grande?",
+    "dice": "Due Paesi, uno solo è il più grande",
+    "url": "app/piugrande/"
+   }
+  ]
+ },
+ {
   "id": "relax",
   "nome": "Relax",
   "app": [
