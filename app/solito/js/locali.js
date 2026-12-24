@@ -91,7 +91,7 @@ D.DOMANDE = [
   ['Hai mangiato qualcosa di vero oggi?', ['Sì, promesso.', 'Va bene, ti credo.'], ['Un caffè conta?', 'No che non conta!']],
   ['Ti ricordi il nostro primo appuntamento?', ['Come se fosse ieri.', 'Avevi le mani fredde.'], ['Raccontamelo tu.', 'Prima però prendo un altro sorso.']],
   ['Se avessimo una barca, come la chiamiamo?', ['Il Solito.', 'Ovvio. E Claude fa il capitano.'], ['Come te.', 'Allora deve essere bella davvero.']],
-  ['Mi aiuti a scegliere: capelli lunghi o corti?', ['Così sei perfetta.', 'Risposta giusta.', 'Così sei perfetto.'], ['Prova a cambiare.', 'Ci penso. Forse in primavera.']],
+  ['Mi aiuti a scegliere: capelli lunghi o corti?', ['Così stai benissimo.', 'Risposta giusta.'], ['Prova a cambiare.', 'Ci penso. Forse in primavera.']],
   ['Facciamo una foto con Claude?', ['Sì, adesso.', 'Ha chiuso gli occhi. Come sempre.'], ['Dopo, dorme.', 'Hai ragione, non si disturba.']],
   ['Cosa cuciniamo stasera?', ['Pasta al forno.', 'Ne facciamo per tre giorni.'], ['Arrosticini.', 'Chiamo io il macellaio.']],
   ['Stai bene?', ['Sì, qui sì.', 'Anch’io.'], ['Un po’ di stanchezza.', 'Allora appoggiati. Ci penso io.']],
@@ -103,6 +103,6 @@ D.SOGNI.tesoro = { nome: 'Un secondo bar', testo: 'Trovare un altro locale sulla
 D.SOGNI.catena = { nome: 'Cinque bar sulla costa', testo: 'Da Silvi a Francavilla, con il vostro nome sopra.', prog: S => { const n = 1 + Object.keys(S.bar || {}).length; return [n, 5, n + (n === 1 ? ' bar su 5' : ' bar su 5')]; } };
 D.TRAGUARDI.push(['squadra', 'Non siamo più soli', 'Assumi la prima persona.', S => S.staff.length > 0 || Object.values(S.bar).some(b => b.staff.length)], ['due', 'Il secondo bar', 'Apri un altro locale.', S => Object.keys(S.bar).length >= 1], ['nostro', 'Le chiavi sono nostre', 'Compra le mura di un locale.', S => S.contratto.tipo === 'proprio' || Object.values(S.bar).some(b => b.contratto.tipo === 'proprio')], ['cinque', 'La costa è nostra', 'Arriva a cinque bar.', S => Object.keys(S.bar).length >= 4]);
 // i dolci delle feste cambiano nome e l'atmosfera cambia colore
-D.DOLCI = { 'Carnevale': ['Cicerchiata', 'una fetta di cicerchiata'], 'Pasqua': ['Fetta di fiadone', 'una fetta di fiadone'], 'Pasquetta': ['Fetta di fiadone', 'una fetta di fiadone'], 'San Valentino': ['Torta al cuore', 'una fetta di torta al cuore'], 'Il compleanno di Emma': ['Torta di Emma', 'una fetta di torta'], 'Il compleanno di Leo': ['Torta di Leo', 'una fetta di torta'] };
+D.DOLCI = { 'Carnevale': ['Cicerchiata', 'una fetta di cicerchiata'], 'Pasqua': ['Fetta di fiadone', 'una fetta di fiadone'], 'Pasquetta': ['Fetta di fiadone', 'una fetta di fiadone'], 'San Valentino': ['Torta al cuore', 'una fetta di torta al cuore'] };
 D.ADDOBBI = { natale: ['#d9534a', '#f1c35b', '#5f8f6a', '#f7efe0'], carnevale: ['#e0803f', '#6a9fb5', '#e6c14e', '#a2688f'], tricolore: ['#4f8a5b', '#f7f1e4', '#c4473d'], mare: ['#f7f1e4', '#5f9fb5', '#e9c794'], amore: ['#d9616a', '#f3c4bd', '#f7efe6'], festa: ['#e8954a', '#f7efe0', '#7d9aa8', '#d9776a'], pasqua: ['#e9cf7a', '#b9cf9c', '#f3d1cf', '#bcd3dc'] };
 })(window.IS = window.IS || {});

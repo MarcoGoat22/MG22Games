@@ -96,7 +96,7 @@ nonno:{pelle:oliva,capelli:['#e4ded6','#aca29a'],stile:'nonno',maglia:'#8fa7b5',
 luca:{pelle:oliva,capelli:['#3d2a28','#1f1415'],stile:'corto',maglia:'#f6efe2',maglia2:'#c9baa5',righe:'#3f5f86',pant:'#6e5b4c',cinta:'#4a352b',scarpe:'#f3ece2',occhi:'#4e6b4a',gesto:1,incl:4},
 sara:{f:1,pelle:chiara,capelli:['#c98f4e','#94602f'],stile:'chignon',maglia:'#e0ad52',maglia2:'#b98435',gonna:'#7a8f73',scarpe:'#a5583f',ridi:1},
 giulia:{f:1,pelle:chiara,capelli:['#8a5a3c','#5f3a26'],stile:'chignon',maglia:'#a9bfae',maglia2:'#7d9785',maglione:1,gonna:'#e8dcc8',scarpe:'#6b4031',occhi:'#5b6a4a',gesto:1,incl:-3},
-// Emma e Leo: i due che tengono il bar
+// i due aspetti di chi tiene il bar
 emma:{f:1,pelle:chiara,capelli:['#a4552f','#74371d'],stile:'lungo',maglia:'#f4ead9',maglia2:'#d3bd9f',collo:'v',collana:1,giacca:['#7f9b78','#5f7c5a','#40593d'],pant:'#5b5470',cinta:'#8a5a3a',scarpe:'#efe4d6',borsa:'#8a5a3a',ridi:1,incl:-3},
 leo:{pelle:['#f6d0ae','#dda27e'],capelli:['#2f2a2c','#161315'],stile:'corto',occhi:'#4e6b4a',maglia:'#c08a45',maglia2:'#96672d',collo:'colletto',maglione:1,pant:'#54607e',cinta:'#8a5a3a',scarpe:'#efe4d6',ridi:1,incl:2},
 barista:{pelle:oliva,capelli:['#d8d0c6','#a0958b'],stile:'corto',baffi:1,maglia:'#fbf6ee',maglia2:'#cfc0b0',collo:'camicia',grembiule:['#3f5c4c','#2f473a'],pant:'#3a3338',scarpe:'#2c2222'}};

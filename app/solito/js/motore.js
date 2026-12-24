@@ -14,7 +14,7 @@ M.GM = GM;
 // ---------- partita nuova ----------
 M.nuova = o => {
   const d = o.data || new Date();
-  const S = { v: 1, id: M.util.uid(), chi: o.chi, nome: o.nome || 'Bar del Mare', sogno: o.sogno || 'nuovo', giorno: 0, mese0: d.getMonth(), g0: Math.min(30, d.getDate()), dow0: d.getDay(), ora: 420, fase: 'fuori', soldi: 650, rep: 2.3,
+  const S = { v: 1, id: M.util.uid(), chi: o.chi, con: o.con || (o.chi === 'leo' ? 'emma' : 'leo'), nomi: o.nomi || {}, nome: o.nome || 'Bar del Mare', sogno: o.sogno || 'nuovo', giorno: 0, mese0: d.getMonth(), g0: Math.min(30, d.getDate()), dow0: d.getDay(), ora: 420, fase: 'fuori', soldi: 650, rep: 2.3,
     orari: [7, 20], riposo: d.getDay() === 1 ? 2 : 1, fascia: 'medio', prezzi: {}, forn: { caffe: 1, forno: 1, bibite: 1 }, auto: true, scorte: {}, vet: {}, arr: {}, magazzino: [], consegne: [], attr: { macchina: 0, spremi: 0, aper: 0 },
     oggi: null, ieri: null, tot: { clienti: 0, incasso: 0, arredi: 0, carezze: 0, prod: {} }, traguardi: {}, album: [], abi: {}, sop: [], promo: {}, serata: 'nessuna', tut: 0, meteo: 'sole', evento: null, debito: 0, affittoDopo: 0, musica: false, ambiente: false, orologio: false, ultimo: Date.now(), casa: null,
     qui: 'lungo', sala: 'm', pano: 'mare', bar: {}, staff: [], contratto: { tipo: 'affitto', canone: D.AFFITTO }, logo: 0, divisa: 0, tazze: 0, pubb: null, cand: null, annuncio: null, custode: null, tavola: {}, scelte: [] };
@@ -278,7 +278,7 @@ M.ordina = (k, n) => { const S = M.S, c = dec(M.costoScorta(k) * n); if (S.soldi
 M.inCrisi = () => M.S.soldi < 0;
 M.crisi = (q, i) => { const S = M.S; if (q === 'rimanda') { const a = S.contratto.canone; S.soldi = dec(S.soldi + a); S.affittoDopo += a; } if (q === 'prestito') { S.soldi = dec(S.soldi + 1500); S.debito += 1650; } if (q === 'vendi') { const k = Object.keys(D.ARREDO).filter(x => S.arr[x] > 0).sort((a, b) => D.ARREDO[b].m[S.arr[b]][1] - D.ARREDO[a].m[S.arr[a]][1])[0]; if (k) { S.soldi = dec(S.soldi + Math.round(D.ARREDO[k].m[S.arr[k]][1] * .5)); S.arr[k] = 0; di('arredo'); } } di('soldi'); di('salva'); };
 function traguardi() { const S = M.S; for (const [id, n, , f] of D.TRAGUARDI) if (!S.traguardi[id] && f(S)) { S.traguardi[id] = S.giorno + 1; ricordo(n, 'Traguardo raggiunto.', 'stella'); di('traguardo', n); } const s = D.SOGNI[S.sogno].prog(S); if (s[0] >= s[1] && S.sognoFatto !== S.sogno && !muto) { S.sognoFatto = S.sogno; ricordo('Il sogno', D.SOGNI[S.sogno].nome + ': ce l’avete fatta.', 'stella'); di('traguardo', 'Il sogno: ' + D.SOGNI[S.sogno].nome); } } M.traguardi = traguardi;
-M.conCompagnia = () => !M.S.custode; M.accanto = () => M.S.chi === 'leo' ? 'emma' : 'leo'; M.nomeAccanto = () => M.accanto() === 'emma' ? 'Emma' : 'Leo'; M.soprannomi = () => [...D.ACCANTO[M.accanto()].sop, ...M.S.sop];
+M.conCompagnia = () => !M.S.custode; M.accanto = () => M.S.con; M.nomeAccanto = () => M.S.nomi.con || (M.accanto() === 'emma' ? 'La tua compagna' : 'Il tuo compagno'); M.soprannomi = () => [...D.ACCANTO[M.accanto()].sop, ...M.S.sop];
 M.carezza = () => { M.S.tot.carezze++; traguardi(); };
 // per gestione.js
 M.aspetto = aspetto; M._ = { spesa, iniziaGiorno, chiudi, ricordo, vuotoOggi, affluenza, zitto: f => { muto++; try { return f(); } finally { muto--; } } };

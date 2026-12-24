@@ -64,8 +64,8 @@ D.ATTR = {
 // ---------- feste ----------
 D.FESTE = [
   { m: 1, g: 1, nome: 'Capodanno', dolce: 'panettone' }, { m: 1, g: 6, nome: 'Epifania', dolce: 'panettone' }, { m: 2, g: 14, nome: 'San Valentino' }, { m: 2, g: 24, nome: 'Carnevale' },
-  { m: 4, g: 10, nome: 'Pasqua' }, { m: 4, g: 11, nome: 'Pasquetta' }, { m: 4, g: 25, nome: 'Festa della Liberazione' }, { m: 5, g: 1, nome: 'Festa dei lavoratori' }, { m: 5, g: 20, nome: 'Il compleanno di Emma', loro: 'emma' }, { m: 6, g: 2, nome: 'Festa della Repubblica' }, { m: 6, g: 27, nome: 'Il nostro anniversario', loro: 'noi' },
-  { m: 8, g: 15, nome: 'Ferragosto' }, { m: 10, g: 9, nome: 'Il compleanno di Leo', loro: 'leo' }, { m: 11, g: 1, nome: 'Ognissanti' }, { m: 12, g: 8, nome: 'Immacolata' }, { m: 12, g: 25, nome: 'Natale', dolce: 'panettone' }, { m: 12, g: 26, nome: 'Santo Stefano', dolce: 'panettone' },
+  { m: 4, g: 10, nome: 'Pasqua' }, { m: 4, g: 11, nome: 'Pasquetta' }, { m: 4, g: 25, nome: 'Festa della Liberazione' }, { m: 5, g: 1, nome: 'Festa dei lavoratori' }, { m: 6, g: 2, nome: 'Festa della Repubblica' },
+  { m: 8, g: 15, nome: 'Ferragosto' }, { m: 11, g: 1, nome: 'Ognissanti' }, { m: 12, g: 8, nome: 'Immacolata' }, { m: 12, g: 25, nome: 'Natale', dolce: 'panettone' }, { m: 12, g: 26, nome: 'Santo Stefano', dolce: 'panettone' },
 ];
 D.AUGURI = { 'Natale': 'Buon Natale!', 'Capodanno': 'Buon anno!', 'Pasqua': 'Buona Pasqua!', 'Ferragosto': 'Buon Ferragosto!', 'Epifania': 'Buona Befana!', 'San Valentino': 'Buon San Valentino!' };
 // ---------- persone ----------
@@ -100,13 +100,13 @@ D.PORTA = ['Ecco a voi.', 'Fresco fresco.', 'Con calma, eh.', 'Buon appetito.'];
 D.ACCANTO = {
   emma: {
     sop: ['Amore', 'Tesoro', 'Stella', 'Gioia'],
-    frasi: ['Mi piace stare qui con te.', 'Guarda che bello, è tutto nostro.', 'Dai, ancora cinque minuti.', 'Quel signore viene tutti i giorni, lo sai?', 'Ti ricordi com’era quando siamo entrati?', 'La prossima cosa che cambiamo la scelgo io.', 'Senti che profumo di cornetti.', 'Mi racconti una cosa bella di oggi?', 'Se ci pensi, abbiamo il mare davanti.', 'Stasera cuciniamo insieme?', 'Tu fai finta di niente, ma sei contento.', 'Appoggiati un attimo, ci penso io.'],
+    frasi: ['Mi piace stare qui con te.', 'Guarda che bello, è tutto nostro.', 'Dai, ancora cinque minuti.', 'Quel signore viene tutti i giorni, lo sai?', 'Ti ricordi com’era quando siamo entrati?', 'La prossima cosa che cambiamo la scelgo io.', 'Senti che profumo di cornetti.', 'Mi racconti una cosa bella di oggi?', 'Se ci pensi, abbiamo il mare davanti.', 'Stasera cuciniamo insieme?', 'Tu fai finta di niente, ma sorridi.', 'Appoggiati un attimo, ci penso io.'],
     ride: ['Ahah, smettila!', 'Mi fai ridere come una scema.', 'No dai, che ci guardano!'], caffe: ['Ecco il tuo caffè, come piace a te.', 'Te l’ho fatto io, assaggia.'], gatto: ['Claude, sei il più bello del bar.', 'Senti come fa le fusa.'],
     aiuto: ['Arrivo, ci penso io.', 'Tu fai i caffè, io servo.', 'Eccomi!'], aiutoFine: ['Fatto. Torno di là.', 'Tutto a posto!'],
   },
   leo: {
-    sop: ['Amore', 'Tesoro', 'Campione', 'Cuore'],
-    frasi: ['Si sta bene qui, eh?', 'Guarda che posto abbiamo tirato su.', 'Ancora un caffè e poi mi alzo. Forse.', 'Quel tavolo lì vicino alla finestra è il mio preferito.', 'Ti ricordi com’era quando siamo entrati?', 'Oggi sei bellissima.', 'Senti che calma.', 'La prossima cosa che cambiamo scegli tu.', 'Tra un po’ andiamo a vedere il mare?', 'Ho già fame, è normale?', 'Con te viene tutto più facile.', 'Riposati, se serve mi alzo io.'],
+    sop: ['Amore', 'Tesoro', 'Cuore', 'Gioia'],
+    frasi: ['Si sta bene qui, eh?', 'Guarda che posto abbiamo tirato su.', 'Ancora un caffè e poi mi alzo. Forse.', 'Quel tavolo lì vicino alla finestra è il mio preferito.', 'Ti ricordi com’era quando siamo entrati?', 'Oggi hai un sorriso bellissimo.', 'Senti che calma.', 'La prossima cosa che cambiamo scegli tu.', 'Tra un po’ andiamo a vedere il mare?', 'Ho già fame, è normale?', 'Con te viene tutto più facile.', 'Riposati, se serve mi alzo io.'],
     ride: ['Ahah, ma dai!', 'Questa era bella.', 'Mi fai morire.'], caffe: ['Ti ho preso un caffè.', 'Offre la casa. Cioè, noi.'], gatto: ['Claude, amico mio.', 'Guarda come dorme, beato lui.'],
     aiuto: ['Arrivo, faccio io.', 'Tu ai caffè, io ai clienti.', 'Eccomi!'], aiutoFine: ['Fatto. Sono di là.', 'Tutto a posto!'],
   },

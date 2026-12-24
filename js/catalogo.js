@@ -23,98 +23,112 @@ const CATALOGO = [
     "tinta": "#0d6b3f",
     "nome": "Ronaldo the GOAT",
     "dice": "Rigori, punizioni e parate da campioni",
-    "url": "app/goat/"
+    "url": "app/goat/",
+    "come": "Rigori"
    },
    {
     "id": "curling",
     "tinta": "#cfe6f1",
     "nome": "Ramazza!",
     "dice": "Curling di lana: uno tira, uno spazza",
-    "url": "app/curling/"
+    "url": "app/curling/",
+    "come": "Curling"
    },
    {
     "id": "ping",
     "tinta": "#9fd0ba",
     "nome": "Ti spiazzo",
     "dice": "Ping pong sul laghetto, telefono in mezzo",
-    "url": "app/ping/"
+    "url": "app/ping/",
+    "come": "Ping pong"
    },
    {
     "id": "bocce",
     "tinta": "#ffc98f",
     "nome": "Boccio io!",
     "dice": "Bocce in piazza, tutte di plastilina",
-    "url": "app/bocce/"
+    "url": "app/bocce/",
+    "come": "Bocce"
    },
    {
     "id": "tappi",
     "tinta": "#fdfdf6",
     "nome": "Fuoriclasse",
     "dice": "Il calcio coi tappi sul banco di scuola",
-    "url": "app/tappi/"
+    "url": "app/tappi/",
+    "come": "Calcio coi tappi"
    },
    {
     "id": "biliardino",
     "tinta": "#19b3b1",
     "nome": "Vietato rullare",
     "dice": "Biliardino sulla spiaggia, in due o in quattro",
-    "url": "app/biliardino/"
+    "url": "app/biliardino/",
+    "come": "Biliardino"
    },
    {
     "id": "freccette",
     "tinta": "#e8503f",
     "nome": "Centottanta",
     "dice": "Freccette di carta, da uno a sei",
-    "url": "app/freccette/"
+    "url": "app/freccette/",
+    "come": "Freccette"
    },
    {
     "id": "bowling",
     "tinta": "#ff6446",
     "nome": "Tutti giù",
     "dice": "Bowling coi birilli impauriti, da uno a sei",
-    "url": "app/bowling/"
+    "url": "app/bowling/",
+    "come": "Bowling"
    },
    {
     "id": "gesso",
     "tinta": "#159063",
     "nome": "Gesso",
     "dice": "Biliardo del bar, da uno a sei",
-    "url": "app/gesso/"
+    "url": "app/gesso/",
+    "come": "Biliardo"
    },
    {
     "id": "disco",
     "tinta": "#4b0f33",
     "nome": "Disco volante",
     "dice": "Hockey da tavolo in due, telefono in mezzo",
-    "url": "app/disco/"
+    "url": "app/disco/",
+    "come": "Air hockey"
    },
    {
     "id": "minigolf",
     "tinta": "#8edfe0",
     "nome": "In buca",
     "dice": "Minigolf in Abruzzo, da uno a sei",
-    "url": "app/minigolf/"
+    "url": "app/minigolf/",
+    "come": "Minigolf"
    },
    {
     "id": "pescara",
     "tinta": "#0f8fd6",
     "nome": "Mister Pescara",
     "dice": "Dalla Serie C all'Europa, con te in panchina",
-    "url": "app/pescara/"
+    "url": "app/pescara/",
+    "come": "Football Manager"
    },
    {
     "id": "palleggi",
     "tinta": "#ffcf1f",
     "nome": "Celo, manca",
     "dice": "Palleggi e trucchi per finire l'album",
-    "url": "app/palleggi/"
+    "url": "app/palleggi/",
+    "come": "Palleggi"
    },
    {
     "id": "rete",
     "tinta": "#ff8f6b",
     "nome": "Solo rete",
     "dice": "Gara da tre, uno contro uno e schiacciate",
-    "url": "app/rete/"
+    "url": "app/rete/",
+    "come": "Basket"
    }
   ]
  },
@@ -147,28 +161,32 @@ const CATALOGO = [
     "tinta": "#1450a0",
     "nome": "Non si dice!",
     "dice": "Una parola da indovinare, cinque vietate",
-    "url": "app/nonsidice/"
+    "url": "app/nonsidice/",
+    "come": "Tabù"
    },
    {
     "id": "dito",
     "tinta": "#a8322c",
     "nome": "Punta il dito",
     "dice": "Chi di voi lo farebbe davvero?",
-    "url": "app/dito/"
+    "url": "app/dito/",
+    "come": "Most Likely To"
    },
    {
     "id": "passo",
     "tinta": "#4a3370",
     "nome": "Ancora un passo",
     "dice": "Gatti archeologi: avanti o fuori?",
-    "url": "app/passo/"
+    "url": "app/passo/",
+    "come": "Diamant"
    },
    {
     "id": "frasi",
     "tinta": "#1a438f",
     "nome": "Frasi fatte",
     "dice": "Completa la frase nel modo peggiore, da 3 a 10",
-    "url": "app/frasi/"
+    "url": "app/frasi/",
+    "come": "Cards Against Humanity"
    },
    {
     "id": "palio",
@@ -176,42 +194,48 @@ const CATALOGO = [
     "nome": "Il palio delle lumache",
     "corto": "Il palio",
     "dice": "Corsa lentissima e scommesse furibonde, da 2 a 8",
-    "url": "app/palio/"
+    "url": "app/palio/",
+    "come": "Camel Up"
    },
    {
     "id": "regalo",
     "tinta": "#9a1c31",
     "nome": "Regalo riciclato",
     "dice": "Rifila i regali brutti agli altri, mentendo con dolcezza, da 3 a 8",
-    "url": "app/regalo/"
+    "url": "app/regalo/",
+    "come": "Cockroach Poker"
    },
    {
     "id": "sogni",
     "tinta": "#35407c",
     "nome": "Sogni in tasca",
     "dice": "Carte ad acquerello e indizi misteriosi, da 3 a 10",
-    "url": "app/sogni/"
+    "url": "app/sogni/",
+    "come": "Dixit"
    },
    {
     "id": "avaria",
     "tinta": "#1a2258",
     "nome": "Avaria!",
     "dice": "Missioni spaziali e alieni travestiti",
-    "url": "app/avaria/"
+    "url": "app/avaria/",
+    "come": "The Resistance"
    },
    {
     "id": "occhio",
     "tinta": "#ffcf3a",
     "nome": "A occhio e croce",
     "dice": "Stime, scommesse e pomodori",
-    "url": "app/occhio/"
+    "url": "app/occhio/",
+    "come": "Wits & Wagers"
    },
    {
     "id": "falsario",
     "tinta": "#1a4439",
     "nome": "Il falsario",
     "dice": "Un quadro a più mani, e un impostore",
-    "url": "app/falsario/"
+    "url": "app/falsario/",
+    "come": "Fake Artist"
    },
    {
     "id": "dichiarare",
@@ -219,7 +243,8 @@ const CATALOGO = [
     "nome": "Niente da dichiarare",
     "corto": "Da dichiarare",
     "dice": "Cosa c'è davvero nella valigia?",
-    "url": "app/dichiarare/"
+    "url": "app/dichiarare/",
+    "come": "Sheriff of Nottingham"
    },
    {
     "id": "alibi",
@@ -233,70 +258,80 @@ const CATALOGO = [
     "tinta": "#2a3558",
     "nome": "Al lupo!",
     "dice": "Di notte i lupi, di giorno i sospetti",
-    "url": "app/lupo/"
+    "url": "app/lupo/",
+    "come": "Lupus in Fabula"
    },
    {
     "id": "gregge",
     "tinta": "#8fc4e0",
     "nome": "Il gregge",
     "dice": "Rispondi come gli altri, o sei la pecora nera",
-    "url": "app/gregge/"
+    "url": "app/gregge/",
+    "come": "Herd Mentality"
    },
    {
     "id": "bottiglia",
     "tinta": "#f8d9b8",
     "nome": "In bottiglia",
     "dice": "Un indizio a testa, e guai a chi copia",
-    "url": "app/bottiglia/"
+    "url": "app/bottiglia/",
+    "come": "Just One"
    },
    {
     "id": "tinta",
     "tinta": "#ffd34d",
     "nome": "Che tinta!",
     "dice": "Una parola per far trovare un colore",
-    "url": "app/tinta/"
+    "url": "app/tinta/",
+    "come": "Hues and Cues"
    },
    {
     "id": "gatto",
     "tinta": "#4b3930",
     "nome": "Chi è il gatto?",
     "dice": "Qualcuno a cena non sa la parola segreta",
-    "url": "app/gatto/"
+    "url": "app/gatto/",
+    "come": "L'impostore"
    },
    {
     "id": "sintonia",
     "tinta": "#b9ac9b",
     "nome": "Sintonia",
     "dice": "Un indizio per trovare la stazione giusta",
-    "url": "app/sintonia/"
+    "url": "app/sintonia/",
+    "come": "Wavelength"
    },
    {
     "id": "moka",
     "tinta": "#d6cbbf",
     "nome": "La moka",
     "dice": "Dite una cosa e passate il telefono",
-    "url": "app/moka/"
+    "url": "app/moka/",
+    "come": "Passa la bomba"
    },
    {
     "id": "acqua",
     "tinta": "#5f9d9b",
     "nome": "Acqua in bocca",
     "dice": "Fai indovinare senza dire le parole vietate",
-    "url": "app/acqua/"
+    "url": "app/acqua/",
+    "come": "Tabù"
    },
    {
     "id": "telefono",
     "tinta": "#dcb9b2",
     "nome": "Telefono senza fili",
     "dice": "Si disegna, si indovina, si ridisegna",
-    "url": "app/telefono/"
+    "url": "app/telefono/",
+    "come": "Telestrations"
    },
    {
     "id": "cappello",
     "tinta": "#a9b798",
     "nome": "Il cappello",
     "dice": "Gli stessi biglietti in tre giri",
-    "url": "app/cappello/"
+    "url": "app/cappello/",
+    "come": "Time's Up!"
    },
    {
     "id": "dizionario",
@@ -304,21 +339,24 @@ const CATALOGO = [
     "nome": "Il dizionario bugiardo",
     "corto": "Dizionario bugiardo",
     "dice": "Parole rare vere, definizioni inventate",
-    "url": "app/dizionario/"
+    "url": "app/dizionario/",
+    "come": "Balderdash"
    },
    {
     "id": "scarabocchio",
     "tinta": "#b7c5d6",
     "nome": "Scarabocchio",
     "dice": "Uno disegna, gli altri indovinano",
-    "url": "app/scarabocchio/"
+    "url": "app/scarabocchio/",
+    "come": "Pictionary"
    },
    {
     "id": "incognito",
     "tinta": "#2d2838",
     "nome": "Parole in incognito",
     "dice": "Un indizio solo, e attenti al cane",
-    "url": "app/incognito/"
+    "url": "app/incognito/",
+    "come": "Nomi in codice"
    }
   ]
  },
@@ -338,7 +376,8 @@ const CATALOGO = [
     "tinta": "#93a37e",
     "nome": "Siepi",
     "dice": "Due gatti, un giardino, chi attraversa per primo",
-    "url": "app/siepi/"
+    "url": "app/siepi/",
+    "come": "Quoridor"
    },
    {
     "id": "bugia",
@@ -359,35 +398,40 @@ const CATALOGO = [
     "tinta": "#2f6a66",
     "nome": "La dogana",
     "dice": "Nascondi, menti, fatti aprire la valigia",
-    "url": "app/dogana/"
+    "url": "app/dogana/",
+    "come": "Sheriff of Nottingham"
    },
    {
     "id": "idem",
     "tinta": "#ff9a62",
     "nome": "Idem",
     "dice": "Pensate la stessa cosa?",
-    "url": "app/idem/"
+    "url": "app/idem/",
+    "come": "JinxO"
    },
    {
     "id": "dadi",
     "tinta": "#3a2114",
     "nome": "Dadi bugiardi",
     "dice": "Dadi nascosti e grandi bugie",
-    "url": "app/dadi/"
+    "url": "app/dadi/",
+    "come": "Perudo"
    },
    {
     "id": "caso",
     "tinta": "#1c2c5c",
     "nome": "Un caso per due",
     "dice": "Metà degli indizi a testa, un ladro da trovare",
-    "url": "app/caso/"
+    "url": "app/caso/",
+    "come": "Cluedo"
    },
    {
     "id": "atterraggio",
     "tinta": "#5bbcd6",
     "nome": "Atterraggio",
     "dice": "Due piloti, un aereo, dadi segreti",
-    "url": "app/atterraggio/"
+    "url": "app/atterraggio/",
+    "come": "Sky Team"
    },
    {
     "id": "asta",
@@ -408,42 +452,48 @@ const CATALOGO = [
     "tinta": "#33296f",
     "nome": "Sotto la maschera",
     "dice": "Chi siete davvero? Mentite pure",
-    "url": "app/maschera/"
+    "url": "app/maschera/",
+    "come": "Coup"
    },
    {
     "id": "ciak",
     "tinta": "#f6cf7a",
     "nome": "Ciak, ti amo",
     "dice": "Una commedia romantica con voi due",
-    "url": "app/ciak/"
+    "url": "app/ciak/",
+    "come": "Fog of Love"
    },
    {
     "id": "tetti",
     "tinta": "#8f9cff",
     "nome": "Gatti sui tetti",
     "dice": "Uno degli otto gatti è il ladro",
-    "url": "app/tetti/"
+    "url": "app/tetti/",
+    "come": "Mr. Jack"
    },
    {
     "id": "tipo",
     "tinta": "#ffc933",
     "nome": "Che tipo!",
     "dice": "Indovinate i personaggi dal carattere",
-    "url": "app/tipo/"
+    "url": "app/tipo/",
+    "come": "Indovina chi?"
    },
    {
     "id": "colori",
     "tinta": "#ff6b5a",
     "nome": "Di tutti i colori",
     "dice": "Un colore da dire con una parola sola",
-    "url": "app/colori/"
+    "url": "app/colori/",
+    "come": "Hues and Cues"
    },
    {
     "id": "mani",
     "tinta": "#e5352b",
     "nome": "Giù le mani!",
     "dice": "Telefono in mezzo, vince chi è più svelto",
-    "url": "app/mani/"
+    "url": "app/mani/",
+    "come": "Dobble"
    }
   ]
  },

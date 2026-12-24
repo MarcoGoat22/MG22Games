@@ -5,7 +5,7 @@
   const leggi = (k, v) => { try { return JSON.parse(localStorage.getItem(k)) ?? v; } catch { return v; } };
   const scrivi = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
   const disegno = id => `<svg viewBox="0 0 120 120" aria-hidden="true">${ICONE[id] || ICONE._nuova}</svg>`;
-  const icona = a => `<a class="icona" href="${a.url}" data-id="${a.id}" title="${a.dice}">${disegno(a.id)}<span>${a.corto || a.nome}</span></a>`;
+  const icona = a => `<a class="icona" href="${a.url}" data-id="${a.id}" title="${a.dice}">${disegno(a.id)}<span>${a.corto || a.nome}${a.come ? ` <small>(${a.come})</small>` : ""}</span></a>`;
 
   // gli scomparti: quelli con più di tre app prendono tutta la larghezza
   $('vani').innerHTML = CATALOGO.filter(g => g.app.length).map(g => `<section class="vano${g.app.length > 3 ? ' largo' : ''}"><h2>${g.nome}</h2><div class="icone">${g.app.map(icona).join('')}</div></section>`).join('');
