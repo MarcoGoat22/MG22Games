@@ -1,0 +1,19 @@
+{
+ "gruppo": "due",
+ "gio": [
+  2,
+  2
+ ],
+ "file": "giochi-in-due/dire-fare-baciare",
+ "id": "direfare",
+ "nome": "Dire, fare, baciare",
+ "dice": "Cioccolatini, prove tenere e promesse da mantenere",
+ "tinta": "#b02a43",
+ "min": 20,
+ "voglia": [
+  "parlare",
+  "ridere"
+ ],
+ "come": "Obbligo o verità",
+ "url": "https://claude.ai/artifact/VGBcyqBCEuU1PWkEdpTnWy"
+}

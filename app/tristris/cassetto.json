@@ -1,0 +1,19 @@
+{
+ "gruppo": "due",
+ "gio": [
+  2,
+  2
+ ],
+ "file": "giochi-in-due/tris-nel-tris",
+ "id": "tristris",
+ "nome": "Tris nel tris",
+ "dice": "La tua mossa decide in quale tris gioca l'altro",
+ "tinta": "#1c6e6a",
+ "min": 8,
+ "voglia": [
+  "pensare",
+  "sfida"
+ ],
+ "come": "Ultimate Tic-Tac-Toe",
+ "url": "https://claude.ai/artifact/MFnsATVj1dpEoZRnrg7GRG"
+}

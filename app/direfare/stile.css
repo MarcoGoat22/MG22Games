@@ -1,0 +1,12 @@
+:root{color-scheme:light;--titoli:"Yesteryear","Snell Roundhand",cursive;--peso:400;--testo:"Mukta","Avenir Next",system-ui,sans-serif;
+--fondo:#f4c6cd;--ink:#4a1c22;--tenue:#7d4048;--campo:#fbe3e6;--carta:#fffaf4;--carta-ink:#4a1c22;--fuoco:#b8862c;--tondo:#4a1c22;--tondo-ink:#fbe3e6;
+--tasto:#b02a43;--tasto-ink:#fff;--tasto-sotto:#6d1224;--tasto2:#f0dcc0;--tasto2-ink:#4a1c22;--tasto2-sotto:#c3a578;--fig:#b02a43;--premio:#b02a43;--premio-ink:#fff}
+body{font-weight:500;line-height:1.4;font-size:18px}h1{color:#b02a43;font-size:clamp(58px,17vw,84px);line-height:.88}h2{font-size:38px;line-height:1}.b{font-weight:700}#carta .tenue{color:#8d6468}#segna b{flex:none;font:700 17px/1 var(--testo)}#carta{border-radius:0;box-shadow:0 -5px 0 #d9b25f}
+#scena{overflow:clip;isolation:isolate;container-type:size;background:radial-gradient(circle at 50% 50%,#fff6,#0000 60%),repeating-linear-gradient(45deg,#f4c6cd 0 22px,#f1bcc5 22px 44px)}
+.sc{position:absolute;inset:58px 0 14px;margin:auto;--n:3;--r:5;--d:min(calc((100cqw - 62px)/var(--n)),calc((100cqh - 104px)/var(--r)));width:max-content;height:max-content;display:grid;grid-template-columns:repeat(var(--n),var(--d));grid-auto-rows:var(--d);gap:4px;padding:8px;background:#5a1522;border:7px solid #d9b25f;border-radius:14px;box-shadow:0 8px 0 #a37c33,0 14px 18px #4a1c2255}
+.casa .sc{inset:14px 0;--d:min(calc((100cqw - 62px)/var(--n)),calc((100cqh - 62px)/var(--r)))}
+.ci{position:relative;border:0;padding:0;border-radius:10px;background:#45101a;box-shadow:inset 0 3px 7px #0007;display:grid;place-items:center;min-width:0;touch-action:manipulation}.ci img{width:94%;height:auto;will-change:transform}.ci.ac{background:#d9b25f}.ci.ac img{scale:1.09}.ci.vu i{font:400 calc(var(--d)*.4)/1 var(--titoli);font-style:normal;color:#f4c6cd}.ci.vu.p1 i{color:#e8c57e}
+.pre{position:absolute;inset:56px 0 14px;display:grid;place-items:center}.pre img{width:min(66cqw,calc(100cqh - 90px));height:auto;filter:drop-shadow(0 10px 8px #4a1c2255)}
+.cat{color:#b02a43}.testo{font-size:21px;line-height:1.35;min-height:84px;display:grid;place-items:center;text-wrap:balance}
+.f{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:2px}.f img{width:31%;max-width:104px;height:auto}
+.pre img{filter:none;-webkit-mask:radial-gradient(closest-side,#000 86%,#0000 100%);mask:radial-gradient(closest-side,#000 86%,#0000 100%)}

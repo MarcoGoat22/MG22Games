@@ -1,0 +1,11 @@
+:root{color-scheme:light;--titoli:"Reem Kufi","Futura",sans-serif;--peso:700;--testo:"Reem Kufi","Futura",system-ui,sans-serif;
+--fondo:#e9e2d0;--ink:#123f46;--tenue:#4f6d70;--campo:#d8cfb8;--carta:#123f46;--carta-ink:#f5efe0;--fuoco:#e2643b;--tondo:#123f46;--tondo-ink:#f5efe0;
+--tasto:#e2643b;--tasto-ink:#fff;--tasto-sotto:#93351a;--tasto2:#e9c98a;--tasto2-ink:#123f46;--tasto2-sotto:#ab8a4b;--fig:#d9d0b9;--premio:#e2643b;--premio-ink:#fff}
+body{font-weight:500;line-height:1.4;font-size:18px}h1{font-size:clamp(50px,15vw,72px);line-height:.98}.b{font-weight:700}#carta .tenue{color:#a9c1bf}#segna b{flex:none;font-size:18px}
+#carta{border-radius:0;border-top:12px solid;border-image:repeating-linear-gradient(135deg,#e2643b 0 9px,#e9c98a 9px 18px,#2c8f8a 18px 27px,#f5efe0 27px 36px) 12}
+#scena{overflow:clip;isolation:isolate;container-type:size;background:radial-gradient(circle at 0 0,#0000 15px,#cfc5ab 16px 18px,#0000 19px) 0 0/38px 38px,radial-gradient(circle at 38px 38px,#0000 15px,#cfc5ab 16px 18px,#0000 19px) 0 0/38px 38px,#e9e2d0}
+.gt{position:absolute;left:50%;top:calc(50% + 24px);translate:-50% -50%;--w:min(calc(100cqw - 16px),calc(100cqh - 68px));width:var(--w);height:var(--w);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:calc(var(--w)*.024);background:#123f46;padding:calc(var(--w)*.024);border-radius:6px;box-shadow:0 6px 0 #0b2a2f}.casa .gt{top:50%;--w:min(calc(100cqw - 90px),calc(100cqh - 30px))}
+.pi{position:relative;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:2px;background:#8fa8a3;padding:2px;transition:background .2s}.pi.at{background:#e9a03b;box-shadow:0 0 0 calc(var(--w)*.013) #f7b84c}.pi.off .ce{background:#d9d3c2}
+.ce{border:0;padding:0;background:#f5efe0;display:grid;place-items:center;min-width:0;min-height:0;touch-action:manipulation}.at .ce{background:#fffaf0}.ce svg,.gr svg{width:84%;height:auto;display:block}.ce.ul{background:#ffe3a6}
+.gr{position:absolute;inset:0;display:grid;place-items:center;background:#e9e2d0f0;z-index:2}.gr svg{width:88%}.gr.g0{background:#f6d3c2f2}.gr.g1{background:#bfe0dbf2}.gr.pp{background:#cfc5abf0;font:700 15px/1.1 var(--testo);color:#4f6d70}
+.f{position:absolute;inset:0}.f .gt{top:50%;--w:138px}

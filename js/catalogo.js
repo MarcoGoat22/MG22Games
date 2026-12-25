@@ -744,6 +744,114 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/pecorelle/"
+   },
+   {
+    "id": "direfare",
+    "tinta": "#b02a43",
+    "nome": "Dire, fare, baciare",
+    "come": "Obbligo o verità",
+    "dice": "Cioccolatini, prove tenere e promesse da mantenere",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 20,
+    "voglia": [
+     "parlare",
+     "ridere"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/direfare/"
+   },
+   {
+    "id": "nanna",
+    "tinta": "#232a5c",
+    "nome": "Tutti a nanna",
+    "come": "Shut the Box",
+    "dice": "Dadi e finestre: spegni tutte le luci del palazzo",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 6,
+    "voglia": [
+     "sfida",
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/nanna/"
+   },
+   {
+    "id": "tavolareale",
+    "tinta": "#3b2417",
+    "nome": "Tavola reale",
+    "come": "Backgammon",
+    "dice": "Due dadi e quindici pedine da portare a casa",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 15,
+    "voglia": [
+     "sfida",
+     "pensare"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/tavolareale/"
+   },
+   {
+    "id": "nomicose",
+    "tinta": "#22338f",
+    "nome": "Nomi, cose, città",
+    "come": "Fiori, frutta, città",
+    "dice": "Una lettera, cinque caselle e poi si discute",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 12,
+    "voglia": [
+     "ridere",
+     "parlare"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/nomicose/"
+   },
+   {
+    "id": "dominoavana",
+    "tinta": "#17a398",
+    "nome": "Domino all'Avana",
+    "come": "Domino",
+    "dice": "In sfida, o insieme contro la nonna",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 8,
+    "voglia": [
+     "sfida",
+     "pensare"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/dominoavana/"
+   },
+   {
+    "id": "tristris",
+    "tinta": "#1c6e6a",
+    "nome": "Tris nel tris",
+    "come": "Ultimate Tic-Tac-Toe",
+    "dice": "La tua mossa decide in quale tris gioca l'altro",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 8,
+    "voglia": [
+     "pensare",
+     "sfida"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/tristris/"
    }
   ]
  },
@@ -1340,6 +1448,24 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/fortuna/"
+   },
+   {
+    "id": "fila",
+    "tinta": "#0a4fa3",
+    "nome": "Doppia fila",
+    "come": "Rush Hour",
+    "dice": "Sposta i mezzi e libera la tua macchina",
+    "gio": [
+     1,
+     2
+    ],
+    "min": 4,
+    "voglia": [
+     "pensare",
+     "sfida"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/fila/"
    }
   ]
  },
@@ -2076,6 +2202,24 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/ghiaccio/"
+   },
+   {
+    "id": "fette",
+    "tinta": "#ffd400",
+    "nome": "Tagliato corto",
+    "come": "Fruit Ninja",
+    "dice": "Affetta al volo la spesa che salta, mai le pentole",
+    "gio": [
+     1,
+     2
+    ],
+    "min": 2,
+    "voglia": [
+     "sfida",
+     "ridere"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/fette/"
    }
   ]
  },

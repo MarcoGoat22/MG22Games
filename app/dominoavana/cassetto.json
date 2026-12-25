@@ -1,0 +1,19 @@
+{
+ "gruppo": "due",
+ "gio": [
+  2,
+  2
+ ],
+ "file": "giochi-in-due/domino-all-avana",
+ "id": "dominoavana",
+ "nome": "Domino all'Avana",
+ "dice": "In sfida, o insieme contro la nonna",
+ "tinta": "#17a398",
+ "min": 8,
+ "voglia": [
+  "sfida",
+  "pensare"
+ ],
+ "come": "Domino",
+ "url": "https://claude.ai/artifact/NihSSL6wf8TMhcZozMctiS"
+}

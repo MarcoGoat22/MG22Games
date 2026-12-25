@@ -1,0 +1,19 @@
+{
+ "gruppo": "due",
+ "gio": [
+  2,
+  2
+ ],
+ "file": "giochi-in-due/tavola-reale",
+ "id": "tavolareale",
+ "nome": "Tavola reale",
+ "dice": "Due dadi e quindici pedine da portare a casa",
+ "tinta": "#3b2417",
+ "min": 15,
+ "voglia": [
+  "sfida",
+  "pensare"
+ ],
+ "come": "Backgammon",
+ "url": "https://claude.ai/artifact/DNYqsDKAoyXFx2pC2UysZ3"
+}
