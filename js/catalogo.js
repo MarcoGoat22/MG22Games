@@ -1103,6 +1103,24 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/borghiecolline/"
+   },
+   {
+    "id": "incarrozza",
+    "tinta": "#1c6e7d",
+    "nome": "In carrozza!",
+    "come": "Ticket to Ride",
+    "dice": "Prenditi i binari fra le città d'Italia e completa i biglietti",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 20,
+    "voglia": [
+     "pensare",
+     "sfida"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/incarrozza/"
    }
   ]
  },
