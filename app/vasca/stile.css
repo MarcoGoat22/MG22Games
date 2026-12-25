@@ -1,0 +1,24 @@
+:root{color-scheme:light;--titoli:"Modak","Arial Rounded MT Bold",cursive;--peso:400;--testo:"Baloo 2","Avenir Next",system-ui,sans-serif;
+--fondo:#ffe27a;--ink:#12386b;--tenue:#4d6990;--campo:#ffffff;--carta:#ffffff;--carta-ink:#12386b;--fuoco:#d6246e;--tondo:#ffffff;--tondo-ink:#12386b;
+--tasto:#1463c4;--tasto-ink:#ffffff;--tasto-sotto:#0b3d7e;--tasto2:#ffd4e6;--tasto2-ink:#7c1244;--tasto2-sotto:#e79dbf;--fig:#ffe27a;--premio:#d6246e;--premio-ink:#ffffff}
+body{font-weight:500;line-height:1.3}h1{color:#1463c4;font-size:clamp(46px,14vw,66px);line-height:.86;margin-top:6px}h2{line-height:.95;padding-top:4px}.b{font-weight:700}
+#scena{overflow:clip;isolation:isolate;background:linear-gradient(#fff 3px,#0000 3px) 0 0/54px 54px,linear-gradient(90deg,#fff 3px,#0000 3px) 0 0/54px 54px,#ffe27a;container-type:size}
+#carta{border-radius:26px 26px 0 0;padding-top:12px}
+.bagno{position:absolute;inset:54px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;--l:min(100cqw - 34px,100cqh - 146px)}
+.vasca{position:relative;width:var(--l);height:var(--l);border:12px solid #fff;border-radius:34px;box-shadow:0 0 0 2px #c9dcef,inset 0 5px 12px #0a4a7a66,0 10px 20px #7a5b0044;background:#38b2de url(img/acqua.webp) 0 0/210px;box-sizing:content-box;margin:0 0 4px;flex:none;animation:acq 14s linear infinite}@keyframes acq{to{background-position:210px 210px}}
+.griglia{position:absolute;inset:0;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr)}
+.cel{position:relative;touch-action:manipulation}.cel.sch::before{content:"";position:absolute;inset:-1px;background:#eef7fffa;border-radius:6px}.cel.sch img{position:absolute;left:50%;top:50%;width:120%;height:auto;max-width:none;translate:-50% -50%;rotate:var(--g);z-index:2}
+.cel.vuota::after{content:"";position:absolute;inset:27%;border-radius:50%;border:3px solid #ffffffc9}.cel .nu{position:absolute;inset:0;display:grid;place-items:center;font:400 23px/1 var(--titoli);color:#fff;text-shadow:0 2px 0 #0b3d7e,0 0 5px #0b3d7e;z-index:1;padding-top:4px}.cel.num::after{display:none}
+.cel.mira::after{content:"";position:absolute;inset:4%;border-radius:50%;border:4px solid #d6246e;background:#d6246e3d;z-index:5}.cel.zona::after{content:"";position:absolute;inset:0;background:#d6246e4d;z-index:5;border-radius:4px}
+.pez{position:absolute;inset:0;overflow:hidden}.colpito::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;translate:-50% -50%;border-radius:50%;background:#d6246e;border:2px solid #fff;z-index:2}
+.gio{position:absolute;width:calc(var(--n)*100%);height:100%;transform-origin:calc(50%/var(--n)) 50%}.gio.vert{transform:rotate(90deg)}.gio img{position:absolute;inset:1%;width:98%;height:98%;object-fit:contain;filter:drop-shadow(0 3px 3px #0a3d6699)}
+.lib{position:absolute;width:12.5%;height:12.5%;z-index:1}.lib.trov .gio img{animation:gal 2.2s ease-in-out infinite alternate}@keyframes gal{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg) translateY(3%)}}.lib.presa{z-index:9;opacity:.85}.posa .lib{touch-action:none;cursor:grab}.posa .lib .gio{pointer-events:auto}
+.mens{display:flex;align-items:center;justify-content:center;gap:9px;height:74px;width:100%;padding:0 12px;flex:none}.mens .mi{position:relative;height:26px;flex:0 1 auto;aspect-ratio:var(--n)/1}.mens .mi img{width:100%;height:100%;object-fit:contain}.mens .mi.no{filter:brightness(0) opacity(.2)}
+.pist{width:76px;margin-left:auto;flex:none;transform-origin:30% 70%}.pist img{width:100%;height:auto;transform:rotate(-52deg)}
+.cose{flex:1;display:grid;gap:3px}.cose>div{display:flex;gap:9px;align-items:center}.tito{font:700 16px/1.1 var(--testo);color:#12386b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.goccia{position:absolute;z-index:20;width:15px;height:15px;border-radius:50%;background:#58cdf5;border:2px solid #fff;left:0;top:0}
+.spr{position:absolute;z-index:19;width:11px;height:11px;border-radius:50%;background:#bdf0ff;border:2px solid #fff}
+.pot{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pot .b{min-height:50px;font-size:16px;padding:6px}
+.f{position:absolute;inset:0;background:linear-gradient(#fff 3px,#0000 3px) 0 0/42px 42px,linear-gradient(90deg,#fff 3px,#0000 3px) 0 0/42px 42px,#ffe27a;display:grid;place-items:center}.f .vasca{--l:172px;border-width:8px;border-radius:22px;margin:0}.f .griglia{grid-template:repeat(5,1fr)/repeat(5,1fr)}.f .lib{width:20%;height:20%}.f .cel .nu{font-size:19px}.f .colpito::after{width:11px;height:11px;border-width:2px}
+.home .bagno{inset:0;--l:min(100cqw - 60px,100cqh - 60px)}
+@media(max-height:600px){.bagno{--l:min(100cqw - 34px,100cqh - 128px)}.mens{height:56px}.pist{width:58px}.pot .b{min-height:44px;font-size:15px}#carta>div{gap:7px}}

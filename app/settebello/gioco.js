@@ -38,7 +38,7 @@
   const fruscio = (t = 0) => { suono.soffio(2600, t, .09, .1, .8, 1500); suono.nota(140, t + .06, .06, .05); };
 
   /* ---------- giro di gioco ---------- */
-  async function avanti() { const k = ++giro, g = B.S.g, s = g.s; if (B.S.f !== 'gioca') return; occupato = true; alta = -1;
+  async function avanti() { const k = ++giro, g = B.S.g, s = g?.s; if (B.S.f !== 'gioca') return; occupato = true; alta = -1;
     if (g.conto) return conta(); if (g.modo === 'briscola' && s.ta.length === s.n) return raccolta(k);
     if (g.umani === 2 && vista !== s.t || (g.umani === 2 && !g.pronto)) { g.pronto = false; disponi(); await dormi(g.inizio ? 0 : 650); if (k !== giro) return; vista = s.t; $('.passa')?.remove(); $('#tav').insertAdjacentHTML('beforeend', `<div class="passa"><h2>Tocca a ${esc(nomeG(g, s.t))}</h2><p>${g.ultima || 'Passa il telefono, le carte sono coperte.'}</p>${B.b('scopri', 'Scopri le mie carte')}</div>`); disponi(); return; }
     if (umano()) { occupato = false; disponi(); return; }

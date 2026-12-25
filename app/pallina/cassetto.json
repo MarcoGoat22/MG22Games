@@ -1,0 +1,19 @@
+{
+ "gruppo": "due",
+ "gio": [
+  2,
+  2
+ ],
+ "file": "giochi-in-due/una-pallina-di-troppo",
+ "id": "pallina",
+ "nome": "Una pallina di troppo",
+ "dice": "Ancora un gusto o ti fermi? Se si ripete, crolla tutto",
+ "tinta": "#ffd9e3",
+ "min": 10,
+ "voglia": [
+  "sfida",
+  "ridere"
+ ],
+ "come": "Flip 7",
+ "url": "https://claude.ai/artifact/TY8yLqZPmTSxbhXCwidvSh"
+}

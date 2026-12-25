@@ -350,6 +350,78 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/quadrifoglio/"
+   },
+   {
+    "id": "pallina",
+    "tinta": "#ffd9e3",
+    "nome": "Una pallina di troppo",
+    "come": "Flip 7",
+    "dice": "Ancora un gusto o ti fermi? Se si ripete, crolla tutto",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 10,
+    "voglia": [
+     "sfida",
+     "ridere"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/pallina/"
+   },
+   {
+    "id": "matrioske",
+    "tinta": "#a5161c",
+    "nome": "Matrioske",
+    "come": "Gobblet",
+    "dice": "Tris con le bambole: la grande nasconde la piccola",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 6,
+    "voglia": [
+     "pensare",
+     "sfida"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/matrioske/"
+   },
+   {
+    "id": "naso",
+    "tinta": "#1c2b7c",
+    "nome": "Col naso all'insù",
+    "come": "Hanabi",
+    "dice": "Tu vedi i suoi fuochi, l'altra persona i tuoi",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 20,
+    "voglia": [
+     "pensare",
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/naso/"
+   },
+   {
+    "id": "vasca",
+    "tinta": "#ffe27a",
+    "nome": "Guerra in vasca",
+    "come": "Battaglia navale",
+    "dice": "Battaglia navale con le paperelle sotto la schiuma",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 12,
+    "voglia": [
+     "sfida",
+     "ridere"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/vasca/"
    }
   ]
  },
@@ -856,6 +928,24 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/linea/"
+   },
+   {
+    "id": "sumisura",
+    "tinta": "#58303c",
+    "nome": "Su misura",
+    "come": "Size It Up",
+    "dice": "Allarga o stringi la sagoma finché è a grandezza vera",
+    "gio": [
+     1,
+     8
+    ],
+    "min": 5,
+    "voglia": [
+     "pensare",
+     "sfida"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/sumisura/"
    }
   ]
  },

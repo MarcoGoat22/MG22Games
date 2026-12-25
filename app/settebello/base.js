@@ -39,7 +39,7 @@ const B = (() => {
   /* ---------- pagina ---------- */
   let cambio = 0;
   function disegna(fermo) { const p = $('#pagina'), y = $('.v')?.scrollTop || 0; document.body.dataset.f = S.f; p.innerHTML = C.viste[S.f](); if (fermo) { $('.v', p)?.classList.add('fermo'); if ($('.v')) $('.v').scrollTop = y; } $('#esci').hidden = S.f === 'home'; C.dopo?.[S.f]?.(fermo); }
-  function vai(f) { S.f = f; cambio = Date.now(); salva(); disegna(); }
+  function vai(f) { chiudi(); S.f = f; cambio = Date.now(); salva(); disegna(); }
   let tv = 0, torna = null;
   function apri(h) { clearTimeout(tv); const v = $('#velo'); if (v.hidden) torna = document.activeElement; v.className = v.hidden ? '' : 'gia'; v.innerHTML = `<div class="foglio" role="dialog" aria-modal="true">${h}</div>`; v.hidden = false; v.querySelector('button')?.focus({ preventScroll: true }); }
   function chiudi() { const v = $('#velo'); if (v.hidden) return; v.className = 'via'; clearTimeout(tv); tv = setTimeout(() => { v.hidden = true; v.innerHTML = ''; }, 170); torna?.isConnected && torna.focus({ preventScroll: true }); }

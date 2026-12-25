@@ -1,0 +1,25 @@
+:root{color-scheme:dark;--titoli:"Potta One","Hiragino Maru Gothic ProN",cursive;--peso:400;--testo:"Zen Maru Gothic","Avenir Next",system-ui,sans-serif;
+--fondo:#101b4d;--ink:#f4efe0;--tenue:#b5bfe8;--campo:#22307a;--carta:#f4efe0;--carta-ink:#17215c;--fuoco:#ffb03b;--tondo:#f4efe0;--tondo-ink:#17215c;
+--tasto:#d63a2e;--tasto-ink:#ffffff;--tasto-sotto:#8f1f18;--tasto2:#25348a;--tasto2-ink:#ffffff;--tasto2-sotto:#111b52;--fig:#17215c;--premio:#17215c;--premio-ink:#f4efe0}
+body{font-weight:500;line-height:1.36}.b{font-weight:700}h1{color:#d63a2e;font-size:clamp(34px,10.4vw,50px)}h3{font-weight:700}
+#scena{overflow:clip;isolation:isolate;background:linear-gradient(#0c1440,#1c2b7c 62%,#3a3f9a);container-type:size}
+#carta{border-radius:0;padding-top:14px;background:#f4efe0}#carta .tenue{color:#4d578f}
+.pae{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:auto;max-height:46%;z-index:1}
+.cielo{position:absolute;inset:54px 8px 20%;display:flex;z-index:2}.cielo .co{position:relative;flex:1}
+.cielo .fu{position:absolute;left:50%;top:50%;width:min(31cqw,40cqh);translate:-50% -50%;overflow:visible}.cielo .co:nth-child(even) .fu{top:28%}.cielo .co:nth-child(odd) .fu{top:58%}
+.cielo svg{display:block;width:100%;height:auto;overflow:visible;transition:transform .3s}.cielo .liv{position:absolute;left:50%;top:50%;translate:-50% -50%;font:400 19px/1 var(--titoli);background:#0c1440c9;color:#fff;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;border:2px solid var(--c)}
+.home .cielo{inset:20px 8px 26%}
+.risorse{position:absolute;z-index:3;left:12px;right:12px;bottom:8px;display:flex;justify-content:space-between;align-items:flex-end;gap:8px}.risorse svg{height:25px;width:auto;display:block}.risorse div{display:flex;gap:2px}.risorse .no{opacity:.25;filter:grayscale(1)}
+.mano{display:grid;grid-template-columns:repeat(var(--k),1fr);gap:6px;max-width:420px;margin:0 auto}
+.cf{position:relative;aspect-ratio:.72;border-radius:10px;background:var(--b,#25348a);color:#fff;overflow:hidden;max-height:min(98px,14.5vh);width:100%;border:3px solid #0000;transition:transform .15s,border-color .15s}
+.mano>.cf{justify-self:center;width:auto;height:min(98px,14.5vh);max-width:100%}
+.cf svg{position:absolute;left:50%;bottom:-6%;width:86%;height:auto;translate:-50% 0}.cf b{position:absolute;left:5px;top:3px;font:400 25px/1 var(--titoli);z-index:1;text-shadow:0 2px 0 #0005}
+.cf .sa{position:absolute;right:3px;top:3px;display:grid;gap:2px;justify-items:center;z-index:2}.cf .sa i{width:16px;height:16px;border-radius:50%;background:#f4efe0;color:#17215c;display:grid;place-items:center;font:700 12px/1 var(--testo)}.cf .sa i.co{background:var(--c);border:2px solid #f4efe0}
+.cf.dietro{background:repeating-radial-gradient(circle at 50% 100%,#c6b48c 0 5px,#ab976b 5px 7px,#c6b48c 7px 12px)}.cf.dietro.col{background:var(--b)}.cf.dietro:not(.col) .nu{color:#17215c;text-shadow:none}.cf.dietro .nu{position:absolute;inset:0;display:grid;place-items:center;font:400 31px/1 var(--titoli);text-shadow:0 2px 0 #0005}
+.cf.su{transform:translateY(-6px);border-color:#d63a2e}.cf.nuova{border-color:#ffb03b;transform:translateY(-6px)}.cf.spenta{opacity:.42}
+.lab{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:15px;text-align:left;max-width:420px;margin:0 auto}.lab .links,.lab a,.lab button{font-size:15px}
+.azioni{min-height:56px;display:grid;align-items:center}.azioni p{font-size:16px}
+.f{position:absolute;inset:0;background:linear-gradient(#0c1440,#2a3790);display:grid;place-items:center;padding:14px}.f .mano{width:100%;max-width:270px}.f .cielo{inset:0 6px 6%}.f .risorse{position:static;flex-direction:column;align-items:center;gap:16px}.f .risorse svg{height:32px}
+.scarti{display:grid;gap:9px}.scarti div{display:flex;gap:7px;align-items:center;min-height:32px}.scarti span{width:32px;height:32px;border-radius:9px;background:var(--b);color:#fff;display:grid;place-items:center;font:400 18px/1 var(--titoli)}.scarti span.via{opacity:.22}
+#scia{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+@media(max-height:600px){#carta{padding-top:9px}#carta>div{gap:7px}.lab{font-size:14px}.azioni{min-height:52px}.azioni p{font-size:15px}}
