@@ -2864,6 +2864,54 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/sanguefreddo/"
+   },
+   {
+    "id": "fotocopia",
+    "tinta": "#6b4c1a",
+    "nome": "Fotocopia",
+    "dice": "Fotografi un foglio e diventa un PDF dritto e pulito",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 3,
+    "voglia": [
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/fotocopia/"
+   },
+   {
+    "id": "inquadraqui",
+    "tinta": "#24564a",
+    "nome": "Inquadra qui",
+    "dice": "Codici QR per il Wi-Fi, un link, un contatto, WhatsApp",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 2,
+    "voglia": [
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/inquadraqui/"
+   },
+   {
+    "id": "alloragiusta",
+    "tinta": "#3a2d3c",
+    "nome": "All'ora giusta",
+    "dice": "Dici a che ora arrivare, ti dice quando cominciare",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 3,
+    "voglia": [
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/alloragiusta/"
    }
   ]
  }

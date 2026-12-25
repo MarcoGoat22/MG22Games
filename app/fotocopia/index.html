@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fotocopia</title>
+<link rel="stylesheet" href="../../font/0fdf2e26e8ac.css">
+<style>
+/* Base comune delle app: antracite, Playfair Display per i titoli, DM Sans per il resto.
+   Ogni app cambia solo --acc (il suo colore) e aggiunge le sue parti. */
+:root{color-scheme:dark;--bg:#161718;--panel:#1f2022;--up:#27282b;--line:#2f3034;--ink:#ecece9;--mut:#9a9ca2;--acc:#d9d9d6;--bad:#e58a7b;--ok:#93bf9d;
+--serif:"Playfair Display","Didot","Bodoni 72",Georgia,serif;--sans:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--e:cubic-bezier(.2,0,0,1);--navh:64px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100dvh}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1,h2,h3,p{margin:0;font-weight:400}
+h2{font-family:var(--serif);font-size:22px;line-height:1.2;letter-spacing:-.01em}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.num{font-family:var(--serif);font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum","tnum"}
+.mut{color:var(--mut)}.sm{font-size:14px}.row{display:flex;align-items:center;gap:12px}.grow{flex:1}.wrap{flex-wrap:wrap}
+
+/* testata */
+.top{max-width:1120px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.top h1{font-family:var(--serif);font-size:23px;line-height:1.2;letter-spacing:-.01em}
+.tabs{display:flex;gap:4px;margin-left:18px}
+.tabs button{border:0;background:none;color:var(--mut);padding:0 14px;height:44px;border-radius:12px;display:flex;align-items:center;gap:8px;font-size:15px;transition:color .15s,background .15s}
+.tabs svg.i{width:19px;height:19px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-current=page]{color:var(--ink);background:var(--panel)}
+main{max-width:1120px;margin:0 auto;padding:14px 20px 72px;display:block;outline:none}
+main.entra{animation:entra .28s var(--e)}
+@keyframes entra{from{opacity:.2;transform:translateY(6px)}}
+.sec{margin-top:40px}
+.sech{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;min-height:44px}
+.cols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:56px;align-items:start}
+
+/* pulsanti */
+.btn,.ghost{border-radius:12px;min-height:44px;padding:0 18px;font-size:15px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,border-color .15s,color .15s,transform .12s,opacity .15s;white-space:nowrap}
+.btn{border:0;background:var(--acc);color:#161718}
+.btn:hover{opacity:.9}.btn:active,.ghost:active{transform:scale(.97)}
+.btn:disabled{opacity:.4;cursor:default}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink);font-weight:400}
+.ghost:hover{border-color:var(--mut)}
+.ghost.bad{color:var(--bad)}
+.ico{width:44px;height:44px;border:0;background:none;border-radius:50%;display:grid;place-items:center;color:var(--mut);flex:none;transition:color .15s,background .15s}
+.ico:hover{color:var(--ink);background:var(--panel)}
+.link{border:0;background:none;color:var(--mut);padding:0;min-height:44px;font-size:15px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.link:hover{color:var(--ink)}
+.wide{width:100%}
+
+/* campi */
+.f{display:block;margin-top:18px}
+.f>span,.lab{display:block;color:var(--mut);font-size:14px;margin-bottom:7px}
+.in{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:0 14px;font-size:16px;outline:none;transition:border-color .15s;appearance:none}
+textarea.in{padding:12px 14px;min-height:92px;resize:vertical;line-height:1.5}
+select.in{background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(-45deg,transparent 50%,var(--mut) 50%);background-size:6px 6px;background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px;background-repeat:no-repeat;padding-right:38px}
+.in:focus{border-color:var(--acc)}
+.in::placeholder{color:#75777d}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:none;border-radius:99px;min-height:44px;padding:0 16px;font-size:15px;display:inline-flex;align-items:center;gap:8px;transition:background .15s,border-color .15s,color .15s}
+.chip:hover{border-color:var(--mut)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#161718}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1 1 auto;border:0;background:none;color:var(--mut);min-height:40px;border-radius:9px;font-size:15px;padding:0 12px;transition:background .15s,color .15s}
+.seg button[aria-pressed=true]{background:var(--up);color:var(--ink)}
+.sw{appearance:none;width:50px;height:30px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;flex:none;margin:0;transition:background .2s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:var(--ink);transition:transform .2s var(--e)}
+.sw:checked{background:var(--acc)}.sw:checked::after{transform:translateX(20px);background:#161718}
+
+/* righe di elenco */
+.li{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
+button.li:hover .t{color:var(--acc)}
+.li .t{flex:1;overflow-wrap:anywhere;transition:color .15s}
+.li .t small{display:block;color:var(--mut);font-size:14px;line-height:1.35}
+.nil{color:var(--mut);padding:14px 0;max-width:46ch}
+.bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--acc);transition:width .5s var(--e)}
+
+/* finestra: dal basso sul telefono, al centro sul computer */
+dialog{border:0;padding:0;background:var(--panel);color:var(--ink);border-radius:22px;width:min(480px,calc(100vw - 32px));max-height:min(88dvh,820px);overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 70px rgba(0,0,0,.5);outline:none}
+dialog:focus-visible{outline:none}
+dialog[open]{animation:pop .26s var(--e)}
+@keyframes pop{from{opacity:0;transform:translateY(18px)}}
+dialog::backdrop{background:rgba(8,8,9,.62)}
+.shh{position:sticky;top:0;background:var(--panel);z-index:2;display:flex;align-items:center;justify-content:space-between;padding:14px 12px 6px 24px}
+.shb{padding:0 24px 24px}
+.shf{display:flex;gap:10px;margin-top:26px}
+.shf .btn{flex:1}
+
+#toast{position:fixed;left:50%;bottom:26px;translate:-50% 0;z-index:60;background:var(--ink);color:#161718;border-radius:14px;padding:4px 6px 4px 18px;min-height:48px;display:flex;align-items:center;gap:10px;font-size:15px;max-width:calc(100vw - 32px);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .25s var(--e);inset-block-start:auto;margin:0;border:0;width:max-content}
+#toast.on{opacity:1;transform:none;pointer-events:auto}
+#toast button{border:0;background:none;color:#161718;font-weight:600;min-height:40px;padding:0 12px}
+#toast span{padding:8px 12px 8px 0}
+#avviso{max-width:1120px;margin:0 auto;padding:0 20px;color:var(--mut);font-size:14px}
+.load{display:grid;place-items:center;min-height:50vh;color:var(--mut)}
+
+@media(max-width:820px){
+  .top{padding:10px 8px 6px 20px}.top h1{font-size:22px}
+  main{padding:8px 20px calc(var(--navh) + 56px)}
+  .tabs{position:fixed;inset:auto 0 0 0;z-index:20;margin:0;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom));gap:0}
+  .tabs button{flex:1;flex-direction:column;gap:3px;font-size:13px;height:54px;padding:0;justify-content:center;border-radius:12px}
+  .tabs svg.i{width:22px;height:22px}
+  .tabs button[aria-current=page]{background:none;color:var(--acc)}
+  .cols{grid-template-columns:minmax(0,1fr);gap:0}
+  dialog{margin:auto 0 0;width:100vw;max-width:100vw;border-radius:22px 22px 0 0;max-height:92dvh}
+  @keyframes pop{from{transform:translateY(60px);opacity:0}}
+  .shb{padding:0 20px calc(22px + env(safe-area-inset-bottom))}.shh{padding-left:20px}
+  #toast{bottom:calc(var(--navh) + 16px)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
+/* Claude al lavoro */
+.lavora{display:flex;align-items:center;gap:14px;min-height:52px;color:var(--mut)}
+.lavora i{width:10px;height:10px;border-radius:50%;background:var(--acc);flex:none;animation:batte 1.5s ease-in-out infinite}
+@keyframes batte{50%{transform:scale(.55);opacity:.5}}
+.mic[aria-pressed=true]{background:var(--acc);color:#161718}
+.indietro{display:inline-flex;align-items:center;gap:4px;margin-left:-6px;border:0;background:none;color:var(--mut);min-height:44px;padding:0 10px 0 0}
+.indietro:hover{color:var(--ink)}
+.titolo{font-family:var(--serif);font-size:clamp(32px,8vw,48px);line-height:1.08;letter-spacing:-.02em;overflow-wrap:anywhere;text-wrap:balance}
+:root{--acc:#f0c46c}
+.inizio{display:grid;gap:26px;justify-items:start}
+.scena{width:100%;max-width:560px;height:auto;display:block;border-radius:22px;background:#25231f}
+.due{display:grid;gap:10px;width:100%;max-width:420px}
+.due .btn{min-height:58px;font-size:18px}
+.due .ghost{min-height:52px}
+@media(min-width:821px){.inizio{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:56px}.scena{max-width:none}}
+.tavolo{position:relative;margin:14px auto 0;touch-action:pan-y;user-select:none;-webkit-user-select:none;width:fit-content;max-width:100%}
+.tavolo canvas.f0{display:block;max-width:100%;border-radius:6px;transform-origin:0 0}
+.tavolo svg.ang{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ang polygon{fill:rgba(240,196,108,.14);stroke:var(--acc);stroke-width:2.5;stroke-linejoin:round}
+.ang circle.p{fill:var(--acc);stroke:#161718;stroke-width:2.5}
+.ang circle.t{fill:transparent;cursor:grab;touch-action:none}
+.lente{position:absolute;width:112px;height:112px;border-radius:50%;border:3px solid var(--acc);box-shadow:0 8px 24px rgba(0,0,0,.5);pointer-events:none;background:#000}
+.vis{position:relative;margin:0 auto;width:fit-content;max-width:100%}
+.vis canvas{display:block;max-width:100%;border-radius:4px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.vis .firma{position:absolute;cursor:move;touch-action:none;outline:1.5px dashed #3f66c9;outline-offset:5px;border-radius:2px}
+.vis .firma svg{display:block;width:100%;height:100%;overflow:visible}
+.strip{display:flex;gap:10px;overflow-x:auto;padding:6px 3px 10px;margin:0 -3px}
+.strip button{flex:none;border:0;background:none;padding:0;border-radius:6px;position:relative;width:66px;height:88px;display:grid;place-items:center}
+.strip canvas{max-width:66px;max-height:80px;border-radius:3px;display:block}
+.strip button[aria-current=true]{outline:2px solid var(--acc);outline-offset:1px}
+.strip .piu{border:1.5px dashed var(--line);color:var(--mut)}
+.attr{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:12px}
+.attr button{border:0;background:none;color:var(--mut);font-size:14px;display:grid;justify-items:center;gap:4px;padding:10px 2px;border-radius:12px;min-height:60px}
+.attr button:hover{color:var(--ink);background:var(--panel)}
+.attr button[aria-pressed=true]{color:var(--acc)}
+.att{color:var(--mut);display:grid;place-items:center;min-height:46vh;text-align:center}
+.pad{width:100%;height:170px;background:#f7f3ea;border-radius:14px;touch-action:none;display:block;cursor:crosshair}
+.salva{display:grid;gap:10px;margin-top:18px}
+input[type=range]{width:100%;accent-color:var(--acc);height:44px;margin:0}
+</style></head><body><script>
+/* Base comune delle app: elementi, date, dati, finestre, schede. */
+const $=s=>document.querySelector(s);
+
+/* crea un elemento: el('button',{class:'btn',onclick:f},'Testo'). Il testo entra sempre come testo, mai come HTML */
+function el(tag,at,...kids){
+  const n=document.createElement(tag);
+  for(const k in at||{}){const v=at[k];if(v==null||v===false)continue;
+    if(k.startsWith('on'))n.addEventListener(k.slice(2),v);
+    else if(k==='style')n.style.cssText=v;
+    else if(k==='value')n.value=v;
+    else if(k==='checked')n.checked=v;
+    else n.setAttribute(k,v===true?'':v)}
+  n.append(...kids.flat(9).filter(x=>x!=null&&x!==false));
+  return n}
+const SVG='http://www.w3.org/2000/svg';
+function sv(tag,at,...kids){const n=document.createElementNS(SVG,tag);for(const k in at||{})if(at[k]!=null)k.startsWith('on')?n.addEventListener(k.slice(2),at[k]):n.setAttribute(k,at[k]);n.append(...kids.flat(9).filter(x=>x!=null&&x!==false));return n}
+const ICONE={
+  piu:'M12 5v14M5 12h14',meno:'M5 12h14',chiudi:'M6 6l12 12M18 6L6 18',ok:'M5 12.5l4.5 4.5L19 7.5',sx:'M15 5l-7 7 7 7',dx:'M9 5l7 7-7 7',giu:'M5 9l7 7 7-7',su:'M5 15l7-7 7 7',
+  opz:'M4 7h9M19 7h1M4 17h1M11 17h9M16 4.5v5M8 14.5v5',cal:'M5 6h14v14H5zM5 10.5h14M9 3.5V7M15 3.5V7',lista:'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',
+  oggi:'M12 4a8 8 0 100 16 8 8 0 000-16zM12 8v4.5l3 2',grafo:'M5 20V11M12 20V4M19 20v-6',matita:'M4 20l1-4L16.5 4.5l3 3L8 19zM14 7l3 3',cestino:'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',
+  play:'M8 5l11 7-11 7z',pausa:'M8.5 5v14M15.5 5v14',avanti:'M6 5l9 7-9 7zM18.5 5v14',stop:'M7 7h10v10H7z',cerca:'M11 5a6 6 0 100 12 6 6 0 000-12zM15.5 15.5L20 20',copia:'M9 9h11v11H9zM15 9V4H4v11h5',
+  dado:'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.500'};
+const ic=(n,at)=>sv('svg',{class:'i',viewBox:'0 0 24 24','aria-hidden':'true',...at},sv('path',{d:ICONE[n]||n}));
+
+/* ---------- date (sempre ora locale) ---------- */
+const p2=n=>String(n).padStart(2,'0');
+const dk=(d=new Date())=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const kd=k=>new Date(k+'T12:00');
+const piuG=(k,n)=>{const d=kd(k);d.setDate(d.getDate()+n);return dk(d)};
+const diffG=(a,b)=>Math.round((kd(b)-kd(a))/864e5);
+const lun=k=>piuG(k,-((kd(k).getDay()+6)%7));
+const fdata=(k,o)=>kd(k).toLocaleDateString('it-IT',o||{weekday:'long',day:'numeric',month:'long'});
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const quando=k=>{const d=diffG(dk(),k);return d===0?'Oggi':d===-1?'Ieri':d===1?'Domani':cap(fdata(k,{weekday:'short',day:'numeric',month:'short'}))};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const pl=(n,uno,tanti)=>n+' '+(n===1?uno:tanti);
+
+/* ---------- memoria del solo dispositivo: può mancare ---------- */
+const loc={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- dati ----------
+   D.c.<raccolta> = {id: documento}. D.set / D.del salvano subito sullo schermo e poi nel database.
+   Finché il database non risponde le modifiche aspettano in coda (anche se si chiude la pagina).
+   Senza database (copia aperta dal computer) tutto resta su questo dispositivo. */
+const D={c:{},app:'',modo:'attesa',pronto:false,coda:{},corso:{},base:{},noto:{},
+  async avvia(app,raccolte,{comune=false}={}){
+    this.app=app;this.racc=raccolte;for(const r of raccolte){this.c[r]={};this.base[r]={}}
+    this.coda=loc.get(app+':coda',{});
+    const timer=setTimeout(()=>{if(!this.pronto){avviso('Non riesco ancora a leggere i dati salvati. Puoi iniziare: appena si collega salvo tutto.');this.vai()}},10000);
+    let db=null,id=null;
+    try{if(self.claude?.use){db=await claude.use('db');if(db&&!comune){id=await (await claude.use('user'))?.id();if(!id)db=null}}}catch(e){db=null}
+    if(!db){clearTimeout(timer);this.modo='locale';for(const r of raccolte)this.base[r]=loc.get(app+':'+r,{});this.svuota();
+      avviso(self.claude?'I dati restano solo su questo dispositivo.':'');this.vai();return}
+    this.db=db;this.radice=comune?'':'data/users/'+id+'/'+app+'/';
+    let mancano=raccolte.length;
+    for(const r of raccolte)db.collection(this.radice+r).onSnapshot(s=>{
+      const o={};s.docs.forEach(d=>o[d.id]=d.data());this.base[r]=o;
+      if(!s.metadata?.fromCache&&!this.noto[r]){this.noto[r]=1;if(!--mancano){clearTimeout(timer);avviso('');this.modo='db';this.svuota();this.vai();return}}
+      if(this.pronto)this.ricalcola(r);
+    },e=>{clearTimeout(timer);avviso('Collegamento ai dati perso. Riapri la pagina per continuare.');this.vai()});
+  },
+  vai(){for(const r of this.racc)this.fondi(r);this.pronto=true;this.cambia?.()},
+  fondi(r){const o={...this.base[r]};for(const k in this.coda)if(k.startsWith(r+'/')){const id=k.slice(r.length+1),v=this.coda[k];if(v===null)delete o[id];else o[id]=v}
+    for(const k in this.corso)if(k.startsWith(r+'/')&&!(k in this.coda)){const id=k.slice(r.length+1),v=this.corso[k];if(v===null)delete o[id];else o[id]=v}
+    this.c[r]=o},
+  ricalcola(r){this.fondi(r);this.cambia?.(r)},
+  set(r,id,v){this.coda[r+'/'+id]=JSON.parse(JSON.stringify(v));this.dopo(r)},
+  del(r,id){this.coda[r+'/'+id]=null;this.dopo(r)},
+  dopo(r){this.fondi(r);loc.set(this.app+':coda',this.coda);clearTimeout(this.t);this.t=setTimeout(()=>this.cambia?.(r),0);this.svuota()},
+  svuota(){
+    if(this.modo==='locale'){const t=new Set();for(const k in this.coda){const i=k.indexOf('/'),r=k.slice(0,i),id=k.slice(i+1);if(!this.base[r])continue;if(this.coda[k]===null)delete this.base[r][id];else this.base[r][id]=this.coda[k];t.add(r)}
+      this.coda={};loc.set(this.app+':coda',null);t.forEach(r=>loc.set(this.app+':'+r,this.base[r]));return}
+    if(this.modo!=='db')return;
+    for(const k in this.coda)if(!(k in this.corso))this.invia(k)},
+  /* un salvataggio alla volta per documento */
+  async invia(k,prova=0){
+    const v=this.coda[k];delete this.coda[k];this.corso[k]=v;
+    try{const d=this.db.doc(this.radice+k);await(v===null?d.delete():d.set(v));
+      const i=k.indexOf('/'),r=k.slice(0,i),id=k.slice(i+1);if(v===null)delete this.base[r][id];else this.base[r][id]=v;
+      delete this.corso[k];loc.set(this.app+':coda',Object.keys(this.coda).length?this.coda:null);
+      if(k in this.coda)this.invia(k)}
+    catch(e){delete this.corso[k];const c=e?.code;
+      if(prova<6&&(!c||c==='unavailable'||c==='resource_exhausted')){if(!(k in this.coda))this.coda[k]=v;this.corso[k]=this.coda[k];
+        setTimeout(()=>{delete this.corso[k];this.invia(k,prova+1)},1200*2**prova)}
+      else{const r=k.slice(0,k.indexOf('/'));this.ricalcola(r);
+        toast(c==='quota_exceeded'?'Spazio pieno: questa modifica non è stata salvata.':'Questa modifica non è stata salvata.')}}},
+  lista(r){return Object.entries(this.c[r]).map(([id,v])=>({...v,id}))},
+  /* impostazioni: un solo documento */
+  imp(){return this.c.imp?.main||{}},
+  setImp(o){this.set('imp','main',{...this.imp(),...o})}
+};
+function avviso(t){const a=$('#avviso');if(a){a.textContent=t;a.hidden=!t}}
+
+/* ---------- messaggio in basso, con "Annulla" ---------- */
+let toT;
+function toast(t,az,f){
+  let n=$('#toast');if(!n){n=el('div',{id:'toast',role:'status'});document.body.append(n)}
+  const casa=$('dialog[open]')||document.body;if(n.parentNode!==casa)casa.append(n);
+  n.replaceChildren(el('span',{},t),...(az?[el('button',{onclick:()=>{f();n.classList.remove('on')}},az)]:[]));
+  void n.offsetWidth;n.classList.add('on');clearTimeout(toT);toT=setTimeout(()=>n.classList.remove('on'),az?6000:2800)}
+
+/* elimina con "Annulla" */
+function elimina(r,id,testo){const v=D.c[r][id];D.del(r,id);toast(testo||'Eliminato','Annulla',()=>D.set(r,id,v))}
+
+/* ---------- finestre ----------
+   finestre.nome=(b)=>({titolo, corpo:[...], salva}) ; b è la bozza: JSON semplice, sopravvive a un aggiornamento della pagina */
+const finestre={};
+let fin=null;
+function apri(nome,b={}){
+  let d=$('#fin');if(!d){d=el('dialog',{id:'fin'});document.body.append(d);
+    d.addEventListener('close',()=>{const c=fin?.chiusa;fin=null;const t=$('#toast');if(t)document.body.append(t);d.replaceChildren();c?.();D.cambia?.()});
+    let giu=false;d.addEventListener('pointerdown',e=>giu=e.target===d);d.addEventListener('click',e=>{if(e.target===d&&giu)d.close()})}
+  fin={nome,b};disegnaFin();if(!d.open)d.showModal();d.scrollTop=0;
+  const a=d.querySelector('[data-primo]');if(a)a.focus();else d.focus()}
+function disegnaFin(){
+  const d=$('#fin'),v=finestre[fin.nome](fin.b),y=d.scrollTop;fin.chiusa=v.chiusa;d.setAttribute('aria-label',v.titolo);
+  const corpo=v.salva?el('form',{class:'shb',novalidate:true,onsubmit:e=>{e.preventDefault();v.salva()}},v.corpo):el('div',{class:'shb'},v.corpo);
+  tieni(d,()=>d.replaceChildren(el('div',{class:'shh'},el('h2',{},v.titolo),el('button',{class:'ico',type:'button','aria-label':'Chiudi',onclick:chiudi},ic('chiudi'))),corpo));
+  d.scrollTop=y}
+const chiudi=()=>$('#fin')?.close();
+/* ridisegna senza perdere il campo in cui si sta scrivendo (serve data-k) */
+function tieni(box,f){
+  const a=document.activeElement,k=a&&box.contains(a)?a.dataset?.k:null,s=k&&'selectionStart'in a?[a.selectionStart,a.selectionEnd]:null,val=k?a.value:null;f();
+  if(k){const n=[...box.querySelectorAll('[data-k]')].find(x=>x.dataset.k===k);if(n){if(val!=null&&n.value!==val&&/INPUT|TEXTAREA/.test(n.tagName)&&n.type!=='checkbox')n.value=val;n.focus({preventScroll:true});try{if(s&&s[0]!=null)n.setSelectionRange(...s)}catch(e){}}}}
+
+/* pezzi per le finestre: scrivono nella bozza b */
+const campo=(lab,b,k,at={})=>el('label',{class:'f'},el('span',{},lab),el(at.righe?'textarea':'input',{class:'in',id:'f-'+k,'data-k':k,autocomplete:'off',...at,righe:null,value:b[k]??'',oninput:e=>{b[k]=e.target.value;at.poi?.()},poi:null}));
+const scelta=(lab,b,k,op,poi)=>el('div',{class:'f',role:'group','aria-label':lab||null},lab?el('span',{},lab):null,el('div',{class:'chips'},op.map(o=>{const[v,t,x]=Array.isArray(o)?o:[o,o];return el('button',{type:'button',class:'chip','data-k':k+':'+v,'aria-pressed':String(b[k]===v),onclick:()=>{b[k]=v;poi?.();disegnaFin()}},x||null,t)})));
+const segm=(op,val,f,lab)=>el('div',{class:'seg',role:'group','aria-label':lab||null},op.map(([v,t])=>el('button',{type:'button','aria-pressed':String(v===val),'data-k':'seg:'+v,onclick:()=>f(v)},t)));
+const piede=(testo,via)=>el('div',{class:'shf'},via?el('button',{type:'button',class:'ghost bad',onclick:via},'Elimina'):null,el('button',{class:'btn',type:'submit'},testo));
+function errore(b,t){b._err=t;disegnaFin()}
+const err=b=>b._err?el('p',{class:'f',role:'alert',style:'color:var(--bad)'},b._err):null;
+
+/* ---------- schede ---------- */
+const App={vista:'',viste:{},
+  avvia({nome,viste,raccolte,comune,prima}){
+    this.viste=viste;this.nome=nome;
+    const h=location.hash.slice(1);this.vista=viste[h]?h:Object.keys(viste)[0];
+    const nav=el('nav',{class:'tabs','aria-label':'Sezioni'},Object.entries(viste).filter(([,v])=>v.titolo).map(([k,v])=>el('button',{'data-v':k,onclick:()=>this.vai(k)},ic(v.icona),v.titolo)));
+    document.body.prepend(el('header',{class:'top'},el('h1',{},nome),nav,el('span',{class:'grow'}),el('div',{id:'az',class:'row',style:'gap:0'}),el('button',{class:'ico','aria-label':'Impostazioni',onclick:()=>apri('imp',{...D.imp()})},ic('opz'))),el('p',{id:'avviso',role:'status',hidden:true}),el('main',{tabindex:'-1'},el('div',{class:'load'},'Apro i tuoi dati')));
+    if(Object.values(viste).filter(v=>v.titolo).length<2){nav.hidden=true;document.body.style.setProperty('--navh','0px')}
+    addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(viste[v]&&v!==this.vista)this.vai(v)});
+    D.cambia=()=>{if(D.pronto)this.disegna()};
+    /* a mezzanotte la pagina passa al giorno nuovo da sola */
+    let g=dk();setInterval(()=>{if(dk()!==g){g=dk();this.giorno?.();this.disegna()}},20000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dk()!==g){g=dk();this.giorno?.();this.disegna()}});
+    const parti=(s)=>{if(s?.vista&&viste[s.vista])this.vista=s.vista;prima?.(s?.extra);D.avvia(nome.toLowerCase().replace(/[^a-z]/g,''),raccolte,{comune}).catch(e=>{console.error(e)});
+      if(s?.fin&&finestre[s.fin.nome]){const c=D.cambia;D.cambia=r=>{D.cambia=c;c(r);apri(s.fin.nome,s.fin.b)}}};
+    const hot=self.claude?.hot;hot?.snapshot?.(()=>({vista:this.vista,fin:fin&&{nome:fin.nome,b:fin.b},extra:this.extra?.()}));
+    hot?.ready?hot.ready(parti):parti(hot?.data)},
+  vai(v){this.vista=v;try{history.replaceState(null,'','#'+v)}catch(e){}this.disegna();scrollTo(0,0);const m=$('main');m.classList.remove('entra');void m.offsetWidth;m.classList.add('entra')},
+  disegna(){if(fin&&fin.viva)disegnaFin();
+    const m=$('main'),v=this.viste[this.vista];
+    document.querySelectorAll('.tabs [data-v]').forEach(b=>b.dataset.v===this.vista?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+    tieni(m,()=>m.replaceChildren(...[v.vista()].flat(9).filter(Boolean)));v.dopo?.()}};
+
+
+/* ===== Coda della base per le app che non usano l'aiuto di un'intelligenza artificiale =====
+   Prende il posto di ai.js e delle impostazioni comuni quando nella cartella dell'app c'è il file «offline» (vedi unisci.sh).
+   Tutto funziona anche senza internet e fuori dall'account: i dati stanno nel database se c'è, altrimenti nel dispositivo. */
+ICONE.indietro='M15 6l-6 6 6 6';ICONE.condividi='M12 15V4M8 7.500L12 3.500l4 4M6 11H5v9h14v-9h-1';ICONE.cuore='M12 20s-7.500-4.600-7.500-10A4.300 4.300 0 0112 7.200 4.300 4.300 0 0119.500 10c0 5.400-7.500 10-7.500 10z';
+const alto=t=>{if(!t)return;t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};
+const fermo=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const norma=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+async function copia(t,ok){try{await navigator.clipboard.writeText(t);return ok?.(),true}catch(e){
+  const a=el('textarea',{style:'position:fixed;opacity:0;top:0',value:t});($('dialog[open]')||document.body).append(a);a.select();let r=false;try{r=document.execCommand('copy')}catch(e){}a.remove();r?ok?.():toast('Non riesco a copiare: tieni premuto sul testo');return r}}
+/* manda un testo a un'altra app (telefono) o lo copia */
+async function manda(testo,titolo){if(matchMedia('(pointer:coarse)').matches&&navigator.share){try{await navigator.share({title:titolo,text:testo});return}catch(e){if(e?.name==='AbortError')return}}copia(testo,()=>toast('Copiato, incollalo dove vuoi'))}
+/* un file: prima la via dell'artefatto, poi quella del telefono, poi quella del computer */
+async function salvaFile(nome,testo){
+  let dl=null;try{dl=await self.claude?.use?.('downloads')}catch(e){}
+  if(dl){try{await dl.save({filename:nome,data:testo});return}catch(e){if(/declin|cancel|abort/i.test((e?.code||'')+(e?.message||'')))return}}
+  if(self.claude?.use){copia(testo,()=>toast('Copiato: incollalo dove vuoi'));return}
+  const f=new File([testo],nome,{type:nome.endsWith('.ics')?'text/calendar':'application/json'});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch(e){if(e?.name!=='AbortError')toast('Non riesco a salvare il file')}return}
+  const a=el('a',{href:URL.createObjectURL(f),download:nome});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
+/* un file che non è testo (pdf, immagine). ritorna true se è stato consegnato */
+async function salvaBlob(nome,b){
+  let dl=null;try{dl=await self.claude?.use?.('downloads')}catch(e){}
+  if(dl){try{await dl.save({filename:nome,data:b});return true}catch(e){const c=e?.code||'';if(c==='declined')return false;toast(c==='host_unavailable'?'Qui non si possono salvare file: apri l\'app dal browser':c==='rate_limited'?'Aspetta un momento e riprova':'Non riesco a salvare il file');return false}}
+  if(self.claude?.use){toast('Qui non si possono salvare file: apri l\'app dal browser');return false}
+  const f=new File([b],nome,{type:b.type});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return true}catch(e){if(e?.name==='AbortError')return false}}
+  const a=el('a',{href:URL.createObjectURL(b),download:nome});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),20000);return true}
+/* giorni nel calendario del telefono: [{id, k 'AAAA-MM-GG', t titolo, anno: torna ogni anno, sett: avviso anche una settimana prima}]. Avvisi alle 9 */
+function calendario(nome,ev){const g=k=>k.replace(/-/g,''),q=t=>t.replace(/([\\;,])/g,'\\$1').replace(/\s+/g,' '),av=(t,x)=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+q(x),'TRIGGER:'+t,'END:VALARM'];
+  const r=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//'+D.app+'//IT',...ev.flatMap(e=>['BEGIN:VEVENT','UID:'+e.id+'@'+D.app,'DTSTAMP:'+g(dk())+'T000000Z','DTSTART;VALUE=DATE:'+g(e.k),'DTEND;VALUE=DATE:'+g(piuG(e.k,1)),'SUMMARY:'+q(e.t),...(e.anno?['RRULE:FREQ=YEARLY'+(e.fine2?';BYMONTH=2;BYMONTHDAY=-1':'')]:[]),...(e.sett?av('-P6DT15H','Tra una settimana: '+e.t):av('-PT15H','Domani: '+e.t)),...av('PT9H',e.t),'END:VEVENT']),'END:VCALENDAR'];
+  /* righe corte, come vuole il formato */
+  return salvaFile(nome+'.ics',r.map(x=>x.replace(/(.{60})(?=.)/gu,'$1\r\n ')).join('\r\n')+'\r\n')}
+/* rimette i dati di una copia: aggiunge e aggiorna, non cancella niente. Accetta solo raccolte di questa app */
+async function rimetti(file){let o;try{o=JSON.parse(await file.text())}catch(e){toast('Questo file non è una copia dei dati');return}
+  let n=0;for(const r of D.racc)if(o?.[r]&&typeof o[r]==='object')for(const id in o[r])if(/^[\w\-]{1,80}$/.test(id)&&o[r][id]&&typeof o[r][id]==='object'){D.set(r,id,o[r][id]);n++}
+  chiudi();toast(n?'Dati rimessi a posto':'In questo file non c\'è niente per questa app')}
+function impComuni(){
+  const inst=el('button',{type:'button',class:'li',hidden:true},el('span',{class:'t'},'Installa sul computer',el('small',{},'Si apre come una app, con la sua finestra')));
+  (async()=>{try{const d=await self.claude?.use?.('desktop');if(d?.install&&await d.install.state()==='available'){inst.hidden=false;inst.onclick=()=>d.install.request()}}catch(e){}})();
+  const f=el('input',{type:'file',id:'f-copia',accept:'.json,application/json',hidden:true,onchange:e=>{const x=e.target.files[0];if(x)rimetti(x)}});
+  return el('div',{class:'f'},inst,el('button',{type:'button',class:'li',onclick:()=>salvaFile(D.app+'-'+dk()+'.json',JSON.stringify(D.c,null,1))},el('span',{class:'t'},'Salva una copia dei dati',el('small',{},'Un file con tutto quello che hai scritto'))),
+    el('button',{type:'button',class:'li',onclick:()=>f.click()},el('span',{class:'t'},'Rimetti una copia',el('small',{},'Da un file salvato prima: aggiunge, non cancella'))),f)}
+/* ===== Il foglio: trovare gli angoli, raddrizzare, togliere le ombre, scrivere il PDF ===== tutto con i soli pixel, senza mandare niente fuori */
+const tela=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
+const cx2=c=>c.getContext('2d',{willReadFrequently:true});
+const respira=()=>new Promise(r=>setTimeout(r,16));
+/* foto -> canvas con il lato lungo al massimo di max. L'immagine è già girata nel verso giusto dal browser */
+async function apriFoto(b,max=2300){
+  let im=null,u=null;
+  try{im=await new Promise((ok,no)=>{u=URL.createObjectURL(b);const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u})}catch(e){im=await createImageBitmap(b,{imageOrientation:'from-image'})}
+  const w=im.naturalWidth||im.width,h=im.naturalHeight||im.height,k=Math.min(1,max/Math.max(w,h)),c=tela(w*k,h*k);const x=cx2(c);x.imageSmoothingQuality='high';x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);if(u)URL.revokeObjectURL(u);im.close?.();return c}
+const inBlob=(c,q=.9)=>new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error('blob')),'image/jpeg',q));
+
+/* angoli del foglio, da 0 a 1, in ordine: alto sinistra, alto destra, basso destra, basso sinistra. null se non è sicuro */
+function trovaAngoli(src){
+  const K=220/Math.max(src.width,src.height),c=tela(src.width*K,src.height*K),x=cx2(c);x.drawImage(src,0,0,c.width,c.height);const W=c.width,H=c.height,d=x.getImageData(0,0,W,H).data,n=W*H;
+  /* chiarezza meno colore: la carta è chiara e poco colorata */
+  let v=new Float32Array(n);for(let i=0;i<n;i++){const r=d[i*4],g=d[i*4+1],b=d[i*4+2],M=Math.max(r,g,b),m=Math.min(r,g,b);v[i]=Math.max(0,m-(M-m)*.6)}
+  /* sfoca un poco: le righe di testo spariscono */
+  const sf=r=>{const o=new Float32Array(n);for(let y=0;y<H;y++)for(let q=0;q<W;q++){let s=0,k=0;for(let j=-r;j<=r;j++){const a=q+j;if(a>=0&&a<W){s+=v[y*W+a];k++}}o[y*W+q]=s/k}const p=new Float32Array(n);for(let q=0;q<W;q++)for(let y=0;y<H;y++){let s=0,k=0;for(let j=-r;j<=r;j++){const a=y+j;if(a>=0&&a<H){s+=o[a*W+q];k++}}p[y*W+q]=s/k}return p};v=sf(2);
+  const h=new Array(256).fill(0);for(const a of v)h[a|0]++;let tot=0;h.forEach((a,i)=>tot+=a*i);let wB=0,sB=0,best=0,T=128;for(let t=0;t<256;t++){wB+=h[t];if(!wB)continue;const wF=n-wB;if(!wF)break;sB+=t*h[t];const mB=sB/wB,mF=(tot-sB)/wF,q=wB*wF*(mB-mF)**2;if(q>best){best=q;T=t}}
+  const lab=new Int32Array(n);let mig=null,num=0;const pila=[];
+  for(let i=0;i<n;i++)if(v[i]>T&&!lab[i]){num++;let a=0;const e=[[1e9,0,0],[-1e9,0,0],[-1e9,0,0],[1e9,0,0]];pila.push(i);lab[i]=num;
+    while(pila.length){const j=pila.pop(),px=j%W,py=(j/W)|0;a++;const s=px+py,t=px-py;if(s<e[0][0])e[0]=[s,px,py];if(t>e[1][0])e[1]=[t,px,py];if(s>e[2][0])e[2]=[s,px,py];if(t<e[3][0])e[3]=[t,px,py];
+      if(px&&v[j-1]>T&&!lab[j-1]){lab[j-1]=num;pila.push(j-1)}if(px<W-1&&v[j+1]>T&&!lab[j+1]){lab[j+1]=num;pila.push(j+1)}if(py&&v[j-W]>T&&!lab[j-W]){lab[j-W]=num;pila.push(j-W)}if(py<H-1&&v[j+W]>T&&!lab[j+W]){lab[j+W]=num;pila.push(j+W)}}
+    if(!mig||a>mig.a)mig={a,e}}
+  if(!mig||mig.a<n*.05)return null;
+  const q=mig.e.map(e=>[e[1],e[2]]),ar=Math.abs(q.reduce((s,p,i)=>{const r=q[(i+1)%4];return s+p[0]*r[1]-r[0]*p[1]},0))/2;
+  if(ar<n*.05||mig.a<ar*.72||mig.a>ar*1.22)return null;
+  /* rifinisce: su ogni lato cerca dove finisce la carta, ci passa una riga dritta e incrocia le righe */
+  const val=(X,Y)=>{if(X<0||Y<0||X>W-1||Y>H-1)return 0;const a=X|0,b=Y|0,f=X-a,g=Y-b,A=Math.min(W-1,a+1),B=Math.min(H-1,b+1);return(v[b*W+a]*(1-f)+v[b*W+A]*f)*(1-g)+(v[B*W+a]*(1-f)+v[B*W+A]*f)*g},rg=[];
+  for(let i=0;i<4;i++){const[x0,y0]=q[i],[x1,y1]=q[(i+1)%4],L=Math.hypot(x1-x0,y1-y0),ux=(x1-x0)/L,uy=(y1-y0)/L,nx=uy,ny=-ux,l=[];
+    for(let t=.12;t<=.881;t+=.04){const bx=x0+(x1-x0)*t,by=y0+(y1-y0)*t;for(let k=9;k>=-9;k-=.25)if(val(bx+nx*k,by+ny*k)>T){l.push([t*L,k]);break}}
+    let us=l,m=0,c=0;for(let g=0;g<3&&us.length>4;g++){const n=us.length,sx=us.reduce((s,p)=>s+p[0],0)/n,sy=us.reduce((s,p)=>s+p[1],0)/n;m=us.reduce((s,p)=>s+(p[0]-sx)*(p[1]-sy),0)/us.reduce((s,p)=>s+(p[0]-sx)**2,0);c=sy-m*sx;us=l.filter(p=>Math.abs(p[1]-m*p[0]-c)<1.2)}
+    rg.push(us.length>6?[x0+nx*c,y0+ny*c,ux+nx*m,uy+ny*m]:[x0,y0,ux,uy])}
+  const inc=(a,b)=>{const D=a[2]*b[3]-a[3]*b[2];if(Math.abs(D)<.2)return null;const t=((b[0]-a[0])*b[3]-(b[1]-a[1])*b[2])/D;return[a[0]+a[2]*t,a[1]+a[3]*t]};
+  const cx=q.reduce((s,p)=>s+p[0],0)/4,cy=q.reduce((s,p)=>s+p[1],0)/4;/* rientra di un soffio: niente filo di tavolo sui bordi */
+  return q.map((p,i)=>{const r=inc(rg[(i+3)%4],rg[i]),f=r&&Math.hypot(r[0]-p[0],r[1]-p[1])<14?r:p;const z=(t,n,c)=>Math.min(1,Math.max(0,((t+.5)/n-c)*.994+c));return[z(f[0],W,cx/W),z(f[1],H,cy/H)]})}
+const INTERO=[[.04,.04],[.96,.04],[.96,.96],[.04,.96]];
+
+/* trasformazione che porta 4 punti a in 4 punti b: 8 numeri */
+function proietta(a,b){const M=[],v=[];for(let i=0;i<4;i++){const[x,y]=a[i],[u,w]=b[i];M.push([x,y,1,0,0,0,-u*x,-u*y]);v.push(u);M.push([0,0,0,x,y,1,-w*x,-w*y]);v.push(w)}
+  for(let i=0;i<8;i++){let p=i;for(let r=i+1;r<8;r++)if(Math.abs(M[r][i])>Math.abs(M[p][i]))p=r;[M[i],M[p]]=[M[p],M[i]];[v[i],v[p]]=[v[p],v[i]];for(let r=0;r<8;r++)if(r!==i){const f=M[r][i]/M[i][i];for(let k=i;k<8;k++)M[r][k]-=f*M[i][k];v[r]-=f*v[i]}}
+  return v.map((x,i)=>x/M[i][i])}
+/* proporzioni vere di un foglio visto di sbieco (altezza diviso larghezza), dal modo in cui i lati si stringono verso il fondo: Zhang e He, 2004 */
+function proporzioni(P,W,H){const m=[P[0],P[1],P[3],P[2]].map(([x,y])=>[x-W/2,y-H/2,1]),X=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],S=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],[a,b,c,d]=m;
+  const k2=S(X(a,d),c)/S(X(b,d),c),k3=S(X(a,d),b)/S(X(c,d),b),n2=b.map((v,i)=>k2*v-a[i]),n3=c.map((v,i)=>k3*v-a[i]),L=Math.max(W,H);let f2=-(n2[0]*n3[0]+n2[1]*n3[1])/(n2[2]*n3[2]);
+  /* con poca prospettiva il conto dell'obiettivo balla: si resta fra quelli possibili per un telefono */
+  let f=f2>0&&Math.abs(n2[2])>.04&&Math.abs(n3[2])>.04?Math.sqrt(f2):L*.78;f=Math.min(L*1.5,Math.max(L*.6,f));f2=f*f;const g=n=>(n[0]**2+n[1]**2)/f2+n[2]**2;return Math.sqrt(g(n3)/g(n2))}
+/* foglio dritto: se le proporzioni sono quasi quelle di un A4 le fa esatte */
+function misure(src,q){const P=q.map(([x,y])=>[x*src.width,y*src.height]),d=(a,b)=>Math.hypot(P[a][0]-P[b][0],P[a][1]-P[b][1]);let w=Math.max(d(0,1),d(3,2)),h=Math.max(d(0,3),d(1,2)),r=h/w,z=proporzioni(P,src.width,src.height);if(z>r*.5&&z<r*2)r=z;const A=Math.SQRT2;if(r>A*.9&&r<A*1.1)r=A;else if(1/r>A*.9&&1/r<A*1.1)r=1/A;
+  const L=Math.min(2200,Math.max(w,h)*1.05);return r>=1?{w:Math.round(L/r),h:Math.round(L),P}:{w:Math.round(L),h:Math.round(L*r),P}}
+async function raddrizza(src,q){const{w,h,P}=misure(src,q),H=proietta([[0,0],[w,0],[w,h],[0,h]],P),W=src.width,A=src.height,s=cx2(src).getImageData(0,0,W,A).data,c=tela(w,h),x=cx2(c),im=x.createImageData(w,h),o=im.data;let k=0;
+  for(let y=0;y<h;y++){if(y%500===499)await respira();for(let i=0;i<w;i++,k+=4){const z=H[6]*i+H[7]*y+1;let u=(H[0]*i+H[1]*y+H[2])/z,v=(H[3]*i+H[4]*y+H[5])/z;u=u<0?0:u>W-1.001?W-1.001:u;v=v<0?0:v>A-1.001?A-1.001:v;const a=u|0,b=v|0,f=u-a,g=v-b,j=(b*W+a)*4,m=j+W*4,p=(1-f)*(1-g),r=f*(1-g),t=(1-f)*g,e=f*g;
+    o[k]=s[j]*p+s[j+4]*r+s[m]*t+s[m+4]*e;o[k+1]=s[j+1]*p+s[j+5]*r+s[m+1]*t+s[m+5]*e;o[k+2]=s[j+2]*p+s[j+6]*r+s[m+2]*t+s[m+6]*e;o[k+3]=255}}
+  x.putImageData(im,0,0);return c}
+/* toglie ombre e giallo: divide ogni punto per il colore della carta lì intorno */
+async function pulisci(c,modo){if(modo==='foto')return c;const w=c.width,h=c.height,x=cx2(c),im=x.getImageData(0,0,w,h),d=im.data,Q=Math.max(12,Math.round(Math.max(w,h)/60)),gw=Math.ceil(w/Q),gh=Math.ceil(h/Q);let G=[0,1,2].map(()=>new Float32Array(gw*gh));
+  for(let gy=0;gy<gh;gy++)for(let gx=0;gx<gw;gx++){const l=[];for(let y=gy*Q;y<Math.min(h,gy*Q+Q);y+=2)for(let q=gx*Q;q<Math.min(w,gx*Q+Q);q+=2){const i=(y*w+q)*4;l.push([d[i]*.3+d[i+1]*.59+d[i+2]*.11,i])}l.sort((a,b)=>b[0]-a[0]);const n=Math.max(1,(l.length*.25)|0);let r=0,g=0,b=0;for(let j=0;j<n;j++){const i=l[j][1];r+=d[i];g+=d[i+1];b+=d[i+2]}const j=gy*gw+gx;G[0][j]=r/n;G[1][j]=g/n;G[2][j]=b/n}
+  await respira();
+  /* dove c'è una macchia scura (una foto, un timbro) prende la carta dei vicini più chiari, poi ammorbidisce */
+  const lum=j=>G[0][j]*.3+G[1][j]*.59+G[2][j]*.11;
+  for(let giro=0;giro<4;giro++){const N=G.map(a=>a.slice());for(let y=0;y<gh;y++)for(let q=0;q<gw;q++){const j=y*gw+q;let m=j;for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++){const Y=y+a,X=q+b;if(Y>=0&&Y<gh&&X>=0&&X<gw&&lum(Y*gw+X)>lum(m))m=Y*gw+X}if(lum(j)<lum(m)*.8)for(let k=0;k<3;k++)N[k][j]=G[k][m]*.96}G=N}
+  for(let giro=0;giro<2;giro++)G=G.map(a=>{const N=new Float32Array(a.length);for(let y=0;y<gh;y++)for(let q=0;q<gw;q++){let s=0,n=0;for(let i=-1;i<=1;i++)for(let b=-1;b<=1;b++){const Y=y+i,X=q+b;if(Y>=0&&Y<gh&&X>=0&&X<gw){s+=a[Y*gw+X];n++}}N[y*gw+q]=s/n}return N});
+  /* curva: carta bianca, inchiostro scuro */
+  const cv=new Uint8ClampedArray(512),bn=new Uint8ClampedArray(512);for(let i=0;i<512;i++){const t=i/255;const u=Math.min(1,Math.max(0,(t-.16)/(.9-.16)));cv[i]=255*u**1.15;const z=Math.min(1,Math.max(0,(t-.6)/.18));bn[i]=255*z*z*(3-2*z)}
+  for(let y=0;y<h;y++){if(y%500===499)await respira();const fy=Math.min(gh-1,Math.max(0,(y+.5)/Q-.5)),y0=fy|0,y1=Math.min(gh-1,y0+1),ty=fy-y0;for(let q=0;q<w;q++){const fx=Math.min(gw-1,Math.max(0,(q+.5)/Q-.5)),x0=fx|0,x1=Math.min(gw-1,x0+1),tx=fx-x0,i=(y*w+q)*4,a=y0*gw+x0,b=y0*gw+x1,e=y1*gw+x0,f=y1*gw+x1,p=(1-tx)*(1-ty),r=tx*(1-ty),s=(1-tx)*ty,t=tx*ty;let v=[0,0,0];
+    const R=d[i]*255/(G[0][a]*p+G[0][b]*r+G[0][e]*s+G[0][f]*t+1),V=d[i+1]*255/(G[1][a]*p+G[1][b]*r+G[1][e]*s+G[1][f]*t+1),B=d[i+2]*255/(G[2][a]*p+G[2][b]*r+G[2][e]*s+G[2][f]*t+1);
+    if(modo==='doc'){d[i]=cv[Math.min(511,R|0)];d[i+1]=cv[Math.min(511,V|0)];d[i+2]=cv[Math.min(511,B|0)]}else{const l=Math.min(511,(R*.3+V*.59+B*.11)|0);d[i]=d[i+1]=d[i+2]=modo==='bn'?bn[l]:cv[l]}}}
+  x.putImageData(im,0,0);return c}
+function gira(c,n){n=((n%4)+4)%4;if(!n)return c;const o=n%2?tela(c.height,c.width):tela(c.width,c.height),x=cx2(o);x.translate(o.width/2,o.height/2);x.rotate(n*Math.PI/2);x.drawImage(c,-c.width/2,-c.height/2);return o}
+
+/* PDF: una foto per pagina, su A4. pagine = [{b blob jpeg, w, h}] */
+async function pdf(pagine){const enc=new TextEncoder(),pz=[],pos=[];let n=0;const agg=x=>{const u=typeof x==='string'?enc.encode(x):x;pz.push(u);n+=u.length},ogg=(i,f)=>{pos[i]=n;agg(i+' 0 obj\n');f();agg('\nendobj\n')};
+  agg('%PDF-1.4\n');agg(new Uint8Array([37,226,227,207,211,10]));const N=pagine.length;
+  ogg(1,()=>agg('<</Type/Catalog/Pages 2 0 R>>'));ogg(2,()=>agg('<</Type/Pages/Count '+N+'/Kids['+pagine.map((_,i)=>(3+i*3)+' 0 R').join(' ')+']>>'));
+  for(let i=0;i<N;i++){const p=pagine[i],o=3+i*3,oriz=p.w>p.h,W=oriz?841.89:595.28,H=oriz?595.28:841.89,r=p.h/p.w,pieno=Math.abs(r-H/W)<.02,m=pieno?0:28,k=Math.min((W-2*m)/p.w,(H-2*m)/p.h),w=pieno?W:p.w*k,h=pieno?H:p.h*k,s=`q ${w.toFixed(2)} 0 0 ${h.toFixed(2)} ${((W-w)/2).toFixed(2)} ${(pieno?0:H-m-h).toFixed(2)} cm /F Do Q`,d=new Uint8Array(await p.b.arrayBuffer());
+    ogg(o,()=>agg(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${W} ${H}]/Resources<</XObject<</F ${o+2} 0 R>>>>/Contents ${o+1} 0 R>>`));ogg(o+1,()=>agg(`<</Length ${s.length}>>stream\n${s}\nendstream`));
+    ogg(o+2,()=>{agg(`<</Type/XObject/Subtype/Image/Width ${p.w}/Height ${p.h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${d.length}>>stream\n`);agg(d);agg('\nendstream')})}
+  const x=n;agg(`xref\n0 ${pos.length}\n0000000000 65535 f \n`+pos.slice(1).map(a=>String(a).padStart(10,'0')+' 00000 n \n').join('')+`trailer<</Size ${pos.length}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
+  return new Blob(pz,{type:'application/pdf'})}
+
+/* i fogli restano nel dispositivo finché non si buttano: così un ricaricamento non li perde. Se la memoria non c'è, pazienza */
+const Cass={db:null,async apri(){try{this.db=await new Promise((ok,no)=>{const r=indexedDB.open('fotocopia',1);r.onupgradeneeded=()=>r.result.createObjectStore('f',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);setTimeout(()=>no(Error('tempo')),2500)})}catch(e){this.db=null}},
+  fai(m,f){return new Promise(ok=>{if(!this.db)return ok(null);try{const t=this.db.transaction('f',m),r=f(t.objectStore('f'));t.oncomplete=()=>ok(r?.result??null);t.onerror=t.onabort=()=>ok(null)}catch(e){ok(null)}})},
+  /* Safari in privato non tiene i Blob: si salvano come byte */
+  async metti(p){const{mini,...o}=p;try{o.src=await p.src.arrayBuffer();o.out=await p.out.arrayBuffer()}catch(e){return null}return F.includes(p)?this.fai('readwrite',s=>s.put(o)):null},togli(id){return this.fai('readwrite',s=>s.delete(id))},async tutti(){const l=(await this.fai('readonly',s=>s.getAll()))||[],B=b=>new Blob([b],{type:'image/jpeg'});return l.map(p=>({...p,src:B(p.src),out:B(p.out)}))}};
+/* ===== Fotocopia =====
+   I fogli sono in Cass (memoria del dispositivo): {id, n ordine, src foto, q angoli, modo, rot, out foglio pronto, w, h, f firma {x,y,l}}
+   imp/main {modo ultimo aspetto, firma: tratti [[x,y]…] su un riquadro 300x110, blu} */
+let F=[],sel=0,stato='casa',lavoro=null,bozza=null,srcC=null,nome='';App.extra=()=>({});
+const MODI=[['doc','Pulito'],['bn','Bianco e nero'],['gr','Grigio'],['foto','Com\'è']];
+const nomeB=()=>'Foglio '+fdata(dk(),{day:'numeric',month:'long',year:'numeric'});
+/* due ingressi separati: uno apre la fotocamera, l'altro le foto già fatte */
+const ing=(id,cam)=>el('input',{type:'file',id,accept:'image/*',capture:cam?'environment':null,multiple:!cam,hidden:true,onchange:e=>{const l=[...e.target.files];e.target.value='';if(l.length)prendi(l)}});
+function ingressi(){if(!$('#cam'))document.body.append(ing('cam',true),ing('foto',false))}
+const nuova=()=>$('#cam').click(),daFoto=()=>$('#foto').click();
+let coda=[];
+async function prendi(l){coda.push(...l);if(stato!=='angoli')await prossima()}
+async function prossima(){const f=coda.shift();if(!f){stato=F.length?'fogli':'casa';App.disegna();return}
+  lavoro='Guardo la foto';App.disegna();await respira();
+  try{srcC=await apriFoto(f);const q=trovaAngoli(srcC);bozza={id:null,q:q||INTERO.map(p=>[...p]),trovati:!!q};stato='angoli'}catch(e){toast('Questa foto non si apre. Prova con un\'altra');stato=F.length?'fogli':'casa'}
+  lavoro=null;App.disegna();scrollTo(0,0);if(stato!=='angoli'&&coda.length)prossima()}
+async function rifai(p){const c=await apriFoto(p.src);const o=gira(await pulisci(await raddrizza(c,p.q),p.modo),p.rot);p.w=o.width;p.h=o.height;p.out=await inBlob(o,p.modo==='foto'?.88:.84);p.mini=null}
+async function conferma(){const b=bozza,ani=raddrizzaAnima();lavoro='x';const p=b.id?F.find(x=>x.id===b.id):{id:uid(),n:Date.now(),modo:D.imp().modo||'doc',rot:0,src:null};
+  if(!b.id)p.src=await inBlob(srcC,.92);p.q=b.q;await ani;lavoro='Tolgo le ombre';stato='fogli';App.disegna();await respira();
+  try{await rifai(p)}catch(e){lavoro=null;toast('Non riesco a raddrizzarlo. Riprova con una foto più piccola');stato=F.length?'fogli':'casa';App.disegna();return}
+  if(!b.id){F.push(p);sel=F.length-1}lavoro=null;Cass.metti(p);srcC=null;bozza=null;if(coda.length)return prossima();App.disegna()}
+/* il momento bello: il foglio storto si raddrizza sotto gli occhi */
+function raddrizzaAnima(){const c=$('.tavolo canvas.f0'),s=$('.tavolo svg.ang');if(!c||fermo())return Promise.resolve();s.style.display='none';const W=c.clientWidth,H=c.clientHeight,q=bozza.q.map(([x,y])=>[x*W,y*H]),m=misure(srcC,bozza.q),k=Math.min(W/m.w,H/m.h),w=m.w*k,h=m.h*k,ox=(W-w)/2,oy=(H-h)/2,r=[[ox,oy],[ox+w,oy],[ox+w,oy+h],[ox,oy+h]];
+  c.style.clipPath='polygon('+q.map(p=>p[0]+'px '+p[1]+'px').join(',')+')';return new Promise(ok=>{const t0=performance.now(),D0=520;const f=()=>{const t=Math.min(1,(performance.now()-t0)/D0),e=1-(1-t)**3,z=q.map((p,i)=>[p[0]+(r[i][0]-p[0])*e,p[1]+(r[i][1]-p[1])*e]),a=proietta(q,z);c.style.transform=`matrix3d(${a[0]},${a[3]},0,${a[6]},${a[1]},${a[4]},0,${a[7]},0,0,1,0,${a[2]},${a[5]},0,1)`;t<1?requestAnimationFrame(f):ok()};requestAnimationFrame(f);setTimeout(ok,1200)})}
+
+/* ---- gli angoli da trascinare, con la lente ---- */
+function vistaAngoli(){const W=Math.min(innerWidth-40,900),H=innerHeight*(innerWidth>820?.66:.56),k=Math.min(W/srcC.width,H/srcC.height),w=Math.round(srcC.width*k),h=Math.round(srcC.height*k),dp=Math.min(2,devicePixelRatio||1),c=tela(w*dp,h*dp);c.className='f0';c.style.cssText=`width:${w}px;height:${h}px`;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(srcC,0,0,c.width,c.height);
+  const q=bozza.q,pol=sv('polygon',{}),pu=q.map(()=>sv('circle',{class:'p',r:9})),to=['in alto a sinistra','in alto a destra','in basso a destra','in basso a sinistra'].map((t,i)=>sv('circle',{class:'t',r:30,tabindex:0,role:'button','aria-label':'Angolo '+t+', si sposta con le frecce'})),len=tela(112,112);len.className='lente';len.hidden=true;
+  const pos=()=>{pol.setAttribute('points',q.map(p=>p[0]*w+','+p[1]*h).join(' '));[pu,to].forEach(l=>l.forEach((n,i)=>{n.setAttribute('cx',q[i][0]*w);n.setAttribute('cy',q[i][1]*h)}))};
+  const lente=i=>{const g=len.getContext('2d'),R=112,z=2.4/k,sx=q[i][0]*srcC.width,sy=q[i][1]*srcC.height,a=R*k/2.4/k/k;g.fillStyle='#000';g.fillRect(0,0,R,R);const lato=R/(2.4*k);g.drawImage(srcC,sx-lato/2,sy-lato/2,lato,lato,0,0,R,R);g.strokeStyle='#f0c46c';g.lineWidth=2;g.beginPath();g.moveTo(R/2-12,R/2);g.lineTo(R/2+12,R/2);g.moveTo(R/2,R/2-12);g.lineTo(R/2,R/2+12);g.stroke();const sin=q[i][0]>.5;len.style.cssText=`left:${sin?6:w-118}px;top:${q[i][1]*h<h/2?h-118:6}px`;len.hidden=false};
+  const box=el('div',{class:'tavolo',style:`width:${w}px;height:${h}px`},c,sv('svg',{class:'ang',viewBox:`0 0 ${w} ${h}`},pol,pu,to),len);
+  to.forEach((n,i)=>{let g=null;n.addEventListener('pointerdown',e=>{e.preventDefault();n.setPointerCapture(e.pointerId);g=[e.clientX-q[i][0]*w,e.clientY-q[i][1]*h];lente(i)});n.addEventListener('pointermove',e=>{if(!g)return;q[i]=[Math.min(1,Math.max(0,(e.clientX-g[0])/w)),Math.min(1,Math.max(0,(e.clientY-g[1])/h))];pos();lente(i)});const su=()=>{g=null;len.hidden=true};n.addEventListener('pointerup',su);n.addEventListener('pointercancel',su);
+    n.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return;e.preventDefault();q[i]=[Math.min(1,Math.max(0,q[i][0]+d[0]/w*2)),Math.min(1,Math.max(0,q[i][1]+d[1]/h*2))];pos()})});pos();
+  return el('div',{style:'max-width:900px;margin:0 auto'},el('h2',{class:'titolo',style:'font-size:30px'},bozza.trovati?'Gli angoli sono giusti?':'Segna gli angoli'),el('p',{class:'mut',style:'margin-top:6px'},bozza.trovati?'Se uno è fuori posto, trascinalo.':'Porta i quattro punti sugli angoli del foglio.'),box,
+    el('div',{class:'row',style:'margin-top:18px;justify-content:center'},el('button',{class:'ghost',onclick:()=>{srcC=null;bozza=null;if(coda.length)return prossima();stato=F.length?'fogli':'casa';App.disegna()}},'Lascia stare'),el('button',{class:'btn',style:'min-height:52px;padding:0 28px',onclick:conferma},'Raddrizza')))}
+
+/* ---- il foglio pronto ---- */
+const disegnaFirma=(g,tr,w)=>{const k=w/300;g.strokeStyle='#23408f';g.lineWidth=2.6*k;g.lineCap=g.lineJoin='round';for(const t of tr){g.beginPath();t.forEach(([x,y],i)=>i?g.lineTo(x*k,y*k):g.moveTo(x*k,y*k));if(t.length===1)g.lineTo(t[0][0]*k+.1,t[0][1]*k);g.stroke()}};
+/* gli array dentro un array non entrano nel database: i tratti si salvano come testo */
+const tratti=()=>{try{return JSON.parse(D.imp().firma||'null')}catch(e){return null}};
+function foglioVisto(p){const W=innerWidth>820?Math.min(620,innerWidth*.52):innerWidth-40,H=innerHeight*(innerWidth>820?.76:.56),k=Math.min(W/p.w,H/p.h),w=Math.round(p.w*k),h=Math.round(p.h*k),dp=Math.min(2,devicePixelRatio||1),c=tela(w*dp,h*dp);c.style.cssText=`width:${w}px;height:${h}px;background:#fff`;c.setAttribute('role','img');c.setAttribute('aria-label','Foglio '+(sel+1));
+  apriFoto(p.out,Math.max(w,h)*dp*1.2).then(s=>{const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(s,0,0,c.width,c.height)}).catch(()=>{});
+  const box=el('div',{class:'vis',style:`width:${w}px;height:${h}px`},c),tr=tratti();
+  if(p.f&&tr){const n=el('div',{class:'firma','aria-label':'La tua firma, trascinala'},sv('svg',{viewBox:'0 0 300 110'},tr.map(t=>sv('path',{d:'M'+t.map(a=>a.join(' ')).join('L')+(t.length===1?'l.1 0':''),fill:'none',stroke:'#23408f','stroke-width':2.6,'stroke-linecap':'round','stroke-linejoin':'round'})))),pos=()=>{n.style.cssText=`left:${p.f.x*w}px;top:${p.f.y*h}px;width:${p.f.l*w}px;height:${p.f.l*w*110/300}px`};pos();n.pos=pos;let g=null;
+    n.addEventListener('pointerdown',e=>{e.preventDefault();n.setPointerCapture(e.pointerId);g=[e.clientX-p.f.x*w,e.clientY-p.f.y*h]});n.addEventListener('pointermove',e=>{if(!g)return;p.f.x=Math.min(1-p.f.l*.4,Math.max(-p.f.l*.3,(e.clientX-g[0])/w));p.f.y=Math.min(.97,Math.max(-.03,(e.clientY-g[1])/h));pos()});const su=()=>{if(g){g=null;Cass.metti(p)}};n.addEventListener('pointerup',su);n.addEventListener('pointercancel',su);box.append(n)}
+  return box}
+function mini(p){if(p.mini)return p.mini;const k=Math.min(66/p.w,80/p.h),c=tela(p.w*k*2,p.h*k*2);c.style.cssText=`width:${p.w*k}px;height:${p.h*k}px;background:#fff`;p.mini=c;apriFoto(p.out,300).then(s=>{const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(s,0,0,c.width,c.height)}).catch(()=>{});return c}
+async function aspetta(t,f){lavoro=t;App.disegna();await respira();try{await f()}catch(e){console.error(e);toast('Qualcosa non è andato. Riprova')}lavoro=null;App.disegna()}
+const cambia=(p,o)=>aspetta('Un attimo',async()=>{Object.assign(p,o);await rifai(p);Cass.metti(p)});
+function sposta(d){const a=sel+d;if(a<0||a>=F.length)return;[F[sel],F[a]]=[F[a],F[sel]];[F[sel].n,F[a].n]=[F[a].n,F[sel].n];Cass.metti(F[sel]);Cass.metti(F[a]);sel=a;App.disegna()}
+function butta(){const p=F[sel],i=sel;F.splice(sel,1);Cass.togli(p.id);sel=Math.max(0,Math.min(sel,F.length-1));if(!F.length)stato='casa';App.disegna();toast('Foglio tolto','Annulla',()=>{F.splice(i,0,p);sel=i;stato='fogli';Cass.metti(p);App.disegna()})}
+/* pagina finita: il foglio più la firma */
+async function finita(p){const tr=tratti();if(!p.f||!tr)return{b:p.out,w:p.w,h:p.h};const c=await apriFoto(p.out,9999),g=c.getContext('2d');g.save();g.translate(p.f.x*c.width,p.f.y*c.height);disegnaFirma(g,tr,p.f.l*c.width);g.restore();return{b:await inBlob(c,.88),w:c.width,h:c.height}}
+const pulito=()=>((nome||nomeB()).replace(/[\\/:*?"<>|\n]+/g,' ').replace(/\s+/g,' ').trim()||'Foglio').slice(0,80);
+/* il file si prepara prima, così al tocco parte subito (il telefono lo pretende) */
+async function salvaPdf(){let b;await aspetta('Preparo il PDF',async()=>{const l=[];for(const p of F)l.push(await finita(p));b=await pdf(l)});if(!b)return;const n=pulito()+'.pdf';apri('pronto',{n,kb:b.size});finestre.pronto.b=b}
+async function salvaFoto(){let r;await aspetta('Preparo l\'immagine',async()=>{r=await finita(F[sel])});if(r){apri('pronto',{n:pulito()+(F.length>1?' '+(sel+1):'')+'.jpg',kb:r.b.size});finestre.pronto.b=r.b}}
+finestre.pronto=b=>({titolo:'È pronto',corpo:[el('p',{class:'mut',style:'margin:8px 0 18px;overflow-wrap:anywhere'},b.n+', '+(b.kb>1e6?(b.kb/1048576).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(b.kb/1024))+' KB')),el('button',{class:'btn wide',type:'button',style:'min-height:54px',onclick:async()=>{if(await salvaBlob(b.n,finestre.pronto.b)){chiudi();toast('Fatto')}}},'Salva o manda')]});
+finestre.firma=b=>{const c=tela(600,220);c.className='pad';c.setAttribute('role','img');c.setAttribute('aria-label','Spazio per firmare');const tr=b.tr??=tratti()||[],g=c.getContext('2d'),dis=()=>{g.clearRect(0,0,600,220);g.strokeStyle='#d9cfb8';g.lineWidth=2;g.beginPath();g.moveTo(40,165);g.lineTo(560,165);g.stroke();disegnaFirma(g,tr,600)};let ora=null;
+  const pt=e=>{const r=c.getBoundingClientRect();return[Math.round((e.clientX-r.left)/r.width*3000)/10,Math.round((e.clientY-r.top)/r.height*1100)/10]};c.style.height='auto';c.style.aspectRatio='300/110';
+  c.addEventListener('pointerdown',e=>{e.preventDefault();c.setPointerCapture(e.pointerId);ora=[pt(e)];tr.push(ora);dis()});c.addEventListener('pointermove',e=>{if(!ora)return;const p=pt(e),u=ora[ora.length-1];if(Math.hypot(p[0]-u[0],p[1]-u[1])>1.2){ora.push(p);dis()}});const su=()=>ora=null;c.addEventListener('pointerup',su);c.addEventListener('pointercancel',su);dis();
+  return{titolo:'La tua firma',corpo:[el('p',{class:'mut',style:'margin:6px 0 14px'},'Scrivi col dito sulla riga. Vale come una firma su un foglio scansionato: non è una firma digitale.'),c,err(b),el('button',{class:'link',type:'button',onclick:()=>{tr.length=0;dis()}},'Cancella e rifai'),piede('Mettila sul foglio')],salva(){if(!tr.length)return errore(b,'Prima scrivi la firma.');D.setImp({firma:JSON.stringify(tr)});const p=F[sel];if(p&&!p.f)p.f={x:.55,y:.8,l:.34};if(p)Cass.metti(p);chiudi()}}};
+const IC={gira:'M19 12a7 7 0 11-2.500-5.400M19.500 3.500v4h-4',ang:'M5 9V5h4M15 5h4v4M19 15v4h-4M9 19H5v-4',firma:'M4 19h16M5 15c2-7 5-10 6-8s-3 8-1 8 3-4 4-4 0 4 2 4 2-1 3-2'};
+function vistaFogli(){const p=F[sel],i=D.imp();
+  const strip=el('div',{class:'strip scorri'},F.map((f,j)=>el('button',{'aria-current':String(j===sel),'aria-label':'Foglio '+(j+1),onclick:()=>{sel=j;App.disegna()}},mini(f))),el('button',{class:'piu','aria-label':'Aggiungi un foglio',onclick:()=>apri('altro',{})},ic('piu')));
+  const comandi=[segm(MODI,p.modo,v=>{D.setImp({modo:v});cambia(p,{modo:v})},'Aspetto'),
+    el('div',{class:'attr'},[['Gira',IC.gira,()=>cambia(p,{rot:(p.rot+1)%4,f:null})],['Angoli',IC.ang,()=>aspetta('Riapro la foto',async()=>{srcC=await apriFoto(p.src);bozza={id:p.id,q:p.q.map(a=>[...a]),trovati:true};stato='angoli'})],['Firma',IC.firma,()=>{if(p.f){p.f=null;Cass.metti(p);App.disegna()}else if(tratti()){p.f={x:.55,y:.8,l:.34};Cass.metti(p);App.disegna()}else apri('firma',{})},!!p.f],['Butta','M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',butta]].map(([t,k,f,on])=>el('button',{onclick:f,'aria-pressed':on==null?null:String(on)},ic(k),t))),
+    p.f?el('label',{class:'f',style:'margin-top:8px'},el('span',{},'Grandezza della firma'),el('input',{type:'range',min:12,max:70,value:Math.round(p.f.l*100),oninput:e=>{p.f.l=e.target.value/100;$('.firma')?.pos()},onchange:()=>Cass.metti(p)})):null,
+    F.length>1?el('div',{class:'row',style:'margin-top:6px;justify-content:center'},el('button',{class:'ico','aria-label':'Sposta prima',onclick:()=>sposta(-1)},ic('sx')),el('span',{class:'mut'},'Foglio '+(sel+1)+' di '+F.length),el('button',{class:'ico','aria-label':'Sposta dopo',onclick:()=>sposta(1)},ic('dx'))):null];
+  const salva=el('div',{class:'salva'},el('input',{class:'in','data-k':'nome','aria-label':'Nome del file',placeholder:nomeB(),value:nome,maxlength:80,oninput:e=>nome=e.target.value}),el('button',{class:'btn',style:'min-height:56px;font-size:18px',onclick:salvaPdf},F.length>1?'PDF con '+F.length+' fogli':'Fai il PDF'),el('div',{class:'row',style:'justify-content:space-between'},el('button',{class:'link',onclick:salvaFoto},'Solo questa, come immagine'),el('button',{class:'link',onclick:ricomincia},'Ricomincia')));
+  const vis=lavoro?el('div',{class:'att',role:'status'},lavoro):foglioVisto(p);
+  return innerWidth>820?el('div',{class:'cols'},el('div',{},vis),el('div',{},strip,el('div',{style:'margin-top:10px'},comandi),salva)):[strip,el('div',{style:'margin:8px 0 16px'},vis),comandi,salva]}
+function ricomincia(){const v=F,s=sel;v.forEach(p=>Cass.togli(p.id));F=[];sel=0;nome='';stato='casa';App.disegna();toast('Tutto pulito','Annulla',()=>{F=v;sel=s;stato='fogli';v.forEach(p=>Cass.metti(p));App.disegna()})}
+finestre.altro=()=>({titolo:'Un altro foglio',corpo:[el('div',{class:'due',style:'margin-top:12px;max-width:none'},el('button',{class:'btn',type:'button',onclick:()=>{chiudi();nuova()}},'Fotografa'),el('button',{class:'ghost',type:'button',onclick:()=>{chiudi();daFoto()}},'Scegli dalle foto'))]});
+function scena(){const r=(x,y,w)=>sv('rect',{x,y,width:w,height:5,rx:2.5,fill:'#b9b2a2'});const fo=()=>[sv('rect',{width:120,height:170,rx:3,fill:'#fbf8f1'}),r(14,18,50),r(14,40,92),r(14,53,92),r(14,66,80),r(14,79,92),r(14,92,60),sv('path',{d:'M66 140c6-18 14-18 12-6s8 2 12-6 6 6 12 4',stroke:'#3d5aa8','stroke-width':3,fill:'none','stroke-linecap':'round'})];
+  return sv('svg',{class:'scena',viewBox:'0 0 480 300',role:'img','aria-label':'Un foglio storto in una foto diventa un foglio dritto'},sv('path',{d:'M0 210H480V300H0Z',fill:'#1d1b18'}),sv('g',{transform:'matrix(.92 -.2 .34 .86 24 78)'},sv('rect',{x:-6,y:-2,width:132,height:182,rx:4,fill:'#000',opacity:.3}),sv('rect',{width:120,height:170,rx:3,fill:'#cbbd9c'}),r(14,18,50),r(14,40,92),r(14,53,92),r(14,66,80),r(14,79,92),r(14,92,60),sv('path',{d:'M60 0H120V170H20Z',fill:'#000',opacity:.2})),[[24,78],[134,54],[192,200],[82,224]].map(([x,y])=>sv('circle',{cx:x,cy:y,r:7,fill:'#f0c46c',stroke:'#25231f','stroke-width':3})),sv('path',{d:'M222 150H268M254 136L269 150 254 164',stroke:'#f0c46c','stroke-width':6,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'}),sv('g',{transform:'translate(310 58) scale(1.08)'},sv('rect',{x:4,y:6,width:120,height:170,rx:3,fill:'#000',opacity:.35}),fo()))}
+function vistaCasa(){return el('div',{class:'inizio'},scena(),el('div',{},el('h2',{class:'titolo'},'Una foto, e il foglio è dritto'),el('p',{class:'mut',style:'margin:12px 0 22px;max-width:46ch'},'Documenti, ricevute, moduli da firmare. Toglie le ombre e fa un PDF, anche di più pagine. Le foto non escono da questo dispositivo.'),el('div',{class:'due'},el('button',{class:'btn',onclick:nuova},ic('M4 8h3l2-3h6l2 3h3v11H4zM12 10a3.500 3.500 0 100 7 3.500 3.500 0 000-7z'),'Fotografa un foglio'),el('button',{class:'ghost',onclick:daFoto},'Scegli dalle foto'))))}
+const vista=()=>stato==='angoli'&&srcC?(lavoro&&lavoro!=='x'?el('div',{class:'att',role:'status'},lavoro):vistaAngoli()):lavoro&&!F.length?el('div',{class:'att',role:'status'},lavoro):F.length?vistaFogli():vistaCasa();
+finestre.imp=()=>({titolo:'Impostazioni',corpo:[el('p',{class:'f mut'},'Le foto e i fogli restano su questo dispositivo finché non tocchi Ricomincia. Nessuno li riceve.'),el('button',{class:'ghost',type:'button',onclick:()=>{chiudi();apri('firma',{})}},tratti()?'Cambia la firma':'Prepara la firma'),impComuni()]});
+/* incolla o trascina una foto, sul computer */
+addEventListener('paste',e=>{const l=[...e.clipboardData?.files||[]].filter(f=>f.type.startsWith('image/'));if(l.length)prendi(l)});
+addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();const l=[...e.dataTransfer?.files||[]].filter(f=>f.type.startsWith('image/'));if(l.length)prendi(l)});
+/* mentre si trascinano gli angoli la pagina non si ridisegna sotto le dita */
+const dis0=App.disegna.bind(App);let ultimo='';App.disegna=()=>{const k=stato+'|'+lavoro+'|'+(bozza?.id||'')+'|'+(srcC?srcC.width:0);if(stato==='angoli'&&(lavoro==='x'||(k===ultimo&&$('.tavolo'))))return;ultimo=k;dis0()};
+App.avvia({nome:'Fotocopia',comune:true,raccolte:['imp'],viste:{casa:{titolo:'Fogli',icona:'M6 3h9l4 4v14H6z',vista}}});
+ingressi();Cass.apri().then(()=>Cass.tutti()).then(l=>{if(l.length&&!F.length&&stato==='casa'){F=l.sort((a,b)=>a.n-b.n);sel=0;stato='fogli';if(D.pronto)App.disegna()}});
+</script></body></html>
