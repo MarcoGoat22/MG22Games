@@ -1,0 +1,55 @@
+{
+/* Seguire i cartelli. S.g: { modo, n, di (chi mette i cartelli), punti, tre:[[parola,valore]], par, val, ic:[], st:[{p,v}], fine (ora), tab, | gara: reb:[], k, vis, chi, pt } */
+const g = () => S?.g, altro = i => 1 - i, gara = () => g()?.modo === 'gara', MODI = { insieme: { n: 8, meta: 14, s: 100 }, tre: { n: 8, meta: 11, s: 100, max: 3 }, cuori: { n: 8, meta: 14, s: 100 }, gara: { n: 10 } }, M = () => MODI[g().modo], PASSO = 4200;
+const COL = [, '#d4281e', '#f07c12', '#ffd21a', '#2b9a3e', '#1a63c9', '#7b3fb5', '#ff7fb0', '#7a4a24', '#ffffff'], NOM = Object.fromEntries(CART.flatMap(c => c[1]));
+const ic = k => /^c\d$/.test(k) ? `<i class="colo" style="background:${COL[k[1]]}"></i>` : `<svg class="ic" viewBox="0 0 256 256" aria-hidden="true">${IC[k]}</svg>`, ca = k => `<div class="ca" role="img" aria-label="${NOM[k] || k}">${ic(k)}</div>`;
+function pesca(l) { const L_ = L(); let v = l.filter(p => !L_.usate.includes(p)); if (!v.length) { L_.usate = L_.usate.filter(p => !l.includes(p)); v = l; } const p = v[caso(v.length)]; L_.usate.push(p); return p; }
+function nuova(modo) { S.g = { modo, n: 0, di: caso(2), punti: 0, st: [], ic: [], tab: 0, pt: [0, 0] }; const x = g(); if (modo === 'gara') { const v = mescola(REBUS.map((_, i) => i).filter(i => !L().reb.includes(i))), v2 = v.length >= 10 ? v : (L().reb = [], mescola(REBUS.map((_, i) => i))); x.reb = v2.slice(0, 10); L().reb.push(...x.reb); x.k = 0; return vai('pronti'); } turno(); }
+function turno() { const x = g(), l = x.modo === 'cuori' ? CUORI : [FACILI, MEDIE, DIFFICILI]; x.tre = l.map((a, i) => [pesca(a), i + 1]); x.par = null; x.ic = []; x.tab = 0; vai('passa'); }
+
+/* ---------- schermate ---------- */
+V.home = () => `<h1>Seguire i cartelli</h1><p>Vietato parlare. Metti in fila i cartelli giusti e fai arrivare l'altra persona alla parola.</p>${tastiHome()}`;
+V.passa = () => { const x = g(); return `<h2>Il telefono a ${chi(x.di)}</h2><p>Parola ${x.n + 1} di ${M().n}. ${chi(altro(x.di))}, guarda altrove finché non parte il tempo.</p>${b('scegli', 'Fammi scegliere la parola')}`; };
+V.scegli = () => { const x = g(); return `<p>Quale vuoi far indovinare?${M().max ? ` Hai solo ${M().max} cartelli.` : ''}</p>${x.tre.map(([p, v], i) => `<button class="b sec scelta" data-a="parola" data-v="${i}" style="background:#f3f3f3">${Su(p)}<em>${quanti(v, 'punto', 'punti')}</em></button>`).join('')}`; };
+const Su = s => s[0].toUpperCase() + s.slice(1), maxC = () => M().max || 8;
+V.tavola = () => { const x = g(); return `<div class="barra"><i></i></div><div class="schede">${CART.map((c, i) => `<button data-a="tab" data-v="${i}" class="${x.tab === i ? 'on' : ''}">${c[0]}</button>`).join('')}</div><div class="tav">${CART[x.tab][1].map(([k, t]) => `<button data-a="metti" data-v="${k}">${ic(k)}<span>${t}</span></button>`).join('')}</div><div class="sotto">${b('togli', 'Togli', 'sec', '', !x.ic.length)}${b('presa', 'Indovinata!')}</div>`; };
+V.esito = () => { const x = g(), u = x.st.at(-1); return `<p>${u.v ? `Giusta! ${quanti(u.v, 'punto', 'punti')} in più.` : 'Tempo scaduto. Era'}</p><div class="gran">${Su(u.p)}</div>${b('avanti', x.n + 1 < M().n ? `Ora i cartelli a ${chi(altro(x.di))}` : 'Com\'è andata')}`; };
+V.pronti = () => `<h2>Telefono in mezzo</h2><p>I cartelli compaiono uno alla volta. Chi capisce tocca il suo nome e dice la risposta: prima è, più vale.</p>${b('parti', 'Pronti')}`;
+V.rebus = () => { const x = g(); return `<p>Rebus ${x.k + 1} di 10. ${x.solo != null ? `Ora può rispondere solo ${chi(x.solo)}.` : 'Che cos\'è?'}</p><div class="due gara">${[0, 1].map(i => b('so', `${chi(i)}, lo so!`, i ? 'sec' : '', i, x.solo != null && x.solo !== i)).join('')}</div>${link('arresi', 'Ci arrendiamo')}`; };
+V.dice = () => { const x = g(); return `<h2>${chi(x.chi)}, dillo forte</h2><p>Poi guardate insieme se è giusto.</p>${b('svela', 'Ecco la risposta')}`; };
+V.svela = () => { const x = g(), r = REBUS[x.reb[x.k]]; return `<p>${x.chi == null ? 'Niente da fare. Era' : 'La risposta è'}</p><div class="gran">${Su(r.p)}</div>${x.chi == null ? b('altro', x.k < 9 ? 'Prossimo rebus' : 'Com\'è finita') : `<div class="due">${b('giudica', 'Sbagliata', 'sec', 0)}${b('giudica', `Giusta, ${quanti(vale(), 'punto', 'punti')}`, '', 1)}</div>`}`; };
+const vale = () => { const x = g(); return Math.max(1, REBUS[x.reb[x.k]].c.length - x.vis + 1); };
+V.fine = () => { const x = g(); if (gara()) return x.vinto < 0 ? `<h2>Pari!</h2><p>${x.pt[0]} a ${x.pt[1]}: strade diverse, stessa meta.</p>${tastiFine()}` : `<h2>Vince ${chi(x.vinto)}!</h2><p>${x.pt[x.vinto]} a ${x.pt[altro(x.vinto)]}. A ${chi(altro(x.vinto))} non affidate mai la mappa.</p>${premio()}${tastiFine()}`;
+  return `<h2>${x.vinto === 2 ? 'Destinazione raggiunta' : 'Vi siete persi'}</h2><p>${quanti(x.punti, 'punto', 'punti')} con ${x.st.filter(s => s.v).length} parole su ${M().n}. ${x.vinto === 2 ? '' : `Per vincere ne servono ${M().meta}. `}${x.record ? '<b>È il vostro record.</b>' : `Record: ${L().record[x.modo] || 0}.`}</p>${premio()}${tastiFine()}`; };
+
+/* ---------- scena ---------- */
+const righe = n => n <= 1 ? [1, 1] : n <= 2 ? [2, 1] : n <= 3 ? [3, 1] : n <= 4 ? [2, 2] : n <= 6 ? [3, 2] : [4, 2];
+const fila = (l, vuo = 0) => { let [c, r] = righe(l.length + vuo); return `<div class="fila" style="--c:${c};--r:${r}">${l.map(ca).join('')}${'<div class="ca vuo">?</div>'.repeat(vuo)}</div>`; };
+let tmr = 0; const ferma = () => { clearTimeout(tmr); clearInterval(tmr); };
+function mostra(f) { const x = g(), q = $('.tutto'); scenaEl.classList.toggle('home', !x || f === 'home'); if (!x || f === 'home') q.innerHTML = fila(['arrow-right', 'heart', 'eye', 'airplane-tilt', 'fish', 'question']); else if (gara()) q.innerHTML = f === 'pronti' ? fila(['question']) : f === 'fine' ? fila(['trophy']) : fila(REBUS[x.reb[x.k]].c.slice(0, f === 'svela' ? 9 : x.vis)); else q.innerHTML = f === 'passa' || f === 'scegli' ? fila([x.modo === 'cuori' ? 'heart' : 'hand']) : f === 'fine' ? fila([x.vinto === 2 ? 'flag-checkered' : 'question']) : fila(x.ic, x.ic.length ? 0 : 1); }
+const salta = e => e && muovi(e, [{ transform: 'scale(0) rotate(-14deg)' }, { transform: 'scale(1.14)', offset: .65 }, { transform: 'none' }], 280, 'ease-out');
+function scena(f, calmo) { const x = g(); mostra(f); if (!['tavola', 'rebus'].includes(f)) ferma(); if (calmo) return;
+  if (f === 'home') $$('.ca').forEach((e, i) => muovi(e, [{ transform: 'translateX(420px)' }, { transform: 'translateX(-8px)', offset: .8 }, { transform: 'none' }], 420, 'ease-out', i * 70)); else if (['passa', 'pronti', 'fine'].includes(f)) salta($('.ca'));
+  if (f === 'tavola') { ferma(); const r = Math.max(5000, x.fine - Date.now()); x.fine = Date.now() + r; muovi($('.barra i'), [{ transform: `scaleX(${r / (M().s * 1000)})` }, { transform: 'scaleX(0)' }], r, 'linear'); tmr = setTimeout(() => { if (g() === x && S.f === 'tavola') esito(false); }, r); }
+  if (f === 'rebus') { ferma(); const n = REBUS[x.reb[x.k]].c.length; if (!x.vis) { x.vis = 1; mostra(f); salta($('.ca')); S_.tocco(); } tmr = setInterval(() => { if (g() !== x || S.f !== 'rebus') return ferma(); if (x.vis >= n) return ferma(); x.vis++; salva(); mostra(f); salta($$('.ca').at(-1)); S_.colpo(); }, PASSO); }
+  if (f === 'fine' && !x.festa) { x.festa = 1; salva(); if (x.vinto >= 0) { festa(); S_.festa(); } } }
+/* la barra del tempo continua anche quando si ridisegna la carta */
+const ridisegna = () => { const x = g(), t = $('.tav')?.scrollTop || 0; disegna(true); const r = Math.max(0, x.fine - Date.now()); muovi($('.barra i'), [{ transform: `scaleX(${r / (M().s * 1000)})` }, { transform: 'scaleX(0)' }], r, 'linear'); if ($('.tav')) $('.tav').scrollTop = t; };
+function esito(ok) { const x = g(); ferma(); x.st.push({ p: x.par, v: ok ? x.val : 0 }); if (ok) { x.punti += x.val; S_.bene(); } else { S_.male(); navigator.vibrate?.(160); } vai('esito'); }
+Object.assign(A, {
+  scegli: () => vai('scegli'), parola: i => { const x = g(); [x.par, x.val] = x.tre[i]; x.fine = Date.now() + M().s * 1000; vai('tavola'); },
+  tab: v => { g().tab = +v; ridisegna(); $('.tav').scrollTop = 0; }, metti: k => { const x = g(); if (x.ic.length >= maxC()) { S_.male(); return scuoti($('.fila'), 5); } x.ic.push(k); ridisegna(); salta($$('.ca').at(-1)); }, togli: () => { g().ic.pop(); ridisegna(); }, presa: () => esito(true),
+  avanti: () => { const x = g(); x.n++; if (x.n < M().n) { x.di = altro(x.di); return turno(); } x.vinto = x.punti >= M().meta ? 2 : -1; const l = L(), r = l.record[x.modo] || 0; if (x.punti > r) { x.record = r > 0; l.record = { ...l.record, [x.modo]: x.punti }; salva(true); } if (x.vinto === 2) vittoria(2); vai('fine'); },
+  parti: () => { const x = g(); x.vis = 0; x.chi = x.solo = null; vai('rebus'); }, so: i => { const x = g(); ferma(); x.chi = +i; S_.bene(); vai('dice'); }, arresi: () => { const x = g(); ferma(); x.chi = null; vai('svela'); }, svela: () => vai('svela'),
+  giudica: v => { const x = g(); if (+v) { x.pt[x.chi] += vale(); S_.bene(); } else { x.pt[altro(x.chi)]++; S_.male(); } A.altro(); },
+  altro: () => { const x = g(); x.k++; if (x.k < 10) return A.parti(); x.k = 9; x.vinto = x.pt[0] === x.pt[1] ? -1 : x.pt[0] > x.pt[1] ? 0 : 1; if (x.vinto >= 0) vittoria(x.vinto); vai('fine'); }
+});
+
+const FF = (l, v) => `<div class="f">${fila(l, v)}</div>`;
+parti({ ch: 'cartelli', titoloPrep: 'Da che parte?', via: 'Si parte', colori: ['#ffc800', '#141414', '#d4281e', '#1a63c9', '#ffffff'], inizio: 'passa', copri: { scegli: 'passa' },
+  modi: [['insieme', 'In viaggio insieme', 'In squadra: otto parole, a turno uno mette i cartelli e l\'altro indovina.'], ['gara', 'Gara di rebus', 'In sfida: i cartelli compaiono da soli, vince chi capisce per primo.'], ['tre', 'Solo tre cartelli', 'In squadra: come il viaggio, ma con tre cartelli al massimo.'], ['cuori', 'Strade di coppia', 'In squadra: solo parole da innamorati, dal bacio alle coperte rubate.']],
+  lib: () => ({ usate: [], reb: [], record: {}, modo: 'insieme' }), nuova, scena, opzioni: () => '',
+  regole: [{ fig: FF(['film-slate', 'heart', 'snowflake', 'anchor']), t: 'Prima il tema', p: 'Scegli una parola segreta e falla capire coi cartelli. Il primo, bianco, dice di che cosa si parla: qui è un film. Quale? Amore, freddo, nave...' }, { fig: FF(['paw-print', 'c9', 'plus', 'horse']), t: 'Niente voce', p: 'Chi mette i cartelli non parla, non mima e non annuisce. Può aggiungerli, toglierli o ripeterli per insistere. L\'altra persona invece dice tutto quello che le viene in mente.' }, { fig: FF(['clock', 'flag-checkered']), t: 'Prima che scada', p: 'Avete cento secondi a parola. Le parole difficili valgono fino a tre punti. Quando l\'altra persona indovina, tocca il tasto e tocca a lei.' }],
+  monta: () => { scenaEl.innerHTML = '<div class="tutto"></div>'; const x = S.g; if (x && S.f === 'tavola') x.fine = Date.now() + 60000; },
+  segna: f => { const x = g(); if (!x) return ''; return gara() ? punteggio(x.pt[0], x.pt[1], -1) : `<span><b>${x.punti}</b> ${x.punti === 1 ? 'punto' : 'punti'}</span><span>Parola <b>${Math.min(x.n + 1, M().n)}</b></span>`; } });
+}

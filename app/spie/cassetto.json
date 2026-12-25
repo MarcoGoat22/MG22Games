@@ -1,0 +1,19 @@
+{
+ "gruppo": "due",
+ "gio": [
+  2,
+  2
+ ],
+ "file": "giochi-in-due/spie-innamorate",
+ "id": "spie",
+ "nome": "Spie innamorate",
+ "dice": "Una parola sola per indicare più agenti segreti",
+ "tinta": "#ef5a24",
+ "min": 20,
+ "voglia": [
+  "parlare",
+  "pensare"
+ ],
+ "come": "Codenames Duet",
+ "url": "https://claude.ai/artifact/77GNHWpqcnBvZwNw29Ya6V"
+}

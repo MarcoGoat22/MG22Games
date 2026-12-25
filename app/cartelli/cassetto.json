@@ -1,0 +1,19 @@
+{
+ "gruppo": "due",
+ "gio": [
+  2,
+  2
+ ],
+ "file": "giochi-in-due/seguire-i-cartelli",
+ "id": "cartelli",
+ "nome": "Seguire i cartelli",
+ "dice": "Fai indovinare una parola solo coi cartelli",
+ "tinta": "#ffc800",
+ "min": 15,
+ "voglia": [
+  "pensare",
+  "ridere"
+ ],
+ "come": "Concept",
+ "url": "https://claude.ai/artifact/RxcN1uRHa2rC9LuR8oYoFM"
+}

@@ -422,6 +422,78 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/vasca/"
+   },
+   {
+    "id": "spie",
+    "tinta": "#ef5a24",
+    "nome": "Spie innamorate",
+    "come": "Codenames Duet",
+    "dice": "Una parola sola per indicare più agenti segreti",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 20,
+    "voglia": [
+     "parlare",
+     "pensare"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/spie/"
+   },
+   {
+    "id": "bigliettini",
+    "tinta": "#fff38a",
+    "nome": "Bigliettini",
+    "come": "Love Letter",
+    "dice": "Una carta segreta in mano: capisci la sua, nascondi la tua",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 12,
+    "voglia": [
+     "bluff",
+     "ridere"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/bigliettini/"
+   },
+   {
+    "id": "cartelli",
+    "tinta": "#ffc800",
+    "nome": "Seguire i cartelli",
+    "come": "Concept",
+    "dice": "Fai indovinare una parola solo coi cartelli",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 15,
+    "voglia": [
+     "pensare",
+     "ridere"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/cartelli/"
+   },
+   {
+    "id": "bazar",
+    "tinta": "#0f4c81",
+    "nome": "Il bazar",
+    "come": "Jaipur",
+    "dice": "Prendi, baratta e vendi le merci al momento giusto",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 10,
+    "voglia": [
+     "sfida",
+     "pensare"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/bazar/"
    }
   ]
  },
@@ -875,6 +947,42 @@ const CATALOGO = [
   "nome": "Rompicapo",
   "app": [
    {
+    "id": "linea",
+    "tinta": "#0a4fd0",
+    "nome": "Linea libera",
+    "come": "Arrows Puzzle Escape",
+    "dice": "Treni incastrati: tocca quelli che possono uscire",
+    "gio": [
+     1,
+     2
+    ],
+    "min": 5,
+    "voglia": [
+     "pensare",
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/linea/"
+   },
+   {
+    "id": "sumisura",
+    "tinta": "#58303c",
+    "nome": "Su misura",
+    "come": "Size It Up",
+    "dice": "Allarga o stringi la sagoma finché è a grandezza vera",
+    "gio": [
+     1,
+     8
+    ],
+    "min": 5,
+    "voglia": [
+     "pensare",
+     "sfida"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/sumisura/"
+   },
+   {
     "id": "cuscino",
     "tinta": "#14595a",
     "nome": "Un gatto per cuscino",
@@ -910,42 +1018,6 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/maioliche/"
-   },
-   {
-    "id": "linea",
-    "tinta": "#0a4fd0",
-    "nome": "Linea libera",
-    "come": "Arrows Puzzle Escape",
-    "dice": "Treni incastrati: tocca quelli che possono uscire",
-    "gio": [
-     1,
-     2
-    ],
-    "min": 5,
-    "voglia": [
-     "pensare",
-     "calma"
-    ],
-    "dal": "2026-12-25",
-    "url": "app/linea/"
-   },
-   {
-    "id": "sumisura",
-    "tinta": "#58303c",
-    "nome": "Su misura",
-    "come": "Size It Up",
-    "dice": "Allarga o stringi la sagoma finché è a grandezza vera",
-    "gio": [
-     1,
-     8
-    ],
-    "min": 5,
-    "voglia": [
-     "pensare",
-     "sfida"
-    ],
-    "dal": "2026-12-25",
-    "url": "app/sumisura/"
    }
   ]
  },
@@ -1371,23 +1443,6 @@ const CATALOGO = [
   "nome": "Gialli",
   "app": [
    {
-    "id": "palazzo",
-    "tinta": "#1d1745",
-    "nome": "Palazzo dei sospetti",
-    "come": "Clues by Sam",
-    "dice": "Venti inquilini alla finestra: chi è stato?",
-    "gio": [
-     1,
-     2
-    ],
-    "min": 10,
-    "voglia": [
-     "pensare"
-    ],
-    "dal": "2026-12-25",
-    "url": "app/palazzo/"
-   },
-   {
     "id": "tascabile",
     "tinta": "#ffd21f",
     "nome": "Giallo tascabile",
@@ -1403,6 +1458,42 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/tascabile/"
+   },
+   {
+    "id": "palazzo",
+    "tinta": "#1d1745",
+    "nome": "Palazzo dei sospetti",
+    "corto": "Palazzo sospetto",
+    "come": "Clues by Sam",
+    "dice": "Venti inquilini alla finestra: chi è stato?",
+    "gio": [
+     1,
+     2
+    ],
+    "min": 10,
+    "voglia": [
+     "pensare"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/palazzo/"
+   },
+   {
+    "id": "porta",
+    "tinta": "#ff6b8b",
+    "nome": "Si è chiusa la porta",
+    "corto": "Porta chiusa",
+    "come": "Escape room",
+    "dice": "Cinque stanze da cui scappare, codici sempre nuovi",
+    "gio": [
+     1,
+     2
+    ],
+    "min": 10,
+    "voglia": [
+     "pensare"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/porta/"
    }
   ]
  },
@@ -1411,21 +1502,40 @@ const CATALOGO = [
   "nome": "Carte",
   "app": [
    {
-    "id": "settebello",
-    "tinta": "#98222b",
-    "nome": "Settebello",
-    "come": "Scopa e briscola",
-    "dice": "Scopa e briscola, da soli, in due o a coppie",
+    "id": "pazienza",
+    "tinta": "#bca6ff",
+    "nome": "Santa pazienza",
+    "dice": "Quattro solitari, anche in due sulla stessa mano",
     "gio": [
      1,
      2
     ],
-    "min": 15,
+    "min": 5,
     "voglia": [
-     "sfida"
+     "pensare",
+     "calma"
     ],
     "dal": "2026-12-25",
-    "url": "app/settebello/"
+    "url": "app/pazienza/"
+   },
+   {
+    "id": "panettone",
+    "tinta": "#ffb3c1",
+    "nome": "Dopo il panettone",
+    "corto": "Panettone",
+    "come": "tombola, sette e mezzo",
+    "dice": "Tombola, sette e mezzo e mercante in fiera",
+    "gio": [
+     1,
+     8
+    ],
+    "min": 15,
+    "voglia": [
+     "ridere",
+     "bluff"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/panettone/"
    },
    {
     "id": "sbanca",
@@ -1446,23 +1556,21 @@ const CATALOGO = [
     "url": "app/sbanca/"
    },
    {
-    "id": "panettone",
-    "tinta": "#ffb3c1",
-    "nome": "Dopo il panettone",
-    "corto": "Panettone",
-    "come": "tombola, sette e mezzo",
-    "dice": "Tombola, sette e mezzo e mercante in fiera",
+    "id": "settebello",
+    "tinta": "#98222b",
+    "nome": "Settebello",
+    "come": "Scopa e briscola",
+    "dice": "Scopa e briscola, da soli, in due o a coppie",
     "gio": [
      1,
-     8
+     2
     ],
     "min": 15,
     "voglia": [
-     "ridere",
-     "bluff"
+     "sfida"
     ],
     "dal": "2026-12-25",
-    "url": "app/panettone/"
+    "url": "app/settebello/"
    }
   ]
  },
@@ -1504,6 +1612,24 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/vulcano/"
+   },
+   {
+    "id": "gallina",
+    "tinta": "#8fdc6a",
+    "nome": "Gallina in fuga",
+    "come": "Crossy Road",
+    "dice": "Un salto alla volta tra Vespe, barche e treni",
+    "gio": [
+     1,
+     8
+    ],
+    "min": 5,
+    "voglia": [
+     "sfida",
+     "ridere"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/gallina/"
    }
   ]
  },

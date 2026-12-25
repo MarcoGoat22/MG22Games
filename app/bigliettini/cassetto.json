@@ -1,0 +1,19 @@
+{
+ "gruppo": "due",
+ "gio": [
+  2,
+  2
+ ],
+ "file": "giochi-in-due/bigliettini",
+ "id": "bigliettini",
+ "nome": "Bigliettini",
+ "dice": "Una carta segreta in mano: capisci la sua, nascondi la tua",
+ "tinta": "#fff38a",
+ "min": 12,
+ "voglia": [
+  "bluff",
+  "ridere"
+ ],
+ "come": "Love Letter",
+ "url": "https://claude.ai/artifact/QR52LdB4Fznf266bGsYoaE"
+}

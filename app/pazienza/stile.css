@@ -1,0 +1,22 @@
+:root{--fondo:#bca6ff;--ink:#1d1147;--foglio:#fff;--foglioi:#1d1147;--testo:"Onest",system-ui,sans-serif;--titolo:"Unbounded","Onest",sans-serif;--rc:14px;--tondo:#1d1147;--tondoi:#fff;--velo:rgba(29,17,71,.55);--bolla:#1d1147;--bollai:#fff;--fuoco:#ff4326}
+body{font-weight:500}h1,h2,h3{font-family:var(--titolo);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+.b{background:#ff4326;color:#1d1147;border-radius:26px;font-weight:800}.b small{display:block;font-weight:500;font-size:16px}.b.sec{background:#1d1147;color:#fff}.b.bia{background:#fff;color:#1d1147}.foglio .b.bia{background:#e6deff}
+.foglio{border-radius:28px 28px 0 0}.foglio h2{font-size:27px}.link{justify-self:center;font-weight:700}
+.seg{background:#1d1147;color:#fff;border-radius:24px;padding:4px}.seg button{border-radius:20px;font-weight:700}.seg [aria-pressed=true]{background:#ffc533;color:#1d1147}
+.home h1{font-size:clamp(34px,10.6vw,46px);margin-top:4px}.home .sot{font-size:18px;margin:6px 0 14px}
+.scatole{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1;grid-auto-rows:minmax(148px,1fr);max-height:480px}.scatole button{border-radius:22px;text-align:left;padding:13px 14px 12px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;font-weight:500;font-size:16px;line-height:1.2}.scatole b{font:800 18px/1.1 var(--titolo);letter-spacing:-.03em;display:block;margin-bottom:3px}.scatole .dis{flex:1;min-height:0;position:relative;margin-bottom:8px}.scatole .dis svg{height:100%;width:100%;display:block}.scatole button>span:last-child{position:relative}
+.s0{background:#ff4326}.s1{background:#ffc533}.s2{background:#1d1147;color:#fff}.s3{background:#fff}
+.menu{display:grid;gap:10px;margin-top:12px}
+.gioco{isolation:isolate;padding:0!important;overflow:hidden!important}
+.barra{position:absolute;left:62px;right:62px;top:max(10px,env(safe-area-inset-top));height:44px;display:grid;place-content:center;text-align:center;font:800 17px/1.1 var(--titolo);letter-spacing:-.03em}.barra small{font:700 15px/1.25 var(--testo);letter-spacing:0}
+#tav{position:absolute;inset:0;touch-action:none}
+.posto{position:absolute;border-radius:calc(var(--cw)*.115);background:#1d114724;display:grid;place-items:center;font:800 calc(var(--cw)*.42)/1 var(--testo);color:#1d114780}.posto svg{width:52%;opacity:.38}
+.c{position:absolute;left:0;top:0;width:var(--cw);height:var(--ch);transition:transform .24s cubic-bezier(.2,.8,.25,1);border-radius:calc(var(--cw)*.115);box-shadow:0 0 0 1px #1d114733,0 -1px 3px #1d11472e;will-change:transform}.c svg{display:block;width:100%;height:100%;pointer-events:none}
+.scatto .c{transition:none}.c.preso{transition:none;box-shadow:0 10px 22px #1d114766}.c.luce{animation:luce .55s 3}@keyframes luce{50%{box-shadow:0 0 0 4px #ff4326}}.c.no{animation:no .3s}@keyframes no{25%{margin-left:-5px}75%{margin-left:5px}}.c.velata{filter:brightness(.72) saturate(.8)}.posto.luce{animation:luce .55s 3}
+.festa .c{transition:transform .9s cubic-bezier(.3,-.3,.6,1)}
+.piede{position:absolute;left:0;right:0;bottom:0;padding:6px 10px max(8px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,1fr);gap:8px;z-index:400}.piede .b{min-height:46px;padding:4px 8px;font-size:16px}.piede .largo{grid-column:1/-1}
+.nomi input{background:#fff}.fig{background:#bca6ff;border-radius:18px;padding:14px;display:flex;gap:10px;justify-content:center;align-items:center}.fig svg{width:74px;height:auto}.fig .c2{margin-left:-46px}.num{font:800 46px/1 var(--titolo);letter-spacing:-.04em}
+.conf{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}.conf div{background:#e6deff;border-radius:18px;padding:12px 8px;overflow-wrap:anywhere}.conf .vin{background:#ffc533}
+.stat{display:grid;gap:8px}.stat div{background:#fff;border-radius:18px;padding:12px 16px}
+@media (max-height:680px){.scatole{grid-auto-rows:minmax(112px,1fr);gap:8px}.home h1{font-size:32px}.home .sot{margin:2px 0 8px}.scatole button{padding:9px 12px}.scatole .dis{margin-bottom:4px}}
+.scatole .dis{min-height:44px}.scatole .dis svg{position:absolute;inset:0}.scatole b{font-size:17px}
