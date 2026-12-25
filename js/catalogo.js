@@ -3014,6 +3014,38 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/nientepanico/"
+   },
+   {
+    "id": "cista",
+    "tinta": "#234a3f",
+    "nome": "Ci sta?",
+    "dice": "Sposta i mobili col dito e vedi se passano dalla porta",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 5,
+    "voglia": [
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/cista/"
+   },
+   {
+    "id": "tegliagiusta",
+    "tinta": "#6b3218",
+    "nome": "Teglia giusta",
+    "dice": "Incolli la ricetta e le dosi cambiano per la tua teglia",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 3,
+    "voglia": [
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/tegliagiusta/"
    }
   ]
  }
