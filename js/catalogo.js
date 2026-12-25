@@ -636,6 +636,114 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/quattromani/"
+   },
+   {
+    "id": "fagioli",
+    "tinta": "#23344a",
+    "nome": "Fagioli contati",
+    "come": "Mancala",
+    "dice": "Semina, cattura e riempi la pentola",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 8,
+    "voglia": [
+     "pensare",
+     "sfida"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/fagioli/"
+   },
+   {
+    "id": "mossedite",
+    "tinta": "#5a2a44",
+    "nome": "Mosse di tè",
+    "come": "Onitama",
+    "dice": "Cinque carte che girano: porta la teiera dall'altra parte",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 8,
+    "voglia": [
+     "pensare",
+     "sfida"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/mossedite/"
+   },
+   {
+    "id": "pupazzo",
+    "tinta": "#2d5f8a",
+    "nome": "Prima che si sciolga",
+    "come": "L'impiccato",
+    "dice": "Indovina la parola finché c'è il pupazzo",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 8,
+    "voglia": [
+     "pensare",
+     "sfida"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/pupazzo/"
+   },
+   {
+    "id": "zitti",
+    "tinta": "#111111",
+    "nome": "Zitti zitti",
+    "come": "The Mind",
+    "dice": "Numeri segreti da posare in ordine, senza una parola",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 10,
+    "voglia": [
+     "pensare",
+     "ridere"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/zitti/"
+   },
+   {
+    "id": "dovelho",
+    "tinta": "#6b3a2e",
+    "nome": "Dove l'ho visto?",
+    "come": "Memory",
+    "dice": "Coppie di carte da ritrovare, con quattro modi di giocare",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 6,
+    "voglia": [
+     "sfida",
+     "pensare"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/dovelho/"
+   },
+   {
+    "id": "pecorelle",
+    "tinta": "#3f7a35",
+    "nome": "Conta le pecore",
+    "come": "Punti e quadretti",
+    "dice": "Chi chiude il recinto si prende la pecora",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 6,
+    "voglia": [
+     "sfida",
+     "ridere"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/pecorelle/"
    }
   ]
  },
@@ -1708,6 +1816,23 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/torna/"
+   },
+   {
+    "id": "testimone",
+    "tinta": "#12908c",
+    "nome": "Testimone oculare",
+    "dice": "Guarda la scena per pochi secondi, poi ricorda tutto",
+    "gio": [
+     1,
+     8
+    ],
+    "min": 6,
+    "voglia": [
+     "pensare",
+     "ridere"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/testimone/"
    }
   ]
  },

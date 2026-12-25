@@ -18,7 +18,7 @@ const CASSETTO = (() => {
   const icona = a => `<a class="icona" href="${a.url}" data-id="${a.id}" title="${a.dice}">${disegno(a.id)}<span>${a.corto || a.nome}${a.come ? ` <small>(${a.come})</small>` : ''}</span>${nuovo(a) ? '<b class="nuovo">nuovo</b>' : ''}</a>`;
 
   // ---------- la casa: mobile coi cassetti chiusi, oppure tutto in vista ----------
-  let vista = leggi('cassetto-vista', 'mobile') === 'aperti' ? 'aperti' : 'mobile';
+  let vista = leggi('cassetto-vista-scelta', '') === 'mobile' ? 'mobile' : 'aperti'; // si parte da tutto in vista
   const nuoviIn = g => g.id === 'preferiti' ? 0 : g.app.filter(nuovo).length;
   const fronte = g => { const n = nuoviIn(g); return `<span class="cartellino">${g.nome}</span>${POMELLI(g.id)}${n ? `<b class="nuovo">${n === 1 ? '1 nuovo' : n + ' nuovi'}</b>` : ''}`; };
   function disegna() {
@@ -31,7 +31,7 @@ const CASSETTO = (() => {
   const recenti = () => { $('recenti').innerHTML = leggi('cassetto-recenti', []).filter(id => app.has(id)).slice(0, 4).map(id => icona(app.get(id))).join(''); };
   disegna(); recenti();
   $('viste').onclick = ev => {
-    const v = ev.target.closest('button')?.dataset.v; if (!v || v === vista) return; vista = v; scrivi('cassetto-vista', v); scrollTo(0, 0); disegna(); if (calmo) return;
+    const v = ev.target.closest('button')?.dataset.v; if (!v || v === vista) return; vista = v; scrivi('cassetto-vista-scelta', v); scrollTo(0, 0); disegna(); if (calmo) return;
     [...$('vani').children].slice(0, 14).forEach((e, i) => e.animate([{ transform: v === 'mobile' ? 'translateY(-14px)' : 'translateY(18px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300, delay: i * 22, easing: CURVA, fill: 'backwards' }));
   };
 

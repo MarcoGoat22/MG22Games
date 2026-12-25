@@ -1,0 +1,19 @@
+{
+ "gruppo": "due",
+ "gio": [
+  2,
+  2
+ ],
+ "file": "giochi-in-due/zitti-zitti",
+ "id": "zitti",
+ "nome": "Zitti zitti",
+ "dice": "Numeri segreti da posare in ordine, senza una parola",
+ "tinta": "#111111",
+ "min": 10,
+ "voglia": [
+  "pensare",
+  "ridere"
+ ],
+ "come": "The Mind",
+ "url": "https://claude.ai/artifact/U8z3N43YNrxAoMSUdJKjH8"
+}

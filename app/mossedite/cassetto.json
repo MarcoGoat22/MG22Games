@@ -1,0 +1,19 @@
+{
+ "gruppo": "due",
+ "gio": [
+  2,
+  2
+ ],
+ "file": "giochi-in-due/mosse-di-te",
+ "id": "mossedite",
+ "nome": "Mosse di tè",
+ "dice": "Cinque carte che girano: porta la teiera dall'altra parte",
+ "tinta": "#5a2a44",
+ "min": 8,
+ "voglia": [
+  "pensare",
+  "sfida"
+ ],
+ "come": "Onitama",
+ "url": "https://claude.ai/artifact/1Bg7g4xwS95ijthjPqDf1Y"
+}

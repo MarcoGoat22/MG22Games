@@ -1,0 +1,19 @@
+{
+ "gruppo": "due",
+ "gio": [
+  2,
+  2
+ ],
+ "file": "giochi-in-due/pecorelle",
+ "id": "pecorelle",
+ "nome": "Conta le pecore",
+ "dice": "Chi chiude il recinto si prende la pecora",
+ "tinta": "#3f7a35",
+ "min": 6,
+ "voglia": [
+  "sfida",
+  "ridere"
+ ],
+ "come": "Punti e quadretti",
+ "url": "https://claude.ai/artifact/NkYFZA15DdeD3Nyn6jFGpY"
+}

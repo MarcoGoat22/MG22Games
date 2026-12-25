@@ -1,0 +1,19 @@
+{
+ "gruppo": "due",
+ "gio": [
+  2,
+  2
+ ],
+ "file": "giochi-in-due/fagioli-contati",
+ "id": "fagioli",
+ "nome": "Fagioli contati",
+ "dice": "Semina, cattura e riempi la pentola",
+ "tinta": "#23344a",
+ "min": 8,
+ "voglia": [
+  "pensare",
+  "sfida"
+ ],
+ "come": "Mancala",
+ "url": "https://claude.ai/artifact/W5KHgvAsMt5bLRLJcNApLG"
+}

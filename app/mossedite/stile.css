@@ -1,0 +1,20 @@
+:root{color-scheme:light;--titoli:"Kaisei Decol","Georgia",serif;--peso:700;--testo:"Zen Kaku Gothic New","Avenir Next",system-ui,sans-serif;
+--fondo:#5a2a44;--ink:#fbeee3;--tenue:#dcb9c4;--campo:#74405c;--carta:#fbeee3;--carta-ink:#3d1a2e;--fuoco:#ffc24a;--tondo:#fbeee3;--tondo-ink:#3d1a2e;
+--tasto:#3f7d5c;--tasto-ink:#fff;--tasto-sotto:#234c36;--tasto2:#f0c9b8;--tasto2-ink:#3d1a2e;--tasto2-sotto:#c4957f;--fig:#5a2a44;--premio:#5a2a44;--premio-ink:#fbeee3}
+body{font-weight:500;line-height:1.42}h1{color:#3d1a2e;font-size:clamp(46px,13.600vw,66px);line-height:1.02}.b{font-weight:700}#carta .tenue{color:#85596c}
+#scena{overflow:clip;isolation:isolate;container-type:size;background:radial-gradient(circle at 50% 100%,#0000 26%,#7a4460 27% 30%,#0000 31% 42%,#7a4460 43% 46%,#0000 47% 58%,#7a4460 59% 62%,#0000 63%) 0 0/44px 22px,radial-gradient(circle at 50% 100%,#0000 26%,#7a4460 27% 30%,#0000 31% 42%,#7a4460 43% 46%,#0000 47% 58%,#7a4460 59% 62%,#0000 63%) 22px 11px/44px 22px,#5a2a44}
+#carta{border-radius:0;border-top:5px solid #3f7d5c}
+.tut{position:absolute;inset:55px 8px 8px;display:grid;grid-template-rows:auto 1fr auto;gap:7px;justify-items:center;--k:62px}
+.car{display:flex;gap:7px;justify-content:center;width:100%;height:var(--k)}.car.su{rotate:180deg}
+.ct{position:relative;flex:0 1 114px;height:100%;background:#fbeee3;color:#3d1a2e;border-radius:9px;display:flex;align-items:center;gap:7px;padding:4px 6px;border:3px solid #0000;text-align:left}.ct svg{height:calc(var(--k) - 14px);width:auto;flex:none}.ct b{font:700 13.500px/1.1 var(--titoli);overflow-wrap:anywhere}.ct.sel{border-color:#ffc24a;box-shadow:0 0 0 2px #ffc24a,0 6px 12px #0006;translate:0 -4px}.ct.fermo{opacity:.72}.ct.mez{background:#e8c7b6;flex-basis:106px}.ct.mez b{font-size:12.500px}.ct.mez b small{display:block;font:700 11.500px/1.1 var(--testo);opacity:.75}
+.tav{align-self:center;--d:min(calc((100cqw - 34px)/5),calc((100cqh - 55px - 8px - 14px - 2*var(--k) - 14px)/5));display:grid;grid-template:repeat(5,var(--d))/repeat(5,var(--d));border:6px solid #2f1c2b;border-radius:6px;box-shadow:0 7px 0 #22121f,0 12px 16px #0007;background:#2f1c2b;gap:2px;box-sizing:content-box;padding:2px;margin:-4px}
+.ce{position:relative;background:repeating-linear-gradient(90deg,#cfc98c 0 3px,#c2bb7a 3px 5px);display:grid;place-items:center}.ce:nth-child(even){background:repeating-linear-gradient(0deg,#d6d198 0 3px,#cac486 3px 5px)}.ce.c0::before,.ce.c1::before{content:"";position:absolute;inset:7%;border-radius:50%;border:3px double #3f7d5c}.ce.c1::before{border-color:#c9445c}
+.pz{position:relative;width:104%;display:grid;place-items:center;margin-top:-6%;will-change:transform}.pz img{width:86%;height:auto}.pz.te img{width:112%;max-width:none}.ce.mia .pz{filter:drop-shadow(0 0 5px #ffe28a)}.ce.pre{box-shadow:inset 0 0 0 4px #ffc24a}.ce.va::after{content:"";position:absolute;width:34%;aspect-ratio:1;border-radius:50%;background:#ffc24a;box-shadow:0 0 0 3px #7a4a00;z-index:3}.ce.va.pien::after{width:86%;background:none;box-shadow:inset 0 0 0 5px #ffc24a,0 0 0 2px #7a4a00}.ce.ult{box-shadow:inset 0 0 0 3px #fff9}
+.home .car{display:none}.home .tut{inset:18px;grid-template-rows:1fr}.home .tav{--d:min(calc((100cqw - 70px)/5),calc((100cqh - 60px)/5))}
+.f{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;--k:62px}.f .ct{flex:none;width:120px;height:62px}.f img{width:92px}
+@media(max-height:600px){.tut{--k:50px;gap:5px}.ct b{font-size:12.500px}}
+.tut{--k:68px}.ct{flex-direction:column;justify-content:center;gap:2px;padding:3px;text-align:center}.ct svg{height:calc(var(--k) - 34px)}.ct b,.ct.mez b{font-size:13.500px;white-space:nowrap}.ct.mez b small{display:inline;margin-right:.3em}.ct.mez{flex-basis:124px}
+.f{--k:80px}.f .ct{height:80px;width:112px}.f .ct.mez{width:124px}
+.home .tut{inset:56px 18px 14px}.home .tav{--d:min(calc((100cqw - 70px)/5),calc((100cqh - 98px)/5))}
+@media(max-height:600px){.tut{--k:58px}.ct b,.ct.mez b{font-size:12.500px}}
+.ct b,.ct.mez b{line-height:1.15}.tut{--k:72px}@media(max-height:600px){.tut{--k:62px}}
