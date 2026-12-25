@@ -23,10 +23,21 @@ const CASSETTO = (() => {
   function disegna() {
     const l = gruppi(); document.body.dataset.vista = vista;
     document.querySelectorAll('#viste button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === vista)));
+    $('salta').hidden = vista === 'mobile';
     if (vista === 'mobile') { $('vani').innerHTML = l.map((g, i) => `<div class="buco" style="--s:${i < l.length - l.length % 4 ? 3 : 12 / (l.length % 4)}"><button class="cass" data-c="${g.id}" aria-label="Apri il cassetto ${g.nome}, ${quanti(g)}" style="--p:${i * 137 % 320}px;--q:${i * 53 % 110}px;--l:${[0, .05, -.04, .03, -.06, .06, -.02][i % 7]}">${fronte(g)}</button></div>`).join(''); return; }
-    $('vani').innerHTML = l.map(g => `<section class="vano${g.app.length > 3 ? ' largo' : ''}"><h2>${g.nome}</h2><div class="icone">${g.app.map(icona).join('')}</div></section>`).join(''); // più di tre app: tutta la larghezza
+    $('vani').innerHTML = l.map(g => `<section class="vano${g.app.length > 3 ? ' largo' : ''}" data-g="${g.id}"><h2>${g.nome}</h2><div class="icone">${g.app.map(icona).join('')}</div></section>`).join(''); // più di tre app: tutta la larghezza
     const corti = [...document.querySelectorAll('.vano:not(.largo)')]; if (corti.length % 2) corti.at(-1).classList.add('largo'); // l'ultimo spaiato si allarga, così non resta un buco
+    $('salta').innerHTML = l.map(g => `<button data-g="${g.id}">${g.nome}</button>`).join(''); qui();
   }
+  // la striscia con le sezioni resta in alto mentre si scorre e segna dove si è
+  let sezione = '', salto = 0;
+  function qui() {
+    if (vista === 'mobile' || $('casa').hidden) return; const alto = $('salta').getBoundingClientRect().bottom + 40, v = [...document.querySelectorAll('.vano')], infondo = scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+    const s = (performance.now() < salto && document.querySelector(`.vano[data-g="${sezione}"]`)) || (infondo ? v.at(-1) : v.findLast(e => e.getBoundingClientRect().top <= alto)) || v[0]; if (!s) return; const b = $('salta').querySelector(`[data-g="${s.dataset.g}"]`); if (b.getAttribute('aria-current')) return;
+    $('salta').querySelector('[aria-current]')?.removeAttribute('aria-current'); b.setAttribute('aria-current', 'true'); $('salta').scrollTo({ left: b.offsetLeft - ($('salta').clientWidth - b.offsetWidth) / 2, behavior: calmo ? 'auto' : 'smooth' });
+  }
+  $('salta').onclick = ev => { const g = ev.target.closest('button')?.dataset.g; if (!g) return; sezione = g; salto = performance.now() + 900; qui(); document.querySelector(`.vano[data-g="${g}"]`).scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block: 'start' }); };
+  let attesaQui = 0; addEventListener('scroll', () => { attesaQui ||= requestAnimationFrame(() => { attesaQui = 0; qui(); }); }, { passive: true });
   const recenti = () => { $('recenti').innerHTML = leggi('cassetto-recenti', []).filter(id => app.has(id)).slice(0, 4).map(id => icona(app.get(id))).join(''); };
   disegna(); recenti();
   $('viste').onclick = ev => {
@@ -45,10 +56,10 @@ const CASSETTO = (() => {
   let aperto = null, giro = 0;
   const bottone = id => document.querySelector(`.cass[data-c="${id}"]`);
   // nei cassetti pieni le linguette tengono in vista solo i giochi che servono
-  const LINGUETTE = [['', 'Tutti'], ['ridere', 'Da ridere'], ['pensare', 'Da pensare'], ['sfida', 'Di sfida'], ['bluff', 'Di bluff'], ['parlare', 'Per parlare']], tenute = {};
+  const LINGUETTE = [['', 'Tutti'], ['ridere', 'Da ridere'], ['pensare', 'Da pensare'], ['sfida', 'Di sfida'], ['bluff', 'Di bluff'], ['parlare', 'Per parlare']], UTILI = [['', 'Tutte'], ['casa', 'Casa'], ['soldi', 'Soldi e carte'], ['scrivere', 'Parole'], ['tempo', 'Giorni e ore'], ['me', 'Per me'], ['fuori', 'Fuori casa']], TEMI = { bucato: 'casa', sete: 'casa', fresco: 'casa', dove: 'casa', nientepanico: 'casa', sanguefreddo: 'casa', ultimavolta: 'casa tempo', inquadraqui: 'casa', conto: 'soldi fuori', contialvolo: 'soldi', scadenze: 'soldi tempo', cartacanta: 'soldi scrivere', fotocopia: 'soldi', chisegna: 'soldi', bella: 'scrivere', duerighe: 'scrivere', ceralacca: 'scrivere tempo', bustine: 'me', idee: 'me', avvocato: 'me', cielo: 'me', stasera: 'me', dilemmi: 'me', pesacisu: 'me', tieniloamente: 'me', oggi: 'tempo', quantomanca: 'tempo', alloragiusta: 'tempo', soleluna: 'tempo', fiocco: 'tempo', valigia: 'fuori', comesidice: 'fuori scrivere' }, tenute = {};
   function riempi(g) {
-    const v = tenute[g.id] || '', l = v ? g.app.filter(a => a.voglia.includes(v)) : g.app;
-    const ling = g.app.length < 16 || ['utili', 'preferiti'].includes(g.id) ? '' : `<div class="linguette" role="group" aria-label="Mostra solo">${LINGUETTE.filter(([k]) => !k || g.app.some(a => a.voglia.includes(k))).map(([k, t]) => `<button data-l="${k}" aria-pressed="${k === v}">${t}</button>`).join('')}</div>`;
+    const v = tenute[g.id] || '', u = g.id === 'utili', sta = (a, k) => u ? (TEMI[a.id] || a.tema || '').split(' ').includes(k) : a.voglia.includes(k), l = v ? g.app.filter(a => sta(a, v)) : g.app;
+    const ling = g.app.length < 16 || g.id === 'preferiti' ? '' : `<div class="linguette" role="group" aria-label="Mostra solo">${(u ? UTILI : LINGUETTE).filter(([k]) => !k || g.app.some(a => sta(a, k))).map(([k, t]) => `<button data-l="${k}" aria-pressed="${k === v}">${t}</button>`).join('')}</div>`;
     fodera.innerHTML = `${ling}<div class="icone">${l.map(icona).join('')}</div>`; frontale.innerHTML = `<span class="chiude">Chiudi</span><span class="cartellino">${g.nome}</span><span class="quanti">${quanti({ ...g, app: l })}</span>${POMELLI(g.id)}`; frontale.setAttribute('aria-label', `Chiudi il cassetto ${g.nome}`);
   }
   fodera.addEventListener('click', ev => {
@@ -101,7 +112,7 @@ const CASSETTO = (() => {
   const ripiego = a => { $('vai').hidden = false; $('vai').href = a.url; $('vai').textContent = 'Apri ' + a.nome; };
   let quota = 0, dentroQuota = 0; // dove era arrivato lo scorrimento della casa e del cassetto
   const attesa = $('attesa');
-  const casa = si => { if (!si) { quota = scrollY; dentroQuota = fodera.scrollTop; } $('casa').hidden = !si; $('aperta').hidden = si; tiretto.hidden = !si || !aperto; document.body.classList.toggle('dentro', !si); if (si) { scrollTo(0, quota); fodera.scrollTop = dentroQuota; } };
+  const casa = si => { if (!si) { quota = scrollY; dentroQuota = fodera.scrollTop; } $('casa').hidden = !si; $('aperta').hidden = si; tiretto.hidden = !si || !aperto; document.body.classList.toggle('dentro', !si); if (si) { scrollTo(0, quota); fodera.scrollTop = dentroQuota; qui(); } };
   const trova = id => [...document.querySelectorAll(`#tiretto [data-id="${id}"],#vani [data-id="${id}"],#recenti [data-id="${id}"]`)].find(e => e.offsetParent || e.getClientRects().length);
   const stellina = id => { const si = cari.includes(id); $('stella').setAttribute('aria-pressed', String(si)); $('stella').setAttribute('aria-label', si ? 'Togli dai preferiti' : 'Tieni tra i preferiti'); };
   $('stella').onclick = () => { if (!ora) return; cari = cari.includes(ora) ? cari.filter(x => x !== ora) : [...cari, ora]; scrivi('cassetto-preferiti', cari); stellina(ora); muovi($('stella').firstElementChild, [{ transform: 'scale(.6) rotate(-30deg)' }, { transform: 'scale(1.25)', offset: .55 }, { transform: 'none' }], { duration: 300, easing: 'ease-out' }); };

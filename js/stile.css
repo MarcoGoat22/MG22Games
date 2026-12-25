@@ -22,6 +22,11 @@ h1{font:400 clamp(27px,7vw,36px)/1.05 "Gilda Display",Georgia,serif;margin:0;whi
 #attrezzi button{flex:1 1 auto;min-height:58px;padding:6px 5px 5px;border-radius:9px;background:var(--noce-sc);color:var(--carta);white-space:nowrap;font-size:14px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}#attrezzi svg{width:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}#attrezzi button:active{transform:translateY(1px)}
 #attrezzi [data-f=pesca]{background:var(--ottone);color:var(--ink);font-weight:600}
 
+/* la striscia delle sezioni */
+#salta{position:sticky;top:0;z-index:3;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 6px;padding:6px 14px 8px;background:var(--noce)}#salta::-webkit-scrollbar{display:none}
+#salta button{flex:none;min-height:44px;padding:0 14px;border-radius:9px;color:#e9d6c0;white-space:nowrap;font-size:15px}#salta button[aria-current]{background:var(--noce-ch);color:#fff6ea;font-weight:600}
+.vano{scroll-margin-top:66px}
+
 /* il mobile coi cassetti */
 [data-vista=mobile] main{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(100px,132px);gap:9px;align-content:start;flex:0 0 auto;margin:0 8px 16px;padding:10px;background:#2b1a13;border-radius:12px;box-shadow:0 2px 0 var(--noce-ch)}
 [data-vista=mobile] #casa{padding-bottom:0}
@@ -133,6 +138,7 @@ body.dentro{overflow:hidden;background:var(--noce-sc)}
   [data-vista=mobile] main{grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-flow:row;grid-auto-rows:minmax(128px,150px);gap:12px;margin:0 26px 26px;padding:14px}.buco,.buco:last-child:nth-child(odd){grid-column:span var(--s)}.cartellino{font-size:22px}
   .fodera{padding:42px 26px 40px;min-height:320px}.fodera .icone,#vani .vano.largo .icone{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}.foglio{margin:auto;border-radius:18px;height:min(100% - 60px,820px)}
   main{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;gap:16px;padding:0 26px 28px}
+  #salta{padding:6px 26px 10px}
   .vano{padding:24px 16px 24px}.vano.largo{grid-column:1/-1}.vano.largo .icone{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
   .icona{font-size:14px}.icona svg{width:76px}h2{font-size:23px}
 }
