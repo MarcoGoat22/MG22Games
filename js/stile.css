@@ -33,8 +33,6 @@ h1{font:400 clamp(27px,7vw,36px)/1.05 "Gilda Display",Georgia,serif;margin:0;whi
 .cass:active{transform:scale(1.03) translateY(3px)}.cass.fuori{visibility:hidden}
 .cartellino{font:400 clamp(17px,4.6vw,21px)/1.1 "Gilda Display",Georgia,serif;background:var(--carta);border:3px solid var(--ottone);border-radius:5px;padding:5px 11px 6px;max-width:calc(100% - 20px);box-shadow:inset 0 2px 0 #cbb99b,0 2px 0 var(--ottone-sc),0 4px 6px #1c100a55;text-wrap:balance}
 .pomo{width:42px;height:44px;display:block;flex:none}.frontale .pomo{width:36px;height:38px}
-.nuovo{position:absolute;font-weight:600;font-size:12px;line-height:1;background:#b23a2a;color:#fff6ea;padding:4px 7px 5px;border-radius:4px;box-shadow:0 2px 4px #1c100a66}
-.cass .nuovo{right:9px;bottom:11px}.icona .nuovo{top:-5px;right:0}
 
 /* un cassetto aperto, visto da sopra: il fondo coi giochi e davanti il frontale */
 #tiretto{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
@@ -65,7 +63,7 @@ h2{font:400 21px/1.1 "Gilda Display",Georgia,serif;margin:0}
 #fronte{margin-top:auto;position:sticky;bottom:0;background:var(--noce-ch);border-top:4px solid #96705a;box-shadow:0 -8px 14px #1c100a66;display:flex;justify-content:center;align-items:center;min-height:74px;padding:11px 14px max(11px,env(safe-area-inset-bottom,0px));border-radius:14px 14px 0 0}
 #recenti{display:flex;gap:clamp(16px,6vw,30px);justify-content:center}
 #recenti:empty{display:none}#recenti:not(:empty)+.maniglia{display:none}
-#recenti .icona{padding:0}#recenti .nuovo{display:none}#recenti .icona span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#recenti .icona{padding:0}#recenti .icona span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #recenti .icona svg{width:min(56px,15vw)}
 .maniglia{width:130px;height:17px;border-radius:9px;background:var(--ottone);box-shadow:inset 0 4px 0 #f0d59b,0 5px 0 #35221a80}
 

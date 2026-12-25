@@ -15,12 +15,11 @@ const CASSETTO = (() => {
   const gruppi = () => [...(cari.length ? [{ id: 'preferiti', nome: 'Preferiti', app: cari.map(id => app.get(id)) }] : []), ...CATALOGO.filter(g => g.app.length).map(g => ({ ...g, app: prima(g.app) }))];
   const quanti = g => { const n = g.app.length, s = ['utili', 'relax', 'preferiti'].includes(g.id); return n + (n === 1 ? (s ? ' app' : ' gioco') : s ? ' app' : ' giochi'); };
   const disegno = id => `<svg viewBox="0 0 120 120" aria-hidden="true">${ICONE[id] || ICONE._nuova}</svg>`;
-  const icona = a => `<a class="icona" href="${a.url}" data-id="${a.id}" title="${a.dice}">${disegno(a.id)}<span>${a.corto || a.nome}${a.come ? ` <small>(${a.come})</small>` : ''}</span>${nuovo(a) ? '<b class="nuovo">nuovo</b>' : ''}</a>`;
+  const icona = a => `<a class="icona" href="${a.url}" data-id="${a.id}" title="${a.dice}">${disegno(a.id)}<span>${a.corto || a.nome}${a.come ? ` <small>(${a.come})</small>` : ''}</span></a>`;
 
   // ---------- la casa: mobile coi cassetti chiusi, oppure tutto in vista ----------
   let vista = leggi('cassetto-vista-scelta', '') === 'mobile' ? 'mobile' : 'aperti'; // si parte da tutto in vista
-  const nuoviIn = g => g.id === 'preferiti' ? 0 : g.app.filter(nuovo).length;
-  const fronte = g => { const n = nuoviIn(g); return `<span class="cartellino">${g.nome}</span>${POMELLI(g.id)}${n ? `<b class="nuovo">${n === 1 ? '1 nuovo' : n + ' nuovi'}</b>` : ''}`; };
+  const fronte = g => `<span class="cartellino">${g.nome}</span>${POMELLI(g.id)}`;
   function disegna() {
     const l = gruppi(); document.body.dataset.vista = vista;
     document.querySelectorAll('#viste button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === vista)));
