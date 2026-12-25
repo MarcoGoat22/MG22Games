@@ -39,9 +39,10 @@ const DOM = (() => {
     for (const p of P) { met(T, p.k, p); } for (const p of P) met(T, p.cog, p);
     function prova(t) { // risposta giusta, { no } se il calciatore c'è ma non c'entra, null se non lo conosco
       const q = piatto(t); if (!q) return null; if (M.has(q)) return M.get(q); if (T.has(q)) return { no: T.get(q).n };
-      const max = q.length < 5 ? 0 : q.length < 9 ? 1 : 2; if (max) { let r = null, m = max + 1; for (const [k, x] of M) { if (k.length < 5) continue; const d = distanza(q, k, Math.min(max, m - 1)); if (d < m) { m = d; r = x; } } if (r) return r; }
       const w = q.split(' '); if (w.length > 1) { const u = w.at(-1), c = V.find(x => x.p.w.at(-1) === u && x.p.w[0][0] === w[0][0]); if (c) return c; }
-      if (max) for (const [k, p] of T) if (k.length > 4 && distanza(q, k, 1) < 2) return { no: p.n }; return null;
+      // quasi giusto: si propone («Volevi dire…?»). Una lettera di scarto, due nei nomi lunghi; se somiglia di più a uno che non c'entra, si dice quello
+      const l = q.replace(/ /g, '').length, max = l < 4 ? 0 : l < 7 ? 1 : 2; if (!max) return null; const vicino = m => { let r = null, b = 99; for (const [k, x] of m) { if (k.length < 4) continue; const d = distanza(q, k, max); if (d > max) continue; const p = d * 10 + (k[0] === q[0] ? 0 : 4); if (p < b) { b = p; r = x; } } return [r, b]; }, [x, a] = vicino(M), [y, c] = vicino(T);
+      return x && a <= c ? { forse: x.n, k: x.k } : y && c < 15 ? { no: y.n } : x ? { forse: x.n, k: x.k } : null;
     }
     return { id, q: e.q, l: e.l, quante: n, prova, esempi: () => [4, 3, 2, 1].flatMap(f => mischia(V.filter(x => x.f === f)).slice(0, f === 4 ? 2 : 1)), V };
   }

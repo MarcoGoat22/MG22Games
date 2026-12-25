@@ -1322,6 +1322,24 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/nove/"
+   },
+   {
+    "id": "fortuna",
+    "tinta": "#ef8a1d",
+    "nome": "Porta fortuna",
+    "come": "Campo minato",
+    "dice": "Attraversa il parco senza pestare le sorprese dei cani",
+    "gio": [
+     1,
+     2
+    ],
+    "min": 4,
+    "voglia": [
+     "pensare",
+     "sfida"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/fortuna/"
    }
   ]
  },
@@ -1626,7 +1644,7 @@ const CATALOGO = [
    },
    {
     "id": "ragnatele",
-    "tinta": "#e8202e",
+    "tinta": "#1f8fe0",
     "nome": "Via le ragnatele",
     "come": "Top Binz",
     "dice": "Il calciatore che nessuno ricorda va all'incrocio",
@@ -1928,6 +1946,24 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/gusto/"
+   },
+   {
+    "id": "pinella",
+    "tinta": "#0fa3a8",
+    "nome": "Pinella",
+    "come": "Burraco",
+    "dice": "Il burraco sotto l'ombrellone, da soli, a coppie o in due",
+    "gio": [
+     1,
+     2
+    ],
+    "min": 10,
+    "voglia": [
+     "sfida",
+     "pensare"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/pinella/"
    }
   ]
  },
@@ -2022,6 +2058,24 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/tovaglia/"
+   },
+   {
+    "id": "ghiaccio",
+    "tinta": "#12305f",
+    "nome": "Rompighiaccio",
+    "come": "Ballz",
+    "dice": "Palle di neve a rimbalzi per liberare i pinguini",
+    "gio": [
+     1,
+     2
+    ],
+    "min": 5,
+    "voglia": [
+     "sfida",
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/ghiaccio/"
    }
   ]
  },

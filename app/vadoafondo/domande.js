@@ -33,16 +33,21 @@ const DOM = (() => {
     if (!voci.some(v => v.f === 5)) { const l = voci.filter(v => v.f === 4).sort((a, b) => impronta(d.id + a.n) - impronta(d.id + b.n)).slice(0, voci.length > 60 ? 2 : 1); voci = voci.map(v => l.includes(v) ? { ...v, f: 5 } : v); for (const m of [M, Q]) for (const [k, v] of m) { const i = l.indexOf(v); if (i >= 0) m.set(k, voci.find(z => z.f === 5 && z.n === v.n)); } }
     const chiavi = [...M.keys()];
     // si mostra quello che è stato scritto, se è un altro nome della stessa cosa; k dice quando due risposte sono la stessa
-    function prova(t) { const v = trova(t); if (!v) return null; const q = piatto(t).replace(ARTI, ''), i = v.al.indexOf(q); return i > 0 && v.n.toLowerCase() !== q && q.length > 3 && !/[&.]/.test(t) ? { ...v, n: mostra(t.trim().toLowerCase().replace(/’/g, "'").replace(/^(il|lo|la|i|gli|le|un|uno|una) (?=.)|^(l|un)'(?=.)/, ''), segni), k: d.g === 'giorno' && i >= v.veri ? radice(q) : v.al[0] } : { ...v, k: v.al[0] }; }
+    function prova(t) { const v = trova(t); if (!v) return vicina(t); const q = piatto(t).replace(ARTI, ''), i = v.al.indexOf(q); return i > 0 && v.n.toLowerCase() !== q && q.length > 3 && !/[&.]/.test(t) ? { ...v, n: mostra(t.trim().toLowerCase().replace(/’/g, "'").replace(/^(il|lo|la|i|gli|le|un|uno|una) (?=.)|^(l|un)'(?=.)/, ''), segni), k: d.g === 'giorno' && i >= v.veri ? radice(q) : v.al[0] } : { ...v, k: v.al[0] }; }
+    // quasi giusta: non si accetta da sola, si propone («Volevi dire…?»). Una lettera di scarto, due nelle parole lunghe
+    function vicina(t) {
+      const q = piatto(t).replace(ARTI, ''), max = scarto(q); if (!max) return null; let m = 99, r = null, c = '';
+      for (const k of chiavi) { if (k.length < 4 || Math.abs(k.length - q.length) > max) continue; const e = distanza(q, k, max); if (e > max) continue; const v = M.get(k); if (!v.al.some(z => z === k || z.replace(ARTI, '') === k || solo(z) === k) && (k.length < 6 || !(' ' + piatto(v.n) + ' ').includes(' ' + k + ' '))) continue; const p = peso(q, k, e) + v.f; if (p < m) { m = p; r = v; c = k; } }
+      if (!r) return null; const n = r.al.indexOf(c) > 0 ? mostra(c, segni) : r.n; return { forse: n, k: r.al[0] };
+    }
     function trova(t) {
       let q = piatto(t); if (!q) return null; if (M.has(q)) return M.get(q); q = q.replace(ARTI, ''); if (M.has(q)) return M.get(q); const u = solo(q); if (M.has(u)) return M.get(u);
       if (comuni) { const v = Q.get(radice(q)); if (v) return v; }
       const pre = PREFISSI[d.id]; if (pre) { const z = q.replace(pre, ''); if (z !== q && z.length > 1) { const v = trova(z); if (v) return v; } }
       if (COGNOMI.has(d.id) && q.includes(' ')) { const w = q.split(' '); for (const z of [w.slice(-2).join(' '), w.at(-1)]) if (z !== q && z.length > 3 && M.has(z)) return M.get(z); } // Alessandro Manzoni vale Manzoni
       if (d.id === 'monete' && q.includes(' ')) { const z = q.split(' ')[0]; if (z.length > 3 && M.has(z)) return M.get(z); } // dollaro canadese vale dollaro
-      const nomi = /^nomi-/.test(d.id); if (q.length > 3 && !nomi) for (const f of 'aeiou') { const z = q.slice(0, -1) + f; if (M.has(z)) return M.get(z); }
+      if (comuni && q.length > 3) for (const f of 'aeiou') { const z = q.slice(0, -1) + f; if (M.has(z)) return M.get(z); }
       if (comuni && q.includes(' ')) { const w = q.split(' '); for (let i = w.length - 1; i > 0; i--) { const z = w.slice(0, i).join(' '); if (z.length < 3 || TROPPO.test(z)) continue; const v = M.get(z) || Q.get(radice(z)); if (v) return v; } }
-      const max = q.length < 5 ? 0 : q.length < 9 ? 1 : 2; if (max) { let m = max + 1, r = null; for (const k of chiavi) { if (k.length < 5 || k[0] !== q[0] && max < 2 || nomi && k.at(-1) !== q.at(-1)) continue; const e = distanza(q, k, Math.min(max, m - 1)); if (e < m) { m = e; r = M.get(k); if (e === 1 && max === 1) break; } } if (r) return r; }
       if (comuni && (d.g === 'giorno' || d.g === 'casa')) { let r = null, l = 3; for (const k of chiavi) if (k.length > l && (' ' + q + ' ').includes(' ' + k + ' ')) { l = k.length; r = M.get(k); } if (r) return r; }
       return null;
     }
@@ -50,12 +55,19 @@ const DOM = (() => {
   }
   /* ---------- dizionario ---------- */
   let W = null, F; const BRUTTE = /^(puttan|troi[ae]$|cazz|merd|stronz|culat|fott|negr[oiae]$|froc|mignott|zoccol|bocchin|sborr|figa|fica$|minchi|coglion|scopa[rtv]|stupr|incul)/;
+  // quante lettere si possono sbagliare; una parola corta che esiste davvero (pane) non è un errore di battitura (cane)
+  const scarto = q => { const n = q.replace(/ /g, '').length; if (n < 4) return 0; apri(); const vera = cerca(q) >= 0; return n < 7 ? (vera ? 0 : 1) : vera ? 1 : 2; };
+  const una = t => t.replace(/(.)\1+/g, '$1'), peso = (q, k, e) => e * 10 + (k[0] === q[0] ? 0 : 4) + (una(k) === una(q) ? -7 : 0); // le doppie sono l'errore più comune
+  function vicinaW(w, ok) { // solo fra le parole con la stessa iniziale, che stanno tutte in fila
+    const max = scarto(w); if (!max) return null; let a = 0, b = W.length; while (a < b) { const h = a + b >> 1; W[h] < w[0] ? a = h + 1 : b = h; } let m = 99, r = -1;
+    for (let i = a; i < W.length && W[i][0] === w[0]; i++) { const k = W[i], l = k.length - w.length; if (l > max || l < -max || !ok(k)) continue; const e = distanza(w, k, max); if (e > max) continue; const p = peso(w, k, e) + F[i]; if (p < m && !BRUTTE.test(k)) { m = p; r = i; } } return r < 0 ? null : { forse: prima(W[r]), k: W[r] };
+  }
   const V36 = c => { const n = c.charCodeAt(0); return n < 58 ? n - 48 : n - 87; };
   function apri() { if (W) return; const s = PAROLE, n = s.length; W = []; F = []; let i = 0, p = ''; while (i < n) { const k = V36(s[i++]); let j = i; while (s.charCodeAt(j) > 57) j++; p = p.slice(0, k) + s.slice(i, j); W.push(p); F.push(s.charCodeAt(j) - 48); i = j + 1; } }
   const cerca = w => { let a = 0, b = W.length - 1; while (a <= b) { const m = a + b >> 1; if (W[m] === w) return m; if (W[m] < w) a = m + 1; else b = m - 1; } return -1; };
   const fascia = i => F[i] < 5 ? F[i] : impronta(W[i]) % 7 ? 4 : 5;
   function parola(d) {
-    return { ...d, parola: 1, prova(t) { apri(); const w = piatto(t).replace(/ /g, ''); if (!w) return null; const i = cerca(w); if (i < 0) return { no: 'Non è nel mio dizionario' }; if (!d.ok(w)) return { no: 'Non rispetta la domanda' }; return { n: prima(piatto(t) === t.trim().toLowerCase() ? w : t.trim().toLowerCase()), al: [w], k: w, f: fascia(i) }; },
+    return { ...d, parola: 1, prova(t) { apri(); const w = piatto(t).replace(/ /g, ''); if (!w) return null; const i = cerca(w); if (i < 0) return vicinaW(w, d.ok) || { no: 'Non è nel mio dizionario' }; if (!d.ok(w)) return { no: 'Non rispetta la domanda' }; return { n: prima(piatto(t) === t.trim().toLowerCase() ? w : t.trim().toLowerCase()), al: [w], k: w, f: fascia(i) }; },
       esempi() { apri(); const c = [[], [], [], [], [], []], da = Math.floor(Math.random() * W.length), VERBI = /(er|ir|ar)[aeoi]$|(ss|r|v)(i|e|ero|imo|iamo|ate|ete|ite)$|mo$|(cele|mene|tene)$/;
         for (const pulito of [1, 0]) { for (let k = 0; k < W.length; k++) { const i = (da + k * 7919) % W.length, w = W[i], f = F[i]; if (f > 1 && f < 5 && c[f].length < 3 && d.ok(w) && !BRUTTE.test(w) && (!pulito || !VERBI.test(w)) && !c[f].some(v => v.al[0] === w)) { c[f].push({ n: prima(w), al: [w], f }); if (c[2].length + c[3].length + c[4].length > 8) break; } } if (c[2].length + c[3].length + c[4].length > 3) break; }
         return [...c[4].slice(0, 2), ...c[3].slice(0, 3), ...c[2].slice(0, 2)]; } };
