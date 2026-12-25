@@ -1146,6 +1146,52 @@ const CATALOGO = [
   ]
  },
  {
+  "id": "gialli",
+  "nome": "Gialli",
+  "app": [
+   {
+    "id": "palazzo",
+    "tinta": "#1d1745",
+    "nome": "Palazzo dei sospetti",
+    "come": "Clues by Sam",
+    "dice": "Venti inquilini alla finestra: chi è stato?",
+    "gio": [
+     1,
+     2
+    ],
+    "min": 10,
+    "voglia": [
+     "pensare"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/palazzo/"
+   }
+  ]
+ },
+ {
+  "id": "carte",
+  "nome": "Carte",
+  "app": [
+   {
+    "id": "settebello",
+    "tinta": "#98222b",
+    "nome": "Settebello",
+    "come": "Scopa e briscola",
+    "dice": "Scopa e briscola, da soli, in due o a coppie",
+    "gio": [
+     1,
+     2
+    ],
+    "min": 15,
+    "voglia": [
+     "sfida"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/settebello/"
+   }
+  ]
+ },
+ {
   "id": "gestionali",
   "nome": "Gestionali",
   "app": [
@@ -1312,6 +1358,202 @@ const CATALOGO = [
      "calma"
     ],
     "url": "app/oggi/"
+   },
+   {
+    "id": "valigia",
+    "tinta": "#1c3f44",
+    "nome": "Valigia",
+    "dice": "Dimmi dove vai: ti dico cosa mettere e quanti",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 3,
+    "voglia": [
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/valigia/"
+   },
+   {
+    "id": "dove",
+    "tinta": "#1f2945",
+    "nome": "Dove l'ho messo?",
+    "dice": "Segna dove hai messo le cose e ritrovale in un attimo",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 1,
+    "voglia": [
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/dove/"
+   },
+   {
+    "id": "conto",
+    "tinta": "#274638",
+    "nome": "Alla romana",
+    "come": "Splitwise",
+    "dice": "Il conto del ristorante e i gruppi, divisi senza litigi",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 2,
+    "voglia": [
+     "calma",
+     "parlare"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/conto/"
+   },
+   {
+    "id": "ceralacca",
+    "tinta": "#2a2033",
+    "nome": "Ceralacca",
+    "dice": "Lettere e previsioni sigillate fino al giorno che vuoi",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 5,
+    "voglia": [
+     "calma",
+     "pensare"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/ceralacca/"
+   },
+   {
+    "id": "fiocco",
+    "tinta": "#5a2f38",
+    "nome": "Fiocco",
+    "dice": "Idee regalo tutto l'anno, compleanni e cosa hai già dato",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 3,
+    "voglia": [
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/fiocco/"
+   },
+   {
+    "id": "quantomanca",
+    "tinta": "#234c70",
+    "nome": "Quanto manca",
+    "dice": "Giorni che mancano, e l'ultima volta che hai fatto una cosa",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 1,
+    "voglia": [
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/quantomanca/"
+   },
+   {
+    "id": "contialvolo",
+    "tinta": "#22402a",
+    "nome": "Conti al volo",
+    "dice": "Sconti, percentuali, rate e viaggi, su uno scontrino",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 1,
+    "voglia": [
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/contialvolo/"
+   },
+   {
+    "id": "pesacisu",
+    "tinta": "#33234a",
+    "nome": "Pesaci su",
+    "dice": "I pro e i contro su una bilancia che si inclina davvero",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 5,
+    "voglia": [
+     "pensare"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/pesacisu/"
+   },
+   {
+    "id": "tieniloamente",
+    "tinta": "#1a4a45",
+    "nome": "Tienilo a mente",
+    "come": "Anki",
+    "dice": "Schedine per ricordare, cinque minuti al giorno",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 5,
+    "voglia": [
+     "pensare"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/tieniloamente/"
+   },
+   {
+    "id": "bucato",
+    "tinta": "#2c5f69",
+    "nome": "Bucato",
+    "dice": "Macchie, etichette e che cosa va insieme in lavatrice",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 2,
+    "voglia": [
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/bucato/"
+   },
+   {
+    "id": "soleluna",
+    "tinta": "#2c2a48",
+    "nome": "Sole e luna",
+    "dice": "Alba, tramonto, luna di stasera e cosa arriva in cielo",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 2,
+    "voglia": [
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/soleluna/"
+   },
+   {
+    "id": "comesidice",
+    "tinta": "#2c3f74",
+    "nome": "Come si dice?",
+    "dice": "Frasi da viaggio in sei lingue, con pronuncia e cartello",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 3,
+    "voglia": [
+     "parlare"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/comesidice/"
    }
   ]
  }

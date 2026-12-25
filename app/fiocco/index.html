@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fiocco</title>
+<link rel="stylesheet" href="../../font/0fdf2e26e8ac.css">
+<style>
+/* Base comune delle app: antracite, Playfair Display per i titoli, DM Sans per il resto.
+   Ogni app cambia solo --acc (il suo colore) e aggiunge le sue parti. */
+:root{color-scheme:dark;--bg:#161718;--panel:#1f2022;--up:#27282b;--line:#2f3034;--ink:#ecece9;--mut:#9a9ca2;--acc:#d9d9d6;--bad:#e58a7b;--ok:#93bf9d;
+--serif:"Playfair Display","Didot","Bodoni 72",Georgia,serif;--sans:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--e:cubic-bezier(.2,0,0,1);--navh:64px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100dvh}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1,h2,h3,p{margin:0;font-weight:400}
+h2{font-family:var(--serif);font-size:22px;line-height:1.2;letter-spacing:-.01em}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.num{font-family:var(--serif);font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum","tnum"}
+.mut{color:var(--mut)}.sm{font-size:14px}.row{display:flex;align-items:center;gap:12px}.grow{flex:1}.wrap{flex-wrap:wrap}
+
+/* testata */
+.top{max-width:1120px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.top h1{font-family:var(--serif);font-size:23px;line-height:1.2;letter-spacing:-.01em}
+.tabs{display:flex;gap:4px;margin-left:18px}
+.tabs button{border:0;background:none;color:var(--mut);padding:0 14px;height:44px;border-radius:12px;display:flex;align-items:center;gap:8px;font-size:15px;transition:color .15s,background .15s}
+.tabs svg.i{width:19px;height:19px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-current=page]{color:var(--ink);background:var(--panel)}
+main{max-width:1120px;margin:0 auto;padding:14px 20px 72px;display:block;outline:none}
+main.entra{animation:entra .28s var(--e)}
+@keyframes entra{from{opacity:.2;transform:translateY(6px)}}
+.sec{margin-top:40px}
+.sech{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;min-height:44px}
+.cols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:56px;align-items:start}
+
+/* pulsanti */
+.btn,.ghost{border-radius:12px;min-height:44px;padding:0 18px;font-size:15px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,border-color .15s,color .15s,transform .12s,opacity .15s;white-space:nowrap}
+.btn{border:0;background:var(--acc);color:#161718}
+.btn:hover{opacity:.9}.btn:active,.ghost:active{transform:scale(.97)}
+.btn:disabled{opacity:.4;cursor:default}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink);font-weight:400}
+.ghost:hover{border-color:var(--mut)}
+.ghost.bad{color:var(--bad)}
+.ico{width:44px;height:44px;border:0;background:none;border-radius:50%;display:grid;place-items:center;color:var(--mut);flex:none;transition:color .15s,background .15s}
+.ico:hover{color:var(--ink);background:var(--panel)}
+.link{border:0;background:none;color:var(--mut);padding:0;min-height:44px;font-size:15px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.link:hover{color:var(--ink)}
+.wide{width:100%}
+
+/* campi */
+.f{display:block;margin-top:18px}
+.f>span,.lab{display:block;color:var(--mut);font-size:14px;margin-bottom:7px}
+.in{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:0 14px;font-size:16px;outline:none;transition:border-color .15s;appearance:none}
+textarea.in{padding:12px 14px;min-height:92px;resize:vertical;line-height:1.5}
+select.in{background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(-45deg,transparent 50%,var(--mut) 50%);background-size:6px 6px;background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px;background-repeat:no-repeat;padding-right:38px}
+.in:focus{border-color:var(--acc)}
+.in::placeholder{color:#75777d}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:none;border-radius:99px;min-height:44px;padding:0 16px;font-size:15px;display:inline-flex;align-items:center;gap:8px;transition:background .15s,border-color .15s,color .15s}
+.chip:hover{border-color:var(--mut)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#161718}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1 1 auto;border:0;background:none;color:var(--mut);min-height:40px;border-radius:9px;font-size:15px;padding:0 12px;transition:background .15s,color .15s}
+.seg button[aria-pressed=true]{background:var(--up);color:var(--ink)}
+.sw{appearance:none;width:50px;height:30px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;flex:none;margin:0;transition:background .2s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:var(--ink);transition:transform .2s var(--e)}
+.sw:checked{background:var(--acc)}.sw:checked::after{transform:translateX(20px);background:#161718}
+
+/* righe di elenco */
+.li{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
+button.li:hover .t{color:var(--acc)}
+.li .t{flex:1;overflow-wrap:anywhere;transition:color .15s}
+.li .t small{display:block;color:var(--mut);font-size:14px;line-height:1.35}
+.nil{color:var(--mut);padding:14px 0;max-width:46ch}
+.bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--acc);transition:width .5s var(--e)}
+
+/* finestra: dal basso sul telefono, al centro sul computer */
+dialog{border:0;padding:0;background:var(--panel);color:var(--ink);border-radius:22px;width:min(480px,calc(100vw - 32px));max-height:min(88dvh,820px);overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 70px rgba(0,0,0,.5);outline:none}
+dialog:focus-visible{outline:none}
+dialog[open]{animation:pop .26s var(--e)}
+@keyframes pop{from{opacity:0;transform:translateY(18px)}}
+dialog::backdrop{background:rgba(8,8,9,.62)}
+.shh{position:sticky;top:0;background:var(--panel);z-index:2;display:flex;align-items:center;justify-content:space-between;padding:14px 12px 6px 24px}
+.shb{padding:0 24px 24px}
+.shf{display:flex;gap:10px;margin-top:26px}
+.shf .btn{flex:1}
+
+#toast{position:fixed;left:50%;bottom:26px;translate:-50% 0;z-index:60;background:var(--ink);color:#161718;border-radius:14px;padding:4px 6px 4px 18px;min-height:48px;display:flex;align-items:center;gap:10px;font-size:15px;max-width:calc(100vw - 32px);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .25s var(--e);inset-block-start:auto;margin:0;border:0;width:max-content}
+#toast.on{opacity:1;transform:none;pointer-events:auto}
+#toast button{border:0;background:none;color:#161718;font-weight:600;min-height:40px;padding:0 12px}
+#toast span{padding:8px 12px 8px 0}
+#avviso{max-width:1120px;margin:0 auto;padding:0 20px;color:var(--mut);font-size:14px}
+.load{display:grid;place-items:center;min-height:50vh;color:var(--mut)}
+
+@media(max-width:820px){
+  .top{padding:10px 8px 6px 20px}.top h1{font-size:22px}
+  main{padding:8px 20px calc(var(--navh) + 56px)}
+  .tabs{position:fixed;inset:auto 0 0 0;z-index:20;margin:0;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom));gap:0}
+  .tabs button{flex:1;flex-direction:column;gap:3px;font-size:13px;height:54px;padding:0;justify-content:center;border-radius:12px}
+  .tabs svg.i{width:22px;height:22px}
+  .tabs button[aria-current=page]{background:none;color:var(--acc)}
+  .cols{grid-template-columns:minmax(0,1fr);gap:0}
+  dialog{margin:auto 0 0;width:100vw;max-width:100vw;border-radius:22px 22px 0 0;max-height:92dvh}
+  @keyframes pop{from{transform:translateY(60px);opacity:0}}
+  .shb{padding:0 20px calc(22px + env(safe-area-inset-bottom))}.shh{padding-left:20px}
+  #toast{bottom:calc(var(--navh) + 16px)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
+/* Claude al lavoro */
+.lavora{display:flex;align-items:center;gap:14px;min-height:52px;color:var(--mut)}
+.lavora i{width:10px;height:10px;border-radius:50%;background:var(--acc);flex:none;animation:batte 1.5s ease-in-out infinite}
+@keyframes batte{50%{transform:scale(.55);opacity:.5}}
+.mic[aria-pressed=true]{background:var(--acc);color:#161718}
+.indietro{display:inline-flex;align-items:center;gap:4px;margin-left:-6px;border:0;background:none;color:var(--mut);min-height:44px;padding:0 10px 0 0}
+.indietro:hover{color:var(--ink)}
+.titolo{font-family:var(--serif);font-size:clamp(32px,8vw,48px);line-height:1.08;letter-spacing:-.02em;overflow-wrap:anywhere;text-wrap:balance}
+:root{--acc:#e59aa6}
+.pacco{display:block;width:100%;overflow:visible}
+.pacco .cop{transform-origin:100px 72px;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+button:hover>.pacco .cop,.pacco.su .cop{transform:translateY(-10px) rotate(-6deg)}
+.scaffale{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:30px 20px;margin-top:20px}
+.scaffale button{border:0;background:none;padding:0;text-align:center}
+.scaffale .pacco{max-width:150px;margin:0 auto}
+.scaffale b{display:block;font-family:var(--serif);font-weight:400;font-size:21px;margin-top:8px;overflow-wrap:anywhere;line-height:1.2}
+.scaffale small{color:var(--mut);font-size:14px;display:block;margin-top:2px}
+.scaffale .vicino{color:var(--acc)}
+.prima{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:24px;align-items:center;margin-bottom:34px;width:100%;border:0;background:none;text-align:left;padding:0}
+.prima .gg{font-family:var(--serif);font-size:clamp(64px,18vw,104px);line-height:.9;letter-spacing:-.04em;color:var(--acc);font-variant-numeric:lining-nums;display:block}
+.idea{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.idea small{display:block;color:var(--mut);font-size:14px}
+.cassetta{position:relative;margin-top:10px}
+.li .stato{font-size:14px;color:var(--mut);white-space:nowrap}
+.li .stato.ok{color:var(--ok)}
+</style></head><body><script>
+/* Base comune delle app: elementi, date, dati, finestre, schede. */
+const $=s=>document.querySelector(s);
+
+/* crea un elemento: el('button',{class:'btn',onclick:f},'Testo'). Il testo entra sempre come testo, mai come HTML */
+function el(tag,at,...kids){
+  const n=document.createElement(tag);
+  for(const k in at||{}){const v=at[k];if(v==null||v===false)continue;
+    if(k.startsWith('on'))n.addEventListener(k.slice(2),v);
+    else if(k==='style')n.style.cssText=v;
+    else if(k==='value')n.value=v;
+    else if(k==='checked')n.checked=v;
+    else n.setAttribute(k,v===true?'':v)}
+  n.append(...kids.flat(9).filter(x=>x!=null&&x!==false));
+  return n}
+const SVG='http://www.w3.org/2000/svg';
+function sv(tag,at,...kids){const n=document.createElementNS(SVG,tag);for(const k in at||{})if(at[k]!=null)k.startsWith('on')?n.addEventListener(k.slice(2),at[k]):n.setAttribute(k,at[k]);n.append(...kids.flat(9).filter(x=>x!=null&&x!==false));return n}
+const ICONE={
+  piu:'M12 5v14M5 12h14',meno:'M5 12h14',chiudi:'M6 6l12 12M18 6L6 18',ok:'M5 12.5l4.5 4.5L19 7.5',sx:'M15 5l-7 7 7 7',dx:'M9 5l7 7-7 7',giu:'M5 9l7 7 7-7',su:'M5 15l7-7 7 7',
+  opz:'M4 7h9M19 7h1M4 17h1M11 17h9M16 4.5v5M8 14.5v5',cal:'M5 6h14v14H5zM5 10.5h14M9 3.5V7M15 3.5V7',lista:'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',
+  oggi:'M12 4a8 8 0 100 16 8 8 0 000-16zM12 8v4.5l3 2',grafo:'M5 20V11M12 20V4M19 20v-6',matita:'M4 20l1-4L16.5 4.5l3 3L8 19zM14 7l3 3',cestino:'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',
+  play:'M8 5l11 7-11 7z',pausa:'M8.5 5v14M15.5 5v14',avanti:'M6 5l9 7-9 7zM18.5 5v14',stop:'M7 7h10v10H7z',cerca:'M11 5a6 6 0 100 12 6 6 0 000-12zM15.5 15.5L20 20',copia:'M9 9h11v11H9zM15 9V4H4v11h5',
+  dado:'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.500'};
+const ic=(n,at)=>sv('svg',{class:'i',viewBox:'0 0 24 24','aria-hidden':'true',...at},sv('path',{d:ICONE[n]||n}));
+
+/* ---------- date (sempre ora locale) ---------- */
+const p2=n=>String(n).padStart(2,'0');
+const dk=(d=new Date())=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const kd=k=>new Date(k+'T12:00');
+const piuG=(k,n)=>{const d=kd(k);d.setDate(d.getDate()+n);return dk(d)};
+const diffG=(a,b)=>Math.round((kd(b)-kd(a))/864e5);
+const lun=k=>piuG(k,-((kd(k).getDay()+6)%7));
+const fdata=(k,o)=>kd(k).toLocaleDateString('it-IT',o||{weekday:'long',day:'numeric',month:'long'});
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const quando=k=>{const d=diffG(dk(),k);return d===0?'Oggi':d===-1?'Ieri':d===1?'Domani':cap(fdata(k,{weekday:'short',day:'numeric',month:'short'}))};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const pl=(n,uno,tanti)=>n+' '+(n===1?uno:tanti);
+
+/* ---------- memoria del solo dispositivo: può mancare ---------- */
+const loc={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- dati ----------
+   D.c.<raccolta> = {id: documento}. D.set / D.del salvano subito sullo schermo e poi nel database.
+   Finché il database non risponde le modifiche aspettano in coda (anche se si chiude la pagina).
+   Senza database (copia aperta dal computer) tutto resta su questo dispositivo. */
+const D={c:{},app:'',modo:'attesa',pronto:false,coda:{},corso:{},base:{},noto:{},
+  async avvia(app,raccolte,{comune=false}={}){
+    this.app=app;this.racc=raccolte;for(const r of raccolte){this.c[r]={};this.base[r]={}}
+    this.coda=loc.get(app+':coda',{});
+    const timer=setTimeout(()=>{if(!this.pronto){avviso('Non riesco ancora a leggere i dati salvati. Puoi iniziare: appena si collega salvo tutto.');this.vai()}},10000);
+    let db=null,id=null;
+    try{if(self.claude?.use){db=await claude.use('db');if(db&&!comune){id=await (await claude.use('user'))?.id();if(!id)db=null}}}catch(e){db=null}
+    if(!db){clearTimeout(timer);this.modo='locale';for(const r of raccolte)this.base[r]=loc.get(app+':'+r,{});this.svuota();
+      avviso(self.claude?'I dati restano solo su questo dispositivo.':'');this.vai();return}
+    this.db=db;this.radice=comune?'':'data/users/'+id+'/'+app+'/';
+    let mancano=raccolte.length;
+    for(const r of raccolte)db.collection(this.radice+r).onSnapshot(s=>{
+      const o={};s.docs.forEach(d=>o[d.id]=d.data());this.base[r]=o;
+      if(!s.metadata?.fromCache&&!this.noto[r]){this.noto[r]=1;if(!--mancano){clearTimeout(timer);avviso('');this.modo='db';this.svuota();this.vai();return}}
+      if(this.pronto)this.ricalcola(r);
+    },e=>{clearTimeout(timer);avviso('Collegamento ai dati perso. Riapri la pagina per continuare.');this.vai()});
+  },
+  vai(){for(const r of this.racc)this.fondi(r);this.pronto=true;this.cambia?.()},
+  fondi(r){const o={...this.base[r]};for(const k in this.coda)if(k.startsWith(r+'/')){const id=k.slice(r.length+1),v=this.coda[k];if(v===null)delete o[id];else o[id]=v}
+    for(const k in this.corso)if(k.startsWith(r+'/')&&!(k in this.coda)){const id=k.slice(r.length+1),v=this.corso[k];if(v===null)delete o[id];else o[id]=v}
+    this.c[r]=o},
+  ricalcola(r){this.fondi(r);this.cambia?.(r)},
+  set(r,id,v){this.coda[r+'/'+id]=JSON.parse(JSON.stringify(v));this.dopo(r)},
+  del(r,id){this.coda[r+'/'+id]=null;this.dopo(r)},
+  dopo(r){this.fondi(r);loc.set(this.app+':coda',this.coda);clearTimeout(this.t);this.t=setTimeout(()=>this.cambia?.(r),0);this.svuota()},
+  svuota(){
+    if(this.modo==='locale'){const t=new Set();for(const k in this.coda){const i=k.indexOf('/'),r=k.slice(0,i),id=k.slice(i+1);if(!this.base[r])continue;if(this.coda[k]===null)delete this.base[r][id];else this.base[r][id]=this.coda[k];t.add(r)}
+      this.coda={};loc.set(this.app+':coda',null);t.forEach(r=>loc.set(this.app+':'+r,this.base[r]));return}
+    if(this.modo!=='db')return;
+    for(const k in this.coda)if(!(k in this.corso))this.invia(k)},
+  /* un salvataggio alla volta per documento */
+  async invia(k,prova=0){
+    const v=this.coda[k];delete this.coda[k];this.corso[k]=v;
+    try{const d=this.db.doc(this.radice+k);await(v===null?d.delete():d.set(v));
+      const i=k.indexOf('/'),r=k.slice(0,i),id=k.slice(i+1);if(v===null)delete this.base[r][id];else this.base[r][id]=v;
+      delete this.corso[k];loc.set(this.app+':coda',Object.keys(this.coda).length?this.coda:null);
+      if(k in this.coda)this.invia(k)}
+    catch(e){delete this.corso[k];const c=e?.code;
+      if(prova<6&&(!c||c==='unavailable'||c==='resource_exhausted')){if(!(k in this.coda))this.coda[k]=v;this.corso[k]=this.coda[k];
+        setTimeout(()=>{delete this.corso[k];this.invia(k,prova+1)},1200*2**prova)}
+      else{const r=k.slice(0,k.indexOf('/'));this.ricalcola(r);
+        toast(c==='quota_exceeded'?'Spazio pieno: questa modifica non è stata salvata.':'Questa modifica non è stata salvata.')}}},
+  lista(r){return Object.entries(this.c[r]).map(([id,v])=>({...v,id}))},
+  /* impostazioni: un solo documento */
+  imp(){return this.c.imp?.main||{}},
+  setImp(o){this.set('imp','main',{...this.imp(),...o})}
+};
+function avviso(t){const a=$('#avviso');if(a){a.textContent=t;a.hidden=!t}}
+
+/* ---------- messaggio in basso, con "Annulla" ---------- */
+let toT;
+function toast(t,az,f){
+  let n=$('#toast');if(!n){n=el('div',{id:'toast',role:'status'});document.body.append(n)}
+  const casa=$('dialog[open]')||document.body;if(n.parentNode!==casa)casa.append(n);
+  n.replaceChildren(el('span',{},t),...(az?[el('button',{onclick:()=>{f();n.classList.remove('on')}},az)]:[]));
+  void n.offsetWidth;n.classList.add('on');clearTimeout(toT);toT=setTimeout(()=>n.classList.remove('on'),az?6000:2800)}
+
+/* elimina con "Annulla" */
+function elimina(r,id,testo){const v=D.c[r][id];D.del(r,id);toast(testo||'Eliminato','Annulla',()=>D.set(r,id,v))}
+
+/* ---------- finestre ----------
+   finestre.nome=(b)=>({titolo, corpo:[...], salva}) ; b è la bozza: JSON semplice, sopravvive a un aggiornamento della pagina */
+const finestre={};
+let fin=null;
+function apri(nome,b={}){
+  let d=$('#fin');if(!d){d=el('dialog',{id:'fin'});document.body.append(d);
+    d.addEventListener('close',()=>{const c=fin?.chiusa;fin=null;const t=$('#toast');if(t)document.body.append(t);d.replaceChildren();c?.();D.cambia?.()});
+    let giu=false;d.addEventListener('pointerdown',e=>giu=e.target===d);d.addEventListener('click',e=>{if(e.target===d&&giu)d.close()})}
+  fin={nome,b};disegnaFin();if(!d.open)d.showModal();d.scrollTop=0;
+  const a=d.querySelector('[data-primo]');if(a)a.focus();else d.focus()}
+function disegnaFin(){
+  const d=$('#fin'),v=finestre[fin.nome](fin.b),y=d.scrollTop;fin.chiusa=v.chiusa;d.setAttribute('aria-label',v.titolo);
+  const corpo=v.salva?el('form',{class:'shb',novalidate:true,onsubmit:e=>{e.preventDefault();v.salva()}},v.corpo):el('div',{class:'shb'},v.corpo);
+  tieni(d,()=>d.replaceChildren(el('div',{class:'shh'},el('h2',{},v.titolo),el('button',{class:'ico',type:'button','aria-label':'Chiudi',onclick:chiudi},ic('chiudi'))),corpo));
+  d.scrollTop=y}
+const chiudi=()=>$('#fin')?.close();
+/* ridisegna senza perdere il campo in cui si sta scrivendo (serve data-k) */
+function tieni(box,f){
+  const a=document.activeElement,k=a&&box.contains(a)?a.dataset?.k:null,s=k&&'selectionStart'in a?[a.selectionStart,a.selectionEnd]:null,val=k?a.value:null;f();
+  if(k){const n=[...box.querySelectorAll('[data-k]')].find(x=>x.dataset.k===k);if(n){if(val!=null&&n.value!==val&&/INPUT|TEXTAREA/.test(n.tagName)&&n.type!=='checkbox')n.value=val;n.focus({preventScroll:true});try{if(s&&s[0]!=null)n.setSelectionRange(...s)}catch(e){}}}}
+
+/* pezzi per le finestre: scrivono nella bozza b */
+const campo=(lab,b,k,at={})=>el('label',{class:'f'},el('span',{},lab),el(at.righe?'textarea':'input',{class:'in',id:'f-'+k,'data-k':k,autocomplete:'off',...at,righe:null,value:b[k]??'',oninput:e=>{b[k]=e.target.value;at.poi?.()},poi:null}));
+const scelta=(lab,b,k,op,poi)=>el('div',{class:'f',role:'group','aria-label':lab||null},lab?el('span',{},lab):null,el('div',{class:'chips'},op.map(o=>{const[v,t,x]=Array.isArray(o)?o:[o,o];return el('button',{type:'button',class:'chip','data-k':k+':'+v,'aria-pressed':String(b[k]===v),onclick:()=>{b[k]=v;poi?.();disegnaFin()}},x||null,t)})));
+const segm=(op,val,f,lab)=>el('div',{class:'seg',role:'group','aria-label':lab||null},op.map(([v,t])=>el('button',{type:'button','aria-pressed':String(v===val),'data-k':'seg:'+v,onclick:()=>f(v)},t)));
+const piede=(testo,via)=>el('div',{class:'shf'},via?el('button',{type:'button',class:'ghost bad',onclick:via},'Elimina'):null,el('button',{class:'btn',type:'submit'},testo));
+function errore(b,t){b._err=t;disegnaFin()}
+const err=b=>b._err?el('p',{class:'f',role:'alert',style:'color:var(--bad)'},b._err):null;
+
+/* ---------- schede ---------- */
+const App={vista:'',viste:{},
+  avvia({nome,viste,raccolte,comune,prima}){
+    this.viste=viste;this.nome=nome;
+    const h=location.hash.slice(1);this.vista=viste[h]?h:Object.keys(viste)[0];
+    const nav=el('nav',{class:'tabs','aria-label':'Sezioni'},Object.entries(viste).filter(([,v])=>v.titolo).map(([k,v])=>el('button',{'data-v':k,onclick:()=>this.vai(k)},ic(v.icona),v.titolo)));
+    document.body.prepend(el('header',{class:'top'},el('h1',{},nome),nav,el('span',{class:'grow'}),el('div',{id:'az',class:'row',style:'gap:0'}),el('button',{class:'ico','aria-label':'Impostazioni',onclick:()=>apri('imp',{...D.imp()})},ic('opz'))),el('p',{id:'avviso',role:'status',hidden:true}),el('main',{tabindex:'-1'},el('div',{class:'load'},'Apro i tuoi dati')));
+    if(Object.values(viste).filter(v=>v.titolo).length<2){nav.hidden=true;document.body.style.setProperty('--navh','0px')}
+    addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(viste[v]&&v!==this.vista)this.vai(v)});
+    D.cambia=()=>{if(D.pronto)this.disegna()};
+    /* a mezzanotte la pagina passa al giorno nuovo da sola */
+    let g=dk();setInterval(()=>{if(dk()!==g){g=dk();this.giorno?.();this.disegna()}},20000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dk()!==g){g=dk();this.giorno?.();this.disegna()}});
+    const parti=(s)=>{if(s?.vista&&viste[s.vista])this.vista=s.vista;prima?.(s?.extra);D.avvia(nome.toLowerCase().replace(/[^a-z]/g,''),raccolte,{comune}).catch(e=>{console.error(e)});
+      if(s?.fin&&finestre[s.fin.nome]){const c=D.cambia;D.cambia=r=>{D.cambia=c;c(r);apri(s.fin.nome,s.fin.b)}}};
+    const hot=self.claude?.hot;hot?.snapshot?.(()=>({vista:this.vista,fin:fin&&{nome:fin.nome,b:fin.b},extra:this.extra?.()}));
+    hot?.ready?hot.ready(parti):parti(hot?.data)},
+  vai(v){this.vista=v;try{history.replaceState(null,'','#'+v)}catch(e){}this.disegna();scrollTo(0,0);const m=$('main');m.classList.remove('entra');void m.offsetWidth;m.classList.add('entra')},
+  disegna(){if(fin&&fin.viva)disegnaFin();
+    const m=$('main'),v=this.viste[this.vista];
+    document.querySelectorAll('.tabs [data-v]').forEach(b=>b.dataset.v===this.vista?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+    tieni(m,()=>m.replaceChildren(...[v.vista()].flat(9).filter(Boolean)));v.dopo?.()}};
+
+
+/* ===== Coda della base per le app che non usano l'aiuto di un'intelligenza artificiale =====
+   Prende il posto di ai.js e delle impostazioni comuni quando nella cartella dell'app c'è il file «offline» (vedi unisci.sh).
+   Tutto funziona anche senza internet e fuori dall'account: i dati stanno nel database se c'è, altrimenti nel dispositivo. */
+ICONE.indietro='M15 6l-6 6 6 6';ICONE.condividi='M12 15V4M8 7.500L12 3.500l4 4M6 11H5v9h14v-9h-1';ICONE.cuore='M12 20s-7.500-4.600-7.500-10A4.300 4.300 0 0112 7.200 4.300 4.300 0 0119.500 10c0 5.400-7.500 10-7.500 10z';
+const alto=t=>{if(!t)return;t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};
+const fermo=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const norma=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+async function copia(t,ok){try{await navigator.clipboard.writeText(t);return ok?.(),true}catch(e){
+  const a=el('textarea',{style:'position:fixed;opacity:0;top:0',value:t});($('dialog[open]')||document.body).append(a);a.select();let r=false;try{r=document.execCommand('copy')}catch(e){}a.remove();r?ok?.():toast('Non riesco a copiare: tieni premuto sul testo');return r}}
+/* manda un testo a un'altra app (telefono) o lo copia */
+async function manda(testo,titolo){if(matchMedia('(pointer:coarse)').matches&&navigator.share){try{await navigator.share({title:titolo,text:testo});return}catch(e){if(e?.name==='AbortError')return}}copia(testo,()=>toast('Copiato, incollalo dove vuoi'))}
+/* un file: prima la via dell'artefatto, poi quella del telefono, poi quella del computer */
+async function salvaFile(nome,testo){
+  let dl=null;try{dl=await self.claude?.use?.('downloads')}catch(e){}
+  if(dl){try{await dl.save({filename:nome,data:testo});return}catch(e){if(/declin|cancel|abort/i.test((e?.code||'')+(e?.message||'')))return}}
+  if(self.claude?.use){copia(testo,()=>toast('Copiato: incollalo dove vuoi'));return}
+  const f=new File([testo],nome,{type:nome.endsWith('.ics')?'text/calendar':'application/json'});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch(e){if(e?.name!=='AbortError')toast('Non riesco a salvare il file')}return}
+  const a=el('a',{href:URL.createObjectURL(f),download:nome});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
+/* rimette i dati di una copia: aggiunge e aggiorna, non cancella niente. Accetta solo raccolte di questa app */
+async function rimetti(file){let o;try{o=JSON.parse(await file.text())}catch(e){toast('Questo file non è una copia dei dati');return}
+  let n=0;for(const r of D.racc)if(o?.[r]&&typeof o[r]==='object')for(const id in o[r])if(/^[\w\-]{1,80}$/.test(id)&&o[r][id]&&typeof o[r][id]==='object'){D.set(r,id,o[r][id]);n++}
+  chiudi();toast(n?'Dati rimessi a posto':'In questo file non c\'è niente per questa app')}
+function impComuni(){
+  const inst=el('button',{type:'button',class:'li',hidden:true},el('span',{class:'t'},'Installa sul computer',el('small',{},'Si apre come una app, con la sua finestra')));
+  (async()=>{try{const d=await self.claude?.use?.('desktop');if(d?.install&&await d.install.state()==='available'){inst.hidden=false;inst.onclick=()=>d.install.request()}}catch(e){}})();
+  const f=el('input',{type:'file',id:'f-copia',accept:'.json,application/json',hidden:true,onchange:e=>{const x=e.target.files[0];if(x)rimetti(x)}});
+  return el('div',{class:'f'},inst,el('button',{type:'button',class:'li',onclick:()=>salvaFile(D.app+'-'+dk()+'.json',JSON.stringify(D.c,null,1))},el('span',{class:'t'},'Salva una copia dei dati',el('small',{},'Un file con tutto quello che hai scritto'))),
+    el('button',{type:'button',class:'li',onclick:()=>f.click()},el('span',{class:'t'},'Rimetti una copia',el('small',{},'Da un file salvato prima: aggiunge, non cancella'))),f)}
+/* ===== Fiocco =====
+   persone/{id} {n, m mese, g giorno (compleanno, 0 se non c'è), gusti (testo), col indice, pacco indice}
+   idee/{id}    {p persona o '', t, e euro, nota, st:'idea'|'preso'|'dato', occ occasione, d data in cui è stato dato, voto:0-3, at} */
+const COL=[['#c9705a','#f0d9a8'],['#5f8a86','#f1c56b'],['#7c5f95','#e9b8c4'],['#c79046','#7c2f39'],['#4f6f9c','#eee4d0'],['#6f8f6c','#d9694f'],['#b5506a','#f3e2cf'],['#8a5a3c','#9fc6c0']];
+const OCC=['Compleanno','Natale','San Valentino','Laurea','Anniversario','Così, senza motivo'];
+const p=id=>D.c.persone[id],pers=()=>D.lista('persone').map(x=>({...x,k:prossimo(x)})).sort((a,b)=>(a.k||'9')<(b.k||'9')?-1:1),idee=(id,st)=>D.lista('idee').filter(i=>i.p===id&&(!st||i.st===st)).sort((a,b)=>b.at-a.at);
+/* il prossimo compleanno; chi è nato il 29 febbraio festeggia il 28 negli anni normali */
+function prossimo(x){if(!x.m||!x.g)return'';const o=dk(),y=+o.slice(0,4);for(const a of[y,y+1]){const u=new Date(a,x.m,0,12).getDate(),k=a+'-'+p2(x.m)+'-'+p2(Math.min(x.g,u));if(k>=o)return k}return''}
+let corr=null,cerco=null;App.extra=()=>({corr,cerco});
+const euro=e=>e?(+e).toLocaleString('it-IT')+' €':'';
+
+/* il pacco: 200 x 190. Tre fiocchi diversi */
+function pacco(x,su){const[c,n]=COL[(x?.col??0)%COL.length],t=(x?.pacco??0)%3,rig=t===1?[...Array(6)].map((_,i)=>sv('circle',{cx:38+(i%3)*24+(i>2?12:0),cy:104+Math.floor(i/3)*36,r:4.500,fill:n,opacity:.55})).concat([...Array(6)].map((_,i)=>sv('circle',{cx:124+(i%3)*22-(i>2?4:0),cy:104+Math.floor(i/3)*36,r:4.500,fill:n,opacity:.55}))):t===2?[40,62,128,150].map(q=>sv('rect',{x:q,y:80,width:9,height:92,fill:n,opacity:.28})):[];
+  return sv('svg',{class:'pacco'+(su?' su':''),viewBox:'0 0 200 190','aria-hidden':'true'},sv('ellipse',{cx:100,cy:177,rx:84,ry:7,fill:'#000',opacity:.3}),sv('rect',{x:24,y:76,width:152,height:98,rx:5,fill:c}),rig,sv('path',{d:'M128 76H171Q176 76 176 81V169Q176 174 171 174H128Z',fill:'#000',opacity:.12}),sv('rect',{x:88,y:76,width:24,height:98,fill:n}),sv('rect',{x:24,y:76,width:152,height:9,fill:'#000',opacity:.16}),
+    sv('g',{class:'cop'},sv('rect',{x:15,y:50,width:170,height:30,rx:5,fill:c}),sv('rect',{x:15,y:50,width:170,height:9,rx:4,fill:'#fff',opacity:.16}),sv('rect',{x:88,y:50,width:24,height:30,fill:n}),
+      sv('path',{d:'M100 50C78 52 44 46 46 26 48 8 82 14 100 48ZM100 50C122 52 156 46 154 26 152 8 118 14 100 48Z',fill:n}),sv('path',{d:'M100 49C84 46 60 40 61 29 63 22 84 28 100 49ZM100 49C116 46 140 40 139 29 137 22 116 28 100 49Z',fill:'#000',opacity:.2}),sv('path',{d:'M96 50L74 66 80 70 100 54 120 70 126 66 104 50Z',fill:n}),sv('rect',{x:90,y:40,width:20,height:15,rx:6,fill:n}),sv('rect',{x:90,y:48,width:20,height:7,rx:4,fill:'#000',opacity:.14})))}
+
+function quandoB(x){if(!x.k)return['Nessuna data',false];const g=diffG(dk(),x.k);return[g===0?'Oggi!':g===1?'Domani':g<61?'Tra '+g+' giorni':'Il '+fdata(x.k,{day:'numeric',month:'long'}),g<31]}
+function vistaPersone(){
+  const x=corr&&p(corr);if(x)return vistaPersona(corr,{...x,id:corr,k:prossimo(x)});
+  const l=pers(),pr=l[0]?.k?l[0]:null,sciolte=idee('');
+  if(!l.length&&!sciolte.length)return el('div',{class:'cols'},el('div',{},el('h2',{class:'titolo'},'Le idee buone arrivano a marzo'),el('p',{class:'mut',style:'margin:12px 0 22px;max-width:46ch'},'E a dicembre non le ricordi più. Quando qualcuno dice «mi piacerebbe», segnalo qui: al momento giusto il regalo è già pronto.'),el('button',{class:'btn',onclick:()=>apri('persona',nuovaP())},ic('piu'),'Aggiungi una persona')),el('div',{style:'max-width:260px;margin:10px auto 0;width:100%'},pacco({col:0,pacco:1})));
+  const g=pr?diffG(dk(),pr.k):0;
+  return[pr?el('button',{class:'prima',onclick:()=>{corr=pr.id;App.disegna();scrollTo(0,0)}},pacco(pr,g<8),el('span',{},el('span',{class:'gg'},g===0?'Oggi':String(g)),el('span',{class:'mut'},g===0?'è il compleanno di':g===1?'giorno al compleanno di':'giorni al compleanno di'),el('h2',{style:'font-size:28px'},pr.n),el('span',{class:'mut',style:'font-size:15px'},idee(pr.id,'preso').length?'Regalo già preso.':idee(pr.id,'idea').length?pl(idee(pr.id,'idea').length,'idea pronta','idee pronte')+'.':'Ancora nessuna idea.'))):null,
+    el('div',{class:'sech'},el('h2',{},'Per chi'),el('span',{class:'row',style:'gap:8px'},el('button',{class:'btn',onclick:()=>apri('idea',{p:l[0]?.id||'',t:'',e:'',nota:'',scegli:true})},ic('piu'),'Un\'idea'))),
+    el('div',{class:'scaffale'},l.map(x=>{const[t,v]=quandoB(x),n=idee(x.id,'idea').length+idee(x.id,'preso').length;return el('button',{onclick:()=>{corr=x.id;App.disegna();scrollTo(0,0)}},pacco(x),el('b',{},x.n),el('small',{class:v?'vicino':null},t),el('small',{},n?pl(n,'idea','idee'):'Nessuna idea'))}),
+      el('button',{'aria-label':'Aggiungi una persona',onclick:()=>apri('persona',nuovaP())},sv('svg',{class:'pacco',viewBox:'0 0 200 190','aria-hidden':'true'},sv('rect',{x:24,y:60,width:152,height:114,rx:8,fill:'none',stroke:'#4a4c52','stroke-width':2.500,'stroke-dasharray':'9 8'}),sv('path',{d:'M100 98V138M80 118H120',stroke:'#9a9ca2','stroke-width':4,'stroke-linecap':'round'})),el('b',{},'Una persona'))),
+    sciolte.length?el('section',{class:'sec'},el('h2',{},'Idee ancora senza persona'),sciolte.map(rigaI)):null]}
+const nuovaP=()=>({n:'',m:0,g:0,gusti:'',col:D.lista('persone').length%COL.length,pacco:D.lista('persone').length%3});
+const muovi=(i,st)=>{const v=D.c.idee[i.id];D.set('idee',i.id,{...v,st,d:st==='dato'?dk():v.d||''});toast(st==='preso'?'Preso. Ora nascondilo bene':st==='dato'?'Segnato tra i regali fatti':'Rimesso tra le idee','Annulla',()=>D.set('idee',i.id,v))};
+const rigaI=i=>el('div',{class:'idea'},el('button',{style:'border:0;background:none;text-align:left;padding:0;min-height:44px',onclick:()=>apri('idea',{...i,e:i.e?String(i.e):''})},i.t,el('small',{},[euro(i.e),i.nota].filter(Boolean).join(', '))),i.st==='idea'?el('button',{class:'ghost',onclick:()=>muovi(i,'preso')},'Preso'):el('button',{class:'btn',onclick:()=>muovi(i,'dato')},'Dato'));
+function vistaPersona(id,x){const[t,v]=quandoB(x),a=idee(id,'idea'),pr=idee(id,'preso'),dt=idee(id,'dato').sort((a,b)=>a.d<b.d?1:-1),sp=dt.reduce((s,i)=>s+(+i.e||0),0);
+  return[el('button',{class:'indietro',onclick:()=>{corr=null;App.disegna()}},ic('indietro'),'Tutti'),
+    el('div',{class:'cols',style:'margin-top:4px'},el('div',{},el('div',{class:'row',style:'align-items:center;gap:20px'},el('div',{style:'width:112px;flex:none'},pacco(x,pr.length>0)),el('div',{class:'grow'},el('h2',{class:'titolo',style:'font-size:34px'},x.n),el('p',{class:v?'':'mut',style:v?'color:var(--acc)':null},x.k?'Compleanno: '+t.toLowerCase().replace(/^il /,''):'Compleanno da aggiungere')),el('button',{class:'ico','aria-label':'Modifica '+x.n,onclick:()=>apri('persona',{...x})},ic('matita'))),
+        x.gusti?el('p',{style:'margin-top:16px'},x.gusti):null,
+        pr.length?el('section',{class:'sec',style:'margin-top:28px'},el('h2',{},'Già presi'),pr.map(rigaI)):null,
+        el('section',{class:'sec',style:'margin-top:28px'},el('div',{class:'sech'},el('h2',{},'Idee'),el('button',{class:'btn',onclick:()=>apri('idea',{p:id,t:'',e:'',nota:''})},ic('piu'),'Un\'idea')),a.length?a.map(rigaI):el('p',{class:'nil'},'Nessuna idea, per ora. La prossima volta che parlate, ascolta bene.'),el('button',{class:'link',onclick:()=>{cerco={per:id,amore:[],euro:50,g:0};App.vai('idee')}},'Non so cosa regalare'))),
+      el('section',{class:innerWidth>820?'':'sec'},el('h2',{},'Quello che hai già regalato'),dt.length?[dt.map(i=>el('button',{class:'li',onclick:()=>apri('dato',{id:i.id})},el('span',{class:'t'},i.t,el('small',{},[i.occ,i.d?fdata(i.d,{month:'long',year:'numeric'}):'',euro(i.e)].filter(Boolean).join(', '))),i.voto?el('span',{class:'stato'},['','Così così','È piaciuto','Un successo'][i.voto]):null)),sp?el('p',{class:'mut sm',style:'margin-top:12px'},'In tutto '+euro(sp)+'.'):null]:el('p',{class:'nil'},'Qui resta la storia, così non fai due volte lo stesso regalo.')))]}
+
+/* ---- idee pronte: [testo, prezzo da, a, gusti] ---- */
+const AMORI={cucina:'Cucinare',libri:'Leggere',viaggi:'Viaggiare',sport:'Sport',musica:'Musica',casa:'Stare in casa',natura:'Natura',arte:'Arte e fai da te',tec:'Tecnologia',film:'Film e serie',giochi:'Giocare',moda:'Vestirsi bene',ricordi:'I ricordi'};
+const PRONTE=[['Un corso di pasta fresca da fare insieme',40,90,'cucina ricordi'],['Una buona padella di ferro',25,50,'cucina'],['Olio extravergine di un piccolo frantoio',15,30,'cucina casa'],['Un quaderno con le ricette di famiglia scritte a mano',5,20,'cucina ricordi'],['Una pietra per fare la pizza nel forno',20,45,'cucina'],['Un coltello da cucina vero, con il nome inciso',40,110,'cucina'],['Spezie rare in barattolini, con un biglietto per ognuna',15,35,'cucina viaggi'],['Una cena in un posto che ha nominato una volta',50,150,'cucina ricordi'],['Una macchina per la pasta a manovella',35,70,'cucina casa'],['Un grembiule robusto con una frase vostra ricamata',20,40,'cucina ricordi'],
+  ['Il suo libro preferito in una bella edizione',15,50,'libri'],['Un libro al mese per sei mesi, spediti a sorpresa',60,110,'libri'],['Una luce da lettura a molletta',10,30,'libri casa'],['Un libro usato con la tua dedica e le tue note a margine',5,20,'libri ricordi'],['L\'abbonamento a una rivista che non comprerebbe mai da sé',25,70,'libri arte'],['Un timbro con «dalla biblioteca di» e il suo nome',12,30,'libri'],['Un buono in una libreria di quartiere, con tre titoli scritti da te',20,50,'libri'],['Il primo libro che ha amato da piccolo, trovato usato',8,30,'libri ricordi'],
+  ['Una mappa da grattare o da riempire di spilli',15,40,'viaggi casa'],['Una notte in un posto a un\'ora da casa',70,160,'viaggi ricordi'],['Un organizzatore da valigia fatto bene',20,45,'viaggi'],['Un biglietto del treno per una gita in giornata',20,60,'viaggi ricordi'],['Una borraccia termica che dura anni',20,40,'viaggi sport natura'],['Il frasario e la guida del prossimo viaggio, dentro una busta',15,30,'viaggi libri'],['Un album con le foto dell\'ultimo viaggio stampate',20,50,'viaggi ricordi'],['Una bilancia per valigie e un lucchetto',12,25,'viaggi'],['Un asciugamano leggero che si piega in un pugno',12,25,'viaggi sport'],
+  ['Il biglietto per una partita',25,120,'sport ricordi'],['Una lezione di prova di qualcosa che non ha mai fatto',20,60,'sport'],['Calze tecniche, tre paia buone',20,40,'sport'],['Uno zaino leggero per le uscite',30,80,'sport natura'],['Un massaggio dopo una gara o una stagione',40,80,'sport casa'],['La foto di una sua impresa stampata grande',15,45,'sport ricordi'],['La maglia della sua squadra, quella di un\'annata speciale',50,110,'sport ricordi moda'],['Un rullo per i muscoli stanchi',15,35,'sport'],
+  ['Due biglietti per un concerto, uno è tuo',50,160,'musica ricordi'],['Il vinile di un disco che ama, anche senza giradischi: si appende',20,45,'musica casa'],['Una cassa piccola che resiste all\'acqua',30,90,'musica tec'],['Una playlist con il perché di ogni canzone scritto su un foglio',0,10,'musica ricordi'],['Una lezione di uno strumento che ha sempre guardato da lontano',20,50,'musica'],['Cuffie comode per ascoltare a lungo',40,150,'musica tec'],['Un\'armonica con un libretto per iniziare',20,45,'musica arte'],
+  ['Una coperta pesante e morbida',30,80,'casa'],['Una candela con un profumo che le ricorda un posto',12,35,'casa ricordi'],['Un accappatoio come quelli degli alberghi',35,80,'casa'],['Un vassoio per fare colazione a letto, con dentro la colazione',25,50,'casa cucina'],['Una tazza fatta da un ceramista',18,40,'casa arte'],['Tè o caffè scelti in un negozio vero, con le istruzioni',12,35,'casa cucina'],['Un puzzle di una vostra foto',18,35,'casa ricordi giochi'],['Un diffusore di oli profumati',20,50,'casa'],['Un cuscino decente, quello che nessuno si compra da solo',30,80,'casa'],['Una lampada che cambia la stanza',30,90,'casa arte'],
+  ['Una pianta difficile da uccidere, in un vaso bello',15,40,'natura casa'],['Un binocolo per guardare gli uccelli',35,100,'natura viaggi'],['Un\'adozione a distanza di un albero o di un alveare',25,60,'natura'],['Un kit per coltivare erbe aromatiche sul davanzale',15,35,'natura cucina'],['Un\'escursione con una guida',20,60,'natura sport'],['Una lampada frontale e un\'alba da vedere insieme',15,35,'natura ricordi'],['Una mangiatoia per uccellini da finestra',15,35,'natura casa'],['Un\'amaca da mettere tra due alberi',25,60,'natura casa'],['Un libro per riconoscere stelle, funghi o alberi',12,30,'natura libri'],
+  ['Una scatola di acquerelli seria e la carta giusta',25,60,'arte'],['Un pomeriggio in un laboratorio di ceramica',35,70,'arte ricordi'],['L\'ingresso a una mostra e il catalogo',20,60,'arte'],['Un quaderno rilegato a mano',15,35,'arte libri'],['Il suo ritratto fatto da un illustratore',30,100,'arte ricordi'],['Un kit per rilegare, intagliare o cucire',20,50,'arte'],['Una stampa di un artista giovane, già in cornice',30,90,'arte casa'],['Penne belle da usare, non da conservare',15,50,'arte libri'],['Una macchina fotografica usa e getta con l\'impegno di finirla',15,30,'arte ricordi viaggi'],
+  ['Una batteria portatile piccola ma capiente',20,45,'tec viaggi'],['Un localizzatore per non perdere più le chiavi',20,40,'tec'],['Un supporto da scrivania per il telefono',12,30,'tec casa'],['Un mouse o una tastiera comodi davvero',30,90,'tec'],['Una stampante tascabile per foto',60,130,'tec ricordi'],['Un kit di piccoli cacciaviti per aggiustare tutto',15,35,'tec arte'],['Una lampadina che cambia colore dal telefono',12,30,'tec casa'],['Un\'ora del tuo tempo per sistemare il suo computer',0,5,'tec'],
+  ['Una serata cinema a casa: film scelto, popcorn, telefoni spenti',5,20,'film casa'],['Il poster originale di un film che ama',15,60,'film casa'],['Una tessera di ingressi al cinema',25,60,'film'],['Il libro da cui è tratta la sua serie preferita',10,25,'film libri'],['Il cofanetto di un regista da scoprire insieme',20,50,'film'],['Una visita ai luoghi di un film',10,80,'film viaggi ricordi'],
+  ['Un gioco da tavolo che si impara in cinque minuti',15,35,'giochi'],['Un mazzo di carte bellissimo',10,25,'giochi arte'],['Una sera in una stanza con gli enigmi da risolvere',25,60,'giochi ricordi'],['Un gioco che faceva da bambino, trovato usato',10,40,'giochi ricordi'],['Una caccia al tesoro preparata da te, in giro per la città',0,20,'giochi ricordi'],['Una scacchiera di legno',25,80,'giochi casa'],
+  ['Una sciarpa morbida del suo colore',20,60,'moda'],['Guanti che funzionano anche col telefono',15,40,'moda tec'],['Un portafoglio sottile',25,70,'moda'],['Un gioiello piccolo con un significato vostro',25,120,'moda ricordi'],['Una borsa di tela robusta e disegnata bene',15,40,'moda'],['Un trattamento dal barbiere o dal parrucchiere',20,60,'moda casa'],['Un cappello che da solo non proverebbe mai',20,50,'moda'],['Calzini assurdi, uno per ogni giorno della settimana',15,30,'moda'],
+  ['Una lettera scritta a mano, lunga',0,3,'ricordi'],['Un barattolo con cinquanta biglietti: un motivo per ognuno',0,10,'ricordi'],['Un libro fotografico dell\'anno passato insieme',25,60,'ricordi'],['Un video con i saluti delle persone a cui vuole bene',0,10,'ricordi'],['La mappa del cielo della sera in cui vi siete conosciuti',15,45,'ricordi arte'],['Dodici buoni fatti da te, uno al mese: una cena, un film, un favore',0,15,'ricordi giochi'],['Un oggetto rotto a cui tiene, fatto riparare',10,80,'ricordi casa'],['La giornata perfetta: decidi tutto tu, lui o lei deve solo venire',20,100,'ricordi viaggi'],['La stampa della vostra prima conversazione',10,30,'ricordi arte'],['Una scatola con le cose piccole che ama, comprate una per una',20,50,'ricordi casa']];
+const BUD=[[10,'Quasi niente'],[25,'Fino a 25 €'],[50,'Fino a 50 €'],[100,'Fino a 100 €'],[999,'Non importa']];
+function proposte(){const l=PRONTE.map((x,i)=>({x,i,n:x[3].split(' ').filter(k=>cerco.amore.includes(k)).length})).filter(o=>o.x[1]<=cerco.euro&&(cerco.euro>=999||o.x[2]<=cerco.euro*1.700||o.x[1]<=cerco.euro*.6)&&(o.n||!cerco.amore.length));
+  const gia=new Set(D.lista('idee').map(i=>i.t));/* un ordine diverso a ogni giro, ma i gusti contano di più */const h=i=>((i*7919+cerco.g*104729)%1009)/1009;return l.filter(o=>!gia.has(o.x[0])).sort((a,b)=>(b.n+h(b.i)*1.500)-(a.n+h(a.i)*1.500)).slice(0,5)}
+function vistaIdee(){cerco??={per:'',amore:[],euro:50,g:0};const l=pers(),r=proposte();
+  return el('div',{class:'cols'},el('div',{},el('h2',{class:'titolo'},'Non so cosa regalare'),l.length?el('div',{class:'f',role:'group','aria-label':'Per chi'},el('span',{},'Per chi'),el('div',{class:'chips'},l.slice(0,12).map(x=>el('button',{class:'chip','data-k':'pe'+x.id,'aria-pressed':String(cerco.per===x.id),onclick:()=>{cerco.per=cerco.per===x.id?'':x.id;App.disegna()}},x.n)))):null,
+      el('div',{class:'f',role:'group','aria-label':'Che cosa ama'},el('span',{},'Che cosa ama'),el('div',{class:'chips'},Object.entries(AMORI).map(([k,t])=>el('button',{class:'chip','data-k':'am'+k,'aria-pressed':String(cerco.amore.includes(k)),onclick:()=>{cerco.amore=cerco.amore.includes(k)?cerco.amore.filter(x=>x!==k):[...cerco.amore,k];cerco.g=0;App.disegna()}},t)))),
+      el('div',{class:'f',role:'group','aria-label':'Quanto vuoi spendere'},el('span',{},'Quanto vuoi spendere'),el('div',{class:'chips'},BUD.map(([v,t])=>el('button',{class:'chip','data-k':'bu'+v,'aria-pressed':String(cerco.euro===v),onclick:()=>{cerco.euro=v;App.disegna()}},t))))),
+    el('section',{class:innerWidth>820?'':'sec'},el('div',{class:'sech'},el('h2',{},r.length?'Che ne dici di':'Niente con questi gusti'),r.length?el('button',{class:'ghost',onclick:()=>{cerco.g++;App.disegna()}},ic('dado'),'Altre'):null),r.length?r.map(({x})=>el('div',{class:'idea'},el('span',{},x[0],el('small',{},x[2]<=5?'Quasi gratis':'Circa '+(x[1]?x[1]+'-':'fino a ')+x[2]+' €')),el('button',{class:'ghost','aria-label':'Tieni: '+x[0],onclick:()=>{D.set('idee',uid(),{p:cerco.per,t:x[0],e:0,nota:'',st:'idea',at:Date.now()});toast(cerco.per&&p(cerco.per)?'Tenuta per '+p(cerco.per).n:'Tenuta tra le idee')}},'Tieni'))):el('p',{class:'nil'},'Alza un po\' la spesa o togli un gusto.'),el('p',{class:'mut sm',style:'margin-top:16px'},'I prezzi sono indicativi.')))}
+
+const MESI=Array.from({length:12},(_,i)=>cap(new Date(2024,i,15).toLocaleDateString('it-IT',{month:'long'})));
+finestre.persona=b=>({titolo:b.id?b.n:'Una persona',corpo:[el('div',{style:'max-width:130px;margin:0 auto'},pacco(b)),campo('Come si chiama',b,'n',{placeholder:'Mamma','data-primo':!b.id,maxlength:30}),
+    el('div',{class:'f'},el('span',{},'Compleanno, se lo sai'),el('div',{class:'two'},el('select',{class:'in',id:'f-g','data-k':'g','aria-label':'Giorno',onchange:e=>b.g=+e.target.value},el('option',{value:0},'Giorno'),...Array.from({length:31},(_,i)=>el('option',{value:i+1,selected:b.g===i+1},String(i+1)))),el('select',{class:'in',id:'f-m','data-k':'m','aria-label':'Mese',onchange:e=>b.m=+e.target.value},el('option',{value:0},'Mese'),...MESI.map((t,i)=>el('option',{value:i+1,selected:b.m===i+1},t))))),
+    campo('Che cosa le piace, taglie, cose da evitare',b,'gusti',{righe:true,rows:3,placeholder:'Porta la 38, odia i profumi, colleziona tazze'}),
+    el('div',{class:'f',role:'group','aria-label':'La carta'},el('span',{},'La sua carta'),el('div',{class:'chips'},COL.map(([c],i)=>el('button',{type:'button','aria-label':'Colore '+(i+1),'aria-pressed':String(b.col===i),'data-k':'co'+i,style:`width:44px;height:44px;border-radius:50%;border:3px solid ${b.col===i?'var(--ink)':'transparent'};background:${c};background-clip:padding-box`,onclick:()=>{b.col=i;disegnaFin()}})),el('button',{type:'button',class:'chip',onclick:()=>{b.pacco=(b.pacco+1)%3;disegnaFin()}},'Fantasia'))),err(b),piede('Salva',b.id?()=>{chiudi();corr=null;elimina('persone',b.id,b.n+': tolto dalla lista')}:null)],
+  salva(){if(!b.n.trim())return errore(b,'Scrivi un nome.');if(!!b.m!==!!b.g)return errore(b,'Per il compleanno servono giorno e mese.');if(b.m&&b.g>new Date(2024,b.m,0).getDate())return errore(b,'Quel giorno non esiste in quel mese.');D.set('persone',b.id||uid(),{n:b.n.trim(),m:b.m,g:b.g,gusti:b.gusti.trim(),col:b.col,pacco:b.pacco});chiudi()}});
+finestre.idea=b=>({titolo:b.id?'L\'idea':'Un\'idea',corpo:[campo('Che cosa',b,'t',{placeholder:'Una lampada da scrivania rossa','data-primo':!b.id,maxlength:120}),pers().length?scelta('Per chi',b,'p',[...pers().map(x=>[x.id,x.n]),['','Non lo so ancora']]):null,el('div',{class:'two'},campo('Circa quanti euro',b,'e',{inputmode:'numeric',placeholder:'30'}),campo('Dove, o altro',b,'nota',{placeholder:'negozio in centro',maxlength:120})),err(b),b.id&&b.st==='preso'?el('button',{type:'button',class:'link',onclick:()=>{chiudi();muovi(b,'idea')}},'Non l\'ho ancora preso'):null,piede('Salva',b.id?()=>{chiudi();elimina('idee',b.id,'Idea eliminata')}:null)],
+  salva(){if(!b.t.trim())return errore(b,'Scrivi l\'idea.');const e=Math.round(parseFloat(String(b.e).replace(',','.'))||0);D.set('idee',b.id||uid(),{p:b.p,t:b.t.trim(),e,nota:b.nota.trim(),st:b.st||'idea',at:b.at||Date.now(),d:b.d||'',occ:b.occ||'',voto:b.voto||0});chiudi()}});
+finestre.dato=b=>{const i=D.c.idee[b.id];if(!i)return{titolo:'Regalo',corpo:[]};const m=o=>{D.set('idee',b.id,{...D.c.idee[b.id],...o});disegnaFin()};return{titolo:i.t,corpo:[scelta('Per quale occasione',{occ:i.occ},'occ',OCC),el('div',{class:'f',role:'group','aria-label':'È piaciuto?'},el('span',{},'È piaciuto?'),el('div',{class:'chips'},[[1,'Così così'],[2,'Sì'],[3,'Un successo']].map(([v,t])=>el('button',{type:'button',class:'chip','aria-pressed':String(i.voto===v),onclick:()=>m({voto:v})},t)))),el('label',{class:'f'},el('span',{},'Quando'),el('input',{type:'date',class:'in',id:'f-d',value:i.d,onchange:e=>e.target.value&&m({d:e.target.value})})),el('div',{class:'shf'},el('button',{type:'button',class:'ghost bad',onclick:()=>{chiudi();elimina('idee',b.id,'Tolto dalla storia')}},'Elimina'),el('button',{type:'button',class:'btn',onclick:chiudi},'Fatto'))].map((n,k)=>{if(k===0)n.querySelectorAll('.chip').forEach((c,j)=>{const x=c.cloneNode(true);x.onclick=()=>m({occ:OCC[j]});c.replaceWith(x)});return n})}};
+finestre.imp=()=>({titolo:'Impostazioni',corpo:[el('p',{class:'f mut'},'L\'app non manda avvisi: aprila ogni tanto e il prossimo compleanno è sempre in cima.'),impComuni()]});
+App.avvia({nome:'Fiocco',comune:true,raccolte:['persone','idee','imp'],prima:x=>{if(x)({corr,cerco}=x)},
+  viste:{persone:{titolo:'Persone',icona:'M4 10h16v10H4zM3 6.500h18V10H3zM12 6.500V20M12 6.500C9 6.500 6.500 5.500 7 3.800S10.500 3 12 6.500zM12 6.500c3 0 5.500-1 5-2.700S13.500 3 12 6.500z',vista:vistaPersone},idee:{titolo:'Non so cosa',icona:'M9.500 18h5M10 21h4M12 3a6 6 0 00-3.500 10.900c.7.6 1 1.300 1 2.100h5c0-.8.3-1.500 1-2.100A6 6 0 0012 3z',vista:vistaIdee}}});
+</script></body></html>

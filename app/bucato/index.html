@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bucato</title>
+<link rel="stylesheet" href="../../font/0fdf2e26e8ac.css">
+<style>
+/* Base comune delle app: antracite, Playfair Display per i titoli, DM Sans per il resto.
+   Ogni app cambia solo --acc (il suo colore) e aggiunge le sue parti. */
+:root{color-scheme:dark;--bg:#161718;--panel:#1f2022;--up:#27282b;--line:#2f3034;--ink:#ecece9;--mut:#9a9ca2;--acc:#d9d9d6;--bad:#e58a7b;--ok:#93bf9d;
+--serif:"Playfair Display","Didot","Bodoni 72",Georgia,serif;--sans:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--e:cubic-bezier(.2,0,0,1);--navh:64px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100dvh}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1,h2,h3,p{margin:0;font-weight:400}
+h2{font-family:var(--serif);font-size:22px;line-height:1.2;letter-spacing:-.01em}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.num{font-family:var(--serif);font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum","tnum"}
+.mut{color:var(--mut)}.sm{font-size:14px}.row{display:flex;align-items:center;gap:12px}.grow{flex:1}.wrap{flex-wrap:wrap}
+
+/* testata */
+.top{max-width:1120px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.top h1{font-family:var(--serif);font-size:23px;line-height:1.2;letter-spacing:-.01em}
+.tabs{display:flex;gap:4px;margin-left:18px}
+.tabs button{border:0;background:none;color:var(--mut);padding:0 14px;height:44px;border-radius:12px;display:flex;align-items:center;gap:8px;font-size:15px;transition:color .15s,background .15s}
+.tabs svg.i{width:19px;height:19px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-current=page]{color:var(--ink);background:var(--panel)}
+main{max-width:1120px;margin:0 auto;padding:14px 20px 72px;display:block;outline:none}
+main.entra{animation:entra .28s var(--e)}
+@keyframes entra{from{opacity:.2;transform:translateY(6px)}}
+.sec{margin-top:40px}
+.sech{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;min-height:44px}
+.cols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:56px;align-items:start}
+
+/* pulsanti */
+.btn,.ghost{border-radius:12px;min-height:44px;padding:0 18px;font-size:15px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,border-color .15s,color .15s,transform .12s,opacity .15s;white-space:nowrap}
+.btn{border:0;background:var(--acc);color:#161718}
+.btn:hover{opacity:.9}.btn:active,.ghost:active{transform:scale(.97)}
+.btn:disabled{opacity:.4;cursor:default}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink);font-weight:400}
+.ghost:hover{border-color:var(--mut)}
+.ghost.bad{color:var(--bad)}
+.ico{width:44px;height:44px;border:0;background:none;border-radius:50%;display:grid;place-items:center;color:var(--mut);flex:none;transition:color .15s,background .15s}
+.ico:hover{color:var(--ink);background:var(--panel)}
+.link{border:0;background:none;color:var(--mut);padding:0;min-height:44px;font-size:15px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.link:hover{color:var(--ink)}
+.wide{width:100%}
+
+/* campi */
+.f{display:block;margin-top:18px}
+.f>span,.lab{display:block;color:var(--mut);font-size:14px;margin-bottom:7px}
+.in{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:0 14px;font-size:16px;outline:none;transition:border-color .15s;appearance:none}
+textarea.in{padding:12px 14px;min-height:92px;resize:vertical;line-height:1.5}
+select.in{background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(-45deg,transparent 50%,var(--mut) 50%);background-size:6px 6px;background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px;background-repeat:no-repeat;padding-right:38px}
+.in:focus{border-color:var(--acc)}
+.in::placeholder{color:#75777d}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:none;border-radius:99px;min-height:44px;padding:0 16px;font-size:15px;display:inline-flex;align-items:center;gap:8px;transition:background .15s,border-color .15s,color .15s}
+.chip:hover{border-color:var(--mut)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#161718}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1 1 auto;border:0;background:none;color:var(--mut);min-height:40px;border-radius:9px;font-size:15px;padding:0 12px;transition:background .15s,color .15s}
+.seg button[aria-pressed=true]{background:var(--up);color:var(--ink)}
+.sw{appearance:none;width:50px;height:30px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;flex:none;margin:0;transition:background .2s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:var(--ink);transition:transform .2s var(--e)}
+.sw:checked{background:var(--acc)}.sw:checked::after{transform:translateX(20px);background:#161718}
+
+/* righe di elenco */
+.li{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
+button.li:hover .t{color:var(--acc)}
+.li .t{flex:1;overflow-wrap:anywhere;transition:color .15s}
+.li .t small{display:block;color:var(--mut);font-size:14px;line-height:1.35}
+.nil{color:var(--mut);padding:14px 0;max-width:46ch}
+.bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--acc);transition:width .5s var(--e)}
+
+/* finestra: dal basso sul telefono, al centro sul computer */
+dialog{border:0;padding:0;background:var(--panel);color:var(--ink);border-radius:22px;width:min(480px,calc(100vw - 32px));max-height:min(88dvh,820px);overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 70px rgba(0,0,0,.5);outline:none}
+dialog:focus-visible{outline:none}
+dialog[open]{animation:pop .26s var(--e)}
+@keyframes pop{from{opacity:0;transform:translateY(18px)}}
+dialog::backdrop{background:rgba(8,8,9,.62)}
+.shh{position:sticky;top:0;background:var(--panel);z-index:2;display:flex;align-items:center;justify-content:space-between;padding:14px 12px 6px 24px}
+.shb{padding:0 24px 24px}
+.shf{display:flex;gap:10px;margin-top:26px}
+.shf .btn{flex:1}
+
+#toast{position:fixed;left:50%;bottom:26px;translate:-50% 0;z-index:60;background:var(--ink);color:#161718;border-radius:14px;padding:4px 6px 4px 18px;min-height:48px;display:flex;align-items:center;gap:10px;font-size:15px;max-width:calc(100vw - 32px);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .25s var(--e);inset-block-start:auto;margin:0;border:0;width:max-content}
+#toast.on{opacity:1;transform:none;pointer-events:auto}
+#toast button{border:0;background:none;color:#161718;font-weight:600;min-height:40px;padding:0 12px}
+#toast span{padding:8px 12px 8px 0}
+#avviso{max-width:1120px;margin:0 auto;padding:0 20px;color:var(--mut);font-size:14px}
+.load{display:grid;place-items:center;min-height:50vh;color:var(--mut)}
+
+@media(max-width:820px){
+  .top{padding:10px 8px 6px 20px}.top h1{font-size:22px}
+  main{padding:8px 20px calc(var(--navh) + 56px)}
+  .tabs{position:fixed;inset:auto 0 0 0;z-index:20;margin:0;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom));gap:0}
+  .tabs button{flex:1;flex-direction:column;gap:3px;font-size:13px;height:54px;padding:0;justify-content:center;border-radius:12px}
+  .tabs svg.i{width:22px;height:22px}
+  .tabs button[aria-current=page]{background:none;color:var(--acc)}
+  .cols{grid-template-columns:minmax(0,1fr);gap:0}
+  dialog{margin:auto 0 0;width:100vw;max-width:100vw;border-radius:22px 22px 0 0;max-height:92dvh}
+  @keyframes pop{from{transform:translateY(60px);opacity:0}}
+  .shb{padding:0 20px calc(22px + env(safe-area-inset-bottom))}.shh{padding-left:20px}
+  #toast{bottom:calc(var(--navh) + 16px)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
+/* Claude al lavoro */
+.lavora{display:flex;align-items:center;gap:14px;min-height:52px;color:var(--mut)}
+.lavora i{width:10px;height:10px;border-radius:50%;background:var(--acc);flex:none;animation:batte 1.5s ease-in-out infinite}
+@keyframes batte{50%{transform:scale(.55);opacity:.5}}
+.mic[aria-pressed=true]{background:var(--acc);color:#161718}
+.indietro{display:inline-flex;align-items:center;gap:4px;margin-left:-6px;border:0;background:none;color:var(--mut);min-height:44px;padding:0 10px 0 0}
+.indietro:hover{color:var(--ink)}
+.titolo{font-family:var(--serif);font-size:clamp(32px,8vw,48px);line-height:1.08;letter-spacing:-.02em;overflow-wrap:anywhere;text-wrap:balance}
+:root{--acc:#7fd0dd}
+.sim{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:2.600;stroke-linecap:round;stroke-linejoin:round;display:block}
+.sim text{fill:currentColor;stroke:none;font:600 17px var(--sans);text-anchor:middle}
+.eti{background:#f1eee6;color:#23262a;border-radius:3px;max-width:420px;margin:0 auto;padding:26px 22px 24px;position:relative;box-shadow:0 14px 30px rgba(0,0,0,.4);background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.025) 0 1px,transparent 1px 3px)}
+.eti::before{content:"";position:absolute;left:10px;right:10px;top:9px;border-top:2px dashed #b3aa98}
+.eti .fila{display:flex;justify-content:space-between;gap:4px}
+.eti .fila button{border:0;background:none;padding:4px;border-radius:8px;display:grid;place-items:center;min-width:50px;min-height:54px}
+.eti .fila button[aria-pressed=true]{background:#d9d3c5}
+.eti .fila .sim{width:46px;height:46px}
+.eti h3{font-family:var(--serif);font-size:19px;text-align:center;margin-top:12px}
+.eti p{text-align:center;font-size:15px;color:#5d5a52;margin-top:4px;line-height:1.4}
+.scegli{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px;margin-top:14px}
+.scegli button{border:1px solid var(--line);border-radius:14px;background:none;min-height:76px;display:grid;place-items:center;padding:6px 4px}
+.scegli button[aria-pressed=true]{background:var(--ink);color:#161718;border-color:var(--ink)}
+.spiega{margin-top:18px;list-style:none;padding:0}.spiega li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.spiega .sim{color:var(--acc);width:38px;height:38px}.spiega small{display:block;color:var(--mut);font-size:14px}
+.obl{display:block;width:100%;max-width:330px;margin:0 auto}
+.obl .panni{transform-origin:150px 178px}.obl.va .panni{animation:cesto 2.200s linear infinite}
+@keyframes cesto{to{transform:rotate(360deg)}}
+.prog{text-align:center;margin-top:18px}.prog b{font-family:var(--serif);font-weight:400;font-size:34px;display:block;line-height:1.15}
+.capo{display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);min-height:60px}
+.capo>label{display:flex;flex:1;gap:14px;align-items:center;min-height:58px;cursor:pointer}
+.capo input{appearance:none;width:26px;height:26px;border:2px solid #5a5c62;border-radius:8px;margin:0;flex:none;display:grid;place-items:center;cursor:pointer}
+.capo input:checked{background:var(--acc);border-color:var(--acc)}.capo input:checked::after{content:"";width:12px;height:6px;border:solid #161718;border-width:0 0 2.500px 2.500px;transform:rotate(-45deg) translate(1px,-1px)}
+.capo small{display:block;color:var(--mut);font-size:14px}
+.tinta{width:18px;height:18px;border-radius:50%;flex:none;border:1px solid rgba(255,255,255,.2)}
+.fuori{color:var(--bad);margin-top:12px;font-size:15px;text-align:left}
+.mac{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,104px),1fr));gap:20px 10px;margin-top:20px}
+.mac button{border:0;background:none;padding:0;text-align:center;font-size:15px;line-height:1.25}
+.mac svg{width:88px;height:78px;display:block;margin:0 auto 6px;transition:transform .3s cubic-bezier(.3,1.500,.5,1)}.mac button:hover svg{transform:scale(1.080) rotate(4deg)}
+.passi{counter-reset:p;list-style:none;padding:0;margin:20px 0 0}.passi li{counter-increment:p;display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;padding:11px 0;border-bottom:1px solid var(--line);line-height:1.45}
+.passi li::before{content:counter(p);font-family:var(--serif);font-size:24px;line-height:1.1;color:var(--acc);font-variant-numeric:lining-nums}
+.mai{margin-top:18px;color:var(--bad)}
+</style></head><body><script>
+/* Base comune delle app: elementi, date, dati, finestre, schede. */
+const $=s=>document.querySelector(s);
+
+/* crea un elemento: el('button',{class:'btn',onclick:f},'Testo'). Il testo entra sempre come testo, mai come HTML */
+function el(tag,at,...kids){
+  const n=document.createElement(tag);
+  for(const k in at||{}){const v=at[k];if(v==null||v===false)continue;
+    if(k.startsWith('on'))n.addEventListener(k.slice(2),v);
+    else if(k==='style')n.style.cssText=v;
+    else if(k==='value')n.value=v;
+    else if(k==='checked')n.checked=v;
+    else n.setAttribute(k,v===true?'':v)}
+  n.append(...kids.flat(9).filter(x=>x!=null&&x!==false));
+  return n}
+const SVG='http://www.w3.org/2000/svg';
+function sv(tag,at,...kids){const n=document.createElementNS(SVG,tag);for(const k in at||{})if(at[k]!=null)k.startsWith('on')?n.addEventListener(k.slice(2),at[k]):n.setAttribute(k,at[k]);n.append(...kids.flat(9).filter(x=>x!=null&&x!==false));return n}
+const ICONE={
+  piu:'M12 5v14M5 12h14',meno:'M5 12h14',chiudi:'M6 6l12 12M18 6L6 18',ok:'M5 12.5l4.5 4.5L19 7.5',sx:'M15 5l-7 7 7 7',dx:'M9 5l7 7-7 7',giu:'M5 9l7 7 7-7',su:'M5 15l7-7 7 7',
+  opz:'M4 7h9M19 7h1M4 17h1M11 17h9M16 4.5v5M8 14.5v5',cal:'M5 6h14v14H5zM5 10.5h14M9 3.5V7M15 3.5V7',lista:'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',
+  oggi:'M12 4a8 8 0 100 16 8 8 0 000-16zM12 8v4.5l3 2',grafo:'M5 20V11M12 20V4M19 20v-6',matita:'M4 20l1-4L16.5 4.5l3 3L8 19zM14 7l3 3',cestino:'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',
+  play:'M8 5l11 7-11 7z',pausa:'M8.5 5v14M15.5 5v14',avanti:'M6 5l9 7-9 7zM18.5 5v14',stop:'M7 7h10v10H7z',cerca:'M11 5a6 6 0 100 12 6 6 0 000-12zM15.5 15.5L20 20',copia:'M9 9h11v11H9zM15 9V4H4v11h5',
+  dado:'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.500'};
+const ic=(n,at)=>sv('svg',{class:'i',viewBox:'0 0 24 24','aria-hidden':'true',...at},sv('path',{d:ICONE[n]||n}));
+
+/* ---------- date (sempre ora locale) ---------- */
+const p2=n=>String(n).padStart(2,'0');
+const dk=(d=new Date())=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const kd=k=>new Date(k+'T12:00');
+const piuG=(k,n)=>{const d=kd(k);d.setDate(d.getDate()+n);return dk(d)};
+const diffG=(a,b)=>Math.round((kd(b)-kd(a))/864e5);
+const lun=k=>piuG(k,-((kd(k).getDay()+6)%7));
+const fdata=(k,o)=>kd(k).toLocaleDateString('it-IT',o||{weekday:'long',day:'numeric',month:'long'});
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const quando=k=>{const d=diffG(dk(),k);return d===0?'Oggi':d===-1?'Ieri':d===1?'Domani':cap(fdata(k,{weekday:'short',day:'numeric',month:'short'}))};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const pl=(n,uno,tanti)=>n+' '+(n===1?uno:tanti);
+
+/* ---------- memoria del solo dispositivo: può mancare ---------- */
+const loc={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- dati ----------
+   D.c.<raccolta> = {id: documento}. D.set / D.del salvano subito sullo schermo e poi nel database.
+   Finché il database non risponde le modifiche aspettano in coda (anche se si chiude la pagina).
+   Senza database (copia aperta dal computer) tutto resta su questo dispositivo. */
+const D={c:{},app:'',modo:'attesa',pronto:false,coda:{},corso:{},base:{},noto:{},
+  async avvia(app,raccolte,{comune=false}={}){
+    this.app=app;this.racc=raccolte;for(const r of raccolte){this.c[r]={};this.base[r]={}}
+    this.coda=loc.get(app+':coda',{});
+    const timer=setTimeout(()=>{if(!this.pronto){avviso('Non riesco ancora a leggere i dati salvati. Puoi iniziare: appena si collega salvo tutto.');this.vai()}},10000);
+    let db=null,id=null;
+    try{if(self.claude?.use){db=await claude.use('db');if(db&&!comune){id=await (await claude.use('user'))?.id();if(!id)db=null}}}catch(e){db=null}
+    if(!db){clearTimeout(timer);this.modo='locale';for(const r of raccolte)this.base[r]=loc.get(app+':'+r,{});this.svuota();
+      avviso(self.claude?'I dati restano solo su questo dispositivo.':'');this.vai();return}
+    this.db=db;this.radice=comune?'':'data/users/'+id+'/'+app+'/';
+    let mancano=raccolte.length;
+    for(const r of raccolte)db.collection(this.radice+r).onSnapshot(s=>{
+      const o={};s.docs.forEach(d=>o[d.id]=d.data());this.base[r]=o;
+      if(!s.metadata?.fromCache&&!this.noto[r]){this.noto[r]=1;if(!--mancano){clearTimeout(timer);avviso('');this.modo='db';this.svuota();this.vai();return}}
+      if(this.pronto)this.ricalcola(r);
+    },e=>{clearTimeout(timer);avviso('Collegamento ai dati perso. Riapri la pagina per continuare.');this.vai()});
+  },
+  vai(){for(const r of this.racc)this.fondi(r);this.pronto=true;this.cambia?.()},
+  fondi(r){const o={...this.base[r]};for(const k in this.coda)if(k.startsWith(r+'/')){const id=k.slice(r.length+1),v=this.coda[k];if(v===null)delete o[id];else o[id]=v}
+    for(const k in this.corso)if(k.startsWith(r+'/')&&!(k in this.coda)){const id=k.slice(r.length+1),v=this.corso[k];if(v===null)delete o[id];else o[id]=v}
+    this.c[r]=o},
+  ricalcola(r){this.fondi(r);this.cambia?.(r)},
+  set(r,id,v){this.coda[r+'/'+id]=JSON.parse(JSON.stringify(v));this.dopo(r)},
+  del(r,id){this.coda[r+'/'+id]=null;this.dopo(r)},
+  dopo(r){this.fondi(r);loc.set(this.app+':coda',this.coda);clearTimeout(this.t);this.t=setTimeout(()=>this.cambia?.(r),0);this.svuota()},
+  svuota(){
+    if(this.modo==='locale'){const t=new Set();for(const k in this.coda){const i=k.indexOf('/'),r=k.slice(0,i),id=k.slice(i+1);if(!this.base[r])continue;if(this.coda[k]===null)delete this.base[r][id];else this.base[r][id]=this.coda[k];t.add(r)}
+      this.coda={};loc.set(this.app+':coda',null);t.forEach(r=>loc.set(this.app+':'+r,this.base[r]));return}
+    if(this.modo!=='db')return;
+    for(const k in this.coda)if(!(k in this.corso))this.invia(k)},
+  /* un salvataggio alla volta per documento */
+  async invia(k,prova=0){
+    const v=this.coda[k];delete this.coda[k];this.corso[k]=v;
+    try{const d=this.db.doc(this.radice+k);await(v===null?d.delete():d.set(v));
+      const i=k.indexOf('/'),r=k.slice(0,i),id=k.slice(i+1);if(v===null)delete this.base[r][id];else this.base[r][id]=v;
+      delete this.corso[k];loc.set(this.app+':coda',Object.keys(this.coda).length?this.coda:null);
+      if(k in this.coda)this.invia(k)}
+    catch(e){delete this.corso[k];const c=e?.code;
+      if(prova<6&&(!c||c==='unavailable'||c==='resource_exhausted')){if(!(k in this.coda))this.coda[k]=v;this.corso[k]=this.coda[k];
+        setTimeout(()=>{delete this.corso[k];this.invia(k,prova+1)},1200*2**prova)}
+      else{const r=k.slice(0,k.indexOf('/'));this.ricalcola(r);
+        toast(c==='quota_exceeded'?'Spazio pieno: questa modifica non è stata salvata.':'Questa modifica non è stata salvata.')}}},
+  lista(r){return Object.entries(this.c[r]).map(([id,v])=>({...v,id}))},
+  /* impostazioni: un solo documento */
+  imp(){return this.c.imp?.main||{}},
+  setImp(o){this.set('imp','main',{...this.imp(),...o})}
+};
+function avviso(t){const a=$('#avviso');if(a){a.textContent=t;a.hidden=!t}}
+
+/* ---------- messaggio in basso, con "Annulla" ---------- */
+let toT;
+function toast(t,az,f){
+  let n=$('#toast');if(!n){n=el('div',{id:'toast',role:'status'});document.body.append(n)}
+  const casa=$('dialog[open]')||document.body;if(n.parentNode!==casa)casa.append(n);
+  n.replaceChildren(el('span',{},t),...(az?[el('button',{onclick:()=>{f();n.classList.remove('on')}},az)]:[]));
+  void n.offsetWidth;n.classList.add('on');clearTimeout(toT);toT=setTimeout(()=>n.classList.remove('on'),az?6000:2800)}
+
+/* elimina con "Annulla" */
+function elimina(r,id,testo){const v=D.c[r][id];D.del(r,id);toast(testo||'Eliminato','Annulla',()=>D.set(r,id,v))}
+
+/* ---------- finestre ----------
+   finestre.nome=(b)=>({titolo, corpo:[...], salva}) ; b è la bozza: JSON semplice, sopravvive a un aggiornamento della pagina */
+const finestre={};
+let fin=null;
+function apri(nome,b={}){
+  let d=$('#fin');if(!d){d=el('dialog',{id:'fin'});document.body.append(d);
+    d.addEventListener('close',()=>{const c=fin?.chiusa;fin=null;const t=$('#toast');if(t)document.body.append(t);d.replaceChildren();c?.();D.cambia?.()});
+    let giu=false;d.addEventListener('pointerdown',e=>giu=e.target===d);d.addEventListener('click',e=>{if(e.target===d&&giu)d.close()})}
+  fin={nome,b};disegnaFin();if(!d.open)d.showModal();d.scrollTop=0;
+  const a=d.querySelector('[data-primo]');if(a)a.focus();else d.focus()}
+function disegnaFin(){
+  const d=$('#fin'),v=finestre[fin.nome](fin.b),y=d.scrollTop;fin.chiusa=v.chiusa;d.setAttribute('aria-label',v.titolo);
+  const corpo=v.salva?el('form',{class:'shb',novalidate:true,onsubmit:e=>{e.preventDefault();v.salva()}},v.corpo):el('div',{class:'shb'},v.corpo);
+  tieni(d,()=>d.replaceChildren(el('div',{class:'shh'},el('h2',{},v.titolo),el('button',{class:'ico',type:'button','aria-label':'Chiudi',onclick:chiudi},ic('chiudi'))),corpo));
+  d.scrollTop=y}
+const chiudi=()=>$('#fin')?.close();
+/* ridisegna senza perdere il campo in cui si sta scrivendo (serve data-k) */
+function tieni(box,f){
+  const a=document.activeElement,k=a&&box.contains(a)?a.dataset?.k:null,s=k&&'selectionStart'in a?[a.selectionStart,a.selectionEnd]:null,val=k?a.value:null;f();
+  if(k){const n=[...box.querySelectorAll('[data-k]')].find(x=>x.dataset.k===k);if(n){if(val!=null&&n.value!==val&&/INPUT|TEXTAREA/.test(n.tagName)&&n.type!=='checkbox')n.value=val;n.focus({preventScroll:true});try{if(s&&s[0]!=null)n.setSelectionRange(...s)}catch(e){}}}}
+
+/* pezzi per le finestre: scrivono nella bozza b */
+const campo=(lab,b,k,at={})=>el('label',{class:'f'},el('span',{},lab),el(at.righe?'textarea':'input',{class:'in',id:'f-'+k,'data-k':k,autocomplete:'off',...at,righe:null,value:b[k]??'',oninput:e=>{b[k]=e.target.value;at.poi?.()},poi:null}));
+const scelta=(lab,b,k,op,poi)=>el('div',{class:'f',role:'group','aria-label':lab||null},lab?el('span',{},lab):null,el('div',{class:'chips'},op.map(o=>{const[v,t,x]=Array.isArray(o)?o:[o,o];return el('button',{type:'button',class:'chip','data-k':k+':'+v,'aria-pressed':String(b[k]===v),onclick:()=>{b[k]=v;poi?.();disegnaFin()}},x||null,t)})));
+const segm=(op,val,f,lab)=>el('div',{class:'seg',role:'group','aria-label':lab||null},op.map(([v,t])=>el('button',{type:'button','aria-pressed':String(v===val),'data-k':'seg:'+v,onclick:()=>f(v)},t)));
+const piede=(testo,via)=>el('div',{class:'shf'},via?el('button',{type:'button',class:'ghost bad',onclick:via},'Elimina'):null,el('button',{class:'btn',type:'submit'},testo));
+function errore(b,t){b._err=t;disegnaFin()}
+const err=b=>b._err?el('p',{class:'f',role:'alert',style:'color:var(--bad)'},b._err):null;
+
+/* ---------- schede ---------- */
+const App={vista:'',viste:{},
+  avvia({nome,viste,raccolte,comune,prima}){
+    this.viste=viste;this.nome=nome;
+    const h=location.hash.slice(1);this.vista=viste[h]?h:Object.keys(viste)[0];
+    const nav=el('nav',{class:'tabs','aria-label':'Sezioni'},Object.entries(viste).filter(([,v])=>v.titolo).map(([k,v])=>el('button',{'data-v':k,onclick:()=>this.vai(k)},ic(v.icona),v.titolo)));
+    document.body.prepend(el('header',{class:'top'},el('h1',{},nome),nav,el('span',{class:'grow'}),el('div',{id:'az',class:'row',style:'gap:0'}),el('button',{class:'ico','aria-label':'Impostazioni',onclick:()=>apri('imp',{...D.imp()})},ic('opz'))),el('p',{id:'avviso',role:'status',hidden:true}),el('main',{tabindex:'-1'},el('div',{class:'load'},'Apro i tuoi dati')));
+    if(Object.values(viste).filter(v=>v.titolo).length<2){nav.hidden=true;document.body.style.setProperty('--navh','0px')}
+    addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(viste[v]&&v!==this.vista)this.vai(v)});
+    D.cambia=()=>{if(D.pronto)this.disegna()};
+    /* a mezzanotte la pagina passa al giorno nuovo da sola */
+    let g=dk();setInterval(()=>{if(dk()!==g){g=dk();this.giorno?.();this.disegna()}},20000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dk()!==g){g=dk();this.giorno?.();this.disegna()}});
+    const parti=(s)=>{if(s?.vista&&viste[s.vista])this.vista=s.vista;prima?.(s?.extra);D.avvia(nome.toLowerCase().replace(/[^a-z]/g,''),raccolte,{comune}).catch(e=>{console.error(e)});
+      if(s?.fin&&finestre[s.fin.nome]){const c=D.cambia;D.cambia=r=>{D.cambia=c;c(r);apri(s.fin.nome,s.fin.b)}}};
+    const hot=self.claude?.hot;hot?.snapshot?.(()=>({vista:this.vista,fin:fin&&{nome:fin.nome,b:fin.b},extra:this.extra?.()}));
+    hot?.ready?hot.ready(parti):parti(hot?.data)},
+  vai(v){this.vista=v;try{history.replaceState(null,'','#'+v)}catch(e){}this.disegna();scrollTo(0,0);const m=$('main');m.classList.remove('entra');void m.offsetWidth;m.classList.add('entra')},
+  disegna(){if(fin&&fin.viva)disegnaFin();
+    const m=$('main'),v=this.viste[this.vista];
+    document.querySelectorAll('.tabs [data-v]').forEach(b=>b.dataset.v===this.vista?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+    tieni(m,()=>m.replaceChildren(...[v.vista()].flat(9).filter(Boolean)));v.dopo?.()}};
+
+
+/* ===== Coda della base per le app che non usano l'aiuto di un'intelligenza artificiale =====
+   Prende il posto di ai.js e delle impostazioni comuni quando nella cartella dell'app c'è il file «offline» (vedi unisci.sh).
+   Tutto funziona anche senza internet e fuori dall'account: i dati stanno nel database se c'è, altrimenti nel dispositivo. */
+ICONE.indietro='M15 6l-6 6 6 6';ICONE.condividi='M12 15V4M8 7.500L12 3.500l4 4M6 11H5v9h14v-9h-1';ICONE.cuore='M12 20s-7.500-4.600-7.500-10A4.300 4.300 0 0112 7.200 4.300 4.300 0 0119.500 10c0 5.400-7.500 10-7.500 10z';
+const alto=t=>{if(!t)return;t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};
+const fermo=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const norma=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+async function copia(t,ok){try{await navigator.clipboard.writeText(t);return ok?.(),true}catch(e){
+  const a=el('textarea',{style:'position:fixed;opacity:0;top:0',value:t});($('dialog[open]')||document.body).append(a);a.select();let r=false;try{r=document.execCommand('copy')}catch(e){}a.remove();r?ok?.():toast('Non riesco a copiare: tieni premuto sul testo');return r}}
+/* manda un testo a un'altra app (telefono) o lo copia */
+async function manda(testo,titolo){if(matchMedia('(pointer:coarse)').matches&&navigator.share){try{await navigator.share({title:titolo,text:testo});return}catch(e){if(e?.name==='AbortError')return}}copia(testo,()=>toast('Copiato, incollalo dove vuoi'))}
+/* un file: prima la via dell'artefatto, poi quella del telefono, poi quella del computer */
+async function salvaFile(nome,testo){
+  let dl=null;try{dl=await self.claude?.use?.('downloads')}catch(e){}
+  if(dl){try{await dl.save({filename:nome,data:testo});return}catch(e){if(/declin|cancel|abort/i.test((e?.code||'')+(e?.message||'')))return}}
+  if(self.claude?.use){copia(testo,()=>toast('Copiato: incollalo dove vuoi'));return}
+  const f=new File([testo],nome,{type:nome.endsWith('.ics')?'text/calendar':'application/json'});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch(e){if(e?.name!=='AbortError')toast('Non riesco a salvare il file')}return}
+  const a=el('a',{href:URL.createObjectURL(f),download:nome});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
+/* rimette i dati di una copia: aggiunge e aggiorna, non cancella niente. Accetta solo raccolte di questa app */
+async function rimetti(file){let o;try{o=JSON.parse(await file.text())}catch(e){toast('Questo file non è una copia dei dati');return}
+  let n=0;for(const r of D.racc)if(o?.[r]&&typeof o[r]==='object')for(const id in o[r])if(/^[\w\-]{1,80}$/.test(id)&&o[r][id]&&typeof o[r][id]==='object'){D.set(r,id,o[r][id]);n++}
+  chiudi();toast(n?'Dati rimessi a posto':'In questo file non c\'è niente per questa app')}
+function impComuni(){
+  const inst=el('button',{type:'button',class:'li',hidden:true},el('span',{class:'t'},'Installa sul computer',el('small',{},'Si apre come una app, con la sua finestra')));
+  (async()=>{try{const d=await self.claude?.use?.('desktop');if(d?.install&&await d.install.state()==='available'){inst.hidden=false;inst.onclick=()=>d.install.request()}}catch(e){}})();
+  const f=el('input',{type:'file',id:'f-copia',accept:'.json,application/json',hidden:true,onchange:e=>{const x=e.target.files[0];if(x)rimetti(x)}});
+  return el('div',{class:'f'},inst,el('button',{type:'button',class:'li',onclick:()=>salvaFile(D.app+'-'+dk()+'.json',JSON.stringify(D.c,null,1))},el('span',{class:'t'},'Salva una copia dei dati',el('small',{},'Un file con tutto quello che hai scritto'))),
+    el('button',{type:'button',class:'li',onclick:()=>f.click()},el('span',{class:'t'},'Rimetti una copia',el('small',{},'Da un file salvato prima: aggiunge, non cancella'))),f)}
+/* simboli: codice -> [titolo, spiegazione]. Dalla norma dei simboli tessili (uguali in tutta Europa) */
+const SIMB={
+ lava:{n:'Lavaggio',op:{'95':['Fino a 95 gradi','Bollito: lenzuola e strofinacci bianchi di cotone.'],'70':['Fino a 70 gradi','Cotone resistente.'],'60':['Fino a 60 gradi','Asciugamani, lenzuola, intimo di cotone.'],'50':['Fino a 50 gradi','Cotone e misti resistenti.'],'40':['Fino a 40 gradi','La maggior parte dei capi colorati.'],'30':['Fino a 30 gradi','Capi che stingono o si rovinano col calore.'],mano:['Solo a mano','Acqua a 40 gradi al massimo, senza strizzare né strofinare.'],no:['Niente acqua','Non va lavato in casa.']}},
+ cand:{n:'Candeggio',op:{si:['Candeggina permessa','Va bene qualunque sbiancante.'],oss:['Solo sbiancanti all\'ossigeno','Percarbonato e simili sì, candeggina al cloro no.'],no:['Nessuno sbiancante','Neanche quelli delicati per i colorati.']}},
+ asc:{n:'Asciugatrice',op:{'2':['Asciugatrice normale','Due punti: temperatura piena.'],'1':['Asciugatrice delicata','Un punto: temperatura bassa.'],no:['Niente asciugatrice','Si restringerebbe o si rovinerebbe.'],filo:['Appeso ad asciugare','Sul filo o sulla gruccia.'],piano:['Steso in piano','Su un asciugamano, così non si allunga.'],gocc:['Appeso senza centrifuga','Bagnato com\'è, a gocciolare.'],ombra:['All\'ombra','Il sole lo farebbe scolorire o ingiallire.']}},
+ stira:{n:'Ferro',op:{'3':['Ferro ben caldo','Tre punti, intorno ai 200 gradi: cotone e lino.'],'2':['Ferro medio','Due punti, intorno ai 150 gradi: lana, seta, misti.'],'1':['Ferro appena caldo','Un punto, intorno ai 110 gradi: sintetici. Il vapore può rovinarlo.'],no:['Non si stira','Il calore lo scioglie o lo rovina.']}},
+ secco:{n:'In lavanderia',op:{P:['Lavaggio a secco','Il più comune. La lettera è per chi lava, non per te.'],F:['Lavaggio a secco delicato','Solo con certi solventi: ricordalo in lavanderia.'],W:['Lavaggio professionale ad acqua','Lo fa la lavanderia, con macchine sue.'],no:['Non a secco','I solventi lo rovinerebbero.']}}};
+/* se l'etichetta non c'è più: valori prudenti */
+const TESS={'Cotone bianco':{lava:'60',cicl:0,cand:'oss',asc:'1',stira:'3',secco:'P'},'Cotone colorato':{lava:'40',cicl:0,cand:'no',asc:'1',stira:'2',secco:'P'},'Jeans':{lava:'30',cicl:0,cand:'no',asc:'no',stira:'2',secco:'P'},'Lana':{lava:'mano',cicl:2,cand:'no',asc:'piano',stira:'1',secco:'P'},'Seta':{lava:'mano',cicl:2,cand:'no',asc:'ombra',stira:'1',secco:'P'},'Lino':{lava:'40',cicl:1,cand:'no',asc:'filo',stira:'3',secco:'P'},'Sintetico':{lava:'30',cicl:1,cand:'no',asc:'no',stira:'1',secco:'P'},'Sportivo':{lava:'30',cicl:1,cand:'no',asc:'no',stira:'no',secco:'no'}};
+/* macchie: nome, colore, passi, da non fare, forma (seme) */
+const MACCHIE=[
+['Caffè','#6b4423',['Tampona senza strofinare.','Tieni la macchia sotto acqua fredda, dal rovescio, oppure lascia a bagno mezz\'ora in acqua fresca.','Lavora qualche goccia di detersivo liquido con le dita e lava come sempre.','Se c\'era il latte, tratta prima il grasso con detersivo per i piatti.'],'L\'acqua bollente e il sapone in pezzi possono fissarla.'],
+['Tè','#9a6232',['Sciacqua subito con acqua fresca.','Detersivo liquido sulla macchia, dieci minuti.','Lava alla temperatura dell\'etichetta, con uno sbiancante all\'ossigeno se è permesso.'],'Non usare sapone in pezzi: fissa i tannini.'],
+['Vino rosso','#7a1f35',['Assorbi con carta o un panno pulito, premendo.','Metti a bagno in acqua fresca.','Detersivo liquido sulla macchia, poi lava. Se il tessuto lo permette aggiungi percarbonato.'],'Il vino bianco sopra al rosso non serve: è solo altro da lavare via.'],
+['Sangue','#a31d22',['Acqua fredda, subito, per mezz\'ora.','Strofina piano quello che resta con detersivo e sciacqua.','Se è già secco: a bagno in acqua tiepida con un detersivo con enzimi, poi lava.'],'Mai acqua calda: cuoce la macchia e la fissa.'],
+['Olio e grasso','#c9a93d',['Assorbi l\'eccesso con carta, senza spalmare.','Detersivo per i piatti sulla macchia, anche da asciutta. Lascialo dieci minuti.','Lava alla temperatura più alta permessa dall\'etichetta.','Controlla prima di asciugare: da bagnata si nasconde.'],'Niente asciugatrice o ferro finché non è sparita.'],
+['Pomodoro','#d1432b',['Togli il grosso con un cucchiaio.','Acqua fredda dal rovescio.','A bagno in acqua fresca con detersivo.','Lava, e se resta l\'alone ripeti con uno sbiancante all\'ossigeno.'],'Non strofinare: entra nelle fibre.'],
+['Cioccolato','#4a2a1a',['Aspetta che indurisca e grattalo via.','Smacchiatore o detersivo liquido con enzimi, quindici minuti.','Lava. Se resta un\'ombra ripeti con uno sbiancante adatto ai colori.'],'Non scioglierlo con l\'acqua calda.'],
+['Inchiostro della penna','#2a3f8f',['Metti la macchia a faccia in giù su carta da cucina bianca.','Tampona dal rovescio con alcol, cambiando spesso la carta.','Sciacqua, poi detersivo e lavaggio.'],'Il latte non funziona. Prova prima l\'alcol su una cucitura nascosta.'],
+['Pennarello','#1f1f28',['Se è a base d\'acqua basta detersivo e acqua tiepida.','Se è indelebile: carta sotto e alcol dal rovescio, tamponando.','Lava. Può restare un\'ombra.'],'Non asciugare al caldo finché si vede.'],
+['Erba','#4f8b3a',['Detersivo con enzimi sulla macchia, quindici minuti.','Se resta, tampona con un po\' d\'alcol e sciacqua.','Lava alla temperatura più alta permessa.'],'Su lana e seta niente enzimi: portala in lavanderia.'],
+['Sudore e aloni gialli','#d9c169',['Bagna e massaggia detersivo liquido, lascia dieci minuti.','Se l\'alone è vecchio, a bagno con percarbonato in acqua a 40 gradi, se l\'etichetta lo permette.','Lava e risciacqua bene.'],'La candeggina al cloro sui gialli del deodorante può peggiorare.'],
+['Deodorante bianco','#e9e9ee',['Strofina con un panno asciutto o una calza: spesso basta.','Detersivo liquido, dieci minuti, poi lavaggio.'],''],
+['Ruggine','#b4561f',['Serve un antiruggine per tessuti, che si trova al supermercato.','Segui le dosi sulla confezione e provalo prima in un punto nascosto.','Sciacqua molto bene e lava da solo.'],'Mai la candeggina: la ruggine si allarga e scurisce.'],
+['Cera di candela','#e8d9b0',['Falla indurire col ghiaccio e gratta via il pezzo.','Metti la macchia tra due fogli di carta e passa il ferro appena caldo, cambiando la carta.','Detersivo per i piatti sul resto e lava.'],'Non usare il ferro su tessuti che non si stirano.'],
+['Gomma da masticare','#e58fb0',['Ghiaccio, o il capo in freezer un\'ora in un sacchetto.','Staccala con un coltello che non taglia.','Smacchiatore sul resto, sciacqua e lava.'],''],
+['Rossetto e trucco','#c23a55',['Gratta via l\'eccesso senza spalmare.','Detersivo per i piatti o struccante oleoso, tamponando.','Sciacqua in acqua tiepida e lava.'],'Non bagnarla prima: il trucco è grasso.'],
+['Fondotinta','#c98f63',['Detersivo per i piatti sulla macchia asciutta.','Massaggia piano, dieci minuti.','Sciacqua in acqua tiepida e lava.'],'Non strofinare con le salviette: la allarghi.'],
+['Smalto','#d6336c',['Macchia a faccia in giù sulla carta.','Tampona dal rovescio con solvente per unghie, cambiando la carta.','Sciacqua e lava.'],'Mai il solvente su acetato e triacetato: li scioglie.'],
+['Uovo','#f0b429',['Raschia il secco.','A bagno in acqua fredda con detersivo con enzimi.','Lava.'],'L\'acqua calda lo cuoce.'],
+['Latte e gelato','#efe3cf',['Acqua fredda subito.','Detersivo con enzimi, mezz\'ora a bagno.','Lava alla temperatura dell\'etichetta.'],'Niente acqua calda all\'inizio.'],
+['Frutta rossa','#9b1f4a',['Acqua fredda dal rovescio.','Detersivo liquido, dieci minuti.','Lava con uno sbiancante all\'ossigeno, se permesso.'],'Non lasciarla asciugare: il giorno dopo è un\'altra storia.'],
+['Senape e curcuma','#e0a100',['Raschia, poi acqua fredda.','Detersivo liquido, mezz\'ora.','Lava con uno sbiancante all\'ossigeno. Asciugare al sole aiuta a sbiadire il giallo.'],'È tra le più tenaci: può servire più di un lavaggio.'],
+['Fango','#7b5f3f',['Lascia asciugare del tutto.','Spazzola via la polvere.','Detersivo e acqua tiepida sul resto, poi lava.'],'Da bagnato non toccarlo: lo spingi dentro.'],
+['Muffa','#5d6f5a',['Spazzola all\'aperto.','A bagno in acqua calda con percarbonato, se il tessuto la regge.','Lava e asciuga al sole.'],'Se le macchie nere sono vecchie, la fibra può essere rovinata.'],
+['Pittura ad acqua','#3f8fb0',['Finché è bagnata: acqua tiepida corrente.','Detersivo e lavaggio subito.'],'Una volta secca di solito non viene più via.'],
+['Pittura a olio','#7c4f8f',['Tampona col diluente indicato sul barattolo, all\'aria aperta.','Sciacqua, detersivo per i piatti, sciacqua ancora.','Lava da solo.'],'Mai in lavatrice o asciugatrice con tracce di solvente: può prendere fuoco.'],
+['Urina e vomito','#cdbb4e',['Togli il solido e sciacqua in acqua fredda.','A bagno mezz\'ora con detersivo con enzimi.','Lava alla temperatura più alta permessa.'],'Mai candeggina sull\'urina: libera gas irritanti.'],
+['Bruciatura leggera','#a8763e',['Se è solo gialla: a bagno con percarbonato in acqua calda, se permesso.','Lava e asciuga al sole.'],'Se la fibra è scura e rigida, non torna indietro.']];
+const REGOLE=[['La candeggina va usata da sola','Mai candeggina al cloro con ammoniaca, aceto, anticalcare o altri acidi: si liberano gas pericolosi.'],['Prima provi, poi smacchi','Ogni prodotto va provato su una cucitura interna.'],['Dal rovescio verso fuori','Così lo sporco esce da dove è entrato.'],['Il calore fissa','Asciugatrice e ferro solo quando la macchia è sparita.'],['Lana e seta','Niente enzimi, niente percarbonato, niente strofinare.']];
+/* ===== Bucato =====
+   capi/{id} {n, col bianco|chiaro|colore|scuro, e:{lava,cicl 0-2,cand,asc,stira,secco}, at}. oggi: id scelti per la lavatrice, solo in memoria */
+const COLT={bianco:['Bianco','#f2f1ec'],chiaro:['Chiaro','#dccbb0'],colore:['Colorato','#cf5a4e'],scuro:['Scuro','#2c3550']};
+const VUOTA={lava:'40',cicl:0,cand:'no',asc:'filo',stira:'2',secco:'P'};
+let e={...VUOTA},riga='lava',oggi=[],mac=null;App.extra=()=>({e,riga,oggi,mac});
+/* i simboli, in un quadrato di 60 */
+function sim(g,v,c=0){const X=()=>sv('path',{d:'M9 9L51 51M51 9L9 51'}),t=(s,y=39)=>sv('text',{x:30,y},s),k=[];
+  if(g==='lava'){k.push(sv('path',{d:'M6 18L12 47H48L54 18M7.500 23q5.600 5 11.200 0t11.200 0 11.200 0 11.200 0'}));if(v==='mano')k.push(sv('path',{d:'M20 14l9 13M24 11l8 12M29 10l7 11M34 11l7 12q3 8-3 14'}));else if(v!=='no'){k.push(t(v,42));for(let i=0;i<c;i++)k.push(sv('path',{d:`M14 ${52+i*5}H46`}))}}
+  if(g==='cand'){k.push(sv('path',{d:'M30 8L54 50H6Z'}));if(v==='oss')k.push(sv('path',{d:'M27 50L38.500 23M36 50L43 32'}))}
+  if(g==='asc'){k.push(sv('path',{d:'M9 9H51V51H9Z'}));if('12no'.includes(v))k.push(sv('circle',{cx:30,cy:30,r:18}));const p=x=>sv('circle',{cx:x,cy:30,r:2.600,fill:'currentColor'});if(v==='1')k.push(p(30));if(v==='2')k.push(p(24),p(36));if(v==='filo')k.push(sv('path',{d:'M30 18V42'}));if(v==='piano')k.push(sv('path',{d:'M18 30H42'}));if(v==='gocc')k.push(sv('path',{d:'M25 18V42M35 18V42'}));if(v==='ombra')k.push(sv('path',{d:'M9 25L25 9M9 33L33 9M30 24V44'}))}
+  if(g==='stira'){k.push(sv('path',{d:'M8 46H52L46 18H22M8 46Q12 30 26 29H48'}));const n=+v||0;for(let i=0;i<n;i++)k.push(sv('circle',{cx:32+(i-(n-1)/2)*8,cy:38,r:2.400,fill:'currentColor'}))}
+  if(g==='secco'){k.push(sv('circle',{cx:30,cy:30,r:22}));if(v!=='no')k.push(t(v,36.500))}
+  if(v==='no')k.push(X());return sv('svg',{class:'sim',viewBox:'0 0 60 60','aria-hidden':'true'},k)}
+const CIC=['','Ciclo delicato: cestello mezzo vuoto e centrifuga leggera.','Ciclo molto delicato: poca roba e centrifuga al minimo.'];
+function vistaEti(){const S=SIMB[riga],o=S.op[e[riga]];
+  return el('div',{class:'cols'},el('div',{},el('h2',{class:'titolo'},'Leggi l\'etichetta'),el('p',{class:'mut',style:'margin:8px 0 22px'},'Tocca un simbolo, poi scegli quello che vedi sul tuo capo.'),
+      el('div',{class:'eti'},el('div',{class:'fila'},Object.keys(SIMB).map(k=>el('button',{'data-k':'r'+k,'aria-pressed':String(riga===k),'aria-label':SIMB[k].n+': '+SIMB[k].op[e[k]][0],onclick:()=>{riga=k;App.disegna()}},sim(k,e[k],e.cicl)))),el('h3',{'aria-live':'polite'},o[0]),el('p',{},o[1])),
+      el('h2',{style:'margin-top:26px'},S.n),el('div',{class:'scegli'},Object.entries(S.op).map(([v,t])=>el('button',{'data-k':'s'+riga+v,'aria-pressed':String(e[riga]===v),'aria-label':t[0],onclick:()=>{e[riga]=v;if(riga==='lava'&&(v==='mano'||v==='no'))e.cicl=0;App.disegna()}},sim(riga,v)))),
+      riga==='lava'&&+e.lava?el('div',{class:'f',role:'group','aria-label':'Righe sotto la vaschetta'},el('span',{},'Sotto la vaschetta ci sono righe?'),el('div',{class:'chips'},['Nessuna','Una','Due'].map((t,i)=>el('button',{class:'chip','data-k':'c'+i,'aria-pressed':String(e.cicl===i),onclick:()=>{e.cicl=i;App.disegna()}},t)))):null),
+    el('section',{class:innerWidth>820?'':'sec'},el('h2',{},'In parole semplici'),el('ul',{class:'spiega'},Object.keys(SIMB).map(k=>{const o=SIMB[k].op[e[k]];return el('li',{},sim(k,e[k],e.cicl),el('span',{},o[0],el('small',{},k==='lava'&&e.cicl?CIC[e.cicl]:o[1])))})),el('button',{class:'btn',style:'margin-top:20px',onclick:()=>apri('capo',{n:'',col:'colore',e:{...e}})},ic('piu'),'Salva questo capo')))}
+
+/* ---- la lavatrice ---- */
+function programma(l){const no=l.filter(c=>c.e.lava==='no'||c.e.lava==='mano'),si=l.filter(c=>!no.includes(c));if(!si.length)return{no,si};const t=Math.min(...si.map(c=>+c.e.lava)),c=Math.max(...si.map(c=>c.e.cicl)),cols=new Set(si.map(x=>x.col));
+  const av=[];if(cols.has('scuro')&&(cols.has('bianco')||cols.has('chiaro')))av.push('Scuri e chiari insieme: i chiari ingrigiscono. Meglio due lavatrici.');else if(cols.has('colore')&&cols.has('bianco'))av.push('C\'è del bianco con dei colorati: a 30 gradi e con capi già lavati più volte si può rischiare, altrimenti separali.');
+  const basso=si.filter(x=>+x.e.lava===t),alti=si.filter(x=>+x.e.lava>=60);if(alti.length&&t<=40)av.push(alti.map(x=>x.n).join(', ')+': qui non arriva ai suoi '+alti[0].e.lava+' gradi, quindi si lava ma non si igienizza.');
+  return{no,si,t,c,av,decide:basso.length<si.length?basso:null,asc:si.every(x=>x.e.asc==='1'||x.e.asc==='2'),cand:si.every(x=>x.e.cand!=='no')}}
+function oblo(l,va){const col=l.map(c=>COLT[c.col][1]);const n=Math.min(9,Math.max(0,l.length));
+  return sv('svg',{class:'obl'+(va?' va':''),viewBox:'0 0 300 318','aria-hidden':'true'},sv('ellipse',{cx:150,cy:308,rx:132,ry:8,fill:'#000',opacity:.35}),sv('rect',{x:18,y:6,width:264,height:300,rx:16,fill:'#e7e5df'}),sv('path',{d:'M200 6H266Q282 6 282 22V290Q282 306 266 306H200Z',fill:'#000',opacity:.05}),sv('rect',{x:18,y:6,width:264,height:52,rx:16,fill:'#d5d2ca'}),sv('rect',{x:18,y:40,width:264,height:18,fill:'#d5d2ca'}),sv('rect',{x:34,y:20,width:72,height:24,rx:5,fill:'#c2beb4'}),sv('circle',{cx:150,cy:32,r:15,fill:'#f5f3ee'}),sv('path',{d:'M150 32V20',stroke:'#4a4c50','stroke-width':3,'stroke-linecap':'round'}),sv('rect',{x:196,y:22,width:66,height:20,rx:4,fill:'#1c2a2e'}),sv('text',{x:229,y:37.500,'text-anchor':'middle','font-size':14,'font-family':'DM Sans,sans-serif',fill:'#7fd0dd'},l.length&&programma(l).t?programma(l).t+'°':'--'),
+    sv('circle',{cx:150,cy:178,r:104,fill:'#bdb9ae'}),sv('circle',{cx:150,cy:178,r:92,fill:'#f5f3ee'}),sv('circle',{cx:150,cy:178,r:80,fill:'#23343a'}),sv('defs',{},sv('clipPath',{id:'obl'},sv('circle',{cx:150,cy:178,r:78}))),sv('g',{'clip-path':'url(#obl)'},sv('path',{d:'M60 196q22-10 45 0t45 0 45 0 45 0V270H60Z',fill:'#7fd0dd',opacity:.35}),sv('g',{class:'panni'},[...Array(n)].map((_,i)=>{const a=n===1?90:i/n*300+30,r=n===1?26:42,x=150+Math.cos(a*Math.PI/180)*r,y=178+Math.sin(a*Math.PI/180)*r;return sv('path',{d:'M-30-6C-26-26-6-30 8-24S32-18 30 0 22 26 4 26-34 18-30-6Z',transform:`translate(${x} ${y}) rotate(${i*67})`,fill:col[i],stroke:'rgba(0,0,0,.18)','stroke-width':2})})),sv('path',{d:'M60 206q22-10 45 0t45 0 45 0 45 0V270H60Z',fill:'#9fe0ea',opacity:.28})),sv('path',{d:'M94 140A68 68 0 01140 111',stroke:'#fff','stroke-width':7,'stroke-linecap':'round',fill:'none',opacity:.35}),sv('rect',{x:238,y:166,width:18,height:26,rx:6,fill:'#a9a59a'}))}
+const desc=c=>(c.e.lava==='no'?'Non si lava in casa':c.e.lava==='mano'?'A mano':'Fino a '+c.e.lava+' gradi')+(c.e.cicl?', delicato':'');
+function vistaLava(){const l=D.lista('capi').sort((a,b)=>a.n.localeCompare(b.n,'it'));if(!l.length)return el('div',{class:'cols'},el('div',{},el('h2',{class:'titolo'},'Che cosa va insieme?'),el('p',{class:'mut',style:'margin:12px 0 20px;max-width:44ch'},'Salva i capi che ti fanno venire il dubbio, con la loro etichetta. Poi scegli quelli da lavare oggi e ti dico il programma che va bene a tutti.'),el('div',{class:'chips'},el('button',{class:'btn',onclick:()=>apri('capo',{n:'',col:'colore',e:{...VUOTA}})},ic('piu'),'Un capo'))),el('div',{style:'margin-top:24px'},oblo([{col:'colore',e:VUOTA},{col:'chiaro',e:VUOTA},{col:'scuro',e:VUOTA}],false)));
+  const s=l.filter(c=>oggi.includes(c.id)),p=programma(s);
+  return el('div',{class:'cols'},el('div',{},el('div',{class:'sech'},el('h2',{class:'titolo'},'Oggi lavo'),el('button',{class:'ghost',onclick:()=>apri('capo',{n:'',col:'colore',e:{...VUOTA}})},ic('piu'),'Un capo')),l.map(c=>el('div',{class:'capo'},el('label',{},el('input',{type:'checkbox','data-k':'o'+c.id,checked:oggi.includes(c.id),onchange:x=>{oggi=x.target.checked?[...oggi,c.id]:oggi.filter(i=>i!==c.id);App.disegna()}}),el('span',{class:'tinta',style:'background:'+COLT[c.col][1]}),el('span',{class:'grow'},c.n,el('small',{},desc(c)))),el('button',{class:'ico','aria-label':'Modifica '+c.n,onclick:()=>apri('capo',{...c,e:{...c.e}})},ic('matita'))))),
+    el('section',{class:innerWidth>820?'':'sec'},oblo(p.si,p.si.length>0),el('div',{class:'prog','aria-live':'polite'},p.si.length?[el('b',{},p.t+' gradi'),el('p',{class:'mut'},p.c?p.c===2?'Programma molto delicato, centrifuga al minimo.':'Programma delicato, centrifuga leggera.':'Programma normale.'),p.decide&&p.decide.length?el('p',{class:'mut sm',style:'margin-top:8px'},'Lo decide: '+p.decide.map(c=>c.n).join(', ')+'.'):null,el('p',{class:'mut sm',style:'margin-top:8px'},p.asc?'Poi può andare tutto in asciugatrice.':'Qualcosa non va in asciugatrice: '+p.si.filter(x=>x.e.asc!=='1'&&x.e.asc!=='2').map(c=>c.n).join(', ')+'.'),p.av.map(t=>el('p',{class:'fuori'},t))]:el('p',{class:'mut'},s.length?'':'Scegli che cosa metti dentro.'),p.no.length?el('p',{class:'fuori'},'Fuori dalla lavatrice: '+p.no.map(c=>c.n+(c.e.lava==='mano'?' (a mano)':' (in lavanderia)')).join(', ')+'.'):null)))}
+finestre.capo=b=>({titolo:b.id?b.n:'Un capo',corpo:[campo('Che cos\'è',b,'n',{placeholder:'Maglione blu','data-primo':!b.id&&!b.n,maxlength:40}),scelta('Colore',b,'col',Object.entries(COLT).map(([k,[t,c]])=>[k,t,el('span',{class:'tinta',style:'background:'+c})])),
+    el('div',{class:'f'},el('span',{},'Etichetta illeggibile? Scegli il tessuto'),el('div',{class:'chips'},Object.keys(TESS).map(t=>el('button',{type:'button',class:'chip','aria-pressed':String(Object.keys(VUOTA).every(k=>TESS[t][k]===b.e[k])),onclick:()=>{b.e={...TESS[t]};disegnaFin()}},t)))),
+    ...Object.keys(SIMB).slice(0,4).map(k=>el('label',{class:'f'},el('span',{},SIMB[k].n),el('select',{class:'in','data-k':'e'+k,onchange:x=>{b.e[k]=x.target.value;if(k==='lava')disegnaFin()}},Object.entries(SIMB[k].op).map(([v,t])=>el('option',{value:v,selected:b.e[k]===v},t[0]))))),+b.e.lava?scelta('Righe sotto la vaschetta',b.e,'cicl',[[0,'Nessuna'],[1,'Una'],[2,'Due']]):null,err(b),piede('Salva',b.id?()=>{chiudi();oggi=oggi.filter(i=>i!==b.id);elimina('capi',b.id,'Capo eliminato')}:null)],
+  salva(){if(!b.n.trim())return errore(b,'Scrivi che cos\'è.');D.set('capi',b.id||uid(),{n:b.n.trim(),col:b.col,e:b.e,at:b.at||Date.now()});chiudi();if(!b.id){App.vai('lava');toast('Salvato')}}});
+
+/* ---- macchie ---- */
+/* una macchia a caso, ma sempre la stessa per lo stesso nome */
+function chiazza(i,c,gr=1){let s=i*7+3;const r=()=>(s=(s*9301+49297)%233280)/233280,n=11,p=[...Array(n)].map((_,k)=>{const a=k/n*Math.PI*2,R=26+r()*12;return[55+Math.cos(a)*R*1.120,46+Math.sin(a)*R*.86]}),m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],q=p.map((x,k)=>m(x,p[(k+1)%n]));const d='M'+q[n-1].map(v=>v.toFixed(1))+p.map((x,k)=>'Q'+x.map(v=>v.toFixed(1))+' '+q[k].map(v=>v.toFixed(1))).join('')+'Z';
+  return sv('svg',{viewBox:'0 0 110 96','aria-hidden':'true',style:gr>1?'width:170px;height:148px;display:block':null},sv('path',{d,fill:c}),sv('path',{d,fill:'#fff',opacity:.12,transform:'translate(16 11) scale(.66)'}),[0,1,2].map(()=>{const a=r()*6.280,R=42+r()*7;return sv('circle',{cx:55+Math.cos(a)*R,cy:46+Math.sin(a)*R*.86,r:2+r()*4,fill:c})}))}
+let q='';
+function vistaMac(){if(mac!=null&&MACCHIE[mac]){const[n,c,p,no]=MACCHIE[mac];return el('div',{style:'max-width:640px;margin:0 auto'},el('button',{class:'indietro',onclick:()=>{mac=null;App.disegna()}},ic('indietro'),'Tutte le macchie'),el('div',{style:'margin:6px 0 4px -10px'},chiazza(mac,c,2)),el('h2',{class:'titolo'},n),el('ol',{class:'passi'},p.map(t=>el('li',{},el('span',{},t)))),no?el('p',{class:'mai'},no):null,el('p',{class:'mut sm',style:'margin-top:22px'},'Prova sempre prima in un punto nascosto. Se l\'etichetta dice di non lavarlo, portalo in lavanderia e di\' che macchia è.'))}
+  const box=el('div',{class:'mac'}),f=()=>{const l=MACCHIE.map((m,i)=>[m,i]).filter(([m])=>!q||norma(m[0]).includes(norma(q))).sort((a,b)=>a[0][0].localeCompare(b[0][0],'it'));box.replaceChildren(...(l.length?l.map(([m,i])=>el('button',{onclick:()=>{mac=i;App.disegna();scrollTo(0,0)}},chiazza(i,m[1]),m[0])):[el('p',{class:'nil',style:'grid-column:1/-1'},'Questa non c\'è. Se è grassa parti dal detersivo per i piatti, se no da acqua fredda e detersivo liquido.')]))};f();
+  return[el('h2',{class:'titolo'},'Che cosa ti sei rovesciato?'),el('input',{class:'in',type:'search',style:'margin-top:16px;max-width:420px',placeholder:'Cerca','aria-label':'Cerca una macchia','data-k':'q',value:q,oninput:x=>{q=x.target.value;f()}}),box,el('section',{class:'sec'},el('h2',{},'Vale sempre'),REGOLE.map(([a,b])=>el('div',{class:'li'},el('span',{class:'t'},a,el('small',{},b)))))]}
+finestre.imp=()=>({titolo:'Impostazioni',corpo:[el('p',{class:'f mut'},'I simboli sono quelli usati in tutta Europa. Per le macchie valgono le regole generali: se il capo è prezioso, meglio la lavanderia.'),impComuni()]});
+App.avvia({nome:'Bucato',comune:true,raccolte:['capi','imp'],prima:x=>{if(x)({e,riga,oggi,mac}=x)},
+  viste:{mac:{titolo:'Macchie',icona:'M12 3.500c3.500 4.500 6 7.500 6 11a6 6 0 01-12 0c0-3.500 2.500-6.500 6-11z',vista:vistaMac},eti:{titolo:'Etichette',icona:'M4 8l2 10h12l2-10M4 8q2 2.500 4 0t4 0 4 0 4 0',vista:vistaEti},lava:{titolo:'Lavatrice',icona:'M5 3.500h14v17H5zM5 8h14M12 10.500a4 4 0 100 8 4 4 0 000-8zM8 6h.01',vista:vistaLava}}});
+</script></body></html>

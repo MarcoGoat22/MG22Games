@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Come si dice?</title>
+<link rel="stylesheet" href="../../font/4c0413833342.css">
+<style>
+/* Base comune delle app: antracite, Playfair Display per i titoli, DM Sans per il resto.
+   Ogni app cambia solo --acc (il suo colore) e aggiunge le sue parti. */
+:root{color-scheme:dark;--bg:#161718;--panel:#1f2022;--up:#27282b;--line:#2f3034;--ink:#ecece9;--mut:#9a9ca2;--acc:#d9d9d6;--bad:#e58a7b;--ok:#93bf9d;
+--serif:"Playfair Display","Didot","Bodoni 72",Georgia,serif;--sans:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--e:cubic-bezier(.2,0,0,1);--navh:64px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100dvh}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1,h2,h3,p{margin:0;font-weight:400}
+h2{font-family:var(--serif);font-size:22px;line-height:1.2;letter-spacing:-.01em}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.num{font-family:var(--serif);font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum","tnum"}
+.mut{color:var(--mut)}.sm{font-size:14px}.row{display:flex;align-items:center;gap:12px}.grow{flex:1}.wrap{flex-wrap:wrap}
+
+/* testata */
+.top{max-width:1120px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.top h1{font-family:var(--serif);font-size:23px;line-height:1.2;letter-spacing:-.01em}
+.tabs{display:flex;gap:4px;margin-left:18px}
+.tabs button{border:0;background:none;color:var(--mut);padding:0 14px;height:44px;border-radius:12px;display:flex;align-items:center;gap:8px;font-size:15px;transition:color .15s,background .15s}
+.tabs svg.i{width:19px;height:19px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-current=page]{color:var(--ink);background:var(--panel)}
+main{max-width:1120px;margin:0 auto;padding:14px 20px 72px;display:block;outline:none}
+main.entra{animation:entra .28s var(--e)}
+@keyframes entra{from{opacity:.2;transform:translateY(6px)}}
+.sec{margin-top:40px}
+.sech{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;min-height:44px}
+.cols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:56px;align-items:start}
+
+/* pulsanti */
+.btn,.ghost{border-radius:12px;min-height:44px;padding:0 18px;font-size:15px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,border-color .15s,color .15s,transform .12s,opacity .15s;white-space:nowrap}
+.btn{border:0;background:var(--acc);color:#161718}
+.btn:hover{opacity:.9}.btn:active,.ghost:active{transform:scale(.97)}
+.btn:disabled{opacity:.4;cursor:default}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink);font-weight:400}
+.ghost:hover{border-color:var(--mut)}
+.ghost.bad{color:var(--bad)}
+.ico{width:44px;height:44px;border:0;background:none;border-radius:50%;display:grid;place-items:center;color:var(--mut);flex:none;transition:color .15s,background .15s}
+.ico:hover{color:var(--ink);background:var(--panel)}
+.link{border:0;background:none;color:var(--mut);padding:0;min-height:44px;font-size:15px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.link:hover{color:var(--ink)}
+.wide{width:100%}
+
+/* campi */
+.f{display:block;margin-top:18px}
+.f>span,.lab{display:block;color:var(--mut);font-size:14px;margin-bottom:7px}
+.in{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:0 14px;font-size:16px;outline:none;transition:border-color .15s;appearance:none}
+textarea.in{padding:12px 14px;min-height:92px;resize:vertical;line-height:1.5}
+select.in{background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(-45deg,transparent 50%,var(--mut) 50%);background-size:6px 6px;background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px;background-repeat:no-repeat;padding-right:38px}
+.in:focus{border-color:var(--acc)}
+.in::placeholder{color:#75777d}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:none;border-radius:99px;min-height:44px;padding:0 16px;font-size:15px;display:inline-flex;align-items:center;gap:8px;transition:background .15s,border-color .15s,color .15s}
+.chip:hover{border-color:var(--mut)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#161718}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1 1 auto;border:0;background:none;color:var(--mut);min-height:40px;border-radius:9px;font-size:15px;padding:0 12px;transition:background .15s,color .15s}
+.seg button[aria-pressed=true]{background:var(--up);color:var(--ink)}
+.sw{appearance:none;width:50px;height:30px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;flex:none;margin:0;transition:background .2s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:var(--ink);transition:transform .2s var(--e)}
+.sw:checked{background:var(--acc)}.sw:checked::after{transform:translateX(20px);background:#161718}
+
+/* righe di elenco */
+.li{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
+button.li:hover .t{color:var(--acc)}
+.li .t{flex:1;overflow-wrap:anywhere;transition:color .15s}
+.li .t small{display:block;color:var(--mut);font-size:14px;line-height:1.35}
+.nil{color:var(--mut);padding:14px 0;max-width:46ch}
+.bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--acc);transition:width .5s var(--e)}
+
+/* finestra: dal basso sul telefono, al centro sul computer */
+dialog{border:0;padding:0;background:var(--panel);color:var(--ink);border-radius:22px;width:min(480px,calc(100vw - 32px));max-height:min(88dvh,820px);overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 70px rgba(0,0,0,.5);outline:none}
+dialog:focus-visible{outline:none}
+dialog[open]{animation:pop .26s var(--e)}
+@keyframes pop{from{opacity:0;transform:translateY(18px)}}
+dialog::backdrop{background:rgba(8,8,9,.62)}
+.shh{position:sticky;top:0;background:var(--panel);z-index:2;display:flex;align-items:center;justify-content:space-between;padding:14px 12px 6px 24px}
+.shb{padding:0 24px 24px}
+.shf{display:flex;gap:10px;margin-top:26px}
+.shf .btn{flex:1}
+
+#toast{position:fixed;left:50%;bottom:26px;translate:-50% 0;z-index:60;background:var(--ink);color:#161718;border-radius:14px;padding:4px 6px 4px 18px;min-height:48px;display:flex;align-items:center;gap:10px;font-size:15px;max-width:calc(100vw - 32px);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .25s var(--e);inset-block-start:auto;margin:0;border:0;width:max-content}
+#toast.on{opacity:1;transform:none;pointer-events:auto}
+#toast button{border:0;background:none;color:#161718;font-weight:600;min-height:40px;padding:0 12px}
+#toast span{padding:8px 12px 8px 0}
+#avviso{max-width:1120px;margin:0 auto;padding:0 20px;color:var(--mut);font-size:14px}
+.load{display:grid;place-items:center;min-height:50vh;color:var(--mut)}
+
+@media(max-width:820px){
+  .top{padding:10px 8px 6px 20px}.top h1{font-size:22px}
+  main{padding:8px 20px calc(var(--navh) + 56px)}
+  .tabs{position:fixed;inset:auto 0 0 0;z-index:20;margin:0;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom));gap:0}
+  .tabs button{flex:1;flex-direction:column;gap:3px;font-size:13px;height:54px;padding:0;justify-content:center;border-radius:12px}
+  .tabs svg.i{width:22px;height:22px}
+  .tabs button[aria-current=page]{background:none;color:var(--acc)}
+  .cols{grid-template-columns:minmax(0,1fr);gap:0}
+  dialog{margin:auto 0 0;width:100vw;max-width:100vw;border-radius:22px 22px 0 0;max-height:92dvh}
+  @keyframes pop{from{transform:translateY(60px);opacity:0}}
+  .shb{padding:0 20px calc(22px + env(safe-area-inset-bottom))}.shh{padding-left:20px}
+  #toast{bottom:calc(var(--navh) + 16px)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
+/* Claude al lavoro */
+.lavora{display:flex;align-items:center;gap:14px;min-height:52px;color:var(--mut)}
+.lavora i{width:10px;height:10px;border-radius:50%;background:var(--acc);flex:none;animation:batte 1.5s ease-in-out infinite}
+@keyframes batte{50%{transform:scale(.55);opacity:.5}}
+.mic[aria-pressed=true]{background:var(--acc);color:#161718}
+.indietro{display:inline-flex;align-items:center;gap:4px;margin-left:-6px;border:0;background:none;color:var(--mut);min-height:44px;padding:0 10px 0 0}
+.indietro:hover{color:var(--ink)}
+.titolo{font-family:var(--serif);font-size:clamp(32px,8vw,48px);line-height:1.08;letter-spacing:-.02em;overflow-wrap:anywhere;text-wrap:balance}
+:root{--acc:#8fb0f5}
+.lingue{display:flex;gap:8px;overflow-x:auto;margin:0 -20px 16px;padding:0 20px;scrollbar-width:none}.lingue::-webkit-scrollbar{display:none}.lingue .chip{flex:none}
+/* ogni lingua ha il cartello stradale del suo paese */
+.targa{position:relative;border-radius:10px;padding:34px 26px 28px;text-align:center;min-height:190px;display:grid;align-content:center;gap:8px;overflow-wrap:anywhere;box-shadow:0 14px 30px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.1);cursor:zoom-in;border:0;width:100%}
+.targa b{font-weight:600;font-size:clamp(25px,7vw,38px);line-height:1.2;display:block}
+.targa em{font-style:normal;font-size:17px;opacity:.85;display:block;letter-spacing:.01em}
+.targa.lunga b{font-size:clamp(18px,4.800vw,24px);font-weight:500;line-height:1.4}
+.targa::before,.targa::after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:rgba(0,0,0,.35);top:12px;box-shadow:inset 0 1px 1px rgba(0,0,0,.5)}.targa::before{left:12px}.targa::after{right:12px}
+.t-en{background:#f6f5f0;color:#16181b;box-shadow:0 14px 30px rgba(0,0,0,.4),inset 0 0 0 5px #f6f5f0,inset 0 0 0 7px #16181b}.t-en em{color:#b3202c;opacity:1}
+.t-fr{background:#1c3f8f;color:#fff;box-shadow:0 14px 30px rgba(0,0,0,.4),inset 0 0 0 7px #1d6a4a,inset 0 0 0 9px #e9ecdf}
+.t-de{background:#f7c600;color:#17181a;box-shadow:0 14px 30px rgba(0,0,0,.4),inset 0 0 0 5px #f7c600,inset 0 0 0 9px #17181a;border-radius:16px}
+.t-es{background:#f4efe2;color:#1d3f7d;box-shadow:0 14px 30px rgba(0,0,0,.4),inset 0 0 0 8px #2b62ad,inset 0 0 0 11px #f4efe2,inset 0 0 0 13px #d9a632;font-family:var(--serif)}.t-es em{font-family:var(--sans);color:#6b4f18;opacity:1}
+.t-pt{color:#1b4586;background:linear-gradient(#f5f7f8,#f5f7f8) padding-box,repeating-conic-gradient(from 45deg,#2f6db5 0 25%,#dfeaf4 0 50%) 0 0/18px 18px border-box;border:14px solid transparent;padding:26px 18px;background-clip:padding-box,border-box;font-family:var(--serif)}.t-pt em{font-family:var(--sans)}
+.t-el{background:#0d5eaf;color:#fff;box-shadow:0 14px 30px rgba(0,0,0,.4),inset 0 0 0 6px #0d5eaf,inset 0 0 0 9px #fff}
+.sotto{display:flex;gap:10px;justify-content:center;margin-top:14px}.sotto>*{flex:1 1 auto;max-width:190px}
+.fr{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.fr>button:first-child{flex:1;border:0;background:none;text-align:left;padding:11px 0;min-height:58px;line-height:1.35}
+.fr small{display:block;color:var(--mut);font-size:15px}
+.fr[aria-current] >button:first-child{color:var(--acc)}
+.fr .ico[aria-pressed=true]{color:var(--acc)}.fr .ico[aria-pressed=true] .i{fill:currentColor}
+.fisso{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 92%,transparent);padding:8px 0 16px;margin-top:-8px}
+@media(max-width:820px){.fisso .targa{min-height:128px;padding:26px 20px 18px}.fisso .targa b{font-size:clamp(21px,5.800vw,28px)}.t-pt.targa{padding:18px 12px 12px}}
+.grande{width:100vw!important;max-width:100vw!important;height:100dvh;max-height:100dvh!important;border-radius:0!important;margin:0!important;padding:0;background:none}
+.grande .targa{height:100%;border-radius:0;cursor:zoom-out;padding:40px 30px}.grande .targa b{font-size:clamp(38px,11vw,96px)}.grande .targa.lunga b{font-size:clamp(25px,6.500vw,50px)}
+@media(min-width:821px){.lingue{flex-wrap:wrap;overflow:visible;margin-inline:0;padding:0}}
+@media(max-width:820px){.lingue .chip{padding:0 13px}}
+</style></head><body><script>
+/* Base comune delle app: elementi, date, dati, finestre, schede. */
+const $=s=>document.querySelector(s);
+
+/* crea un elemento: el('button',{class:'btn',onclick:f},'Testo'). Il testo entra sempre come testo, mai come HTML */
+function el(tag,at,...kids){
+  const n=document.createElement(tag);
+  for(const k in at||{}){const v=at[k];if(v==null||v===false)continue;
+    if(k.startsWith('on'))n.addEventListener(k.slice(2),v);
+    else if(k==='style')n.style.cssText=v;
+    else if(k==='value')n.value=v;
+    else if(k==='checked')n.checked=v;
+    else n.setAttribute(k,v===true?'':v)}
+  n.append(...kids.flat(9).filter(x=>x!=null&&x!==false));
+  return n}
+const SVG='http://www.w3.org/2000/svg';
+function sv(tag,at,...kids){const n=document.createElementNS(SVG,tag);for(const k in at||{})if(at[k]!=null)k.startsWith('on')?n.addEventListener(k.slice(2),at[k]):n.setAttribute(k,at[k]);n.append(...kids.flat(9).filter(x=>x!=null&&x!==false));return n}
+const ICONE={
+  piu:'M12 5v14M5 12h14',meno:'M5 12h14',chiudi:'M6 6l12 12M18 6L6 18',ok:'M5 12.5l4.5 4.5L19 7.5',sx:'M15 5l-7 7 7 7',dx:'M9 5l7 7-7 7',giu:'M5 9l7 7 7-7',su:'M5 15l7-7 7 7',
+  opz:'M4 7h9M19 7h1M4 17h1M11 17h9M16 4.5v5M8 14.5v5',cal:'M5 6h14v14H5zM5 10.5h14M9 3.5V7M15 3.5V7',lista:'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',
+  oggi:'M12 4a8 8 0 100 16 8 8 0 000-16zM12 8v4.5l3 2',grafo:'M5 20V11M12 20V4M19 20v-6',matita:'M4 20l1-4L16.5 4.5l3 3L8 19zM14 7l3 3',cestino:'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',
+  play:'M8 5l11 7-11 7z',pausa:'M8.5 5v14M15.5 5v14',avanti:'M6 5l9 7-9 7zM18.5 5v14',stop:'M7 7h10v10H7z',cerca:'M11 5a6 6 0 100 12 6 6 0 000-12zM15.5 15.5L20 20',copia:'M9 9h11v11H9zM15 9V4H4v11h5',
+  dado:'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.500'};
+const ic=(n,at)=>sv('svg',{class:'i',viewBox:'0 0 24 24','aria-hidden':'true',...at},sv('path',{d:ICONE[n]||n}));
+
+/* ---------- date (sempre ora locale) ---------- */
+const p2=n=>String(n).padStart(2,'0');
+const dk=(d=new Date())=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const kd=k=>new Date(k+'T12:00');
+const piuG=(k,n)=>{const d=kd(k);d.setDate(d.getDate()+n);return dk(d)};
+const diffG=(a,b)=>Math.round((kd(b)-kd(a))/864e5);
+const lun=k=>piuG(k,-((kd(k).getDay()+6)%7));
+const fdata=(k,o)=>kd(k).toLocaleDateString('it-IT',o||{weekday:'long',day:'numeric',month:'long'});
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const quando=k=>{const d=diffG(dk(),k);return d===0?'Oggi':d===-1?'Ieri':d===1?'Domani':cap(fdata(k,{weekday:'short',day:'numeric',month:'short'}))};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const pl=(n,uno,tanti)=>n+' '+(n===1?uno:tanti);
+
+/* ---------- memoria del solo dispositivo: può mancare ---------- */
+const loc={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- dati ----------
+   D.c.<raccolta> = {id: documento}. D.set / D.del salvano subito sullo schermo e poi nel database.
+   Finché il database non risponde le modifiche aspettano in coda (anche se si chiude la pagina).
+   Senza database (copia aperta dal computer) tutto resta su questo dispositivo. */
+const D={c:{},app:'',modo:'attesa',pronto:false,coda:{},corso:{},base:{},noto:{},
+  async avvia(app,raccolte,{comune=false}={}){
+    this.app=app;this.racc=raccolte;for(const r of raccolte){this.c[r]={};this.base[r]={}}
+    this.coda=loc.get(app+':coda',{});
+    const timer=setTimeout(()=>{if(!this.pronto){avviso('Non riesco ancora a leggere i dati salvati. Puoi iniziare: appena si collega salvo tutto.');this.vai()}},10000);
+    let db=null,id=null;
+    try{if(self.claude?.use){db=await claude.use('db');if(db&&!comune){id=await (await claude.use('user'))?.id();if(!id)db=null}}}catch(e){db=null}
+    if(!db){clearTimeout(timer);this.modo='locale';for(const r of raccolte)this.base[r]=loc.get(app+':'+r,{});this.svuota();
+      avviso(self.claude?'I dati restano solo su questo dispositivo.':'');this.vai();return}
+    this.db=db;this.radice=comune?'':'data/users/'+id+'/'+app+'/';
+    let mancano=raccolte.length;
+    for(const r of raccolte)db.collection(this.radice+r).onSnapshot(s=>{
+      const o={};s.docs.forEach(d=>o[d.id]=d.data());this.base[r]=o;
+      if(!s.metadata?.fromCache&&!this.noto[r]){this.noto[r]=1;if(!--mancano){clearTimeout(timer);avviso('');this.modo='db';this.svuota();this.vai();return}}
+      if(this.pronto)this.ricalcola(r);
+    },e=>{clearTimeout(timer);avviso('Collegamento ai dati perso. Riapri la pagina per continuare.');this.vai()});
+  },
+  vai(){for(const r of this.racc)this.fondi(r);this.pronto=true;this.cambia?.()},
+  fondi(r){const o={...this.base[r]};for(const k in this.coda)if(k.startsWith(r+'/')){const id=k.slice(r.length+1),v=this.coda[k];if(v===null)delete o[id];else o[id]=v}
+    for(const k in this.corso)if(k.startsWith(r+'/')&&!(k in this.coda)){const id=k.slice(r.length+1),v=this.corso[k];if(v===null)delete o[id];else o[id]=v}
+    this.c[r]=o},
+  ricalcola(r){this.fondi(r);this.cambia?.(r)},
+  set(r,id,v){this.coda[r+'/'+id]=JSON.parse(JSON.stringify(v));this.dopo(r)},
+  del(r,id){this.coda[r+'/'+id]=null;this.dopo(r)},
+  dopo(r){this.fondi(r);loc.set(this.app+':coda',this.coda);clearTimeout(this.t);this.t=setTimeout(()=>this.cambia?.(r),0);this.svuota()},
+  svuota(){
+    if(this.modo==='locale'){const t=new Set();for(const k in this.coda){const i=k.indexOf('/'),r=k.slice(0,i),id=k.slice(i+1);if(!this.base[r])continue;if(this.coda[k]===null)delete this.base[r][id];else this.base[r][id]=this.coda[k];t.add(r)}
+      this.coda={};loc.set(this.app+':coda',null);t.forEach(r=>loc.set(this.app+':'+r,this.base[r]));return}
+    if(this.modo!=='db')return;
+    for(const k in this.coda)if(!(k in this.corso))this.invia(k)},
+  /* un salvataggio alla volta per documento */
+  async invia(k,prova=0){
+    const v=this.coda[k];delete this.coda[k];this.corso[k]=v;
+    try{const d=this.db.doc(this.radice+k);await(v===null?d.delete():d.set(v));
+      const i=k.indexOf('/'),r=k.slice(0,i),id=k.slice(i+1);if(v===null)delete this.base[r][id];else this.base[r][id]=v;
+      delete this.corso[k];loc.set(this.app+':coda',Object.keys(this.coda).length?this.coda:null);
+      if(k in this.coda)this.invia(k)}
+    catch(e){delete this.corso[k];const c=e?.code;
+      if(prova<6&&(!c||c==='unavailable'||c==='resource_exhausted')){if(!(k in this.coda))this.coda[k]=v;this.corso[k]=this.coda[k];
+        setTimeout(()=>{delete this.corso[k];this.invia(k,prova+1)},1200*2**prova)}
+      else{const r=k.slice(0,k.indexOf('/'));this.ricalcola(r);
+        toast(c==='quota_exceeded'?'Spazio pieno: questa modifica non è stata salvata.':'Questa modifica non è stata salvata.')}}},
+  lista(r){return Object.entries(this.c[r]).map(([id,v])=>({...v,id}))},
+  /* impostazioni: un solo documento */
+  imp(){return this.c.imp?.main||{}},
+  setImp(o){this.set('imp','main',{...this.imp(),...o})}
+};
+function avviso(t){const a=$('#avviso');if(a){a.textContent=t;a.hidden=!t}}
+
+/* ---------- messaggio in basso, con "Annulla" ---------- */
+let toT;
+function toast(t,az,f){
+  let n=$('#toast');if(!n){n=el('div',{id:'toast',role:'status'});document.body.append(n)}
+  const casa=$('dialog[open]')||document.body;if(n.parentNode!==casa)casa.append(n);
+  n.replaceChildren(el('span',{},t),...(az?[el('button',{onclick:()=>{f();n.classList.remove('on')}},az)]:[]));
+  void n.offsetWidth;n.classList.add('on');clearTimeout(toT);toT=setTimeout(()=>n.classList.remove('on'),az?6000:2800)}
+
+/* elimina con "Annulla" */
+function elimina(r,id,testo){const v=D.c[r][id];D.del(r,id);toast(testo||'Eliminato','Annulla',()=>D.set(r,id,v))}
+
+/* ---------- finestre ----------
+   finestre.nome=(b)=>({titolo, corpo:[...], salva}) ; b è la bozza: JSON semplice, sopravvive a un aggiornamento della pagina */
+const finestre={};
+let fin=null;
+function apri(nome,b={}){
+  let d=$('#fin');if(!d){d=el('dialog',{id:'fin'});document.body.append(d);
+    d.addEventListener('close',()=>{const c=fin?.chiusa;fin=null;const t=$('#toast');if(t)document.body.append(t);d.replaceChildren();c?.();D.cambia?.()});
+    let giu=false;d.addEventListener('pointerdown',e=>giu=e.target===d);d.addEventListener('click',e=>{if(e.target===d&&giu)d.close()})}
+  fin={nome,b};disegnaFin();if(!d.open)d.showModal();d.scrollTop=0;
+  const a=d.querySelector('[data-primo]');if(a)a.focus();else d.focus()}
+function disegnaFin(){
+  const d=$('#fin'),v=finestre[fin.nome](fin.b),y=d.scrollTop;fin.chiusa=v.chiusa;d.setAttribute('aria-label',v.titolo);
+  const corpo=v.salva?el('form',{class:'shb',novalidate:true,onsubmit:e=>{e.preventDefault();v.salva()}},v.corpo):el('div',{class:'shb'},v.corpo);
+  tieni(d,()=>d.replaceChildren(el('div',{class:'shh'},el('h2',{},v.titolo),el('button',{class:'ico',type:'button','aria-label':'Chiudi',onclick:chiudi},ic('chiudi'))),corpo));
+  d.scrollTop=y}
+const chiudi=()=>$('#fin')?.close();
+/* ridisegna senza perdere il campo in cui si sta scrivendo (serve data-k) */
+function tieni(box,f){
+  const a=document.activeElement,k=a&&box.contains(a)?a.dataset?.k:null,s=k&&'selectionStart'in a?[a.selectionStart,a.selectionEnd]:null,val=k?a.value:null;f();
+  if(k){const n=[...box.querySelectorAll('[data-k]')].find(x=>x.dataset.k===k);if(n){if(val!=null&&n.value!==val&&/INPUT|TEXTAREA/.test(n.tagName)&&n.type!=='checkbox')n.value=val;n.focus({preventScroll:true});try{if(s&&s[0]!=null)n.setSelectionRange(...s)}catch(e){}}}}
+
+/* pezzi per le finestre: scrivono nella bozza b */
+const campo=(lab,b,k,at={})=>el('label',{class:'f'},el('span',{},lab),el(at.righe?'textarea':'input',{class:'in',id:'f-'+k,'data-k':k,autocomplete:'off',...at,righe:null,value:b[k]??'',oninput:e=>{b[k]=e.target.value;at.poi?.()},poi:null}));
+const scelta=(lab,b,k,op,poi)=>el('div',{class:'f',role:'group','aria-label':lab||null},lab?el('span',{},lab):null,el('div',{class:'chips'},op.map(o=>{const[v,t,x]=Array.isArray(o)?o:[o,o];return el('button',{type:'button',class:'chip','data-k':k+':'+v,'aria-pressed':String(b[k]===v),onclick:()=>{b[k]=v;poi?.();disegnaFin()}},x||null,t)})));
+const segm=(op,val,f,lab)=>el('div',{class:'seg',role:'group','aria-label':lab||null},op.map(([v,t])=>el('button',{type:'button','aria-pressed':String(v===val),'data-k':'seg:'+v,onclick:()=>f(v)},t)));
+const piede=(testo,via)=>el('div',{class:'shf'},via?el('button',{type:'button',class:'ghost bad',onclick:via},'Elimina'):null,el('button',{class:'btn',type:'submit'},testo));
+function errore(b,t){b._err=t;disegnaFin()}
+const err=b=>b._err?el('p',{class:'f',role:'alert',style:'color:var(--bad)'},b._err):null;
+
+/* ---------- schede ---------- */
+const App={vista:'',viste:{},
+  avvia({nome,viste,raccolte,comune,prima}){
+    this.viste=viste;this.nome=nome;
+    const h=location.hash.slice(1);this.vista=viste[h]?h:Object.keys(viste)[0];
+    const nav=el('nav',{class:'tabs','aria-label':'Sezioni'},Object.entries(viste).filter(([,v])=>v.titolo).map(([k,v])=>el('button',{'data-v':k,onclick:()=>this.vai(k)},ic(v.icona),v.titolo)));
+    document.body.prepend(el('header',{class:'top'},el('h1',{},nome),nav,el('span',{class:'grow'}),el('div',{id:'az',class:'row',style:'gap:0'}),el('button',{class:'ico','aria-label':'Impostazioni',onclick:()=>apri('imp',{...D.imp()})},ic('opz'))),el('p',{id:'avviso',role:'status',hidden:true}),el('main',{tabindex:'-1'},el('div',{class:'load'},'Apro i tuoi dati')));
+    if(Object.values(viste).filter(v=>v.titolo).length<2){nav.hidden=true;document.body.style.setProperty('--navh','0px')}
+    addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(viste[v]&&v!==this.vista)this.vai(v)});
+    D.cambia=()=>{if(D.pronto)this.disegna()};
+    /* a mezzanotte la pagina passa al giorno nuovo da sola */
+    let g=dk();setInterval(()=>{if(dk()!==g){g=dk();this.giorno?.();this.disegna()}},20000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dk()!==g){g=dk();this.giorno?.();this.disegna()}});
+    const parti=(s)=>{if(s?.vista&&viste[s.vista])this.vista=s.vista;prima?.(s?.extra);D.avvia(nome.toLowerCase().replace(/[^a-z]/g,''),raccolte,{comune}).catch(e=>{console.error(e)});
+      if(s?.fin&&finestre[s.fin.nome]){const c=D.cambia;D.cambia=r=>{D.cambia=c;c(r);apri(s.fin.nome,s.fin.b)}}};
+    const hot=self.claude?.hot;hot?.snapshot?.(()=>({vista:this.vista,fin:fin&&{nome:fin.nome,b:fin.b},extra:this.extra?.()}));
+    hot?.ready?hot.ready(parti):parti(hot?.data)},
+  vai(v){this.vista=v;try{history.replaceState(null,'','#'+v)}catch(e){}this.disegna();scrollTo(0,0);const m=$('main');m.classList.remove('entra');void m.offsetWidth;m.classList.add('entra')},
+  disegna(){if(fin&&fin.viva)disegnaFin();
+    const m=$('main'),v=this.viste[this.vista];
+    document.querySelectorAll('.tabs [data-v]').forEach(b=>b.dataset.v===this.vista?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+    tieni(m,()=>m.replaceChildren(...[v.vista()].flat(9).filter(Boolean)));v.dopo?.()}};
+
+
+/* ===== Coda della base per le app che non usano l'aiuto di un'intelligenza artificiale =====
+   Prende il posto di ai.js e delle impostazioni comuni quando nella cartella dell'app c'è il file «offline» (vedi unisci.sh).
+   Tutto funziona anche senza internet e fuori dall'account: i dati stanno nel database se c'è, altrimenti nel dispositivo. */
+ICONE.indietro='M15 6l-6 6 6 6';ICONE.condividi='M12 15V4M8 7.500L12 3.500l4 4M6 11H5v9h14v-9h-1';ICONE.cuore='M12 20s-7.500-4.600-7.500-10A4.300 4.300 0 0112 7.200 4.300 4.300 0 0119.500 10c0 5.400-7.500 10-7.500 10z';
+const alto=t=>{if(!t)return;t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};
+const fermo=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const norma=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+async function copia(t,ok){try{await navigator.clipboard.writeText(t);return ok?.(),true}catch(e){
+  const a=el('textarea',{style:'position:fixed;opacity:0;top:0',value:t});($('dialog[open]')||document.body).append(a);a.select();let r=false;try{r=document.execCommand('copy')}catch(e){}a.remove();r?ok?.():toast('Non riesco a copiare: tieni premuto sul testo');return r}}
+/* manda un testo a un'altra app (telefono) o lo copia */
+async function manda(testo,titolo){if(matchMedia('(pointer:coarse)').matches&&navigator.share){try{await navigator.share({title:titolo,text:testo});return}catch(e){if(e?.name==='AbortError')return}}copia(testo,()=>toast('Copiato, incollalo dove vuoi'))}
+/* un file: prima la via dell'artefatto, poi quella del telefono, poi quella del computer */
+async function salvaFile(nome,testo){
+  let dl=null;try{dl=await self.claude?.use?.('downloads')}catch(e){}
+  if(dl){try{await dl.save({filename:nome,data:testo});return}catch(e){if(/declin|cancel|abort/i.test((e?.code||'')+(e?.message||'')))return}}
+  if(self.claude?.use){copia(testo,()=>toast('Copiato: incollalo dove vuoi'));return}
+  const f=new File([testo],nome,{type:nome.endsWith('.ics')?'text/calendar':'application/json'});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch(e){if(e?.name!=='AbortError')toast('Non riesco a salvare il file')}return}
+  const a=el('a',{href:URL.createObjectURL(f),download:nome});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
+/* rimette i dati di una copia: aggiunge e aggiorna, non cancella niente. Accetta solo raccolte di questa app */
+async function rimetti(file){let o;try{o=JSON.parse(await file.text())}catch(e){toast('Questo file non è una copia dei dati');return}
+  let n=0;for(const r of D.racc)if(o?.[r]&&typeof o[r]==='object')for(const id in o[r])if(/^[\w\-]{1,80}$/.test(id)&&o[r][id]&&typeof o[r][id]==='object'){D.set(r,id,o[r][id]);n++}
+  chiudi();toast(n?'Dati rimessi a posto':'In questo file non c\'è niente per questa app')}
+function impComuni(){
+  const inst=el('button',{type:'button',class:'li',hidden:true},el('span',{class:'t'},'Installa sul computer',el('small',{},'Si apre come una app, con la sua finestra')));
+  (async()=>{try{const d=await self.claude?.use?.('desktop');if(d?.install&&await d.install.state()==='available'){inst.hidden=false;inst.onclick=()=>d.install.request()}}catch(e){}})();
+  const f=el('input',{type:'file',id:'f-copia',accept:'.json,application/json',hidden:true,onchange:e=>{const x=e.target.files[0];if(x)rimetti(x)}});
+  return el('div',{class:'f'},inst,el('button',{type:'button',class:'li',onclick:()=>salvaFile(D.app+'-'+dk()+'.json',JSON.stringify(D.c,null,1))},el('span',{class:'t'},'Salva una copia dei dati',el('small',{},'Un file con tutto quello che hai scritto'))),
+    el('button',{type:'button',class:'li',onclick:()=>f.click()},el('span',{class:'t'},'Rimetti una copia',el('small',{},'Da un file salvato prima: aggiunge, non cancella'))),f)}
+/* italiano | inglese | spagnolo | francese | tedesco | portoghese | greco. Dopo ~ la pronuncia all'italiana: in maiuscolo dove cade la voce. # apre un gruppo */
+const LING={en:['Inglese','en-GB'],es:['Spagnolo','es-ES'],fr:['Francese','fr-FR'],de:['Tedesco','de-DE'],pt:['Portoghese','pt-PT'],el:['Greco','el-GR']};
+const FRASI=`
+#Per cominciare
+Buongiorno|Good morning~gud MÒR-nin|Buenos días~BUÈ-nos DÌ-as|Bonjour~bon-GIÙR|Guten Tag~GÙ-ten tak|Bom dia~bon DÌ-a|Καλημέρα~ca-li-MÈ-ra
+Buonasera|Good evening~gud ÌV-nin|Buenas tardes~BUÈ-nas TÀR-des|Bonsoir~bon-SUÀR|Guten Abend~GÙ-ten À-bent|Boa noite~BÓ-a NÓI-te|Καλησπέρα~ca-li-SPÈ-ra
+Ciao|Hi~ài|Hola~Ò-la|Salut~sa-LIÙ|Hallo~HÀ-lo|Olá~o-LÀ|Γεια σας~ià sas
+Arrivederci|Goodbye~gud-BÀI|Adiós~a-DIÒS|Au revoir~o-rë-VUÀR|Auf Wiedersehen~auf VÌ-der-zeen|Adeus~a-DÈ-ush|Αντίο~a-DÌ-o
+Per favore|Please~plìis|Por favor~por fa-VÒR|S'il vous plaît~sil vu PLÈ|Bitte~BÌT-te|Por favor~pur fa-VÓR|Παρακαλώ~pa-ra-ca-LÒ
+Grazie|Thank you~THÈNK iu|Gracias~GRÀ-thias|Merci~mer-SÌ|Danke~DÀN-che|Obrigado~o-bri-GÀ-du|Ευχαριστώ~ef-ca-ri-STÒ
+Prego, di niente|You're welcome~ior UÈL-cam|De nada~de NÀ-da|De rien~dë RIÈN|Gern geschehen~ghern ghe-SCÉ-en|De nada~de NÀ-da|Παρακαλώ~pa-ra-ca-LÒ
+Scusi, per attirare l'attenzione|Excuse me~ex-CHIÙS mi|Perdone~per-DÒ-ne|Excusez-moi~ex-chiu-zé MUÀ|Entschuldigung~ent-SCIÙL-di-gung|Com licença~con li-SÉN-sa|Συγγνώμη~si-GHNÒ-mi
+Mi dispiace|I'm sorry~àim SÒ-ri|Lo siento~lo SIÈN-to|Je suis désolé~gë sui de-zo-LÉ|Es tut mir leid~es tut mia LÀIT|Desculpe~desh-CÙL-pe|Λυπάμαι~li-PÀ-me
+Sì|Yes~ies|Sí~sì|Oui~uì|Ja~ià|Sim~sin|Ναι~ne
+No|No~nòu|No~no|Non~non|Nein~nàin|Não~nàun|Όχι~Ò-hi
+Non capisco|I don't understand~ai dont an-der-STÈND|No entiendo~no en-TIÈN-do|Je ne comprends pas~gë në con-PRÀN pa|Ich verstehe nicht~ihh fer-STÉ-e niht|Não percebo~nàun per-SÉ-bu|Δεν καταλαβαίνω~dhen ca-ta-la-VÈ-no
+Parla italiano?|Do you speak Italian?~du iu spìk i-TÀ-lian|¿Habla italiano?~À-bla i-ta-LIÀ-no|Parlez-vous italien ?~par-lé VU i-ta-LIÈN|Sprechen Sie Italienisch?~SCPRÈ-hen zi i-ta-LIÉ-nish|Fala italiano?~FÀ-la i-ta-li-À-nu|Μιλάτε ιταλικά;~mi-LÀ-te i-ta-li-CÀ
+Può parlare più piano?|Could you speak more slowly?~cud iu spìk mor SLÒU-li|¿Puede hablar más despacio?~PUÈ-de a-BLÀR mas des-PÀ-thio|Pouvez-vous parler plus lentement ?~pu-vé VU par-lé pliù lan-të-MÀN|Können Sie langsamer sprechen?~CHÉN-nen zi LÀNG-za-mer SCPRÈ-hen|Pode falar mais devagar?~PÒ-de fa-LÀR màish de-va-GÀR|Πιο αργά, παρακαλώ~piò ar-GÀ pa-ra-ca-LÒ
+Me lo può scrivere?|Could you write it down?~cud iu ràit it DÀUN|¿Me lo puede escribir?~me lo PUÈ-de es-cri-BÌR|Pouvez-vous l'écrire ?~pu-vé VU le-CRÌR|Können Sie das aufschreiben?~CHÉN-nen zi das ÀUF-shrai-ben|Pode escrever, por favor?~PÒ-de shcre-VÉR pur fa-VÓR|Μπορείτε να το γράψετε;~bo-RÌ-te na to GRÀP-se-te
+#A tavola
+Un tavolo per due, per favore|A table for two, please~e TÈI-bol for tu plìis|Una mesa para dos, por favor~Ù-na MÈ-sa PÀ-ra dos por fa-VÒR|Une table pour deux, s'il vous plaît~iùn tabl pur DË sil vu PLÈ|Einen Tisch für zwei, bitte~ÀI-nen tish fiùr zvài BÌT-te|Uma mesa para dois, por favor~Ù-ma MÉ-za PÀ-ra dòish pur fa-VÓR|Ένα τραπέζι για δύο, παρακαλώ~È-na tra-PÈ-zi ià DHÌ-o pa-ra-ca-LÒ
+Ho prenotato|I have a reservation~ai hev e re-zer-VÈI-shon|Tengo una reserva~TÈN-go Ù-na re-SÈR-va|J'ai une réservation~gé iùn re-zer-va-SIÒN|Ich habe reserviert~ihh HÀ-be re-zer-VÌRT|Tenho uma reserva~TÈ-gno Ù-ma re-ZÈR-va|Έχω κάνει κράτηση~È-ho CÀ-ni CRÀ-ti-si
+Il menù, per favore|The menu, please~dhe MÈ-niu plìis|La carta, por favor~la CÀR-ta por fa-VÒR|La carte, s'il vous plaît~la CART sil vu PLÈ|Die Speisekarte, bitte~di SCPÀI-ze-car-te BÌT-te|A ementa, por favor~a e-MÉN-ta pur fa-VÓR|Τον κατάλογο, παρακαλώ~ton ca-TÀ-lo-go pa-ra-ca-LÒ
+Che cosa mi consiglia?|What do you recommend?~uòt du iu re-co-MÈND|¿Qué me recomienda?~che me re-co-MIÈN-da|Que me conseillez-vous ?~chë më con-se-ié VU|Was empfehlen Sie?~vas em-FÉ-len zi|O que recomenda?~u che re-cu-MÉN-da|Τι προτείνετε;~ti pro-TÌ-ne-te
+Prendo questo|I'll have this~àil hev DHIS|Quiero esto~CHIÈ-ro ÈS-to|Je prends ça~gë PRÀN sa|Ich nehme das~ihh NÉ-me das|Quero isto~CHÈ-ru ÌSH-tu|Θα πάρω αυτό~tha PÀ-ro af-TÒ
+Acqua naturale|Still water~stil UÒ-ta|Agua sin gas~À-gua sin gas|De l'eau plate~dë LÓ plat|Stilles Wasser~SCTÌL-les VÀS-ser|Água sem gás~À-gua sen gash|Νερό~ne-RÒ
+Acqua frizzante|Sparkling water~SPÀR-klin UÒ-ta|Agua con gas~À-gua con gas|De l'eau gazeuse~dë LÓ ga-ZËZ|Sprudelwasser~SCPRÙ-del-vas-ser|Água com gás~À-gua con gash|Ανθρακούχο νερό~an-thra-CÙ-ho ne-RÒ
+Un caffè espresso|An espresso~en ex-PRÈ-sou|Un café solo~un ca-FÈ SÒ-lo|Un expresso~en ex-pre-SÓ|Einen Espresso~ÀI-nen es-PRÈS-so|Um café~un ca-FÈ|Έναν εσπρέσο~È-nan es-PRÈ-so
+Una birra|A beer~e BÌ-a|Una cerveza~Ù-na ther-VÈ-tha|Une bière~iùn BIÈR|Ein Bier~àin BÌ-a|Uma cerveja~Ù-ma ser-VÉ-gia|Μια μπίρα~mià BÌ-ra
+Il conto, per favore|The bill, please~dhe BIL plìis|La cuenta, por favor~la CUÈN-ta por fa-VÒR|L'addition, s'il vous plaît~la-di-SIÒN sil vu PLÈ|Die Rechnung, bitte~di RÈH-nung BÌT-te|A conta, por favor~a CÓN-ta pur fa-VÓR|Τον λογαριασμό, παρακαλώ~ton lo-ga-ria-ZMÒ pa-ra-ca-LÒ
+Era tutto buonissimo|It was delicious~it uòs de-LÌ-shes|Estaba todo buenísimo~es-TÀ-ba TÒ-do bue-NÌ-si-mo|C'était délicieux~se-TÈ de-li-SIË|Es war sehr lecker~es var zéa LÈ-cher|Estava tudo ótimo~shtà-va TÙ-du Ò-ti-mu|Ήταν πολύ νόστιμο~Ì-tan po-LÌ NÒ-sti-mo
+Senza ghiaccio|No ice, please~nòu ÀIS plìis|Sin hielo, por favor~sin IÈ-lo por fa-VÒR|Sans glaçons, s'il vous plaît~san gla-SÒN sil vu PLÈ|Ohne Eis, bitte~Ó-ne àis BÌT-te|Sem gelo, por favor~sen GÉ-lu pur fa-VÓR|Χωρίς πάγο, παρακαλώ~ho-RÌS PÀ-go pa-ra-ca-LÒ
+#In giro
+Dov'è il bagno?|Where is the toilet?~uèr is dhe TÒI-let|¿Dónde está el baño?~DÒN-de es-TÀ el BÀ-gno|Où sont les toilettes ?~u son lé tua-LÈT|Wo ist die Toilette?~vó ist di tua-LÈT-te|Onde é a casa de banho?~ÓN-de è a CÀ-za de BÀ-gnu|Πού είναι η τουαλέτα;~pu Ì-ne i tua-LÈ-ta
+Dov'è la stazione?|Where is the station?~uèr is dhe STÈI-shon|¿Dónde está la estación?~DÒN-de es-TÀ la es-ta-THIÒN|Où est la gare ?~u È la GAR|Wo ist der Bahnhof?~vó ist der BÀN-hof|Onde é a estação?~ÓN-de è a shta-SÀUN|Πού είναι ο σταθμός;~pu Ì-ne o stath-MÒS
+Mi sono perso|I'm lost~àim LÒST|Me he perdido~me e per-DÌ-do|Je suis perdu~gë sui per-DIÙ|Ich habe mich verlaufen~ihh HÀ-be mihh fer-LÀU-fen|Estou perdido~shtó per-DÌ-du|Έχω χαθεί~È-ho ha-THÌ
+Me lo mostra sulla mappa?|Can you show me on the map?~ken iu shòu mi on dhe MÈP|¿Me lo enseña en el mapa?~me lo en-SÈ-gna en el MÀ-pa|Vous pouvez me montrer sur la carte ?~vu pu-VÉ më mon-TRÉ siùr la CART|Können Sie es mir auf der Karte zeigen?~CHÉN-nen zi es mia auf der CÀR-te TSÀI-ghen|Pode mostrar-me no mapa?~PÒ-de mush-TRÀR-me nu MÀ-pa|Μου το δείχνετε στον χάρτη;~mu to DHÌ-hne-te ston HÀR-ti
+Sempre dritto|Straight on~STRÈIT on|Todo recto~TÒ-do RÈC-to|Tout droit~tu DRUÀ|Geradeaus~ghe-ra-de-ÀUS|Sempre em frente~SÉN-pre en FRÉN-te|Ευθεία~ef-THÌ-a
+A destra|On the right~on dhe RÀIT|A la derecha~a la de-RÈ-cia|À droite~a DRUÀT|Rechts~rehts|À direita~a di-RÈI-ta|Δεξιά~dhe-xi-À
+A sinistra|On the left~on dhe LÈFT|A la izquierda~a la ith-CHIÈR-da|À gauche~a GÓSH|Links~links|À esquerda~a sh-CHÉR-da|Αριστερά~a-ri-ste-RÀ
+Quanto è lontano?|How far is it?~hàu FÀR is it|¿A qué distancia está?~a che dis-TÀN-thia es-TÀ|C'est loin ?~se LUÈN|Wie weit ist es?~vi VÀIT ist es|Fica longe?~FÌ-ca LÓN-ge|Πόσο μακριά είναι;~PÒ-so ma-cri-À Ì-ne
+Un biglietto, per favore|One ticket, please~uàn TÌ-chet plìis|Un billete, por favor~un bi-LIÈ-te por fa-VÒR|Un billet, s'il vous plaît~en bi-IÈ sil vu PLÈ|Eine Fahrkarte, bitte~ÀI-ne FÀR-car-te BÌT-te|Um bilhete, por favor~un bi-GLIÉ-te pur fa-VÓR|Ένα εισιτήριο, παρακαλώ~È-na i-si-TÌ-rio pa-ra-ca-LÒ
+Andata e ritorno|Return ticket~re-TËRN TÌ-chet|Ida y vuelta~Ì-da i VUÈL-ta|Aller-retour~a-LÉ rë-TÙR|Hin und zurück~hin unt tsu-RIÙC|Ida e volta~Ì-da i VÓL-ta|Με επιστροφή~me e-pi-stro-FÌ
+A che ora parte?|What time does it leave?~uòt tàim das it LÌV|¿A qué hora sale?~a che Ò-ra SÀ-le|Il part à quelle heure ?~il PAR a chel ËR|Wann fährt er ab?~van FÈRT er ap|A que horas parte?~a che Ò-rash PÀR-te|Τι ώρα φεύγει;~ti Ò-ra FÈV-ghi
+Che binario?|Which platform?~uìc PLÀT-form|¿Qué andén?~che an-DÈN|Quel quai ?~chel CHÉ|Welches Gleis?~VÈL-hes GLÀIS|Que linha?~che LÌ-gna|Ποια πλατφόρμα;~pià plat-FÒR-ma
+Mi porta a questo indirizzo?|Can you take me to this address?~ken iu tèik mi tu dhis e-DRÈS|¿Me lleva a esta dirección?~me LIÈ-va a ÈS-ta di-rec-THIÒN|Vous pouvez m'emmener à cette adresse ?~vu pu-VÉ mam-NÉ a set a-DRÈS|Können Sie mich zu dieser Adresse bringen?~CHÉN-nen zi mihh tsu DÌ-zer a-DRÈS-se BRÌN-ghen|Pode levar-me a esta morada?~PÒ-de le-VÀR-me a ÈSH-ta mu-RÀ-da|Μπορείτε να με πάτε σε αυτή τη διεύθυνση;~bo-RÌ-te na me PÀ-te se af-TÌ ti dhi-ÈF-thin-si
+Si ferma qui, per favore|Stop here, please~stòp HÌ-a plìis|Pare aquí, por favor~PÀ-re a-CHÌ por fa-VÒR|Arrêtez-vous ici, s'il vous plaît~a-re-té VU i-SÌ sil vu PLÈ|Halten Sie bitte hier~HÀL-ten zi BÌT-te HÌ-a|Pare aqui, por favor~PÀ-re a-CHÌ pur fa-VÓR|Σταματήστε εδώ, παρακαλώ~sta-ma-TÌ-ste e-DHÒ pa-ra-ca-LÒ
+Il pieno, per favore|Fill it up, please~FÌL it ap plìis|Lleno, por favor~LIÈ-no por fa-VÒR|Le plein, s'il vous plaît~lë PLÈN sil vu PLÈ|Volltanken, bitte~FÒL-tan-chen BÌT-te|Encha o depósito, por favor~ÉN-scia u de-PÒ-zi-tu pur fa-VÓR|Γεμίστε το, παρακαλώ~ghe-MÌ-ste to pa-ra-ca-LÒ
+#Dove dormi
+Ho una camera prenotata|I have booked a room~ai hev BUCT e rùm|Tengo una habitación reservada~TÈN-go Ù-na a-bi-ta-THIÒN re-ser-VÀ-da|J'ai réservé une chambre~gé re-zer-VÉ iùn SHAMBR|Ich habe ein Zimmer reserviert~ihh HÀ-be àin TSÌM-mer re-zer-VÌRT|Tenho um quarto reservado~TÈ-gno un CUÀR-tu re-zer-VÀ-du|Έχω κλείσει δωμάτιο~È-ho CLÌ-si dho-MÀ-tio
+Avete una camera libera?|Do you have a room available?~du iu hev e rùm a-VÈI-la-bol|¿Tienen una habitación libre?~TIÈ-nen Ù-na a-bi-ta-THIÒN LÌ-bre|Avez-vous une chambre libre ?~a-vé VU iùn SHAMBR libr|Haben Sie ein Zimmer frei?~HÀ-ben zi àin TSÌM-mer frài|Tem um quarto livre?~ten un CUÀR-tu LÌ-vre|Έχετε ελεύθερο δωμάτιο;~È-hie-te e-LÈF-the-ro dho-MÀ-tio
+A che ora è la colazione?|What time is breakfast?~uòt tàim is BRÈC-fast|¿A qué hora es el desayuno?~a che Ò-ra es el de-sa-IÙ-no|Le petit-déjeuner est à quelle heure ?~lë pti de-gë-NÉ è a chel ËR|Wann gibt es Frühstück?~van ghipt es FRIÙ-sctiuc|A que horas é o pequeno-almoço?~a che Ò-rash è u pe-CHÉ-nu al-MÓ-su|Τι ώρα είναι το πρωινό;~ti Ò-ra Ì-ne to pro-i-NÒ
+Qual è la password del wifi?|What's the wifi password?~uòts dhe UÀI-fai PÀS-uord|¿Cuál es la clave del wifi?~cuàl es la CLÀ-ve del UÌ-fi|Quel est le mot de passe du wifi ?~chel è lë mó dë PAS diù ui-FÌ|Wie ist das WLAN-Passwort?~vi ist das VÉ-lan PÀS-vort|Qual é a palavra-passe do wifi?~cuàl è a pa-LÀ-vra PÀ-se du UÀI-fai|Ποιος είναι ο κωδικός του wifi;~piòs Ì-ne o co-dhi-CÒS tu uài-FÀI
+Non funziona|It doesn't work~it DÀ-sent uërk|No funciona~no fun-THIÒ-na|Ça ne marche pas~sa në MARSH pa|Es funktioniert nicht~es func-tsio-NÌRT niht|Não funciona~nàun fun-si-Ó-na|Δεν λειτουργεί~dhen li-tur-GHÌ
+Posso lasciare qui i bagagli?|Can I leave my luggage here?~ken ai lìv mai LÀ-ghigg HÌ-a|¿Puedo dejar aquí el equipaje?~PUÈ-do de-HÀR a-CHÌ el e-chi-PÀ-he|Je peux laisser mes bagages ici ?~gë pë le-SÉ mé ba-GÀGG i-SÌ|Kann ich mein Gepäck hier lassen?~can ihh màin ghe-PÈC hìa LÀS-sen|Posso deixar aqui a bagagem?~PÒ-su dèi-SHÀR a-CHÌ a ba-GÀ-gen|Μπορώ να αφήσω εδώ τις βαλίτσες;~bo-RÒ na a-FÌ-so e-DHÒ tis va-LÌ-tses
+#Comprare
+Quanto costa?|How much is it?~hàu MAC IS it|¿Cuánto cuesta?~CUÀN-to CUÈS-ta|C'est combien ?~se con-BIÈN|Was kostet das?~vas CÒS-tet das|Quanto custa?~CUÀN-tu CÙSH-ta|Πόσο κάνει;~PÒ-so CÀ-ni
+È troppo caro|It's too expensive~its tù ex-PÈN-siv|Es demasiado caro~es de-ma-SIÀ-do CÀ-ro|C'est trop cher~se tró SHÈR|Das ist zu teuer~das ist tsu TÒI-er|É muito caro~è MÙIN-tu CÀ-ru|Είναι πολύ ακριβό~Ì-ne po-LÌ a-cri-VÒ
+Posso pagare con la carta?|Can I pay by card?~ken ai pèi bai CARD|¿Puedo pagar con tarjeta?~PUÈ-do pa-GÀR con tar-HÈ-ta|Je peux payer par carte ?~gë pë pe-IÉ par CART|Kann ich mit Karte zahlen?~can ihh mit CÀR-te TSÀ-len|Posso pagar com cartão?~PÒ-su pa-GÀR con car-TÀUN|Μπορώ να πληρώσω με κάρτα;~bo-RÒ na pli-RÒ-so me CÀR-ta
+Posso provarlo?|Can I try it on?~ken ai tràI it on|¿Me lo puedo probar?~me lo PUÈ-do pro-BÀR|Je peux l'essayer ?~gë pë le-se-IÉ|Kann ich das anprobieren?~can ihh das ÀN-pro-bi-ren|Posso experimentar?~PÒ-su sh-pe-ri-men-TÀR|Μπορώ να το δοκιμάσω;~bo-RÒ na to dho-chi-MÀ-so
+Do solo un'occhiata|I'm just looking~àim giast LÙ-chin|Solo estoy mirando~SÒ-lo es-TÒI mi-RÀN-do|Je regarde seulement~gë rë-GARD sël-MÀN|Ich schaue nur~ihh SHÀU-e nùr|Estou só a ver~shtó sò a VÉR|Απλώς κοιτάω~a-PLÒS chi-TÀ-o
+Vorrei questo|I'd like this one~àid làik DHIS uàn|Quisiera este~chi-SIÈ-ra ÈS-te|Je voudrais celui-ci~gë vu-DRÈ së-lui-SÌ|Ich möchte das hier~ihh MËH-te das HÌ-a|Queria este~che-RÌ-a ÉSH-te|Θα ήθελα αυτό~tha Ì-the-la af-TÒ
+Dov'è un supermercato?|Where is a supermarket?~uèr is e SÙ-per-mar-chet|¿Dónde hay un supermercado?~DÒN-de ài un su-per-mer-CÀ-do|Où est-ce qu'il y a un supermarché ?~u ES chil ià en siu-per-mar-SHÉ|Wo gibt es einen Supermarkt?~vó ghipt es ÀI-nen ZÙ-per-markt|Onde há um supermercado?~ÓN-de à un su-per-mer-CÀ-du|Πού έχει σουπερμάρκετ;~pu È-hi su-per-MÀR-chet
+#Se serve aiuto
+Aiuto!|Help!~hèlp|¡Socorro!~so-CÒ-rro|Au secours !~o së-CÙR|Hilfe!~HÌL-fe|Socorro!~su-CÓ-rru|Βοήθεια!~vo-Ì-thia
+Chiami un'ambulanza|Call an ambulance~còl en ÀM-biu-lans|Llame a una ambulancia~LIÀ-me a Ù-na am-bu-LÀN-thia|Appelez une ambulance~a-PLÉ iùn an-biu-LÀNS|Rufen Sie einen Krankenwagen~RÙ-fen zi ÀI-nen CRÀN-chen-va-ghen|Chame uma ambulância~SHÀ-me Ù-ma an-bu-LÀN-sia|Καλέστε ένα ασθενοφόρο~ca-LÈ-ste È-na as-the-no-FÒ-ro
+Chiami la polizia|Call the police~còl dhe po-LÌS|Llame a la policía~LIÀ-me a la po-li-THÌ-a|Appelez la police~a-PLÉ la po-LÌS|Rufen Sie die Polizei~RÙ-fen zi di po-li-TSÀI|Chame a polícia~SHÀ-me a pu-LÌ-sia|Καλέστε την αστυνομία~ca-LÈ-ste tin a-sti-no-MÌ-a
+Ho bisogno di un medico|I need a doctor~ai nìd e DÒC-tor|Necesito un médico~ne-the-SÌ-to un MÈ-di-co|J'ai besoin d'un médecin~gé bë-ZUÈN den med-SÈN|Ich brauche einen Arzt~ihh BRÀU-he ÀI-nen ARTST|Preciso de um médico~pre-SÌ-zu de un MÈ-di-cu|Χρειάζομαι γιατρό~hri-À-zo-me ia-TRÒ
+Dov'è una farmacia?|Where is a pharmacy?~uèr is e FÀR-ma-si|¿Dónde hay una farmacia?~DÒN-de ài Ù-na far-MÀ-thia|Où y a-t-il une pharmacie ?~u ia-TÌL iùn far-ma-SÌ|Wo ist eine Apotheke?~vó ist ÀI-ne a-po-TÉ-che|Onde há uma farmácia?~ÓN-de à Ù-ma far-MÀ-sia|Πού έχει φαρμακείο;~pu È-hi far-ma-CHÌ-o
+Mi fa male qui|It hurts here~it HËRTS hì-a|Me duele aquí~me DUÈ-le a-CHÌ|J'ai mal ici~gé MAL i-SÌ|Es tut hier weh~es tut hìa VÉ|Dói-me aqui~DÒI-me a-CHÌ|Πονάω εδώ~po-NÀ-o e-DHÒ
+Sono allergico|I'm allergic~àim a-LËR-gic|Soy alérgico~sòi a-LÈR-hi-co|Je suis allergique~gë sui a-ler-GÌC|Ich bin allergisch~ihh bin a-LÈR-ghish|Sou alérgico~só a-LÈR-gi-cu|Είμαι αλλεργικός~Ì-me a-ler-ghi-CÒS
+Mi hanno rubato il portafoglio|My wallet has been stolen~mai UÒ-let has bin STÒU-len|Me han robado la cartera~me an ro-BÀ-do la car-TÈ-ra|On m'a volé mon portefeuille~on ma vo-LÉ mon por-të-FËI|Mein Portemonnaie wurde gestohlen~màin port-mo-NÉ VÙR-de ghe-SCTÓ-len|Roubaram-me a carteira~ro-BÀ-ran-me a car-TÈI-ra|Μου έκλεψαν το πορτοφόλι~mu È-clep-san to por-to-FÒ-li
+Ho perso il passaporto|I've lost my passport~àiv lòst mai PÀS-port|He perdido el pasaporte~e per-DÌ-do el pa-sa-PÒR-te|J'ai perdu mon passeport~gé per-DIÙ mon pas-PÒR|Ich habe meinen Pass verloren~ihh HÀ-be MÀI-nen pas fer-LÓ-ren|Perdi o passaporte~per-DÌ u pa-sa-PÒR-te|Έχασα το διαβατήριό μου~È-ha-sa to dhia-va-TÌ-riò mu
+La macchina è in panne|My car has broken down~mai car has BRÒU-chen dàun|Se me ha averiado el coche~se me a a-ve-RIÀ-do el CÒ-ce|Ma voiture est en panne~ma vua-TIÙR è an PAN|Mein Auto hat eine Panne~màin ÀU-to hat ÀI-ne PÀN-ne|O meu carro avariou~u mèu CÀ-rru a-va-ri-Ó|Χάλασε το αυτοκίνητό μου~HÀ-la-se to af-to-CHÌ-ni-tò mu
+#Fare amicizia
+Come ti chiami?|What's your name?~uòts ior NÈIM|¿Cómo te llamas?~CÒ-mo te LIÀ-mas|Tu t'appelles comment ?~tiù ta-PÈL co-MÀN|Wie heißt du?~vi HÀIST du|Como te chamas?~CÓ-mu te SHÀ-mash|Πώς σε λένε;~pos se LÈ-ne
+Mi chiamo…|My name is…~mai NÈIM is|Me llamo…~me LIÀ-mo|Je m'appelle…~gë ma-PÈL|Ich heiße…~ihh HÀI-se|Chamo-me…~SHÀ-mu-me|Με λένε…~me LÈ-ne
+Piacere|Nice to meet you~nàis tu MÌT iu|Encantado~en-can-TÀ-do|Enchanté~an-shan-TÉ|Freut mich~FRÒIT mihh|Muito prazer~MÙIN-tu pra-ZÉR|Χαίρω πολύ~HIÈ-ro po-LÌ
+Vengo dall'Italia|I'm from Italy~àim from Ì-ta-li|Soy de Italia~sòi de i-TÀ-lia|Je viens d'Italie~gë VIÈN di-ta-LÌ|Ich komme aus Italien~ihh CÒM-me aus i-TÀ-lien|Sou de Itália~só de i-TÀ-lia|Είμαι από την Ιταλία~Ì-me a-PÒ tin i-ta-LÌ-a
+Come stai?|How are you?~hàu À iu|¿Cómo estás?~CÒ-mo es-TÀS|Ça va ?~sa VÀ|Wie geht's?~vi GHÉTS|Como estás?~CÓ-mu sh-TÀSH|Τι κάνεις;~ti CÀ-nis
+Bene, grazie|Fine, thanks~FÀIN thènks|Bien, gracias~BIÈN GRÀ-thias|Bien, merci~BIÈN mer-SÌ|Gut, danke~GÙT DÀN-che|Bem, obrigado~ben o-bri-GÀ-du|Καλά, ευχαριστώ~ca-LÀ ef-ca-ri-STÒ
+Alla salute!|Cheers!~cìas|¡Salud!~sa-LÙD|Santé !~san-TÉ|Prost!~pròst|Saúde!~sa-Ù-de|Στην υγειά μας!~stin i-IÀ mas
+Ci facciamo una foto?|Shall we take a photo?~shèl ui tèik e FÒU-to|¿Nos hacemos una foto?~nos a-THÈ-mos Ù-na FÒ-to|On prend une photo ?~on PRÀN iùn fo-TÓ|Machen wir ein Foto?~MÀ-hen via àin FÓ-to|Tiramos uma foto?~ti-RÀ-mush Ù-ma FÒ-tu|Βγάζουμε μια φωτογραφία;~VGÀ-zu-me mià fo-to-gra-FÌ-a
+Che bello!|How beautiful!~hàu BIÙ-ti-ful|¡Qué bonito!~che bo-NÌ-to|C'est beau !~se BÓ|Wie schön!~vi SHËN|Que bonito!~che bu-NÌ-tu|Τι ωραία!~ti o-RÈ-a
+#Numeri
+Uno|One~uàn|Uno~Ù-no|Un~en|Eins~àins|Um~un|Ένα~È-na
+Due|Two~tù|Dos~dos|Deux~dë|Zwei~tsvài|Dois~dòish|Δύο~DHÌ-o
+Tre|Three~thrì|Tres~tres|Trois~truà|Drei~drài|Três~tresh|Τρία~TRÌ-a
+Quattro|Four~fòr|Cuatro~CUÀ-tro|Quatre~catr|Vier~fìa|Quatro~CUÀ-tru|Τέσσερα~TÈ-se-ra
+Cinque|Five~fàiv|Cinco~THÌN-co|Cinq~senk|Fünf~fiùnf|Cinco~SÌN-cu|Πέντε~PÈN-de
+Sei|Six~six|Seis~sèis|Six~sis|Sechs~zex|Seis~sèish|Έξι~È-xi
+Sette|Seven~SÈ-ven|Siete~SIÈ-te|Sept~set|Sieben~ZÌ-ben|Sete~SÈ-te|Επτά~ep-TÀ
+Otto|Eight~èit|Ocho~Ò-cio|Huit~uìt|Acht~aht|Oito~ÒI-tu|Οκτώ~oc-TÒ
+Nove|Nine~nàin|Nueve~NUÈ-ve|Neuf~nëf|Neun~nòin|Nove~NÒ-ve|Εννέα~e-NÈ-a
+Dieci|Ten~ten|Diez~dièth|Dix~dis|Zehn~tsén|Dez~desh|Δέκα~DHÈ-ca
+Venti|Twenty~TUÈN-ti|Veinte~VÈIN-te|Vingt~ven|Zwanzig~TSVÀN-tsig|Vinte~VÌN-te|Είκοσι~Ì-co-si
+Cinquanta|Fifty~FÌF-ti|Cincuenta~thin-CUÈN-ta|Cinquante~sen-CÀNT|Fünfzig~FIÙNF-tsig|Cinquenta~sin-CUÉN-ta|Πενήντα~pe-NÌN-da
+Cento|One hundred~uàn HÀN-dred|Cien~thièn|Cent~san|Hundert~HÙN-dert|Cem~sen|Εκατό~e-ca-TÒ`;
+/* allergie: apertura e chiusura della frase, poi i cibi */
+const ALL={
+ en:['I have a food allergy. I cannot eat: ','. Even a very small amount can make me ill. Can you help me choose?'],
+ es:['Tengo una alergia alimentaria. No puedo comer: ','. Incluso una cantidad muy pequeña me hace daño. ¿Me ayuda a elegir?'],
+ fr:['J\'ai une allergie alimentaire. Je ne peux pas manger : ','. Même une très petite quantité me rend malade. Pouvez-vous m\'aider à choisir ?'],
+ de:['Ich habe eine Lebensmittelallergie. Ich darf Folgendes nicht essen: ','. Schon eine sehr kleine Menge macht mich krank. Können Sie mir bei der Auswahl helfen?'],
+ pt:['Tenho uma alergia alimentar. Não posso comer: ','. Mesmo uma quantidade muito pequena faz-me mal. Pode ajudar-me a escolher?'],
+ el:['Έχω τροφική αλλεργία. Δεν μπορώ να φάω: ','. Ακόμα και μια πολύ μικρή ποσότητα μου κάνει κακό. Μπορείτε να με βοηθήσετε να διαλέξω;'],
+ it:['Ho un\'allergia alimentare. Non posso mangiare: ','. Anche una quantità piccolissima mi fa male. Mi aiuta a scegliere?']};
+const CIBI=`Glutine|gluten|gluten|gluten|Gluten|glúten|γλουτένη
+Latte e latticini|milk and dairy|leche y lácteos|lait et produits laitiers|Milch und Milchprodukte|leite e laticínios|γάλα και γαλακτοκομικά
+Uova|eggs|huevos|œufs|Eier|ovos|αυγά
+Arachidi|peanuts|cacahuetes|cacahuètes|Erdnüsse|amendoins|φιστίκια αράπικα
+Frutta a guscio|nuts|frutos secos|fruits à coque|Schalenfrüchte (Nüsse)|frutos de casca rija|ξηρούς καρπούς
+Pesce|fish|pescado|poisson|Fisch|peixe|ψάρι
+Crostacei|shellfish (prawns, crab, lobster)|crustáceos|crustacés|Krebstiere|crustáceos|οστρακοειδή (γαρίδες, καβούρια)
+Molluschi|molluscs (mussels, squid)|moluscos|mollusques|Weichtiere|moluscos|μαλάκια (μύδια, καλαμάρια)
+Soia|soy|soja|soja|Soja|soja|σόγια
+Sesamo|sesame|sésamo|sésame|Sesam|sésamo|σουσάμι
+Sedano|celery|apio|céleri|Sellerie|aipo|σέλινο
+Senape|mustard|mostaza|moutarde|Senf|mostarda|μουστάρδα
+Lupini|lupin|altramuces|lupin|Lupinen|tremoço|λούπινα
+Solfiti|sulphites|sulfitos|sulfites|Sulfite|sulfitos|θειώδη
+Carne|meat|carne|viande|Fleisch|carne|κρέας
+Maiale|pork|cerdo|porc|Schweinefleisch|carne de porco|χοιρινό
+Alcol|alcohol|alcohol|alcool|Alkohol|álcool|αλκοόλ`;
+/* ===== Come si dice? ===== imp/main {l lingua, pref:[numeri di frase], all:[numeri di cibo], mie:[{it,t,l}]} */
+const COD=Object.keys(LING);let gruppo='',G=[];const F=[];FRASI.trim().split('\n').forEach(r=>{if(r[0]==='#'){gruppo=r.slice(1);G.push(gruppo);return}const[it,...a]=r.split('|');F.push({i:F.length,g:gruppo,it,...Object.fromEntries(COD.map((c,k)=>[c,a[k].split('~')]))})});
+const C=CIBI.split('\n').map(r=>{const[it,...a]=r.split('|');return{it,...Object.fromEntries(COD.map((c,k)=>[c,a[k]]))}});
+const ORD=['en','es','fr','de','pt','el'];
+let sel=0,q='',gr='';App.extra=()=>({sel,gr});const I=()=>D.imp(),L=()=>LING[I().l]?I().l:'en',pref=()=>I().pref||[];
+/* la voce del telefono o del computer, se ne ha una per quella lingua */
+const voci=()=>self.speechSynthesis?.getVoices?.()||[];const voce=l=>{const v=voci().filter(x=>x.lang.replace('_','-').toLowerCase().startsWith(l));return v.find(x=>x.lang.replace('_','-')===LING[l][1])||v[0]};
+self.speechSynthesis?.addEventListener?.('voiceschanged',()=>{if(D.pronto&&!fin)App.disegna()});
+function di(t,l,piano){const s=self.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t.replace('…',''));u.lang=LING[l][1];const v=voce(l);if(v)u.voice=v;u.rate=piano?.6:.9;u.onerror=e=>{if(!/interrupted|canceled/.test(e.error))toast('Qui la voce non funziona')};s.speak(u)}
+function mostra(l,t){const d=el('dialog',{class:'grande','aria-label':'Cartello da mostrare'},el('button',{class:'targa t-'+l+(t.length>70?' lunga':''),lang:LING[l][1],onclick:()=>d.close()},el('b',{},t)));d.addEventListener('close',()=>d.remove());document.body.append(d);d.showModal()}
+const targa=(l,t,p)=>el('button',{class:'targa t-'+l+(t.length>70?' lunga':''),'aria-label':t+'. Tocca per mostrarla a tutto schermo',onclick:()=>mostra(l,t)},el('b',{lang:LING[l][1]},t),p?el('em',{},p):null);
+let ultimo='',volte=0;
+const azioni=(l,t)=>el('div',{class:'sotto'},voce(l)||!voci().length&&self.speechSynthesis?el('button',{class:'btn','data-k':'voce',onclick:()=>{volte=ultimo===l+t?volte+1:0;ultimo=l+t;di(t,l,volte%2)}},ic('M5 9.500v5h3.500L13 18.500v-13L8.500 9.500zM16 9.500a4 4 0 010 5M18.500 7a8 8 0 010 10'),'Ascolta'):null,el('button',{class:'ghost',onclick:()=>mostra(l,t)},'Mostra'));
+/* le strisce che scorrono di lato restano dov'erano dopo ogni ridisegno */
+const dove={};const striscia=(k,at,...f)=>{const n=el('div',{class:'lingue',role:'group',...at,onscroll:()=>{if(n.isConnected)dove[k]=n.scrollLeft}},f);requestAnimationFrame(()=>n.scrollLeft=dove[k]||0);return n};
+const lingue=()=>striscia('l',{'aria-label':'Lingua'},ORD.map(c=>el('button',{class:'chip','data-k':'l'+c,'aria-pressed':String(L()===c),onclick:()=>D.setImp({l:c})},LING[c][0])));
+function vistaFrasi(){const l=L(),f=F[sel]||F[0],box=el('div'),dis=()=>{const Q=norma(q),li=F.filter(x=>Q?norma(x.it).includes(Q)||norma(x[l][0]).includes(Q):gr==='★'?pref().includes(x.i):!gr||x.g===gr);let u='';
+    box.replaceChildren(...(li.length?li.flatMap(x=>{const h=!Q&&!gr&&x.g!==u?el('h2',{style:'margin:28px 0 4px'},u=x.g):null;return[h,el('div',{class:'fr','aria-current':x.i===sel?'true':null},el('button',{'data-k':'f'+x.i,onclick:()=>{sel=x.i;App.disegna()}},x.it,el('small',{lang:LING[l][1]},x[l][0])),el('button',{class:'ico','data-k':'p'+x.i,'aria-pressed':String(pref().includes(x.i)),'aria-label':'Tieni a portata: '+x.it,onclick:()=>D.setImp({pref:pref().includes(x.i)?pref().filter(k=>k!==x.i):[...pref(),x.i]})},ic('cuore')))].filter(Boolean)}):[el('p',{class:'nil'},gr==='★'?'Tocca il cuore accanto alle frasi che userai di più: le ritrovi qui.':'Questa frase non c\'è. Prova con una parola sola.')]))};dis();
+  return el('div',{class:'cols'},el('div',{class:'fisso'},lingue(),targa(l,f[l][0],f[l][1]),el('p',{class:'mut',style:'text-align:center;margin-top:12px'},f.it),azioni(l,f[l][0])),
+    el('section',{},el('input',{class:'in',type:'search',placeholder:'Cerca una frase','aria-label':'Cerca una frase','data-k':'q',value:q,oninput:e=>{q=e.target.value;dis()}}),striscia('g',{'aria-label':'Gruppo',style:'margin-top:12px;margin-bottom:4px'},[['','Tutte'],['★','Le mie'],...G.map(g=>[g,g])].map(([k,t])=>el('button',{class:'chip','data-k':'g'+k,'aria-pressed':String(gr===k),onclick:()=>{gr=k;q='';App.disegna()}},t))),box))}
+function vistaAll(){const l=L(),a=I().all||[],t=a.length?ALL[l][0]+a.map(i=>C[i][l]).join(', ')+ALL[l][1]:'';
+  return el('div',{class:'cols'},el('div',{},el('h2',{class:'titolo'},'Che cosa non puoi mangiare?'),el('p',{class:'mut',style:'margin:10px 0 16px'},'Scegli i cibi e mostra il cartello a chi cucina.'),el('div',{class:'chips'},C.map((c,i)=>el('button',{class:'chip','data-k':'a'+i,'aria-pressed':String(a.includes(i)),onclick:()=>D.setImp({all:a.includes(i)?a.filter(x=>x!==i):[...a,i].sort((x,y)=>x-y)})},c.it)))),
+    el('section',{class:innerWidth>820?'':'sec'},lingue(),t?[targa(l,t),el('p',{class:'mut sm',style:'margin-top:14px'},ALL.it[0]+a.map(i=>C[i].it.toLowerCase()).join(', ')+ALL.it[1]),azioni(l,t),el('p',{class:'mut sm',style:'margin-top:18px'},'Con un\'allergia grave porta anche un certificato del tuo medico nella lingua del posto e le tue medicine.')]:el('p',{class:'nil'},'Il cartello compare qui.')))}
+finestre.imp=()=>({titolo:'Impostazioni',corpo:[el('p',{class:'f mut'},'Nella pronuncia le lettere grandi sono quelle dove cade la voce. «sh» si legge come in sciare, «th» con la lingua tra i denti, «dh» uguale ma più dolce, «ë» come una e a bocca quasi chiusa, «h» è un soffio. Tocca due volte Ascolta per sentirla piano.'),el('p',{class:'f mut sm'},'Una donna in portoghese dice «obrigada», in spagnolo «encantada» e «alérgica».'),impComuni()]});
+App.avvia({nome:'Come si dice?',comune:true,raccolte:['imp'],prima:x=>{if(x)({sel,gr}=x)},
+  viste:{frasi:{titolo:'Frasi',icona:'M4 5h16v11H11l-4.500 4v-4H4zM8 9h8M8 12h5',vista:vistaFrasi},allergie:{titolo:'Allergie',icona:'M8 3v7M5.500 3v5a2.500 2.500 0 005 0V3M8 10.500V21M17 3c-2 1.500-3 4-3 7h3zM17 10v11',vista:vistaAll}}});
+</script></body></html>
