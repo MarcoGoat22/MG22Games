@@ -1879,6 +1879,24 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/orto/"
+   },
+   {
+    "id": "tovaglia",
+    "tinta": "#7cc162",
+    "nome": "Giù dalla tovaglia",
+    "come": "Difesa a torri",
+    "dice": "Difendi il picnic dalle formiche con pepe, toast e peperoncino",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 8,
+    "voglia": [
+     "sfida",
+     "pensare"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/tovaglia/"
    }
   ]
  },
