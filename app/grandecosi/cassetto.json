@@ -1,0 +1,19 @@
+{
+ "gruppo": "due",
+ "gio": [
+  2,
+  2
+ ],
+ "file": "giochi-in-due/grande-cosi",
+ "id": "grandecosi",
+ "nome": "Grande così!",
+ "dice": "Frottole al banco del pesce, senza farsi scoprire",
+ "tinta": "#e4502b",
+ "min": 8,
+ "voglia": [
+  "bluff",
+  "ridere"
+ ],
+ "come": "Dubito",
+ "url": "https://claude.ai/artifact/88s7uBB1cyWfJqWukqFwwM"
+}

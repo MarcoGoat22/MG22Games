@@ -852,6 +852,96 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/tristris/"
+   },
+   {
+    "id": "cinquevette",
+    "tinta": "#1f3440",
+    "nome": "Cinque vette",
+    "come": "Lost Cities",
+    "dice": "Scegli che cosa scalare e fin dove rischiare",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 12,
+    "voglia": [
+     "pensare",
+     "sfida"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/cinquevette/"
+   },
+   {
+    "id": "saltostagno",
+    "tinta": "#27968f",
+    "nome": "Salto nello stagno",
+    "come": "Dama",
+    "dice": "La dama con le rane e le ninfee",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 8,
+    "voglia": [
+     "sfida",
+     "pensare"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/saltostagno/"
+   },
+   {
+    "id": "achepiano",
+    "tinta": "#c8452f",
+    "nome": "A che piano?",
+    "come": "Ito",
+    "dice": "Un ascensore pieno di idee da mettere in fila",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 12,
+    "voglia": [
+     "parlare",
+     "ridere"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/achepiano/"
+   },
+   {
+    "id": "fazzoletto",
+    "tinta": "#2f6b4a",
+    "nome": "Fazzoletto di terra",
+    "come": "Kingdomino",
+    "dice": "Campi e casette da incastrare con furbizia",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 12,
+    "voglia": [
+     "pensare",
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/fazzoletto/"
+   },
+   {
+    "id": "grandecosi",
+    "tinta": "#e4502b",
+    "nome": "Grande così!",
+    "come": "Dubito",
+    "dice": "Frottole al banco del pesce, senza farsi scoprire",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 8,
+    "voglia": [
+     "bluff",
+     "ridere"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/grandecosi/"
    }
   ]
  },
@@ -1977,6 +2067,24 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/testimone/"
+   },
+   {
+    "id": "lettere",
+    "tinta": "#c99f69",
+    "nome": "Lettere anonime",
+    "come": "Cryptogram",
+    "dice": "Messaggi in codice e un colpevole da trovare",
+    "gio": [
+     1,
+     2
+    ],
+    "min": 5,
+    "voglia": [
+     "pensare",
+     "ridere"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/lettere/"
    }
   ]
  },
@@ -2090,6 +2198,24 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/pinella/"
+   },
+   {
+    "id": "cucu",
+    "tinta": "#1f4a38",
+    "nome": "Chi ha il cucù?",
+    "come": "Cucù",
+    "dice": "Una carta a testa: la tieni o la rifili al vicino",
+    "gio": [
+     1,
+     8
+    ],
+    "min": 10,
+    "voglia": [
+     "ridere",
+     "bluff"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/cucu/"
    }
   ]
  },
@@ -2220,6 +2346,24 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/fette/"
+   },
+   {
+    "id": "pila",
+    "tinta": "#ffd7a6",
+    "nome": "Torre di pizza",
+    "come": "Stack",
+    "dice": "Impila i cartoni senza far crollare la torre",
+    "gio": [
+     1,
+     6
+    ],
+    "min": 3,
+    "voglia": [
+     "ridere",
+     "sfida"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/pila/"
    }
   ]
  },

@@ -1,0 +1,19 @@
+{
+ "gruppo": "due",
+ "gio": [
+  2,
+  2
+ ],
+ "file": "giochi-in-due/a-che-piano",
+ "id": "achepiano",
+ "nome": "A che piano?",
+ "dice": "Un ascensore pieno di idee da mettere in fila",
+ "tinta": "#c8452f",
+ "min": 12,
+ "voglia": [
+  "parlare",
+  "ridere"
+ ],
+ "come": "Ito",
+ "url": "https://claude.ai/artifact/Lm1yNFJND16PyVT34dnZse"
+}

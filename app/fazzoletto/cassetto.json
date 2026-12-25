@@ -1,0 +1,19 @@
+{
+ "gruppo": "due",
+ "gio": [
+  2,
+  2
+ ],
+ "file": "giochi-in-due/fazzoletto-di-terra",
+ "id": "fazzoletto",
+ "nome": "Fazzoletto di terra",
+ "dice": "Campi e casette da incastrare con furbizia",
+ "tinta": "#2f6b4a",
+ "min": 12,
+ "voglia": [
+  "pensare",
+  "calma"
+ ],
+ "come": "Kingdomino",
+ "url": "https://claude.ai/artifact/J29KDSj15noXiSnXtsTrHH"
+}

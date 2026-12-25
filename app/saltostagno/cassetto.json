@@ -1,0 +1,19 @@
+{
+ "gruppo": "due",
+ "gio": [
+  2,
+  2
+ ],
+ "file": "giochi-in-due/salto-nello-stagno",
+ "id": "saltostagno",
+ "nome": "Salto nello stagno",
+ "dice": "La dama con le rane e le ninfee",
+ "tinta": "#27968f",
+ "min": 8,
+ "voglia": [
+  "sfida",
+  "pensare"
+ ],
+ "come": "Dama",
+ "url": "https://claude.ai/artifact/VYBC3jP4nQV8Ka7Rx5py82"
+}
