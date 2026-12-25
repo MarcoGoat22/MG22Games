@@ -2758,6 +2758,24 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/mokainfinita/"
+   },
+   {
+    "id": "trasloco",
+    "tinta": "#e6ebee",
+    "nome": "Trasloco",
+    "come": "Tetris",
+    "dice": "Mobili che cadono: incastrali nel furgone",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 5,
+    "voglia": [
+     "sfida",
+     "pensare"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/trasloco/"
    }
   ]
  },
