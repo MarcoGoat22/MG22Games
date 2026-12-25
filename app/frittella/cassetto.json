@@ -1,0 +1,19 @@
+{
+ "gruppo": "due",
+ "gio": [
+  2,
+  2
+ ],
+ "file": "giochi-in-due/gira-la-frittella",
+ "id": "frittella",
+ "nome": "Gira la frittella",
+ "dice": "Chiudi le frittelle dell'altro e falle saltare",
+ "tinta": "#ffd9cf",
+ "min": 8,
+ "voglia": [
+  "pensare",
+  "sfida"
+ ],
+ "come": "Othello",
+ "url": "https://claude.ai/artifact/Rj2e1eLKRKkbywpD7FTqU3"
+}

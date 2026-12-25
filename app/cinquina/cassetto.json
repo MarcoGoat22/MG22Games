@@ -1,0 +1,19 @@
+{
+ "gruppo": "due",
+ "gio": [
+  2,
+  2
+ ],
+ "file": "giochi-in-due/cinquina",
+ "id": "cinquina",
+ "nome": "Cinquina!",
+ "dice": "Cinque dadi, tre lanci e la casella giusta da segnare",
+ "tinta": "#2a1050",
+ "min": 10,
+ "voglia": [
+  "sfida",
+  "ridere"
+ ],
+ "come": "Yahtzee",
+ "url": "https://claude.ai/artifact/RbCNRRHe9crKbUhfoErxER"
+}

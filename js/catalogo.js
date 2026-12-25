@@ -494,6 +494,77 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/bazar/"
+   },
+   {
+    "id": "gomme",
+    "tinta": "#8fd0cb",
+    "nome": "Quattro gomme",
+    "come": "Forza 4",
+    "dice": "Falle cadere e mettine quattro in fila, anche a testa in giù",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 4,
+    "voglia": [
+     "sfida",
+     "pensare"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/gomme/"
+   },
+   {
+    "id": "frittella",
+    "tinta": "#ffd9cf",
+    "nome": "Gira la frittella",
+    "come": "Othello",
+    "dice": "Chiudi le frittelle dell'altro e falle saltare",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 8,
+    "voglia": [
+     "pensare",
+     "sfida"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/frittella/"
+   },
+   {
+    "id": "chideidue",
+    "tinta": "#1f6b4f",
+    "nome": "Chi dei due?",
+    "dice": "Telefono in mezzo e trecento domande su voi due",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 8,
+    "voglia": [
+     "parlare",
+     "ridere"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/chideidue/"
+   },
+   {
+    "id": "cinquina",
+    "tinta": "#2a1050",
+    "nome": "Cinquina!",
+    "come": "Yahtzee",
+    "dice": "Cinque dadi, tre lanci e la casella giusta da segnare",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 10,
+    "voglia": [
+     "sfida",
+     "ridere"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/cinquina/"
    }
   ]
  },
@@ -1018,6 +1089,42 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/maioliche/"
+   },
+   {
+    "id": "ricamo",
+    "tinta": "#2e6f8e",
+    "nome": "Punto croce",
+    "come": "Nonogram",
+    "dice": "I numeri dicono dove ricamare, poi esce il disegno",
+    "gio": [
+     1,
+     2
+    ],
+    "min": 5,
+    "voglia": [
+     "pensare",
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/ricamo/"
+   },
+   {
+    "id": "spritz",
+    "tinta": "#123c38",
+    "nome": "Ancora un goccio",
+    "come": "Water Sort",
+    "dice": "Travasa i colori finché ogni bicchiere ne ha uno solo",
+    "gio": [
+     1,
+     2
+    ],
+    "min": 4,
+    "voglia": [
+     "pensare",
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/spritz/"
    }
   ]
  },
@@ -1494,6 +1601,24 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/porta/"
+   },
+   {
+    "id": "torna",
+    "tinta": "#ffd400",
+    "nome": "Qui non torna",
+    "come": "Ace Attorney",
+    "dice": "Trova la bugia, smentiscila con la prova, prendi il colpevole",
+    "gio": [
+     1,
+     8
+    ],
+    "min": 8,
+    "voglia": [
+     "pensare",
+     "parlare"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/torna/"
    }
   ]
  },

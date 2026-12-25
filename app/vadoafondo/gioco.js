@@ -21,7 +21,7 @@
     MARE.alto(Math.min(.86, Math.max(.16, ((top + giu) / 2 + 12) / H())));
   }
   vv?.addEventListener('resize', () => { if (document.activeElement?.id === 'risp') { scrollTo(0, 0); posa(); } });
-  setInterval(() => { const m = $('.metri'); if (m) m.style.setProperty('--penna', MARE.penna); }, 120);
+  setInterval(() => { document.documentElement.style.setProperty('--penna', MARE.penna); }, 120);
   /* ---------- aria: il tempo scorre solo mentre si scrive ---------- */
   setInterval(() => {
     const G = g(); if (!cor || !G) return; const ora = performance.now(), dt = Math.min(.5, (ora - T) / 1000); T = ora; if (!$('#velo').hidden || document.hidden) return;
@@ -96,18 +96,21 @@
   const nota = t => { const n = $('#nota'); if (n) n.textContent = t; };
   function invia() {
     const G = g(), i = $('#risp'), t = i.value.trim(); if (!t) return; if (G.passo === 'palla') return inPalla(t, i);
-    const r = G.dq.prova(t), no = !r || r.no; if (G.m === 'insieme' && !r && G.dub === t) return risposto({ n: t, al: [B.piatto(t)], f: 2, dub: 1 });
+    const r = G.dq.prova(t), no = !r || r.no; if (G.m === 'insieme' && !r && G.dub === t) return risposto({ n: t, al: [B.piatto(t)], k: B.piatto(t), f: 2, dub: 1 });
     if (no) { G.dub = t; i.classList.remove('no'); void i.offsetWidth; i.classList.add('no'); suono.nota(180, 0, .12, .07); nota(r?.no ? r.no + ': prova ancora.' : G.m === 'insieme' ? 'Non è nella mia lista. Ripremi se vuoi tenerla: deciderà il tavolo.' : 'Non ce l\'ho: prova con un\'altra.'); if (r?.no || G.m !== 'insieme') i.select(); return; }
     risposto(r);
   }
   function risposto(r) { cor = false; const G = g(); $('#risp')?.blur(); G.dub = ''; if (G.m === 'insieme') { G.risp[G.chi] = r; suono.soffio(500, 0, .3, .08, 1, 180); return dopoUno(); } scendi(r); }
-  function scaduto() { const G = g(); $('#risp')?.blur(); suono.male(); if (G.m === 'insieme') { G.risp[G.chi] = { n: '', al: [], f: -1 }; return dopoUno(); } if (G.m === 'fondo') G.aria = 0; ferma0(0); }
+  function scaduto() { const G = g(); $('#risp')?.blur(); suono.male(); if (G.m === 'insieme') { G.risp[G.chi] = { n: '', al: [], k: '', f: -1 }; return dopoUno(); } if (G.m === 'fondo') G.aria = 0; ferma0(0); }
   function ferma0(t) { const G = g(); G.ult = { n: '', f: -1, t }; G.storia.push({ q: G.dq.q, n: '', f: -1, p: 0 }); G.passo = 'esito'; MARE.triste = true; B.vai('gioco'); }
   function scendi(r) {
     const G = g(), p = MET[r.f]; G.ult = { n: r.n, f: r.f }; G.storia.push({ q: G.dq.q, n: r.n, f: r.f, p }); G.da = G.prof; G.prof = Math.min(FO, G.prof + p); MARE.triste = false;
     if (G.m === 'fondo') { G.ult.a = Math.max(3, Math.round([4, 9, 15, 21, 27, 40][r.f] * Math.pow(.975, G.i))); G.aria = Math.min(99, G.aria + G.ult.a); G.max = Math.max(G.max, G.aria); }
-    G.passo = 'scende'; B.vai('gioco'); MARE.alto(.46); suono.soffio(900, 0, .5, .12, .7, 160); for (let i = 0; i <= r.f; i++) suono.nota([523, 440, 370, 311, 262, 196][i], .25 + i * .22, .4, .06, 'sine');
-    const m = $('.metri'), da = MARE.y, d0 = G.da; MARE.scendi(A0 + G.prof * (FO - A0) / FO, .9 + p * .0021, y => { if (m) m.firstChild.data = num(d0 + (G.prof - d0) * Math.min(1, (y - da) / Math.max(1, A0 + G.prof * (FO - A0) / FO - da))); }, () => { if (g() !== G || G.passo !== 'scende') return; if (r.f === 5) { suono.nota(784, 0, .5); suono.nota(1175, .12, .7); } G.passo = 'esito'; B.vai('gioco'); });
+    G.passo = 'scende'; B.vai('gioco'); MARE.alto(.46); suono.soffio(900, .2, .5 + r.f * .12, .12, .7, 160);
+    const m = $('.metri'), da = MARE.y, d0 = G.da, meta = A0 + G.prof * (FO - A0) / FO, em = document.createElement('em'); let i = -1; m?.append(em);
+    MARE.tuffa(meta, 1.15 + p * .0021, r.f > 1, y => { const q = Math.min(1, Math.max(0, (y - da) / Math.max(1, meta - da))); if (m) m.firstChild.data = num(d0 + (G.prof - d0) * q);
+      while (i < r.f && q * p >= MET[i + 1] - 1) { i++; if (i < r.f && q * p >= MET[i + 1] - 1) continue; suono.nota([523, 440, 370, 311, 262, 196][i], 0, .4, .06, 'sine'); em.textContent = FAS[i][0]; em.className = ''; void em.offsetWidth; em.className = 'su'; if (i === r.f) { MARE.arrivo(r.f); m?.classList.add('fatto'); if (i > 3) navigator.vibrate?.(i === 5 ? [30, 60, 90] : 30); if (i === 5) { suono.nota(784, .1, .5); suono.nota(1175, .22, .7); suono.nota(1568, .36, .8); } } } // ogni fascia attraversata si legge e suona: più si va giù più si spera
+    }, () => { if (g() !== G || G.passo !== 'scende') return; const via = () => { if (g() !== G || G.passo !== 'scende') return; G.passo = 'esito'; B.vai('gioco'); }; r.f === 5 && !B.calmo() ? setTimeout(via, 550) : via(); });
   }
   function avanti() {
     const G = g(); if (G.m === 'fondo') { if (G.prof >= FO || G.aria <= 0) return fine(); } else if (G.m === 'palla') { if (G.vite.filter(Boolean).length < 2) return fine(); do G.chi = (G.chi + 1) % G.vite.length; while (!G.vite[G.chi]); G.i++; domanda(); G.passo = 'passa'; MARE.sopra = null; return B.vai('gioco'); }
@@ -119,9 +122,9 @@
   function dopoUno() { const G = g(); G.fatti++; if (G.fatti < G.tot.length) { G.chi = (G.chi + 1) % G.tot.length; G.passo = 'passa'; return B.vai('gioco'); } if (G.risp.some(r => r.dub)) { G.passo = 'vota'; return B.vai('gioco'); } tuffo(); }
   function tuffo() {
     const G = g(), k = G.tot.length, da = 70; G.risp.forEach(r => { if (r.dub && !r.si) r.f = -1; });
-    G.risp.forEach((r, i) => { r.meta = r.f >= 0 && G.risp.some((s, j) => j !== i && s.f >= 0 && s.al[0] === r.al[0]); r.p = r.f < 0 ? 0 : MET[r.f] / (r.meta ? 2 : 1); G.tot[i] += r.p; const s = G.st[i]; if (r.f === 5) s.perle++; if (r.f === 0) s.boe++; if (r.meta) s.uguali++; if (r.f < 0) s.vuote++; s.max = Math.max(s.max, r.p); });
+    G.risp.forEach((r, i) => { r.meta = r.f >= 0 && G.risp.some((s, j) => j !== i && s.f >= 0 && s.k === r.k); r.p = r.f < 0 ? 0 : MET[r.f] / (r.meta ? 2 : 1); G.tot[i] += r.p; const s = G.st[i]; if (r.f === 5) s.perle++; if (r.f === 0) s.boe++; if (r.meta) s.uguali++; if (r.f < 0) s.vuote++; s.max = Math.max(s.max, r.p); });
     G.passo = 'tuffo'; B.vai('gioco'); const N = B.nomi(), top = Math.max(...G.risp.map(r => r.p)), q = Math.min(.92, innerWidth / k / 78); MARE.alto(.4); MARE.vai(da); MARE.gruppo = G.risp.map((r, i) => ({ x: (i + .5) / k, m: da, fin: da + r.p, k: q, nome: k > 5 ? N[i].slice(0, 6) : N[i].slice(0, 11), v: 0 })); suono.soffio(900, .2, .8, .12, .7, 160);
-    setTimeout(() => { if (g() !== G) return; MARE.scendi(da + top, 1 + top * .0032, y => MARE.gruppo?.forEach((o, i) => { const era = o.m; o.m = Math.min(o.fin, y); o.v = o.m < o.fin ? 300 : 0; o.triste = !G.risp[i].p; if (era < o.fin && o.m >= o.fin) suono.nota(300 + i * 60, 0, .2, .07); }), () => setTimeout(() => { if (g() !== G) return; G.passo = 'visto'; B.vai('gioco'); }, 500)); if (!top) { G.passo = 'visto'; B.vai('gioco'); } }, 700);
+    setTimeout(() => { if (g() !== G) return; MARE.scendi(da + top, 1 + top * .0032, y => MARE.gruppo?.forEach((o, i) => { const era = o.m; o.m = Math.min(o.fin, y); o.v = o.m < o.fin ? 300 : 0; o.triste = !G.risp[i].p; if (era < o.fin && o.m >= o.fin) { suono.nota(300 + i * 60, 0, .2, .07); MARE.sbuffo(o.x, o.m); } }), () => setTimeout(() => { if (g() !== G) return; G.passo = 'visto'; B.vai('gioco'); }, 500)); if (!top) { G.passo = 'visto'; B.vai('gioco'); } }, 700);
   }
 
   /* ---------- pesce palla ---------- */
@@ -129,9 +132,9 @@
   function viaPalla() { const G = g(); G.usate = new Set(); G.passo = 'palla'; G.tot = 32 + Math.random() * 26; G.aria = G.tot; G.dura = G.tot; G.dub = ''; gonfio = 0; bum = 0; MARE.sopra = pesce; B.vai('gioco'); corri(); }
   function palla(dt) { const G = g(); gonfio = 1 - Math.max(0, G.aria) / G.dura; if (G.aria > 0) return; cor = false; $('#risp')?.blur(); bum = .001; if (!--G.vite[G.chi]) G.via[G.chi] = ++G.nvia; G.st[G.chi].fuori++; suono.soffio(260, 0, .5, .3, .6, 60); suono.nota(110, 0, .4, .12, 'sawtooth', 40); navigator.vibrate?.(200); $('.dom')?.classList.add('no'); const D = G; setTimeout(() => { if (g() !== D) return; D.passo = 'scoppio'; B.vai('gioco'); }, 900); }
   function inPalla(t, i) {
-    const G = g(); if (!cor) return; const r = G.dq.prova(t), no = !r || r.no, dop = !no && G.usate.has(r.al[0]);
+    const G = g(); if (!cor) return; const r = G.dq.prova(t), no = !r || r.no, dop = !no && G.usate.has(r.k);
     if (no || dop) { i.classList.remove('no'); void i.offsetWidth; i.classList.add('no'); suono.nota(180, 0, .12, .07); nota(dop ? `${r.n}: già detta!` : r?.no ? r.no + '.' : 'Non ce l\'ho.'); G.dub = r?.no || dop ? '' : t; $('#tavolo').hidden = !G.dub; i.select(); return; }
-    passato(r.al[0], r.f, r.n);
+    passato(r.k, r.f, r.n);
   }
   function passato(k, f, n) { const G = g(), i = $('#risp'); G.usate.add(k); G.st[G.chi].dette++; if (f > 2) G.st[G.chi].rare++; const p = [0, 1, 2, 4, 5, 8][f]; G.aria = Math.min(G.dura, G.aria + p); suono.nota(500 + f * 80, 0, .12); suono.soffio(1400, 0, .15, .05); occhi = .3; do G.chi = (G.chi + 1) % G.vite.length; while (!G.vite[G.chi]); i.value = ''; i.focus({ preventScroll: true }); G.dub = ''; $('#tavolo').hidden = true; nota(p > 2 ? `${n}: rara, il pesce si sgonfia un po'!` : ''); $('#turno').textContent = 'Tocca a ' + B.nomi()[G.chi]; $('#vite').innerHTML = viteHtml(); }
   function pesce(x, W, H, GY, t, dt) {
@@ -168,7 +171,7 @@
   const azioni = {
     gioca: v => { if (v === 'giorno' && oggiFatto()) return B.dico('Quella di oggi è già fatta. Torna domani.'); L().scelta = v; if (v === 'insieme' || v === 'palla') return B.prima(() => B.vai('chi')); B.prima(() => nuova(v)); },
     via: () => nuova(L().scelta), ancora: () => nuova(g().m), avanti, pronto: () => g().m === 'palla' ? viaPalla() : scrivi(), tuffo, copia, argomenti,
-    salta: () => { const G = g(); cor = false; $('#risp')?.blur(); if (G.m === 'insieme') { G.risp[G.chi] = { n: '', al: [], f: -1 }; return dopoUno(); } if (G.m === 'fondo') { G.aria -= 6; if (G.aria <= 0) G.aria = 0; } ferma0(1); },
+    salta: () => { const G = g(); cor = false; $('#risp')?.blur(); if (G.m === 'insieme') { G.risp[G.chi] = { n: '', al: [], k: '', f: -1 }; return dopoUno(); } if (G.m === 'fondo') { G.aria -= 6; if (G.aria <= 0) G.aria = 0; } ferma0(1); },
     vale: v => { const r = g().risp[+v]; r.si = !r.si; B.disegna(true); }, tavolo: () => { const G = g(); if (!cor || !G.dub) return; const k = B.piatto(G.dub); if (G.usate.has(k)) return nota('Già detta!'); G.st[G.chi].dub++; passato(k, 0, G.dub); },
     togliArg: v => { const s = L().senza; if (s.includes(v)) L().senza = s.filter(x => x !== v); else if (s.length < Object.keys(DOM.GRUPPI).length - 2) L().senza = [...s, v]; else return B.dico('Tienine almeno due.'); B.salva(true); argomenti(); if (B.S.f === 'home') B.disegna(true); },
     diario: () => { MARE.ferma(); B.vai('diario'); }, creatura: v => { const c = CREATURE.find(x => x.id === v), s = L().visti.includes(v); B.apri(s ? `<canvas id="ritr"></canvas><h2>${c.nome}</h2><p>${c.fatto}</p><p><b>Vive fra ${num(Math.max(1, c.da))} e ${num(c.a)} metri.</b></p>${b('chiudi', 'Chiudi')}` : `<h2>Ancora da vedere</h2><p>Si incontra fra ${num(Math.max(1, c.da))} e ${num(c.a)} metri di profondità.</p>${b('chiudi', 'Chiudi')}`); if (s) MARE.ritratto($('#ritr'), c); }

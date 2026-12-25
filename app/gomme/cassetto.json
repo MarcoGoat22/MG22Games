@@ -1,0 +1,19 @@
+{
+ "gruppo": "due",
+ "gio": [
+  2,
+  2
+ ],
+ "file": "giochi-in-due/quattro-gomme",
+ "id": "gomme",
+ "nome": "Quattro gomme",
+ "dice": "Falle cadere e mettine quattro in fila, anche a testa in giù",
+ "tinta": "#8fd0cb",
+ "min": 4,
+ "voglia": [
+  "sfida",
+  "pensare"
+ ],
+ "come": "Forza 4",
+ "url": "https://claude.ai/artifact/FDu1Jy7tNgyJKwwTXLcTTt"
+}

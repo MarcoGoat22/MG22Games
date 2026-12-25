@@ -1,0 +1,52 @@
+// Ritratti a inchiostro, tela 200x190. Pochi colori: carta, nero e un colore per l'abito
+const VOL = (() => {
+  const K = '#16130f', C = '#fffdf4', AB = ['#ff3d7f', '#ffd400', '#28b4d8', '#ff7f1f', '#39b86b', '#8a5bd6'];
+  const st = `stroke="${K}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`;
+  const T = {
+    nonna: { h: `<circle cx="100" cy="20" r="19" fill="${C}" ${st}/><path d="M52 92C40 40 70 28 100 28S160 40 148 92C140 66 122 54 100 54S60 66 52 92Z" fill="${C}" ${st}/><path d="M66 48Q82 38 96 40M134 48Q122 40 110 40" fill="none" stroke="${K}" stroke-width="3"/>`, occ: 1, rughe: 1, w: 46 },
+    baffo: { h: `<path d="M53 84C48 42 74 32 104 34 136 34 152 52 147 84 140 66 132 60 112 60 88 66 66 62 53 84Z" fill="${K}"/>`, baf: `<path d="M100 124C90 116 72 120 66 132 78 136 92 136 100 130 108 136 122 136 134 132 128 120 110 116 100 124Z" fill="${K}"/>`, w: 47 },
+    elegante: { d: `<path d="M46 142C30 60 62 26 100 26S170 60 154 142Z" fill="${K}"/>`, h: `<path d="M54 86C52 50 78 42 100 42 128 42 148 54 146 88 138 72 124 60 104 58 92 74 72 74 54 86Z" fill="${K}"/><path d="M76 40Q88 32 102 33" fill="none" stroke="${C}" stroke-width="4" stroke-linecap="round"/>`, lab: 1, ore: 1, w: 45 },
+    ragazzo: { h: `<path d="M52 86C44 60 52 46 62 44 56 30 82 34 84 26 96 14 112 28 122 24 126 34 150 34 144 50 156 62 150 76 148 88 142 72 134 68 126 70 128 62 116 60 108 66 106 58 88 60 84 70 72 64 60 72 52 86Z" fill="${K}"/>`, w: 45 },
+    ragazza: { d: `<path d="M136 44C178 36 172 96 158 122 148 104 146 80 138 66Z" fill="${K}"/>`, h: `<path d="M53 88C46 46 74 32 102 34 136 34 154 56 147 88 140 72 126 60 116 56 96 66 68 64 53 88Z" fill="${K}"/><circle cx="142" cy="50" r="8" fill="${C}" ${st}/>`, ore: 1, w: 45 },
+    grosso: { h: `<path d="M44 78C42 40 70 30 100 30S158 40 156 78C148 58 132 52 100 52S52 58 44 78Z" fill="${K}"/>`, barba: `<path d="M44 96C44 160 72 168 100 168S156 160 156 96C150 118 138 116 126 112 112 106 88 106 74 112 62 116 50 118 44 96Z" fill="${K}"/>`, w: 55 },
+    pelato: { h: `<path d="M50 96C42 84 46 72 54 70L57 92ZM150 96C158 84 154 72 146 70L143 92Z" fill="${K}"/><path d="M84 40Q98 34 112 38" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`, occ: 2, w: 46 },
+    riccia: { d: [[52, 46], [82, 26], [118, 26], [148, 46], [164, 78], [36, 78], [38, 112], [162, 112]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="26" fill="${K}"/>`).join(''), h: [[62, 58], [86, 46], [112, 46], [138, 58]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="17" fill="${K}"/>`).join('') + `<path d="M60 40q8-8 16-6M112 26q10 0 14 8" fill="none" stroke="${C}" stroke-width="4" stroke-linecap="round"/>`, ore: 1, w: 45 }
+  };
+  // stato: 0 calmo, 1 sicuro di sé, 2 scoperto
+  function volto(tipo, seme = 0, stato = 0) { const t = T[tipo] || T.baffo, ab = AB[seme % 6], w = t.w, n = seme % 3;
+    const occhi = stato === 2 ? [80, 120].map(x => `<circle cx="${x}" cy="92" r="12" fill="${C}" stroke="${K}" stroke-width="4"/><circle cx="${x}" cy="92" r="3.500" fill="${K}"/>`).join('') : [80, 120].map(x => `<g class="occ"><circle cx="${x}" cy="93" r="${stato ? 5 : 5.500}" fill="${K}"/></g>${stato ? `<path d="M${x - 10} 87H${x + 10}" stroke="${K}" stroke-width="4" stroke-linecap="round"/>` : ''}`).join('');
+    const cig = stato === 2 ? `<path d="M66 72Q78 62 90 70M134 72Q122 62 110 70" fill="none" ${st}/>` : stato ? `<path d="M66 78L90 74M110 70Q124 66 134 74" fill="none" ${st}/>` : `<path d="M67 76Q78 69 90 75M110 75Q122 69 133 76" fill="none" ${st}/>`;
+    const sp = t.barba ? C : K, bocca = stato === 2 ? `<path d="M80 141Q87 133 93 141T106 141 120 139" fill="none" stroke="${sp}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>` : t.lab ? `<path d="M86 138Q94 132 100 136 106 132 114 138 100 150 86 138Z" fill="#ff3d7f" stroke="${K}" stroke-width="3"/>` : stato ? `<path d="M84 138Q104 148 118 134" fill="none" stroke="${sp}" stroke-width="5" stroke-linecap="round"/>` : `<path d="M86 139H114" fill="none" stroke="${sp}" stroke-width="5" stroke-linecap="round"/>`;
+    const lenti = t.occ || (n === 2 && !t.lab && stato !== 2) ? (t.occ === 1 ? `<path d="M62 96a18 14 0 0 0 36 0ZM102 96a18 14 0 0 0 36 0ZM98 98h4" fill="#ffffff66" stroke="${K}" stroke-width="4"/>` : `<circle cx="80" cy="93" r="17" fill="none" stroke="${K}" stroke-width="4"/><circle cx="120" cy="93" r="17" fill="none" stroke="${K}" stroke-width="4"/><path d="M97 92h6M63 90 54 86M137 90 146 86" stroke="${K}" stroke-width="4"/>`) : '';
+    const abito = n === 0 ? `<path d="M84 162 100 182 116 162" fill="${C}" ${st}/>` : n === 1 ? `<path d="M78 164 100 176 122 164M100 176V196" fill="none" ${st}/>` : `<path d="M74 166Q100 184 126 166" fill="none" ${st}/><path d="M50 186h100" stroke="${K}" stroke-width="5" stroke-dasharray="3 10" stroke-linecap="round"/>`;
+    return `<svg viewBox="0 0 200 190" class="volto${stato === 2 ? ' colto' : ''}" aria-hidden="true">${t.d || ''}<path d="M22 200C24 172 52 162 78 160H122C148 162 176 172 178 200Z" fill="${ab}" ${st}/>${abito}<path d="M84 140V164Q100 176 116 164V140Z" fill="${C}" ${st}/><path d="M${100 - w} 84C${100 - w - 2} 128 78 156 100 156S${102 + w} 128 ${100 + w} 84C${100 + w} 50 126 38 100 38S${100 - w} 50 ${100 - w} 84Z" fill="${C}" ${st}/><path d="M${100 + w - 4} 74C${100 + w - 2} 122 122 148 104 153 128 150 ${100 + w} 124 ${100 + w} 84Z" fill="url(#punti)"/>${t.barba || ''}${t.h}${occhi}${cig}${lenti}<path d="M100 96Q92 114 102 116" fill="none" stroke="${K}" stroke-width="4" stroke-linecap="round"/>${bocca}${t.baf || ''}${t.rughe ? `<path d="M64 116q6 6 4 12M136 116q-6 6-4 12" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/>` : ''}${t.ore ? `<circle cx="${100 - w - 1}" cy="116" r="6" fill="${AB[(seme + 1) % 6]}" stroke="${K}" stroke-width="3"/><circle cx="${100 + w + 1}" cy="116" r="6" fill="${AB[(seme + 1) % 6]}" stroke="${K}" stroke-width="3"/>` : ''}${stato === 2 ? `<path class="goccia" d="M58 56Q48 72 58 78 68 72 58 56Z" fill="#28b4d8" stroke="${K}" stroke-width="3"/><path class="goccia g2" d="M150 44Q142 56 150 62 158 56 150 44Z" fill="#28b4d8" stroke="${K}" stroke-width="3"/>` : ''}</svg>`; }
+  const DEF = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="punti" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="3.500" cy="3.500" r="1.900" fill="${K}"/></pattern></defs></svg>`;
+  // icone delle prove, tela 48x48
+  const s = `stroke="${K}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`, foglio = (c, x) => `<path d="M10 5H38V43H10Z" fill="${c}" ${s}/>${x}`, r = (x, y, l) => `M${x} ${y}h${l}`;
+  const I = {
+    avviso: `<path d="M24 5 45 42H3Z" fill="#ffd400" ${s}/><path d="M24 18V29M24 35v.5" fill="none" ${s}/>`,
+    scontrino: `<path d="M12 4H36V44L32 40 28 44 24 40 20 44 16 40 12 44Z" fill="#fff" ${s}/><path d="${r(18, 13, 12)}${r(18, 20, 12)}${r(24, 28, 6)}" fill="none" ${s}/>`,
+    foto: `<path d="M5 8H43V40H5Z" fill="#fff" ${s}/><path d="M10 13H38V32H10Z" fill="#28b4d8" ${s}/><path d="M10 32 20 21 27 28 31 24 38 32Z" fill="#39b86b" ${s}/>`,
+    meteo: `<path d="M13 29a9 9 0 0 1 1-18 12 12 0 0 1 22 2 8 8 0 0 1 0 16Z" fill="#fff" ${s}/><path d="M15 35 12 43M25 35 22 43M35 35 32 43" stroke="#28b4d8" stroke-width="4" stroke-linecap="round"/>`,
+    briciole: `<path d="M6 30Q8 12 26 10 42 10 42 26L30 24 24 34Z" fill="#ff7f1f" ${s}/><path d="M12 40v.5M22 42v.5M32 36v.5M40 40v.5" stroke="${K}" stroke-width="5" stroke-linecap="round"/>`,
+    lettera: `<path d="M4 11H44V38H4Z" fill="#fff" ${s}/><path d="M4 11 24 28 44 11" fill="#ff3d7f" ${s}/>`,
+    chiave: `<circle cx="15" cy="24" r="10" fill="#ffd400" ${s}/><circle cx="15" cy="24" r="3" fill="#fff" ${s}/><path d="M25 24H44V32M36 24V31" fill="none" ${s}/>`,
+    orologio: `<circle cx="24" cy="24" r="19" fill="#fff" ${s}/><path d="M24 12V24L32 29" fill="none" ${s}/>`,
+    registro: foglio('#28b4d8', `<path d="${r(17, 14, 14)}${r(17, 22, 14)}${r(17, 30, 9)}M10 5V43" fill="none" ${s}/>`),
+    cartella: foglio('#ffd400', `<path d="M16 12H32V20H16ZM16 28H32V36H16Z" fill="#fff" ${s}/>`),
+    scarpe: `<path d="M5 34V18L16 16Q22 26 34 27 44 28 44 36V39H5Z" fill="#ff3d7f" ${s}/><path d="M5 34H44M20 20 24 17M24 24 28 20" fill="none" ${s}/>`,
+    torcia: `<path d="M20 4H30L26 18H36L18 44 22 26H12Z" fill="#ffd400" ${s}/>`, luce: `<path d="M16 32C8 24 10 6 24 6S40 24 32 32V37H16Z" fill="#ffd400" ${s}/><path d="M18 43H30" fill="none" ${s}/>`,
+    biglietto: `<path d="M4 13H44V20A4 4 0 0 0 44 28V35H4V28A4 4 0 0 0 4 20Z" fill="#ff7f1f" ${s}/><path d="M31 14V34" stroke="${K}" stroke-width="3" stroke-dasharray="3 5"/>`,
+    guanti: `<path d="M14 43V28L6 20Q9 14 14 18L16 21V8Q19 4 22 8V6Q26 3 28 8 32 5 34 11 38 9 39 15V30L34 43Z" fill="#ffd400" ${s}/><path d="M14 36H36" fill="none" ${s}/>`,
+    ombrello: `<path d="M4 25C6 -2 42 -2 44 25Q38 20 34 25 29 20 24 25 19 20 14 25 10 20 4 25Z" fill="#8a5bd6" ${s}/><path d="M24 25V38Q24 44 18 43" fill="none" ${s}/>`,
+    telefono: `<path d="M13 4H35V44H13Z" fill="${K}" ${s}/><path d="M17 10H31V35H17Z" fill="#39b86b"/>`,
+    scala: `<path d="M14 4 8 44M34 4 40 44M13 12H35M12 22H36M10 33H38" fill="none" ${s}/>`,
+    neve: `<path d="M24 4V44M7 14 41 34M41 14 7 34M18 7 24 12 30 7M18 41 24 36 30 41" fill="none" stroke="#28b4d8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`,
+    vernice: `<path d="M24 5C42 5 47 20 42 28 38 34 30 28 28 33 27 38 32 43 24 43 10 43 4 34 4 24S12 5 24 5Z" fill="#fff" ${s}/><circle cx="16" cy="16" r="4" fill="#ff3d7f"/><circle cx="29" cy="14" r="4" fill="#28b4d8"/><circle cx="13" cy="28" r="4" fill="#ffd400"/>`,
+    naso: `<path d="M8 12 14 6 20 12H30L36 6 42 12 40 30Q34 43 25 43T10 30Z" fill="#ff7f1f" ${s}/><path d="M19 28H31L25 35Z" fill="${K}"/><path d="M18 20v.5M32 20v.5" stroke="${K}" stroke-width="5" stroke-linecap="round"/>`,
+    luna: `<circle cx="24" cy="24" r="19" fill="${K}" ${s}/><path d="M13 14v.5M34 12v.5M37 28v.5" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`,
+    corda: `<path d="M4 34C14 44 20 20 12 16S10 4 24 12 42 34 32 38 20 22 44 12" fill="none" stroke="${K}" stroke-width="9" stroke-linecap="round"/><path d="M4 34C14 44 20 20 12 16S10 4 24 12 42 34 32 38 20 22 44 12" fill="none" stroke="#ffd400" stroke-width="4" stroke-linecap="round"/>`
+  };
+  const icona = k => `<svg viewBox="0 0 48 48" class="ico" aria-hidden="true">${I[k] || I.avviso}</svg>`;
+  return { volto, icona, DEF, AB, I };
+})();
