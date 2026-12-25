@@ -1034,6 +1034,23 @@ const CATALOGO = [
     "url": "app/romanzo/"
    },
    {
+    "id": "capolavoro",
+    "tinta": "#0d5f4e",
+    "nome": "Capolavoro!",
+    "dice": "Guardate un quadro pochi secondi e rifatelo a memoria",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 10,
+    "voglia": [
+     "ridere",
+     "sfida"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/capolavoro/"
+   },
+   {
     "id": "infronte",
     "tinta": "#ffd400",
     "nome": "Ce l'hai in fronte",
@@ -1050,23 +1067,6 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/infronte/"
-   },
-   {
-    "id": "capolavoro",
-    "tinta": "#0d5f4e",
-    "nome": "Capolavoro!",
-    "dice": "Pochi secondi per guardare un quadro, poi si rifà a memoria, al buio o sotto dettatura",
-    "gio": [
-     2,
-     2
-    ],
-    "min": 10,
-    "voglia": [
-     "ridere",
-     "sfida"
-    ],
-    "dal": "2026-12-25",
-    "url": "app/capolavoro/"
    }
   ]
  },
@@ -2650,6 +2650,24 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/gattolancio/"
+   },
+   {
+    "id": "luminarie",
+    "tinta": "#3a2280",
+    "nome": "Luminarie",
+    "come": "Peggle",
+    "dice": "Una pallina che rimbalza e accende la festa di paese",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 5,
+    "voglia": [
+     "sfida",
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/luminarie/"
    }
   ]
  },
@@ -3325,6 +3343,23 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/scatoloni/",
+    "tema": "casa"
+   },
+   {
+    "id": "qualecasa",
+    "tinta": "#a94f38",
+    "nome": "Quale casa?",
+    "dice": "Cosa guardare in una visita, e le case a confronto",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 3,
+    "voglia": [
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/qualecasa/",
     "tema": "casa"
    }
   ]

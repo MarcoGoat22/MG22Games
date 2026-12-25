@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quale casa?</title>
+<link rel="stylesheet" href="../../font/0fdf2e26e8ac.css">
+<style>
+/* Base comune delle app: antracite, Playfair Display per i titoli, DM Sans per il resto.
+   Ogni app cambia solo --acc (il suo colore) e aggiunge le sue parti. */
+:root{color-scheme:dark;--bg:#161718;--panel:#1f2022;--up:#27282b;--line:#2f3034;--ink:#ecece9;--mut:#9a9ca2;--acc:#d9d9d6;--bad:#e58a7b;--ok:#93bf9d;
+--serif:"Playfair Display","Didot","Bodoni 72",Georgia,serif;--sans:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--e:cubic-bezier(.2,0,0,1);--navh:64px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100dvh}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1,h2,h3,p{margin:0;font-weight:400}
+h2{font-family:var(--serif);font-size:22px;line-height:1.2;letter-spacing:-.01em}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.num{font-family:var(--serif);font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum","tnum"}
+.mut{color:var(--mut)}.sm{font-size:14px}.row{display:flex;align-items:center;gap:12px}.grow{flex:1}.wrap{flex-wrap:wrap}
+
+/* testata */
+.top{max-width:1120px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.top h1{font-family:var(--serif);font-size:23px;line-height:1.2;letter-spacing:-.01em}
+.tabs{display:flex;gap:4px;margin-left:18px}
+.tabs button{border:0;background:none;color:var(--mut);padding:0 14px;height:44px;border-radius:12px;display:flex;align-items:center;gap:8px;font-size:15px;transition:color .15s,background .15s}
+.tabs svg.i{width:19px;height:19px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-current=page]{color:var(--ink);background:var(--panel)}
+main{max-width:1120px;margin:0 auto;padding:14px 20px 72px;display:block;outline:none}
+main.entra{animation:entra .28s var(--e)}
+@keyframes entra{from{opacity:.2;transform:translateY(6px)}}
+.sec{margin-top:40px}
+.sech{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;min-height:44px}
+.cols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:56px;align-items:start}
+
+/* pulsanti */
+.btn,.ghost{border-radius:12px;min-height:44px;padding:0 18px;font-size:15px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,border-color .15s,color .15s,transform .12s,opacity .15s;white-space:nowrap}
+.btn{border:0;background:var(--acc);color:#161718}
+.btn:hover{opacity:.9}.btn:active,.ghost:active{transform:scale(.97)}
+.btn:disabled{opacity:.4;cursor:default}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink);font-weight:400}
+.ghost:hover{border-color:var(--mut)}
+.ghost.bad{color:var(--bad)}
+.ico{width:44px;height:44px;border:0;background:none;border-radius:50%;display:grid;place-items:center;color:var(--mut);flex:none;transition:color .15s,background .15s}
+.ico:hover{color:var(--ink);background:var(--panel)}
+.link{border:0;background:none;color:var(--mut);padding:0;min-height:44px;font-size:15px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.link:hover{color:var(--ink)}
+.wide{width:100%}
+
+/* campi */
+.f{display:block;margin-top:18px}
+.f>span,.lab{display:block;color:var(--mut);font-size:14px;margin-bottom:7px}
+.in{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:0 14px;font-size:16px;outline:none;transition:border-color .15s;appearance:none}
+textarea.in{padding:12px 14px;min-height:92px;resize:vertical;line-height:1.5}
+select.in{background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(-45deg,transparent 50%,var(--mut) 50%);background-size:6px 6px;background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px;background-repeat:no-repeat;padding-right:38px}
+.in:focus{border-color:var(--acc)}
+.in::placeholder{color:#75777d}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:none;border-radius:99px;min-height:44px;padding:0 16px;font-size:15px;display:inline-flex;align-items:center;gap:8px;transition:background .15s,border-color .15s,color .15s}
+.chip:hover{border-color:var(--mut)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#161718}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1 1 auto;border:0;background:none;color:var(--mut);min-height:40px;border-radius:9px;font-size:15px;padding:0 12px;transition:background .15s,color .15s}
+.seg button[aria-pressed=true]{background:var(--up);color:var(--ink)}
+.sw{appearance:none;width:50px;height:30px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;flex:none;margin:0;transition:background .2s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:var(--ink);transition:transform .2s var(--e)}
+.sw:checked{background:var(--acc)}.sw:checked::after{transform:translateX(20px);background:#161718}
+
+/* righe di elenco */
+.li{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
+button.li:hover .t{color:var(--acc)}
+.li .t{flex:1;overflow-wrap:anywhere;transition:color .15s}
+.li .t small{display:block;color:var(--mut);font-size:14px;line-height:1.35}
+.nil{color:var(--mut);padding:14px 0;max-width:46ch}
+.bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--acc);transition:width .5s var(--e)}
+
+/* finestra: dal basso sul telefono, al centro sul computer */
+dialog{border:0;padding:0;background:var(--panel);color:var(--ink);border-radius:22px;width:min(480px,calc(100vw - 32px));max-height:min(88dvh,820px);overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 70px rgba(0,0,0,.5);outline:none}
+dialog:focus-visible{outline:none}
+dialog[open]{animation:pop .26s var(--e)}
+@keyframes pop{from{opacity:0;transform:translateY(18px)}}
+dialog::backdrop{background:rgba(8,8,9,.62)}
+.shh{position:sticky;top:0;background:var(--panel);z-index:2;display:flex;align-items:center;justify-content:space-between;padding:14px 12px 6px 24px}
+.shb{padding:0 24px 24px}
+.shf{display:flex;gap:10px;margin-top:26px}
+.shf .btn{flex:1}
+
+#toast{position:fixed;left:50%;bottom:26px;translate:-50% 0;z-index:60;background:var(--ink);color:#161718;border-radius:14px;padding:4px 6px 4px 18px;min-height:48px;display:flex;align-items:center;gap:10px;font-size:15px;max-width:calc(100vw - 32px);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .25s var(--e);inset-block-start:auto;margin:0;border:0;width:max-content}
+#toast.on{opacity:1;transform:none;pointer-events:auto}
+#toast button{border:0;background:none;color:#161718;font-weight:600;min-height:40px;padding:0 12px}
+#toast span{padding:8px 12px 8px 0}
+#avviso{max-width:1120px;margin:0 auto;padding:0 20px;color:var(--mut);font-size:14px}
+.load{display:grid;place-items:center;min-height:50vh;color:var(--mut)}
+
+@media(max-width:820px){
+  .top{padding:10px 8px 6px 20px}.top h1{font-size:22px}
+  main{padding:8px 20px calc(var(--navh) + 56px)}
+  .tabs{position:fixed;inset:auto 0 0 0;z-index:20;margin:0;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom));gap:0}
+  .tabs button{flex:1;flex-direction:column;gap:3px;font-size:13px;height:54px;padding:0;justify-content:center;border-radius:12px}
+  .tabs svg.i{width:22px;height:22px}
+  .tabs button[aria-current=page]{background:none;color:var(--acc)}
+  .cols{grid-template-columns:minmax(0,1fr);gap:0}
+  dialog{margin:auto 0 0;width:100vw;max-width:100vw;border-radius:22px 22px 0 0;max-height:92dvh}
+  @keyframes pop{from{transform:translateY(60px);opacity:0}}
+  .shb{padding:0 20px calc(22px + env(safe-area-inset-bottom))}.shh{padding-left:20px}
+  #toast{bottom:calc(var(--navh) + 16px)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
+/* Claude al lavoro */
+.lavora{display:flex;align-items:center;gap:14px;min-height:52px;color:var(--mut)}
+.lavora i{width:10px;height:10px;border-radius:50%;background:var(--acc);flex:none;animation:batte 1.5s ease-in-out infinite}
+@keyframes batte{50%{transform:scale(.55);opacity:.5}}
+.mic[aria-pressed=true]{background:var(--acc);color:#161718}
+.indietro{display:inline-flex;align-items:center;gap:4px;margin-left:-6px;border:0;background:none;color:var(--mut);min-height:44px;padding:0 10px 0 0}
+.indietro:hover{color:var(--ink)}
+.titolo{font-family:var(--serif);font-size:clamp(32px,8vw,48px);line-height:1.08;letter-spacing:-.02em;overflow-wrap:anywhere;text-wrap:balance}
+:root{--acc:#f0a58c}
+.cs{display:flex;gap:16px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;text-align:left;padding:16px 0}
+.cs svg{flex:none;width:84px;height:84px}
+.cs .t{flex:1;min-width:0}
+.cs b{font-family:var(--serif);font-weight:400;font-size:23px;line-height:1.2;display:block;overflow-wrap:anywhere}
+.cs small{display:block;color:var(--mut);font-size:15px;line-height:1.35;margin-top:3px}
+.cs .p{flex:none;font-family:var(--serif);font-size:36px;font-feature-settings:"lnum";line-height:1}
+.cs .met{height:8px;border-radius:4px;background:#2a2b2e;margin-top:9px;overflow:hidden}
+.cs .met i{display:block;height:100%;background:var(--c);border-radius:4px}
+.tor{display:flex;align-items:center;gap:6px;margin:-6px 0 8px -10px}
+.tor h2{flex:1;min-width:0;font-size:29px;line-height:1.15;overflow-wrap:anywhere}
+.dati{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px;margin-top:14px}
+.dati div{border-top:1px solid var(--line);padding-top:9px}
+.dati b{display:block;font-family:var(--serif);font-weight:400;font-size:27px;line-height:1.1;font-feature-settings:"lnum"}
+.dati span{font-size:14px;color:var(--mut)}
+.voto{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;border-bottom:1px solid var(--line);padding:9px 0}
+.voto>span{font-size:17px;line-height:1.3}
+.voto small{display:block;color:var(--mut);font-size:14px}
+.cinq{display:flex}
+.cinq button{border:0;background:none;width:36px;height:46px;padding:0;display:grid;place-items:center}
+.cinq button::before{content:"";width:22px;height:22px;border-radius:50%;background:#303236}
+.cinq button.on::before{background:var(--c)}
+.gu{border-bottom:1px solid var(--line);padding:13px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.gu .t{font-size:17px;line-height:1.35}
+.gu small{display:block;color:var(--mut);font-size:15px;margin-top:2px}
+.gu .bb{display:flex;gap:6px}
+.gu .bb button{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--mut);display:grid;place-items:center}
+.gu .bb button.si[aria-pressed=true]{background:#a8d8b4;color:#152019;border-color:transparent}
+.gu .bb button.no[aria-pressed=true]{background:#f0a58c;color:#2a1510;border-color:transparent}
+.tab{width:100%;border-collapse:collapse;margin-top:16px;font-size:16px}
+.tab th,.tab td{border-bottom:1px solid var(--line);padding:11px 6px;text-align:left;vertical-align:top;font-weight:400;overflow-wrap:anywhere}
+.tab thead th{font-family:var(--serif);font-size:19px;line-height:1.2}
+.tab tbody th{color:var(--mut);width:30%;font-size:15px}
+.tab td.meg{color:#a8d8b4;font-weight:600}
+.tab{table-layout:fixed}
+</style></head><body><script>
+/* Base comune delle app: elementi, date, dati, finestre, schede. */
+const $=s=>document.querySelector(s);
+
+/* crea un elemento: el('button',{class:'btn',onclick:f},'Testo'). Il testo entra sempre come testo, mai come HTML */
+function el(tag,at,...kids){
+  const n=document.createElement(tag);
+  for(const k in at||{}){const v=at[k];if(v==null||v===false)continue;
+    if(k.startsWith('on'))n.addEventListener(k.slice(2),v);
+    else if(k==='style')n.style.cssText=v;
+    else if(k==='value')n.value=v;
+    else if(k==='checked')n.checked=v;
+    else n.setAttribute(k,v===true?'':v)}
+  n.append(...kids.flat(9).filter(x=>x!=null&&x!==false));
+  return n}
+const SVG='http://www.w3.org/2000/svg';
+function sv(tag,at,...kids){const n=document.createElementNS(SVG,tag);for(const k in at||{})if(at[k]!=null)k.startsWith('on')?n.addEventListener(k.slice(2),at[k]):n.setAttribute(k,at[k]);n.append(...kids.flat(9).filter(x=>x!=null&&x!==false));return n}
+const ICONE={
+  piu:'M12 5v14M5 12h14',meno:'M5 12h14',chiudi:'M6 6l12 12M18 6L6 18',ok:'M5 12.5l4.5 4.5L19 7.5',sx:'M15 5l-7 7 7 7',dx:'M9 5l7 7-7 7',giu:'M5 9l7 7 7-7',su:'M5 15l7-7 7 7',
+  opz:'M4 7h9M19 7h1M4 17h1M11 17h9M16 4.5v5M8 14.5v5',cal:'M5 6h14v14H5zM5 10.5h14M9 3.5V7M15 3.5V7',lista:'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',
+  oggi:'M12 4a8 8 0 100 16 8 8 0 000-16zM12 8v4.5l3 2',grafo:'M5 20V11M12 20V4M19 20v-6',matita:'M4 20l1-4L16.5 4.5l3 3L8 19zM14 7l3 3',cestino:'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',
+  play:'M8 5l11 7-11 7z',pausa:'M8.5 5v14M15.5 5v14',avanti:'M6 5l9 7-9 7zM18.5 5v14',stop:'M7 7h10v10H7z',cerca:'M11 5a6 6 0 100 12 6 6 0 000-12zM15.5 15.5L20 20',copia:'M9 9h11v11H9zM15 9V4H4v11h5',
+  dado:'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.500'};
+const ic=(n,at)=>sv('svg',{class:'i',viewBox:'0 0 24 24','aria-hidden':'true',...at},sv('path',{d:ICONE[n]||n}));
+
+/* ---------- date (sempre ora locale) ---------- */
+const p2=n=>String(n).padStart(2,'0');
+const dk=(d=new Date())=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const kd=k=>new Date(k+'T12:00');
+const piuG=(k,n)=>{const d=kd(k);d.setDate(d.getDate()+n);return dk(d)};
+const diffG=(a,b)=>Math.round((kd(b)-kd(a))/864e5);
+const lun=k=>piuG(k,-((kd(k).getDay()+6)%7));
+const fdata=(k,o)=>kd(k).toLocaleDateString('it-IT',o||{weekday:'long',day:'numeric',month:'long'});
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const quando=k=>{const d=diffG(dk(),k);return d===0?'Oggi':d===-1?'Ieri':d===1?'Domani':cap(fdata(k,{weekday:'short',day:'numeric',month:'short'}))};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const pl=(n,uno,tanti)=>n+' '+(n===1?uno:tanti);
+
+/* ---------- memoria del solo dispositivo: può mancare ---------- */
+const loc={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- dati ----------
+   D.c.<raccolta> = {id: documento}. D.set / D.del salvano subito sullo schermo e poi nel database.
+   Finché il database non risponde le modifiche aspettano in coda (anche se si chiude la pagina).
+   Senza database (copia aperta dal computer) tutto resta su questo dispositivo. */
+const D={c:{},app:'',modo:'attesa',pronto:false,coda:{},corso:{},base:{},noto:{},
+  async avvia(app,raccolte,{comune=false}={}){
+    this.app=app;this.racc=raccolte;for(const r of raccolte){this.c[r]={};this.base[r]={}}
+    this.coda=loc.get(app+':coda',{});
+    const timer=setTimeout(()=>{if(!this.pronto){avviso('Non riesco ancora a leggere i dati salvati. Puoi iniziare: appena si collega salvo tutto.');this.vai()}},10000);
+    let db=null,id=null;
+    try{if(self.claude?.use){db=await claude.use('db');if(db&&!comune){id=await (await claude.use('user'))?.id();if(!id)db=null}}}catch(e){db=null}
+    if(!db){clearTimeout(timer);this.modo='locale';for(const r of raccolte)this.base[r]=loc.get(app+':'+r,{});this.svuota();
+      avviso(self.claude?'I dati restano solo su questo dispositivo.':'');this.vai();return}
+    this.db=db;this.radice=comune?'':'data/users/'+id+'/'+app+'/';
+    let mancano=raccolte.length;
+    for(const r of raccolte)db.collection(this.radice+r).onSnapshot(s=>{
+      const o={};s.docs.forEach(d=>o[d.id]=d.data());this.base[r]=o;
+      if(!s.metadata?.fromCache&&!this.noto[r]){this.noto[r]=1;if(!--mancano){clearTimeout(timer);avviso('');this.modo='db';this.svuota();this.vai();return}}
+      if(this.pronto)this.ricalcola(r);
+    },e=>{clearTimeout(timer);avviso('Collegamento ai dati perso. Riapri la pagina per continuare.');this.vai()});
+  },
+  vai(){for(const r of this.racc)this.fondi(r);this.pronto=true;this.cambia?.()},
+  fondi(r){const o={...this.base[r]};for(const k in this.coda)if(k.startsWith(r+'/')){const id=k.slice(r.length+1),v=this.coda[k];if(v===null)delete o[id];else o[id]=v}
+    for(const k in this.corso)if(k.startsWith(r+'/')&&!(k in this.coda)){const id=k.slice(r.length+1),v=this.corso[k];if(v===null)delete o[id];else o[id]=v}
+    this.c[r]=o},
+  ricalcola(r){this.fondi(r);this.cambia?.(r)},
+  set(r,id,v){this.coda[r+'/'+id]=JSON.parse(JSON.stringify(v));this.dopo(r)},
+  del(r,id){this.coda[r+'/'+id]=null;this.dopo(r)},
+  dopo(r){this.fondi(r);loc.set(this.app+':coda',this.coda);clearTimeout(this.t);this.t=setTimeout(()=>this.cambia?.(r),0);this.svuota()},
+  svuota(){
+    if(this.modo==='locale'){const t=new Set();for(const k in this.coda){const i=k.indexOf('/'),r=k.slice(0,i),id=k.slice(i+1);if(!this.base[r])continue;if(this.coda[k]===null)delete this.base[r][id];else this.base[r][id]=this.coda[k];t.add(r)}
+      this.coda={};loc.set(this.app+':coda',null);t.forEach(r=>loc.set(this.app+':'+r,this.base[r]));return}
+    if(this.modo!=='db')return;
+    for(const k in this.coda)if(!(k in this.corso))this.invia(k)},
+  /* un salvataggio alla volta per documento */
+  async invia(k,prova=0){
+    const v=this.coda[k];delete this.coda[k];this.corso[k]=v;
+    try{const d=this.db.doc(this.radice+k);await(v===null?d.delete():d.set(v));
+      const i=k.indexOf('/'),r=k.slice(0,i),id=k.slice(i+1);if(v===null)delete this.base[r][id];else this.base[r][id]=v;
+      delete this.corso[k];loc.set(this.app+':coda',Object.keys(this.coda).length?this.coda:null);
+      if(k in this.coda)this.invia(k)}
+    catch(e){delete this.corso[k];const c=e?.code;
+      if(prova<6&&(!c||c==='unavailable'||c==='resource_exhausted')){if(!(k in this.coda))this.coda[k]=v;this.corso[k]=this.coda[k];
+        setTimeout(()=>{delete this.corso[k];this.invia(k,prova+1)},1200*2**prova)}
+      else{const r=k.slice(0,k.indexOf('/'));this.ricalcola(r);
+        toast(c==='quota_exceeded'?'Spazio pieno: questa modifica non è stata salvata.':'Questa modifica non è stata salvata.')}}},
+  lista(r){return Object.entries(this.c[r]).map(([id,v])=>({...v,id}))},
+  /* impostazioni: un solo documento */
+  imp(){return this.c.imp?.main||{}},
+  setImp(o){this.set('imp','main',{...this.imp(),...o})}
+};
+function avviso(t){const a=$('#avviso');if(a){a.textContent=t;a.hidden=!t}}
+
+/* ---------- messaggio in basso, con "Annulla" ---------- */
+let toT;
+function toast(t,az,f){
+  let n=$('#toast');if(!n){n=el('div',{id:'toast',role:'status'});document.body.append(n)}
+  const casa=$('dialog[open]')||document.body;if(n.parentNode!==casa)casa.append(n);
+  n.replaceChildren(el('span',{},t),...(az?[el('button',{onclick:()=>{f();n.classList.remove('on')}},az)]:[]));
+  void n.offsetWidth;n.classList.add('on');clearTimeout(toT);toT=setTimeout(()=>n.classList.remove('on'),az?6000:2800)}
+
+/* elimina con "Annulla" */
+function elimina(r,id,testo){const v=D.c[r][id];D.del(r,id);toast(testo||'Eliminato','Annulla',()=>D.set(r,id,v))}
+
+/* ---------- finestre ----------
+   finestre.nome=(b)=>({titolo, corpo:[...], salva}) ; b è la bozza: JSON semplice, sopravvive a un aggiornamento della pagina */
+const finestre={};
+let fin=null;
+function apri(nome,b={}){
+  let d=$('#fin');if(!d){d=el('dialog',{id:'fin'});document.body.append(d);
+    d.addEventListener('close',()=>{const c=fin?.chiusa;fin=null;const t=$('#toast');if(t)document.body.append(t);d.replaceChildren();c?.();D.cambia?.()});
+    let giu=false;d.addEventListener('pointerdown',e=>giu=e.target===d);d.addEventListener('click',e=>{if(e.target===d&&giu)d.close()})}
+  fin={nome,b};disegnaFin();if(!d.open)d.showModal();d.scrollTop=0;
+  const a=d.querySelector('[data-primo]');if(a)a.focus();else d.focus()}
+function disegnaFin(){
+  const d=$('#fin'),v=finestre[fin.nome](fin.b),y=d.scrollTop;fin.chiusa=v.chiusa;d.setAttribute('aria-label',v.titolo);
+  const corpo=v.salva?el('form',{class:'shb',novalidate:true,onsubmit:e=>{e.preventDefault();v.salva()}},v.corpo):el('div',{class:'shb'},v.corpo);
+  tieni(d,()=>d.replaceChildren(el('div',{class:'shh'},el('h2',{},v.titolo),el('button',{class:'ico',type:'button','aria-label':'Chiudi',onclick:chiudi},ic('chiudi'))),corpo));
+  d.scrollTop=y}
+const chiudi=()=>$('#fin')?.close();
+/* ridisegna senza perdere il campo in cui si sta scrivendo (serve data-k) */
+function tieni(box,f){
+  const a=document.activeElement,k=a&&box.contains(a)?a.dataset?.k:null,s=k&&'selectionStart'in a?[a.selectionStart,a.selectionEnd]:null,val=k?a.value:null;f();
+  if(k){const n=[...box.querySelectorAll('[data-k]')].find(x=>x.dataset.k===k);if(n){if(val!=null&&n.value!==val&&/INPUT|TEXTAREA/.test(n.tagName)&&n.type!=='checkbox')n.value=val;n.focus({preventScroll:true});try{if(s&&s[0]!=null)n.setSelectionRange(...s)}catch(e){}}}}
+
+/* pezzi per le finestre: scrivono nella bozza b */
+const campo=(lab,b,k,at={})=>el('label',{class:'f'},el('span',{},lab),el(at.righe?'textarea':'input',{class:'in',id:'f-'+k,'data-k':k,autocomplete:'off',...at,righe:null,value:b[k]??'',oninput:e=>{b[k]=e.target.value;at.poi?.()},poi:null}));
+const scelta=(lab,b,k,op,poi)=>el('div',{class:'f',role:'group','aria-label':lab||null},lab?el('span',{},lab):null,el('div',{class:'chips'},op.map(o=>{const[v,t,x]=Array.isArray(o)?o:[o,o];return el('button',{type:'button',class:'chip','data-k':k+':'+v,'aria-pressed':String(b[k]===v),onclick:()=>{b[k]=v;poi?.();disegnaFin()}},x||null,t)})));
+const segm=(op,val,f,lab)=>el('div',{class:'seg',role:'group','aria-label':lab||null},op.map(([v,t])=>el('button',{type:'button','aria-pressed':String(v===val),'data-k':'seg:'+v,onclick:()=>f(v)},t)));
+const piede=(testo,via)=>el('div',{class:'shf'},via?el('button',{type:'button',class:'ghost bad',onclick:via},'Elimina'):null,el('button',{class:'btn',type:'submit'},testo));
+function errore(b,t){b._err=t;disegnaFin()}
+const err=b=>b._err?el('p',{class:'f',role:'alert',style:'color:var(--bad)'},b._err):null;
+
+/* ---------- schede ---------- */
+const App={vista:'',viste:{},
+  avvia({nome,viste,raccolte,comune,prima}){
+    this.viste=viste;this.nome=nome;
+    const h=location.hash.slice(1);this.vista=viste[h]?h:Object.keys(viste)[0];
+    const nav=el('nav',{class:'tabs','aria-label':'Sezioni'},Object.entries(viste).filter(([,v])=>v.titolo).map(([k,v])=>el('button',{'data-v':k,onclick:()=>this.vai(k)},ic(v.icona),v.titolo)));
+    document.body.prepend(el('header',{class:'top'},el('h1',{},nome),nav,el('span',{class:'grow'}),el('div',{id:'az',class:'row',style:'gap:0'}),el('button',{class:'ico','aria-label':'Impostazioni',onclick:()=>apri('imp',{...D.imp()})},ic('opz'))),el('p',{id:'avviso',role:'status',hidden:true}),el('main',{tabindex:'-1'},el('div',{class:'load'},'Apro i tuoi dati')));
+    if(Object.values(viste).filter(v=>v.titolo).length<2){nav.hidden=true;document.body.style.setProperty('--navh','0px')}
+    addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(viste[v]&&v!==this.vista)this.vai(v)});
+    D.cambia=()=>{if(D.pronto)this.disegna()};
+    /* a mezzanotte la pagina passa al giorno nuovo da sola */
+    let g=dk();setInterval(()=>{if(dk()!==g){g=dk();this.giorno?.();this.disegna()}},20000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dk()!==g){g=dk();this.giorno?.();this.disegna()}});
+    const parti=(s)=>{if(s?.vista&&viste[s.vista])this.vista=s.vista;prima?.(s?.extra);D.avvia(nome.toLowerCase().replace(/[^a-z]/g,''),raccolte,{comune}).catch(e=>{console.error(e)});
+      if(s?.fin&&finestre[s.fin.nome]){const c=D.cambia;D.cambia=r=>{D.cambia=c;c(r);apri(s.fin.nome,s.fin.b)}}};
+    const hot=self.claude?.hot;hot?.snapshot?.(()=>({vista:this.vista,fin:fin&&{nome:fin.nome,b:fin.b},extra:this.extra?.()}));
+    hot?.ready?hot.ready(parti):parti(hot?.data)},
+  vai(v){this.vista=v;try{history.replaceState(null,'','#'+v)}catch(e){}this.disegna();scrollTo(0,0);const m=$('main');m.classList.remove('entra');void m.offsetWidth;m.classList.add('entra')},
+  disegna(){if(fin&&fin.viva)disegnaFin();
+    const m=$('main'),v=this.viste[this.vista];
+    document.querySelectorAll('.tabs [data-v]').forEach(b=>b.dataset.v===this.vista?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+    tieni(m,()=>m.replaceChildren(...[v.vista()].flat(9).filter(Boolean)));v.dopo?.()}};
+
+
+/* ===== Coda della base per le app che non usano l'aiuto di un'intelligenza artificiale =====
+   Prende il posto di ai.js e delle impostazioni comuni quando nella cartella dell'app c'è il file «offline» (vedi unisci.sh).
+   Tutto funziona anche senza internet e fuori dall'account: i dati stanno nel database se c'è, altrimenti nel dispositivo. */
+ICONE.indietro='M15 6l-6 6 6 6';ICONE.condividi='M12 15V4M8 7.500L12 3.500l4 4M6 11H5v9h14v-9h-1';ICONE.cuore='M12 20s-7.500-4.600-7.500-10A4.300 4.300 0 0112 7.200 4.300 4.300 0 0119.500 10c0 5.400-7.500 10-7.500 10z';
+const alto=t=>{if(!t)return;t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};
+const fermo=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const norma=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+async function copia(t,ok){try{await navigator.clipboard.writeText(t);return ok?.(),true}catch(e){
+  const a=el('textarea',{style:'position:fixed;opacity:0;top:0',value:t});($('dialog[open]')||document.body).append(a);a.select();let r=false;try{r=document.execCommand('copy')}catch(e){}a.remove();r?ok?.():toast('Non riesco a copiare: tieni premuto sul testo');return r}}
+/* manda un testo a un'altra app (telefono) o lo copia */
+async function manda(testo,titolo){if(matchMedia('(pointer:coarse)').matches&&navigator.share){try{await navigator.share({title:titolo,text:testo});return}catch(e){if(e?.name==='AbortError')return}}copia(testo,()=>toast('Copiato, incollalo dove vuoi'))}
+/* un file: prima la via dell'artefatto, poi quella del telefono, poi quella del computer */
+async function salvaFile(nome,testo){
+  let dl=null;try{dl=await self.claude?.use?.('downloads')}catch(e){}
+  if(dl){try{await dl.save({filename:nome,data:testo});return}catch(e){if(/declin|cancel|abort/i.test((e?.code||'')+(e?.message||'')))return}}
+  if(self.claude?.use){copia(testo,()=>toast('Copiato: incollalo dove vuoi'));return}
+  const f=new File([testo],nome,{type:nome.endsWith('.ics')?'text/calendar':'application/json'});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch(e){if(e?.name!=='AbortError')toast('Non riesco a salvare il file')}return}
+  const a=el('a',{href:URL.createObjectURL(f),download:nome});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
+/* un file che non è testo (pdf, immagine). ritorna true se è stato consegnato */
+async function salvaBlob(nome,b){
+  let dl=null;try{dl=await self.claude?.use?.('downloads')}catch(e){}
+  if(dl){try{await dl.save({filename:nome,data:b});return true}catch(e){const c=e?.code||'';if(c==='declined')return false;toast(c==='host_unavailable'?'Qui non si possono salvare file: apri l\'app dal browser':c==='rate_limited'?'Aspetta un momento e riprova':'Non riesco a salvare il file');return false}}
+  if(self.claude?.use){toast('Qui non si possono salvare file: apri l\'app dal browser');return false}
+  const f=new File([b],nome,{type:b.type});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return true}catch(e){if(e?.name==='AbortError')return false}}
+  const a=el('a',{href:URL.createObjectURL(b),download:nome});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),20000);return true}
+/* giorni nel calendario del telefono: [{id, k 'AAAA-MM-GG', t titolo, anno: torna ogni anno, sett: avviso anche una settimana prima}]. Avvisi alle 9 */
+function calendario(nome,ev){const g=k=>k.replace(/-/g,''),q=t=>t.replace(/([\\;,])/g,'\\$1').replace(/\s+/g,' '),av=(t,x)=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+q(x),'TRIGGER:'+t,'END:VALARM'];
+  const r=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//'+D.app+'//IT',...ev.flatMap(e=>['BEGIN:VEVENT','UID:'+e.id+'@'+D.app,'DTSTAMP:'+g(dk())+'T000000Z','DTSTART;VALUE=DATE:'+g(e.k),'DTEND;VALUE=DATE:'+g(piuG(e.k,1)),'SUMMARY:'+q(e.t),...(e.anno?['RRULE:FREQ=YEARLY'+(e.fine2?';BYMONTH=2;BYMONTHDAY=-1':'')]:[]),...(e.sett?av('-P6DT15H','Tra una settimana: '+e.t):av('-PT15H','Domani: '+e.t)),...av('PT9H',e.t),'END:VEVENT']),'END:VCALENDAR'];
+  /* righe corte, come vuole il formato */
+  return salvaFile(nome+'.ics',r.map(x=>x.replace(/(.{60})(?=.)/gu,'$1\r\n ')).join('\r\n')+'\r\n')}
+/* rimette i dati di una copia: aggiunge e aggiorna, non cancella niente. Accetta solo raccolte di questa app */
+async function rimetti(file){let o;try{o=JSON.parse(await file.text())}catch(e){toast('Questo file non è una copia dei dati');return}
+  let n=0;for(const r of D.racc)if(o?.[r]&&typeof o[r]==='object')for(const id in o[r])if(/^[\w\-]{1,80}$/.test(id)&&o[r][id]&&typeof o[r][id]==='object'){D.set(r,id,o[r][id]);n++}
+  chiudi();toast(n?'Dati rimessi a posto':'In questo file non c\'è niente per questa app')}
+function impComuni(){
+  const inst=el('button',{type:'button',class:'li',hidden:true},el('span',{class:'t'},'Installa sul computer',el('small',{},'Si apre come una app, con la sua finestra')));
+  (async()=>{try{const d=await self.claude?.use?.('desktop');if(d?.install&&await d.install.state()==='available'){inst.hidden=false;inst.onclick=()=>d.install.request()}}catch(e){}})();
+  const f=el('input',{type:'file',id:'f-copia',accept:'.json,application/json',hidden:true,onchange:e=>{const x=e.target.files[0];if(x)rimetti(x)}});
+  return el('div',{class:'f'},inst,el('button',{type:'button',class:'li',onclick:()=>salvaFile(D.app+'-'+dk()+'.json',JSON.stringify(D.c,null,1))},el('span',{class:'t'},'Salva una copia dei dati',el('small',{},'Un file con tutto quello che hai scritto'))),
+    el('button',{type:'button',class:'li',onclick:()=>f.click()},el('span',{class:'t'},'Rimetti una copia',el('small',{},'Da un file salvato prima: aggiunge, non cancella'))),f)}
+/* ===== Quale casa? =====
+   case/{id} {n, d dove, t affitto|compra, pr prezzo, sp spese al mese, mq, pi piano, asc, min minuti, voti:{crit:1-5}, gu:{voce:1 a posto, 0 problema}, note, at, giu scartata}
+   imp/main {pesi:{crit:0-3}, anni, tasso, anticipo} */
+let ap=null,co=null;App.extra=()=>({ap,co});
+const CRIT=[['zona','La zona','Negozi, mezzi, strada di sera'],['luce','La luce','Quante ore di sole, cosa vedi'],['silenzio','Il silenzio','Strada, vicini, ascensore'],['spazio','Lo spazio','Stanze, armadi, cantina'],['stato','Lo stato','Muri, bagno, impianti'],['palazzo','Il palazzo','Scale, ingresso, tetto'],['costo','Il prezzo','Per quello che offre'],['cuore','La sensazione','Ti ci vedi?']];
+const GU=[['acqua','Apri i rubinetti e la doccia','Esce forte? L\'acqua calda arriva subito?'],['muffa','Guarda gli angoli e dietro i mobili','Macchie, vernice fresca solo in un punto, odore di chiuso.'],['fin','Apri e chiudi le finestre','Chiudono bene? Doppio vetro?'],['rum','Resta in silenzio un minuto','Con le finestre aperte, poi chiuse.'],['tel','Prova il telefono in ogni stanza','Il segnale, e quale internet arriva.'],['prese','Conta le prese','Vicino al letto, in cucina, dove lavoreresti.'],['quad','Guarda il quadro elettrico','Chiedi se l\'impianto ha la dichiarazione di conformità.'],['cald','Il riscaldamento','Autonomo o centralizzato? Quanti anni ha la caldaia?'],['sole','Da che parte entra il sole','Con la bussola del telefono: a nord è più buia.'],['mis','Misura dove andrebbero letto e divano','E la porta, le scale, l\'ascensore.'],['sopra','Cosa c\'è sopra e sotto','Un locale, un tetto, un garage si sentono.'],['scale','Scale, tetto e facciata','Crepe, infiltrazioni, lavori in vista.'],['sera','Torna di sera','Parcheggio, rumori, illuminazione.']];
+const DOM={affitto:['Che contratto è e quanto dura?','Quanto è la cauzione e quando torna?','Cosa comprendono le spese?','Quanto preavviso serve per andare via?','Il contratto viene registrato?','Chi paga se si rompe la caldaia?','Che classe energetica ha?'],compra:['Quanto sono le spese di condominio?','Ci sono lavori già decisi o debiti nel condominio?','La pianta del catasto è uguale alla casa com\'è?','C\'è un\'ipoteca, o qualcuno ci abita?','Quando è libera?','Che classe energetica ha?','Quanto costa il notaio, e quante sono le tasse?']};
+const num=s=>{const v=parseFloat(String(s??'').replace(/\s/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'));return Number.isFinite(v)&&v>=0?v:0},eu=v=>Math.round(v).toLocaleString('it-IT',{useGrouping:'always'})+' €',nf=(v,d=0)=>v.toLocaleString('it-IT',{maximumFractionDigits:d});
+const pesi=()=>({...Object.fromEntries(CRIT.map(c=>[c[0],2])),...D.imp().pesi}),COL=['#f0a58c','#a9cdee','#f2d28b','#b3dab0','#cfbcee','#a5d9d2'];
+const casi=()=>D.lista('case').sort((a,b)=>a.at-b.at).map((x,i)=>({...x,co:COL[i%6]})),upd=(id,o)=>D.set('case',id,{...JSON.parse(JSON.stringify(D.c.case[id])),...o});
+/* voto da 0 a 100: media pesata dei soli voti dati, 1 = 0 e 5 = 100 */
+function punti(x){const p=pesi();let s=0,t=0;for(const[k]of CRIT)if(x.voti?.[k]&&p[k]){s+=(x.voti[k]-1)/4*p[k];t+=p[k]}return t?Math.round(s/t*100):null}
+/* rata alla francese */
+const rata=(c,t,a)=>{const i=t/1200,n=a*12;return n?i?c*i/(1-(1+i)**-n):c/n:0};
+const mutuo=()=>({anni:25,tasso:3.5,anticipo:20,...D.imp().mutuo}),mese=x=>{if(x.t==='affitto')return x.pr+x.sp;const m=mutuo();return rata(x.pr*(1-m.anticipo/100),m.tasso,m.anni)+x.sp};
+const guai=x=>GU.filter(g=>x.gu?.[g[0]]===0),visti=x=>GU.filter(g=>x.gu?.[g[0]]!=null).length;
+/* ogni casa ha il suo disegno: tetto, piani e finestre cambiano con i dati */
+function dis(x){const s=sv('svg',{viewBox:'0 0 84 84','aria-hidden':'true'}),R=(a,b,w,h,f,o={})=>sv('rect',{x:a,y:b,width:w,height:h,fill:f,...o}),l=x.voti?.luce||3,gi=l>=4?'#ffe9a6':l<=2?'#5d6672':'#dfe6ea';s.append(R(0,0,84,84,'#26282c',{rx:16}));if(x.pi>=1){const n=Math.min(5,Math.max(2,x.pi+1)),h=52/n;s.append(R(20,16,44,58,x.co,{rx:3}),R(17,13,50,6,'#fff',{opacity:.55,rx:2}));for(let r=0;r<n;r++)for(let c=0;c<3;c++){const mia=n-1-r===Math.min(n-1,x.pi);s.append(R(25+c*13,23+r*h,8,Math.min(9,h-4),mia?gi:'#20242a',{rx:1,opacity:mia?1:.35}))}}else s.append(sv('path',{d:'M12 42L42 17L72 42Z',fill:'#fff',opacity:.55}),R(19,41,46,33,x.co),R(26,49,11,11,gi,{rx:1}),R(47,49,11,11,gi,{rx:1}),R(38,60,9,14,'#20242a',{rx:1}));s.append(R(10,74,64,3,'#4a4d53',{rx:1.5}));return s}
+const piano=p=>p==null?'':p===0?'piano terra':p+'° piano',riga=x=>[x.mq?nf(x.mq)+' m²':'',piano(x.pi),x.min?x.min+' minuti':''].filter(Boolean).join(', ');
+function vista(){if(ap&&!D.c.case[ap])ap=null;return ap?pagina():elencoC()}
+function elencoC(){const l=casi(),v=l.filter(x=>!x.giu).sort((a,b)=>(punti(b)??-1)-(punti(a)??-1)),g=l.filter(x=>x.giu);const card=x=>{const p=punti(x),n=guai(x).length;return el('button',{class:'cs','data-k':x.id,style:'--c:'+x.co+(x.giu?';opacity:.55':''),onclick:()=>{ap=x.id;scrollTo(0,0);App.disegna()}},dis(x),el('div',{class:'t'},el('b',{},x.n),el('small',{},(x.t==='affitto'?eu(mese(x))+' al mese':eu(x.pr))+(riga(x)?', '+riga(x):'')),n?el('small',{style:'color:#f0a58c'},n===1?'Un problema da chiarire':n+' problemi da chiarire'):null,p!=null?el('div',{class:'met','aria-hidden':'true'},el('i',{style:'width:'+Math.max(3,p)+'%'})):null),p!=null?el('span',{class:'p','aria-label':'Voto '+p+' su 100'},p):null)};
+ return el('div',{style:'max-width:680px'},!l.length?[el('h2',{class:'titolo'},'Dopo la terza visita si confondono tutte'),el('p',{class:'mut',style:'margin-top:8px;max-width:46ch;line-height:1.45'},'Segna le case che vedi: cosa controllare mentre sei lì, i voti, i costi. Poi mettile una accanto all\'altra.'),el('div',{style:'display:flex;gap:12px;margin:24px 0','aria-hidden':'true'},[{pi:0,co:COL[0],voti:{luce:5}},{pi:3,co:COL[1],voti:{luce:4}},{pi:1,co:COL[3],voti:{luce:2}}].map(x=>{const s=dis(x);s.style.cssText='width:31%;max-width:130px;height:auto';return s})),el('button',{class:'btn','data-k':'nuova',onclick:nuova},'Aggiungi una casa')]:[el('div',{class:'sech'},el('h2',{class:'titolo'},'Le case viste'),el('button',{class:'ghost','data-k':'nuova',onclick:nuova},ic('piu'),'Casa')),v.map(card),el('div',{class:'row',style:'margin-top:20px;flex-wrap:wrap'},el('button',{class:'ghost',onclick:()=>apri('pesi',{...pesi()})},'Cosa conta per te'),l.some(x=>x.t==='compra')?el('button',{class:'ghost',onclick:()=>{const m=mutuo();apri('mutuo',{anni:String(m.anni),tasso:nf(m.tasso,2),anticipo:String(m.anticipo)})}},'Il mutuo'):null),g.length?el('section',{class:'sec'},el('h2',{},'Scartate'),g.map(card)):null])}
+const nuova=()=>{const l=casi(),u=l[l.length-1];apri('casa',{n:'',d:'',t:u?.t||'affitto',pr:'',sp:'',mq:'',pi:'',asc:false,min:''})};
+finestre.casa=b=>({titolo:b.id?'I dati':'Una casa',corpo:[campo('Come la chiami',b,'n',{maxlength:30,'data-primo':!b.id,placeholder:'Quella col terrazzo'}),scelta('',b,'t',[['affitto','In affitto'],['compra','Da comprare']]),el('div',{class:'f',style:'display:grid;grid-template-columns:1fr 1fr;gap:10px'},campo(b.t==='affitto'?'Affitto al mese, €':'Prezzo, €',b,'pr',{inputmode:'decimal',maxlength:10}),campo('Spese al mese, €',b,'sp',{inputmode:'decimal',maxlength:7}),campo('Metri quadri',b,'mq',{inputmode:'decimal',maxlength:5}),campo('Piano, 0 se a terra',b,'pi',{inputmode:'numeric',maxlength:2})),scelta('Ascensore',b,'asc',[[false,'No'],[true,'Sì']]),campo('Quanti minuti da dove vai ogni giorno',b,'min',{inputmode:'numeric',maxlength:3}),campo('Indirizzo o annuncio',b,'d',{maxlength:200}),err(b),piede('Salva',b.id?()=>{const id=b.id,n=b.n;chiudi();ap=null;elimina('case',id,n+' eliminata')}:null)],
+ salva(){const n=b.n.trim();if(!n)return errore(b,'Dalle un nome.');if(!num(b.pr))return errore(b,'Scrivi il prezzo.');const id=b.id||uid(),v=b.id?JSON.parse(JSON.stringify(D.c.case[id])):{voti:{},gu:{},note:'',at:Date.now(),giu:false},pi=parseInt(b.pi);D.set('case',id,{...v,n,d:b.d.trim(),t:b.t,pr:num(b.pr),sp:num(b.sp),mq:num(b.mq),pi:Number.isFinite(pi)?Math.max(0,pi):null,asc:b.asc,min:num(b.min)});ap=id;chiudi();scrollTo(0,0);App.disegna()}});
+const cinq=(val,n,f,lab)=>el('div',{class:'cinq',role:'group','aria-label':lab},Array.from({length:n},(_,i)=>el('button',{type:'button',class:i<val?'on':'','data-k':lab+i,'aria-label':(i+1)+' su '+n,'aria-pressed':String(val===i+1),onclick:()=>f(val===i+1?0:i+1)})));
+function pagina(){const x=casi().find(c=>c.id===ap),p=punti(x),set=(o)=>upd(x.id,o),dv=[[eu(mese(x)),x.t==='affitto'?'al mese, spese comprese':'al mese, con mutuo e spese'],x.t==='compra'?[eu(x.pr),'prezzo']:null,x.mq?[eu(x.pr/x.mq),(x.t==='affitto'?'al mese ':'')+'per m²']:null,x.pi!=null?[x.pi===0?'Terra':x.pi+'°',x.pi?(x.asc?'piano, con ascensore':'piano, senza ascensore'):'piano']:null].filter(Boolean);
+ const a=el('div',{},el('div',{class:'tor'},el('button',{class:'ico','aria-label':'Torna alle case','data-k':'ind',onclick:()=>{ap=null;scrollTo(0,0);App.disegna()}},ic('indietro')),el('h2',{},x.n),el('button',{class:'ghost',onclick:()=>apri('casa',{...x,id:x.id,pr:nf(x.pr,2),sp:x.sp?nf(x.sp,2):'',mq:x.mq?nf(x.mq,1):'',pi:x.pi==null?'':String(x.pi),min:x.min?String(x.min):''})},'Dati')),x.d?/^https?:\/\/\S+$/.test(x.d)?el('a',{href:x.d,target:'_blank',rel:'noopener',class:'link'},'Apri l\'annuncio'):el('p',{class:'mut'},x.d):null,el('div',{class:'dati'},dv.map(([b,s])=>el('div',{},el('b',{},b),el('span',{},s)))),
+  el('section',{class:'sec',style:'--c:'+x.co},el('div',{class:'sech'},el('h2',{},'I voti'),p!=null?el('span',{style:'font-family:var(--serif);font-size:30px;font-feature-settings:"lnum"'},p):null),CRIT.map(([k,t,s])=>el('div',{class:'voto'},el('span',{},t,el('small',{},s)),cinq(x.voti?.[k]||0,5,v=>{const o={...x.voti};if(v)o[k]=v;else delete o[k];set({voti:o})},t)))));
+ const n=el('textarea',{class:'in',rows:4,'data-k':'note','aria-label':'Appunti',maxlength:1500,placeholder:'La vicina del secondo suona il piano. Il terrazzo prende il sole fino alle sei.',onchange:e=>set({note:e.target.value})});n.value=x.note||'';
+ const b=el('div',{},el('section',{class:'sec',style:innerWidth>820?'margin-top:0':''},el('div',{class:'sech'},el('h2',{},'Mentre sei lì'),el('span',{class:'mut'},visti(x)+' su '+GU.length)),GU.map(([k,t,s])=>{const v=x.gu?.[k],f=w=>()=>{const o={...x.gu};if(o[k]===w)delete o[k];else o[k]=w;set({gu:o})};return el('div',{class:'gu'},el('div',{class:'t'},t,v==null?el('small',{},s):null),el('div',{class:'bb'},el('button',{class:'si','data-k':'si'+k,'aria-label':t+': a posto','aria-pressed':String(v===1),onclick:f(1)},ic('fatto')),el('button',{class:'no','data-k':'no'+k,'aria-label':t+': problema','aria-pressed':String(v===0),onclick:f(0)},ic('chiudi'))))})),
+  el('section',{class:'sec'},el('h2',{},'Da chiedere'),el('ul',{style:'margin:10px 0 0;padding-left:20px;line-height:1.6;font-size:17px'},DOM[x.t].map(t=>el('li',{},t)))),el('section',{class:'sec'},el('h2',{},'Appunti'),el('div',{style:'margin-top:10px'},n)),
+  el('div',{class:'row',style:'margin-top:20px;flex-wrap:wrap'},el('button',{class:'ghost',onclick:()=>manda(testo(x),x.n)},'Manda'),el('button',{class:'ghost',onclick:()=>{set({giu:!x.giu});if(!x.giu){ap=null;scrollTo(0,0);App.disegna();toast(x.n+' scartata')}}},x.giu?'Rimettila in gara':'Scartala')));
+ return innerWidth>820?el('div',{class:'cols'},a,b):[a,b]}
+const testo=x=>x.n+'\n'+(x.d?x.d+'\n':'')+eu(mese(x))+' al mese'+(x.t==='compra'?' con il mutuo, prezzo '+eu(x.pr):'')+(riga(x)?'\n'+cap(riga(x)):'')+(punti(x)!=null?'\nVoto '+punti(x)+' su 100':'')+'\n'+CRIT.filter(c=>x.voti?.[c[0]]).map(c=>c[1]+': '+x.voti[c[0]]+' su 5').join('\n')+(guai(x).length?'\n\nDa chiarire:\n'+guai(x).map(g=>'- '+g[1]).join('\n'):'')+(x.note?'\n\n'+x.note:'');
+finestre.pesi=b=>({titolo:'Cosa conta per te',corpo:[el('p',{class:'f mut'},'Tre pallini: importantissimo. Nessuno: non lo contare.'),CRIT.map(([k,t])=>el('div',{class:'voto',style:'--c:var(--acc)'},el('span',{},t),cinq(b[k],3,v=>{b[k]=v;disegnaFin()},t))),err(b),piede('Salva')],salva(){if(!CRIT.some(c=>b[c[0]]))return errore(b,'Scegli almeno una cosa.');D.setImp({pesi:Object.fromEntries(CRIT.map(c=>[c[0],b[c[0]]]))});chiudi()}});
+finestre.mutuo=b=>({titolo:'Il mutuo',corpo:[campo('Quanto paghi subito, in %',b,'anticipo',{inputmode:'decimal',maxlength:4}),campo('Interesse all\'anno, in %',b,'tasso',{inputmode:'decimal',maxlength:5}),campo('Quanti anni',b,'anni',{inputmode:'numeric',maxlength:2}),el('p',{class:'f mut'},'Serve solo per confrontare le case. Il tasso di partenza è un esempio: mettici quello che ti dice la banca. Notaio, tasse e agenzia non sono compresi.'),err(b),piede('Salva')],salva(){const m={anticipo:num(b.anticipo),tasso:num(b.tasso),anni:Math.round(num(b.anni))};if(m.anticipo>=100||m.tasso>30||m.anni<1||m.anni>50)return errore(b,'Controlla i numeri.');D.setImp({mutuo:m});chiudi()}});
+/* ---- una accanto all'altra ---- */
+function vistaCo(){const l=casi().filter(x=>!x.giu);if(l.length<2)return[el('h2',{class:'titolo'},'Una accanto all\'altra'),el('p',{class:'nil'},'Qui confronti due case alla volta. Aggiungine '+(l.length?'un\'altra.':'due.'))];const or=[...l].sort((a,b)=>(punti(b)??-1)-(punti(a)??-1));if(!co||co.some(i=>!l.find(x=>x.id===i))||co[0]===co[1])co=[or[0].id,or[1].id];const[a,b]=co.map(i=>l.find(x=>x.id===i));
+ const men=(i)=>el('select',{class:'in','data-k':'co'+i,'aria-label':i?'Seconda casa':'Prima casa',onchange:e=>{const v=e.target.value;if(co[1-i]===v)co=[co[1],co[0]];else co[i]=v;App.disegna()}},l.map(x=>el('option',{value:x.id,selected:x.id===co[i]||null},x.n)));
+ const R=[['Al mese',mese,eu,-1],['Prezzo per m²',x=>x.mq?x.pr/x.mq:null,eu,-1],['Metri quadri',x=>x.mq||null,v=>nf(v),1],['Minuti di strada',x=>x.min||null,v=>nf(v),-1],...CRIT.map(c=>[c[1],x=>x.voti?.[c[0]]||null,v=>v+' su 5',1]),['Problemi',x=>visti(x)?guai(x).length:null,v=>String(v),-1]].filter(r=>!(r[0].includes('m²')&&a.t!==b.t)&&(r[1](a)!=null||r[1](b)!=null));
+ const pa=punti(a),pb=punti(b),p=pesi(),dif=CRIT.filter(c=>a.voti?.[c[0]]&&b.voti?.[c[0]]&&p[c[0]]).map(c=>[c,(a.voti[c[0]]-b.voti[c[0]])*p[c[0]]]).filter(x=>x[1]).sort((x,y)=>Math.abs(y[1])-Math.abs(x[1])),cm=mese(a)-mese(b);let fr='';if(pa!=null&&pb!=null){const v=pa>=pb?a:b,k=v===a?1:-1,su=dif.filter(d=>d[1]*k>0).slice(0,2).map(d=>d[0][1].toLowerCase()),gi=dif.filter(d=>d[1]*k<0).slice(0,1).map(d=>d[0][1].toLowerCase()),e=Math.abs(cm);fr=Math.abs(pa-pb)<4?'Per i tuoi voti sono quasi pari.':'Per i tuoi voti vince '+v.n+(su.length?': pesano '+su.join(' e '):'')+'.'+(gi.length?' L\'altra è meglio per '+gi[0]+'.':'');if(e>=1)fr+=' '+(cm>0?a.n:b.n)+' costa '+eu(e)+' in più al mese'+(a.t!==b.t?', contando la rata del mutuo':'')+'.';const n1=CRIT.filter(c=>a.voti?.[c[0]]).length,n2=CRIT.filter(c=>b.voti?.[c[0]]).length;if(Math.abs(n1-n2)>2)fr+=' Però a '+(n1<n2?a.n:b.n)+' mancano ancora dei voti.'}
+ return el('div',{style:'max-width:760px'},el('h2',{class:'titolo'},'Una accanto all\'altra'),el('div',{style:'display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px'},men(0),men(1)),el('div',{style:'display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px;text-align:center'},[a,b].map(x=>{const s=dis(x);s.style.cssText='width:100%;max-width:150px;height:auto';return el('div',{},s,el('div',{style:'font-family:var(--serif);font-size:42px;font-feature-settings:"lnum";line-height:1.1;margin-top:8px'},punti(x)??'?'))})),fr?el('p',{style:'font-size:18px;line-height:1.45;margin-top:16px'},fr):el('p',{class:'mut',style:'margin-top:14px'},'Dai qualche voto a tutte e due per vedere chi vince.'),
+  el('table',{class:'tab'},el('thead',{},el('tr',{},el('td',{}),el('th',{scope:'col'},a.n),el('th',{scope:'col'},b.n))),el('tbody',{},R.map(([t,f,u,s])=>{const x=f(a),y=f(b),m=x!=null&&y!=null&&Math.abs(x-y)>1e-6?(x-y)*s>0?0:1:-1;return el('tr',{},el('th',{scope:'row'},t),el('td',{class:m===0?'meg':''},x==null?'':u(x)),el('td',{class:m===1?'meg':''},y==null?'':u(y)))}))),el('p',{class:'mut sm',style:'margin-top:12px'},'In verde quella messa meglio su quella riga.'))}
+finestre.imp=()=>({titolo:'Impostazioni',corpo:[el('button',{type:'button',class:'ghost f',onclick:()=>apri('pesi',{...pesi()})},'Cosa conta per te'),el('p',{class:'f mut'},'Il voto va da 0 a 100 e viene solo dai pallini che dai tu. Per contratti e documenti fatti aiutare da un notaio, un tecnico o un sindacato degli inquilini.'),impComuni()]});
+Object.assign(ICONE,{casetta:'M4 11l8-7 8 7M6 9.500V20h12V9.500M10 20v-6h4v6',affianco:'M4 5h6.500v14H4zM13.500 5H20v14h-6.500z',fatto:'M5 12.500l4.500 4.500L19 7.500'});
+App.avvia({nome:'Quale casa?',comune:true,raccolte:['case','imp'],prima:x=>{if(x)({ap,co}=x)},viste:{case:{titolo:'Case',icona:'casetta',vista},co:{titolo:'Confronto',icona:'affianco',vista:vistaCo}}});
+</script></body></html>
