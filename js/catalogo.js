@@ -2400,6 +2400,24 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/ruota/"
+   },
+   {
+    "id": "sindaco",
+    "tinta": "#ffd166",
+    "nome": "Fascia tricolore",
+    "come": "Reigns",
+    "dice": "Sei sindaco di un paesino: resisti cinque anni",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 5,
+    "voglia": [
+     "ridere",
+     "pensare"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/sindaco/"
    }
   ]
  },
