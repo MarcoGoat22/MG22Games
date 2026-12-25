@@ -3361,6 +3361,57 @@ const CATALOGO = [
     "dal": "2026-12-25",
     "url": "app/qualecasa/",
     "tema": "casa"
+   },
+   {
+    "id": "ilpieno",
+    "tinta": "#a96424",
+    "nome": "Il pieno",
+    "dice": "Quanto consuma l'auto, quanto costa un viaggio, le scadenze",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 1,
+    "voglia": [
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/ilpieno/",
+    "tema": "fuori"
+   },
+   {
+    "id": "chevotomiserve",
+    "tinta": "#5a48a6",
+    "nome": "Che voto mi serve?",
+    "dice": "Media, voto di laurea e quanto prendere la prossima volta",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 2,
+    "voglia": [
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/chevotomiserve/",
+    "tema": "tempo"
+   },
+   {
+    "id": "quanteorehofatto",
+    "tinta": "#2f7a55",
+    "nome": "Quante ore ho fatto?",
+    "dice": "Entrata e uscita dal lavoro, e il foglio ore del mese",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 1,
+    "voglia": [
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/quanteorehofatto/",
+    "tema": "tempo"
    }
   ]
  }

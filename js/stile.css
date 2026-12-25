@@ -60,12 +60,17 @@ h2{font:400 21px/1.1 "Gilda Display",Georgia,serif;margin:0}
 .icona span{max-width:100%;overflow-wrap:break-word;text-wrap:balance}
 .icona small{display:block;font-size:11.5px;line-height:1.2;margin-top:1px;opacity:.82}
 
-#fronte{margin-top:auto;position:sticky;bottom:0;background:var(--noce-ch);border-top:4px solid #96705a;box-shadow:0 -8px 14px #1c100a66;display:flex;justify-content:center;align-items:center;min-height:74px;padding:11px 14px max(11px,env(safe-area-inset-bottom,0px));border-radius:14px 14px 0 0}
-#recenti{display:flex;gap:clamp(16px,6vw,30px);justify-content:center}
-#recenti:empty{display:none}#recenti:not(:empty)+.maniglia{display:none}
+#fronte{gap:clamp(12px,3.6vw,30px);margin-top:auto;position:sticky;bottom:0;background:var(--noce-ch);border-top:4px solid #96705a;box-shadow:0 -8px 14px #1c100a66;display:flex;justify-content:center;align-items:center;min-height:74px;padding:11px 14px max(11px,env(safe-area-inset-bottom,0px));border-radius:14px 14px 0 0}
+#recenti{display:flex;gap:clamp(10px,3.2vw,30px);justify-content:center}
 #recenti .icona{padding:0}#recenti .icona span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #recenti .icona svg{width:min(56px,15vw)}
-.maniglia{width:130px;height:17px;border-radius:9px;background:var(--ottone);box-shadow:inset 0 4px 0 #f0d59b,0 5px 0 #35221a80}
+#preferiti{flex:none;width:68px;height:56px;border-radius:14px;background:var(--noce-sc);color:var(--carta);font-size:13px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}#preferiti svg{width:27px;fill:url(#ottone)}#preferiti:active{transform:scale(.95)}
+#recenti:empty{display:none}
+.icona{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.icona.tenuta svg{transform:scale(.88);transition:transform .45s ease-out}
+.stellona{position:fixed;width:58px;z-index:20;pointer-events:none}.stellona svg{display:block;fill:url(#ottone);stroke:#4a3125;stroke-width:1.300;stroke-linejoin:round;filter:drop-shadow(0 3px 5px #1c100a80)}
+.avvisino{position:fixed;left:16px;right:16px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:20;width:fit-content;max-width:calc(100% - 32px);margin:auto;padding:12px 18px;border-radius:12px;background:var(--noce-sc);color:var(--carta);box-shadow:0 5px 14px #1c100a99;pointer-events:none;text-align:center}
+dialog .stellona,dialog .avvisino{position:absolute}dialog .avvisino{bottom:28px}
+#f-preferiti .corpo{padding:6px 12px 28px}#f-preferiti h3{margin:28px 8px 4px}#f-preferiti p{margin:0 8px 14px}#f-preferiti .nota{margin:24px 8px 0}.senza{text-align:center;padding:26px 14px 0}.senza svg{width:74px;fill:none;stroke:var(--ottone-sc);stroke-width:1.300;stroke-linejoin:round}.senza p{max-width:30ch;margin:10px auto 0!important;font-size:17px}
 
 /* niente sfondo né piano sopra: il riquadro dell'app lo disegna il visore, e finirebbe coperto */
 #aperta{height:100vh;height:100dvh}

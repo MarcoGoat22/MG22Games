@@ -116,7 +116,12 @@ const CASSETTO = (() => {
   const casa = si => { if (!si) { quota = scrollY; dentroQuota = fodera.scrollTop; } $('casa').hidden = !si; $('aperta').hidden = si; tiretto.hidden = !si || !aperto; document.body.classList.toggle('dentro', !si); if (si) { scrollTo(0, quota); fodera.scrollTop = dentroQuota; qui(); } };
   const trova = id => [...document.querySelectorAll(`#tiretto [data-id="${id}"],#vani [data-id="${id}"],#recenti [data-id="${id}"]`)].find(e => e.offsetParent || e.getClientRects().length);
   const stellina = id => { const si = cari.includes(id); $('stella').setAttribute('aria-pressed', String(si)); $('stella').setAttribute('aria-label', si ? 'Togli dai preferiti' : 'Tieni tra i preferiti'); };
-  $('stella').onclick = () => { if (!ora) return; cari = cari.includes(ora) ? cari.filter(x => x !== ora) : [...cari, ora]; scrivi('cassetto-preferiti', cari); stellina(ora); muovi($('stella').firstElementChild, [{ transform: 'scale(.6) rotate(-30deg)' }, { transform: 'scale(1.25)', offset: .55 }, { transform: 'none' }], { duration: 300, easing: 'ease-out' }); };
+  const cambiaStella = id => { cari = cari.includes(id) ? cari.filter(x => x !== id) : [...cari, id]; scrivi('cassetto-preferiti', cari); return cari.includes(id); };
+  function stella(id, el) { // dalla casa, tenendo premuto: la sezione dei preferiti compare o sparisce, ma quello che si sta guardando resta fermo
+    const g = el.closest('.vano')?.dataset.g, y = el.getBoundingClientRect().top, si = cambiaStella(id); disegna(); if (g && g !== 'preferiti') { const e = document.querySelector(`.vano[data-g="${g}"] [data-id="${id}"]`); if (e) scrollBy({ top: e.getBoundingClientRect().top - y, behavior: 'instant' }); }
+    if (aperto) { const c = gruppi().find(x => x.id === aperto); if (!c) casaMia(); else { bottone(aperto)?.classList.add('fuori'); if (aperto === 'preferiti') riempi(c); } } return si;
+  }
+  $('stella').onclick = () => { if (!ora) return; cambiaStella(ora); stellina(ora); muovi($('stella').firstElementChild, [{ transform: 'scale(.6) rotate(-30deg)' }, { transform: 'scale(1.25)', offset: .55 }, { transform: 'none' }], { duration: 300, easing: 'ease-out' }); };
 
   async function apri(id) {
     const a = app.get(id); if (!a || ora === id) return;
@@ -165,5 +170,5 @@ const CASSETTO = (() => {
   $('chiudi').onclick = torna;
   addEventListener('keydown', ev => { if (ev.key !== 'Escape' || document.querySelector('dialog[open]')) return; if (ora) torna(); else if (aperto) casaMia(); });
 
-  return { app, icona, disegno, leggi, scrivi, muovi, sveglia, calmo, segui, tornato: null };
+  return { app, icona, disegno, leggi, scrivi, muovi, sveglia, calmo, segui, stella, cari: () => [...cari], tornato: null };
 })();
