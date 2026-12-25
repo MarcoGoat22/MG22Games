@@ -962,42 +962,6 @@ const CATALOGO = [
     "url": "app/annodati/"
    },
    {
-    "id": "puntapiedi",
-    "tinta": "#1c2350",
-    "nome": "In punta di piedi",
-    "come": "Mosca cieca",
-    "dice": "Uno cammina a occhi chiusi, l'altro lo guida a voce fino al letto",
-    "gio": [
-     2,
-     2
-    ],
-    "min": 8,
-    "voglia": [
-     "ridere",
-     "parlare"
-    ],
-    "dal": "2026-12-25",
-    "url": "app/puntapiedi/"
-   },
-   {
-    "id": "romanzo",
-    "tinta": "#c81e52",
-    "nome": "Romanzo a quattro mani",
-    "come": "Mad Libs",
-    "dice": "Parole segrete dentro una storia misteriosa, da leggere ad alta voce",
-    "gio": [
-     2,
-     2
-    ],
-    "min": 8,
-    "voglia": [
-     "ridere",
-     "parlare"
-    ],
-    "dal": "2026-12-25",
-    "url": "app/romanzo/"
-   },
-   {
     "id": "ultimocioccolatino",
     "tinta": "#40160f",
     "nome": "L'ultimo cioccolatino",
@@ -1032,6 +996,42 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/tiravento/"
+   },
+   {
+    "id": "puntapiedi",
+    "tinta": "#1c2350",
+    "nome": "In punta di piedi",
+    "come": "Mosca cieca",
+    "dice": "Uno cammina a occhi chiusi, l'altro lo guida a voce",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 8,
+    "voglia": [
+     "ridere",
+     "parlare"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/puntapiedi/"
+   },
+   {
+    "id": "romanzo",
+    "tinta": "#c81e52",
+    "nome": "Romanzo a quattro mani",
+    "come": "Mad Libs",
+    "dice": "Parole a caso dentro una storia da leggere ad alta voce",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 8,
+    "voglia": [
+     "ridere",
+     "parlare"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/romanzo/"
    }
   ]
  },
@@ -1495,6 +1495,23 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/pastina/"
+   },
+   {
+    "id": "centra",
+    "tinta": "#9ed9c6",
+    "nome": "Che c'entra?",
+    "come": "Connections",
+    "dice": "Sedici calamite sul frigo, quattro gruppi da trovare",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 4,
+    "voglia": [
+     "pensare"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/centra/"
    }
   ]
  },
@@ -3171,6 +3188,40 @@ const CATALOGO = [
     "dal": "2026-12-25",
     "url": "app/cheoresonola/",
     "tema": "fuori"
+   },
+   {
+    "id": "leggio",
+    "tinta": "#43326e",
+    "nome": "Leggio",
+    "dice": "Il testo scorre mentre parli, più cartelli giganti",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 3,
+    "voglia": [
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/leggio/",
+    "tema": "scrivere"
+   },
+   {
+    "id": "cheturnofaccio",
+    "tinta": "#2b5f8c",
+    "nome": "Che turno faccio?",
+    "dice": "Il giro dei turni si ripete da solo, coi liberi in due",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 2,
+    "voglia": [
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/cheturnofaccio/",
+    "tema": "tempo"
    }
   ]
  }
