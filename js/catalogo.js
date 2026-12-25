@@ -1556,6 +1556,42 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/fila/"
+   },
+   {
+    "id": "battelli",
+    "tinta": "#a9d9e4",
+    "nome": "Tutti a bordo",
+    "come": "Mini Metro",
+    "dice": "Traccia le linee dei battelli fra le isole",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 6,
+    "voglia": [
+     "pensare",
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/battelli/"
+   },
+   {
+    "id": "martorana",
+    "tinta": "#ffcf33",
+    "nome": "Martorana",
+    "come": "Candy Crush",
+    "dice": "Tre frutti in fila su sessanta vassoi",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 3,
+    "voglia": [
+     "calma",
+     "pensare"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/martorana/"
    }
   ]
  },
