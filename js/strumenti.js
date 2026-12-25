@@ -48,9 +48,17 @@
   function altro(n, gia) { const l = adatti(n).filter(a => !gia.some(g => g.id === a.id)); if (!l.length) return null; const u = gia.at(-1) && app.get(gia.at(-1).id).voglia[0], b = l.flatMap(a => Array(peso(a, n) * (a.voglia[0] === u ? 1 : 3)).fill(a)); return { id: caso(b).id, chi: [] }; }
   const punti = s => s.nomi.map((n, i) => [n, s.giochi.filter(g => g.chi.includes(i)).length, i]).sort((a, b) => b[1] - a[1]);
   const elenca = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' e ' + l.at(-1);
+  // l'albo: ogni serata con almeno una vittoria resta scritta, una volta sola
+  const A = 'cassetto-albo', albo = () => leggi(A, []).filter(x => x && Array.isArray(x.nomi) && Array.isArray(x.punti));
+  const scriviAlbo = s => { const l = albo().filter(x => x.id !== s.id), p = s.nomi.map((_, i) => s.giochi.filter(g => g.chi.includes(i)).length); if (p.some(x => x)) l.push({ id: s.id, nomi: s.nomi, punti: p }); scrivi(A, l.sort((a, b) => a.id - b.id).slice(-200)); };
+  const vincitori = x => { const m = Math.max(...x.punti); return x.nomi.filter((_, i) => x.punti[i] === m); };
+  function passate() {
+    const l = albo(); if (!l.length) return ''; const v = {}; l.forEach(x => vincitori(x).forEach(n => v[n] = (v[n] || 0) + 1)); const cl = Object.entries(v).sort((a, b) => b[1] - a[1]).slice(0, 8);
+    return `<h3>Serate vinte finora</h3><ol class="classifica">${cl.map(([n, p]) => `<li><span>${esc(n)}</span><i style="width:${p / cl[0][1] * 100}%"></i><b>${p}</b></li>`).join('')}</ol><h3>Le ultime serate</h3><ul class="albo">${l.slice(-10).reverse().map(x => `<li><span>${new Date(x.id).toLocaleDateString('it', { day: 'numeric', month: 'long' })}</span><b>${esc(elenca(vincitori(x)))}</b><small>${x.nomi.map((n, i) => `${esc(n)} ${x.punti[i]}`).join(', ')}</small></li>`).join('')}</ul>`;
+  }
   function serata(appena) {
     let s = prendi(), nomi = s?.nomi.length ? [...s.nomi] : ['', ''], quanti = 4; const d = foglio('serata', 'Serata', ''), c = d.querySelector('.corpo');
-    const inizio = () => { c.innerHTML = `<p>Scrivete chi c’è: il Cassetto prepara una scaletta di giochi adatti e tiene il conto delle vittorie.</p><div class="nomi">${nomi.map((n, i) => `<label><input value="${esc(n)}" data-i="${i}" maxlength="14" placeholder="Persona ${i + 1}" autocomplete="off" autocapitalize="words" aria-label="Nome della persona ${i + 1}">${nomi.length > 2 ? `<button data-a="togli" data-i="${i}" aria-label="Togli la persona ${i + 1}">×</button>` : ''}</label>`).join('')}</div>${nomi.length < 12 ? '<button class="leggero" data-a="aggiungi">Aggiungi una persona</button>' : ''}<h3>Quanti giochi?</h3>${scelte('q', [[3, 'Tre'], [4, 'Quattro'], [6, 'Sei']], quanti)}<button class="grosso" data-a="prepara">Prepara la serata</button>`; };
+    const inizio = () => { c.innerHTML = `<p>Scrivete chi c’è: il Cassetto prepara una scaletta di giochi adatti e tiene il conto delle vittorie.</p><div class="nomi">${nomi.map((n, i) => `<label><input value="${esc(n)}" data-i="${i}" maxlength="14" placeholder="Persona ${i + 1}" autocomplete="off" autocapitalize="words" aria-label="Nome della persona ${i + 1}">${nomi.length > 2 ? `<button data-a="togli" data-i="${i}" aria-label="Togli la persona ${i + 1}">×</button>` : ''}</label>`).join('')}</div>${nomi.length < 12 ? '<button class="leggero" data-a="aggiungi">Aggiungi una persona</button>' : ''}<h3>Quanti giochi?</h3>${scelte('q', [[3, 'Tre'], [4, 'Quattro'], [6, 'Sei']], quanti)}<button class="grosso" data-a="prepara">Prepara la serata</button>${passate()}`; };
     const lista = () => {
       const fatti = s.giochi.filter(g => g.chi.length).length, tutti = s.giochi.length && fatti === s.giochi.length, cl = punti(s), alto = cl[0]?.[1] || 0, primi = cl.filter(x => x[1] === alto).map(x => esc(x[0]));
       c.innerHTML = `${tutti ? `<div class="vince"><svg viewBox="0 0 48 50" aria-hidden="true">${/<svg[^>]*>([\s\S]*)<\/svg>/.exec(POMELLI('sport'))[1]}</svg><p>${primi.length === 1 ? 'La serata è di' : 'La serata finisce pari tra'}</p><h3>${elenca(primi)}</h3><button class="leggero" data-a="penitenza">Una penitenza per chi è arrivato ultimo</button></div>` : ''}
@@ -66,12 +74,12 @@
       if (a === 'penitenza') return CASSETTO.ruota('penitenze');
       if (a === 'aggiungi') { nomi.push(''); inizio(); c.querySelector('label:last-child input').focus(); return; }
       if (a === 'togli') { nomi.splice(+i, 1); return inizio(); }
-      if (a === 'prepara') { s = { nomi: nomi.map((n, j) => n.trim() || 'Persona ' + (j + 1)), giochi: [] }; while (s.giochi.length < quanti) { const g = altro(s.nomi.length, s.giochi); if (!g) break; s.giochi.push(g); } }
+      if (a === 'prepara') { s = { nomi: nomi.map((n, j) => n.trim() || 'Persona ' + (j + 1)), giochi: [], id: Date.now() }; while (s.giochi.length < quanti) { const g = altro(s.nomi.length, s.giochi); if (!g) break; s.giochi.push(g); } }
       if (a === 'cambia') { const g = altro(s.nomi.length, s.giochi); if (g) s.giochi[+k] = g; }
       if (a === 'altro') { const g = altro(s.nomi.length, s.giochi); if (g) s.giochi.push(g); }
       if (a === 'vince') { const g = s.giochi[+k], j = +i; g.chi = g.chi.includes(j) ? g.chi.filter(x => x !== j) : [...g.chi, j]; } // più di uno: hanno vinto in squadra
       if (a === 'nuova') { nomi = [...s.nomi]; s = null; scrivi(K, { nomi, giochi: [] }); }
-      const su = c.scrollTop; if (s) scrivi(K, s); disegna(); c.scrollTop = a === 'prepara' || a === 'nuova' ? 0 : su;
+      const su = c.scrollTop; if (s) { s.id ??= Date.now(); scrivi(K, s); if (a === 'vince') scriviAlbo(s); } disegna(); c.scrollTop = a === 'prepara' || a === 'nuova' ? 0 : su;
       if (a === 'prepara') c.querySelectorAll('.scaletta>li').forEach((e, n) => muovi(e, [{ transform: 'translateY(-22px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 280, delay: n * 60, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'backwards' }));
       if (a === 'vince') { c.querySelector(`[data-a="vince"][data-k="${k}"][data-i="${i}"]`)?.focus({ preventScroll: true }); const w = c.querySelector('.vince'); if (w) { c.scrollTo({ top: 0, behavior: calmo ? 'auto' : 'smooth' }); muovi(w.querySelector('svg'), [{ transform: 'translateY(-60px) rotate(-14deg)', opacity: 0 }, { transform: 'translateY(6px) rotate(4deg)', opacity: 1, offset: .6 }, { transform: 'none' }], { duration: 520, easing: 'ease-out' }); } }
     });
