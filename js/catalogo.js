@@ -565,6 +565,77 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/cinquina/"
+   },
+   {
+    "id": "coperta",
+    "tinta": "#35588a",
+    "nome": "Coperta di toppe",
+    "come": "Patchwork",
+    "dice": "Compra le toppe coi bottoni e non lasciare buchi",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 15,
+    "voglia": [
+     "pensare",
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/coperta/"
+   },
+   {
+    "id": "cassaforte",
+    "tinta": "#0a4a3f",
+    "nome": "Apriti, cassaforte!",
+    "come": "Mastermind",
+    "dice": "Inventa la combinazione e falla scoprire: gemme, numeri o parole",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 8,
+    "voglia": [
+     "pensare",
+     "sfida"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/cassaforte/"
+   },
+   {
+    "id": "calzini",
+    "tinta": "#8fd3f7",
+    "nome": "Calzini spaiati",
+    "come": "Quarto",
+    "dice": "Il calzino da stendere te lo sceglie l'altro: attento alla fila",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 6,
+    "voglia": [
+     "pensare",
+     "ridere"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/calzini/"
+   },
+   {
+    "id": "quattromani",
+    "tinta": "#24124f",
+    "nome": "A quattro mani",
+    "dice": "Otto prove da pochi secondi, un dito a testa",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 5,
+    "voglia": [
+     "sfida",
+     "ridere"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/quattromani/"
    }
   ]
  },
@@ -1125,6 +1196,24 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/spritz/"
+   },
+   {
+    "id": "nove",
+    "tinta": "#e9f1fb",
+    "nome": "Nove in riga",
+    "come": "Sudoku",
+    "dice": "Sudoku sul quaderno, a gabbie, tascabile o in due",
+    "gio": [
+     1,
+     2
+    ],
+    "min": 10,
+    "voglia": [
+     "pensare",
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/nove/"
    }
   ]
  },
@@ -1696,6 +1785,24 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/settebello/"
+   },
+   {
+    "id": "gusto",
+    "tinta": "#ffa9bd",
+    "nome": "Ultimo gusto",
+    "come": "Uno",
+    "dice": "Colori, numeri e dispetti: resta senza carte per primo",
+    "gio": [
+     1,
+     6
+    ],
+    "min": 10,
+    "voglia": [
+     "ridere",
+     "sfida"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/gusto/"
    }
   ]
  },
@@ -1755,6 +1862,23 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/gallina/"
+   },
+   {
+    "id": "orto",
+    "tinta": "#34543f",
+    "nome": "Giù le zampe",
+    "come": "Vampire Survivors",
+    "dice": "Difendi l'orto dagli animali affamati fino all'alba",
+    "gio": [
+     1,
+     6
+    ],
+    "min": 5,
+    "voglia": [
+     "sfida"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/orto/"
    }
   ]
  },

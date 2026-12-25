@@ -47,12 +47,24 @@ const CASSETTO = (() => {
   const tiretto = $('tiretto'), fodera = tiretto.querySelector('.fodera'), frontale = tiretto.querySelector('.frontale'), velo = tiretto.querySelector('.velo');
   let aperto = null, giro = 0;
   const bottone = id => document.querySelector(`.cass[data-c="${id}"]`);
-  const riempi = g => { fodera.innerHTML = `<div class="icone">${g.app.map(icona).join('')}</div>`; frontale.innerHTML = `<span class="chiude">Chiudi</span><span class="cartellino">${g.nome}</span><span class="quanti">${quanti(g)}</span>${POMELLI(g.id)}`; frontale.setAttribute('aria-label', `Chiudi il cassetto ${g.nome}`); };
+  // nei cassetti pieni le linguette tengono in vista solo i giochi che servono
+  const LINGUETTE = [['', 'Tutti'], ['ridere', 'Da ridere'], ['pensare', 'Da pensare'], ['sfida', 'Di sfida'], ['bluff', 'Di bluff'], ['parlare', 'Per parlare']], tenute = {};
+  function riempi(g) {
+    const v = tenute[g.id] || '', l = v ? g.app.filter(a => a.voglia.includes(v)) : g.app;
+    const ling = g.app.length < 16 || ['utili', 'preferiti'].includes(g.id) ? '' : `<div class="linguette" role="group" aria-label="Mostra solo">${LINGUETTE.filter(([k]) => !k || g.app.some(a => a.voglia.includes(k))).map(([k, t]) => `<button data-l="${k}" aria-pressed="${k === v}">${t}</button>`).join('')}</div>`;
+    fodera.innerHTML = `${ling}<div class="icone">${l.map(icona).join('')}</div>`; frontale.innerHTML = `<span class="chiude">Chiudi</span><span class="cartellino">${g.nome}</span><span class="quanti">${quanti({ ...g, app: l })}</span>${POMELLI(g.id)}`; frontale.setAttribute('aria-label', `Chiudi il cassetto ${g.nome}`);
+  }
+  fodera.addEventListener('click', ev => {
+    const b = ev.target.closest('[data-l]'); if (!b || !aperto) return; const g = gruppi().find(x => x.id === aperto), giu = fodera.querySelector('.linguette').scrollLeft;
+    tenute[aperto] = b.dataset.l; fodera.style.height = fodera.offsetHeight + 'px'; riempi(g); fodera.scrollTop = 0; // il cassetto non cambia misura
+    fodera.querySelector('.linguette').scrollLeft = giu; const n = fodera.querySelector(`[data-l="${tenute[aperto]}"]`); n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    [...fodera.querySelectorAll('.icona')].slice(0, 28).forEach((e, i) => muovi(e, [{ transform: 'translateY(-10px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 200, delay: Math.min(120, Math.floor(i / 4) * 25), easing: 'ease-out', fill: 'backwards' }));
+  });
   const da2 = (r, e) => `translate(${r.left - e.left}px,${r.top - e.top}px) scale(${r.width / e.width},${r.height / e.height})`;
   const posa = r => ({ left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' }); // misure vere: così il cartellino non si deforma
   async function tira(id) {
     const g = gruppi().find(x => x.id === id); if (!g || aperto === id) return; const mio = ++giro;
-    if (aperto) bottone(aperto)?.classList.remove('fuori'); aperto = id; fumetto(); riempi(g); tiretto.hidden = false; fodera.scrollTop = 0; document.body.classList.add('tirato'); sveglia();
+    if (aperto) bottone(aperto)?.classList.remove('fuori'); aperto = id; fumetto(); delete tenute[id]; fodera.style.height = ''; riempi(g); tiretto.hidden = false; fodera.scrollTop = 0; document.body.classList.add('tirato'); sveglia();
     tiretto.getAnimations({ subtree: true }).forEach(a => a.cancel());
     const b = bottone(id), r = b?.getBoundingClientRect(); b?.classList.add('fuori'); frontale.focus({ preventScroll: true });
     if (!r || calmo) return;

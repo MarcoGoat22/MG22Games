@@ -1,0 +1,18 @@
+{
+ "gruppo": "due",
+ "gio": [
+  2,
+  2
+ ],
+ "file": "giochi-in-due/a-quattro-mani",
+ "id": "quattromani",
+ "nome": "A quattro mani",
+ "dice": "Otto prove da pochi secondi, un dito a testa",
+ "tinta": "#24124f",
+ "min": 5,
+ "voglia": [
+  "sfida",
+  "ridere"
+ ],
+ "url": "https://claude.ai/artifact/NKw3NLhUXAPkYtopekP7jQ"
+}

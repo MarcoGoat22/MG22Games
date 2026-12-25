@@ -1,0 +1,16 @@
+:root{color-scheme:light;--titoli:"Life Savers","Georgia",serif;--peso:800;--testo:"Andika","Avenir Next",system-ui,sans-serif;
+--fondo:#35588a;--ink:#fff;--tenue:#c6d8f0;--campo:#4a70a6;--carta:#f7e4e6;--carta-ink:#3b2238;--fuoco:#ffd25e;--tondo:#f7e4e6;--tondo-ink:#3b2238;
+--tasto:#b8325a;--tasto-ink:#fff;--tasto-sotto:#741a35;--tasto2:#ffd25e;--tasto2-ink:#3b2238;--tasto2-sotto:#c3932a;--fig:#35588a;--premio:#35588a;--premio-ink:#fff}
+body{font-size:16px;line-height:1.38}h1{color:#b8325a;font-size:clamp(42px,12.500vw,60px);line-height:.98}h2{font-size:clamp(24px,6.800vw,31px)}.b{font-weight:700}#carta .tenue{color:#7d5269}
+#scena{overflow:clip;isolation:isolate;container-type:size;background:repeating-linear-gradient(45deg,#0000 0 3px,#ffffff0d 3px 4px),repeating-linear-gradient(-45deg,#0000 0 3px,#0000001a 3px 4px),#35588a}
+#carta{border-radius:0;border-top:0;padding-top:20px}#carta::before{content:"";position:absolute;left:0;right:0;top:7px;border-top:2.500px dashed #b8325a88}
+.tut{position:absolute;inset:54px 8px 6px;display:grid;grid-template-rows:auto 1fr auto;gap:5px;justify-items:center}
+.via{position:relative;width:100%;height:34px}.via svg{width:100%;height:100%;display:block;overflow:visible}
+.tel{position:relative;--d:min(calc((100cqw - 30px)/var(--n)),calc((100cqh - 54px - 34px - 86px - 34px)/var(--n)));width:calc(var(--d)*var(--n));height:calc(var(--d)*var(--n));align-self:center;background:#f3ead6;border-radius:8px;box-shadow:0 0 0 5px #b8325a,0 0 0 7px #f7e4e6,0 8px 14px 4px #0005;touch-action:none}
+.tel>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.fant{pointer-events:none;will-change:transform}
+.neg{width:100%;display:grid;grid-template-columns:repeat(3,1fr) 46px;gap:6px;height:86px}.me{position:relative;background:#f7e4e6;color:#3b2238;border-radius:12px;display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:center;padding:5px 4px 4px;border:3px solid #0000}.me svg.to{width:100%;height:46px}.me.su{border-color:#ffd25e;background:#fff}.me.no{background:#8fa3c4;opacity:.8}.pz{display:flex;gap:6px;font-weight:700;font-size:14px;line-height:1;align-items:center}.pz span{display:flex;align-items:center;gap:2px}.pz svg{width:15px;height:15px}
+.poi{display:grid;gap:3px;align-content:center;justify-items:center;opacity:.9}.poi svg{width:34px;height:24px}
+.home .via,.home .neg{display:none}.home .tut{inset:16px;grid-template-rows:1fr}.home .tel{--d:min(calc((100cqw - 60px)/var(--n)),calc((100cqh - 50px)/var(--n)))}
+.f{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:14px}.f .me{width:96px;height:92px}.f .tel{--d:22px;flex:none}
+@media(max-height:600px){.neg{height:74px}.me svg.to{height:36px}.tel{--d:min(calc((100cqw - 30px)/var(--n)),calc((100cqh - 54px - 30px - 74px - 32px)/var(--n)))}.via{height:30px}}
+#segna b{font-size:18px;flex:none}#segna span{font-size:13.500px;padding:4px 9px;gap:4px}#segna svg{flex:none}
