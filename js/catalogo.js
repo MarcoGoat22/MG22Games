@@ -2722,6 +2722,24 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/briciole/"
+   },
+   {
+    "id": "mokainfinita",
+    "tinta": "#12707a",
+    "nome": "Moka infinita",
+    "come": "Cookie Clicker",
+    "dice": "Tocca la moka: il caffè cresce anche quando chiudi",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 5,
+    "voglia": [
+     "calma",
+     "ridere"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/mokainfinita/"
    }
   ]
  },
