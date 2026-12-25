@@ -1050,6 +1050,23 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/infronte/"
+   },
+   {
+    "id": "capolavoro",
+    "tinta": "#0d5f4e",
+    "nome": "Capolavoro!",
+    "dice": "Pochi secondi per guardare un quadro, poi si rifà a memoria, al buio o sotto dettatura",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 10,
+    "voglia": [
+     "ridere",
+     "sfida"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/capolavoro/"
    }
   ]
  },
@@ -3274,6 +3291,40 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/quantaneserve/",
+    "tema": "casa"
+   },
+   {
+    "id": "daldottore",
+    "tinta": "#2f7f76",
+    "nome": "Dal dottore",
+    "dice": "Disturbi, medicine e misure, col foglio per la visita",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 2,
+    "voglia": [
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/daldottore/",
+    "tema": "me"
+   },
+   {
+    "id": "scatoloni",
+    "tinta": "#3f6a94",
+    "nome": "Scatoloni",
+    "dice": "Il trasloco in ordine: cosa c'è in ogni scatola",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 3,
+    "voglia": [
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/scatoloni/",
     "tema": "casa"
    }
   ]

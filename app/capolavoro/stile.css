@@ -1,0 +1,23 @@
+:root{color-scheme:light;--titoli:"Rozha One","Bodoni 72",serif;--testo:"Figtree","Avenir Next",sans-serif;
+--fondo:#0d5f4e;--ink:#fff;--tenue:#bfe3d6;--campo:#0a4a3d;--carta:#fff;--carta-ink:#17211e;--fuoco:#2456c9;--tondo:#17211e;--tondo-ink:#fff;
+--tasto:#e8452c;--tasto-ink:#fff;--tasto-sotto:#a3260f;--tasto2:#ffd9d0;--tasto2-ink:#5b170b;--tasto2-sotto:#e0a99c;--fig:#0d5f4e;--premio:#f2b632;--premio-ink:#17211e}
+#carta,.foglio{--tenue:#4d625b}.b{font-size:19px}.b:not(.sec){--tasto:#d23a22}.modi [aria-pressed=true],.seg [aria-pressed=true]{background:#fff;color:#17211e}
+#carta{border-radius:0;border-top:7px solid #f2b632;box-shadow:0 -7px 0 #083f33}.foglio{border-radius:0;border-top:7px solid #f2b632}
+h1{font-size:clamp(46px,14vw,66px)}
+#scena{container-type:size;overflow:clip;isolation:isolate;background:repeating-linear-gradient(90deg,#0d5f4e 0 26px,#0f6b58 26px 52px)}
+.sala{position:absolute;inset:0;display:grid;place-items:center}
+.qu{position:relative;width:var(--l);height:var(--l);transform-origin:50% -20%}.qu>img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 8px 7px #02231c99)}
+.tela{position:absolute;inset:13%;background:#fbfaf6;box-shadow:inset 0 0 0 1px #0002}.tela svg,.fo svg{position:absolute;inset:2%;width:96%;height:96%;overflow:visible}svg path{vector-effect:none}
+.tela svg path,.fo svg path{fill:none;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.solo{--l:min(94cqw,calc(100cqh - 66px));margin-top:44px}
+.targa{position:absolute;bottom:-3%;left:50%;translate:-50% 0;background:#f2b632;color:#17211e;font:700 15px/1.1 var(--testo);padding:7px 14px;white-space:nowrap;box-shadow:0 2px 0 #a87611;z-index:2}
+.telo{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#c9361f 0 9%,#e8452c 9% 14%,#d23a22 14% 20%);display:grid;place-items:center}.telo b{font:400 90px/1 var(--titoli);color:#fff}
+.fo{position:absolute;top:calc(50% + 32px);left:50%;translate:-50% -50%;width:min(100cqw - 20px,100cqh - 84px);aspect-ratio:1;background:#fbfaf6;box-shadow:0 8px 0 #083f33;touch-action:none;cursor:crosshair}.fo svg{inset:0;width:100%;height:100%;pointer-events:none}
+.notte{background:#0a0f16!important}.notte .fo{background:#141c28;box-shadow:0 0 0 2px #2c3a50}
+.bar{position:absolute;top:17px;left:68px;right:68px;height:30px;background:#083f33;overflow:hidden;display:grid;place-items:center}.bar i{position:absolute;inset:0;background:#f2b632;transform-origin:0 50%}.bar b{position:relative;font:700 17px/1 var(--testo);color:#17211e;background:#fff;padding:4px 10px}.bar[data-p="1"] i{background:#f58b76}
+.buio_{align-self:center;font-size:16px;line-height:1.25;text-align:left}#carta h2::first-letter{text-transform:uppercase}
+.scelte{display:grid;grid-template-columns:1fr 1fr;gap:8px}.scelte button{min-height:48px;background:#e3f1ec;font-weight:700;font-size:17px;line-height:1.1;padding:4px 8px}.scelte button::first-letter{text-transform:uppercase}
+.mo{display:grid;justify-items:center;align-items:center;margin-top:50px}.tre__{grid-template-columns:1fr 1fr;gap:4px 10px;--l:min(46cqw,calc((100cqh - 112px)/2.02))}.tre__>.or{grid-column:1/-1;--l:min(40cqw,calc((100cqh - 112px)/2.02))}.tre__ p{text-align:center;color:#fff;font-weight:700;font-size:16px;line-height:1.1;display:flex;gap:8px;justify-content:center;align-items:baseline;margin-top:3px}.tre__ p b,.vt b{font:400 32px/1 var(--titoli);display:inline-block;min-width:1.2em}
+.due__{grid-template-columns:auto auto;gap:8px;--l:min(47cqw,calc(100cqh - 140px))}.due__>*{--l:inherit}.vt{position:absolute;bottom:4px;color:#fff}.vt b{font-size:58px;text-align:center}.or .targa{font-size:13px;padding:5px 10px}
+.f{position:absolute;inset:0;display:grid;place-items:center;container-type:size;background:repeating-linear-gradient(90deg,#0d5f4e 0 26px,#0f6b58 26px 52px)}.f .qu{--l:92cqh}.f .fo{top:50%;width:86cqh}.voto_{color:#fff;text-align:center;font-weight:700}.voto_ b{display:block;font:400 62cqh/.9 var(--titoli)}
+#segna span{font-size:14px;padding-inline:10px}.ma{display:inline-block;color:#fff;padding:6px 16px 4px}
