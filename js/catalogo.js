@@ -2948,6 +2948,54 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/alloragiusta/"
+   },
+   {
+    "id": "duerighe",
+    "tinta": "#6b3b30",
+    "nome": "Due righe",
+    "dice": "Le parole giuste per auguri, scuse, grazie e no",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 2,
+    "voglia": [
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/duerighe/"
+   },
+   {
+    "id": "ultimavolta",
+    "tinta": "#4a5a2a",
+    "nome": "L'ultima volta",
+    "dice": "Da quanto non cambi lo spazzolino? Un tocco e lo sai",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 1,
+    "voglia": [
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/ultimavolta/"
+   },
+   {
+    "id": "nientepanico",
+    "tinta": "#6b4310",
+    "nome": "Niente panico",
+    "dice": "Salta la luce o perde un tubo? Che cosa fare, a passi",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 3,
+    "voglia": [
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/nientepanico/"
    }
   ]
  }

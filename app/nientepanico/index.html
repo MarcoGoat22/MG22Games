@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Niente panico</title>
+<link rel="stylesheet" href="../../font/0fdf2e26e8ac.css">
+<style>
+/* Base comune delle app: antracite, Playfair Display per i titoli, DM Sans per il resto.
+   Ogni app cambia solo --acc (il suo colore) e aggiunge le sue parti. */
+:root{color-scheme:dark;--bg:#161718;--panel:#1f2022;--up:#27282b;--line:#2f3034;--ink:#ecece9;--mut:#9a9ca2;--acc:#d9d9d6;--bad:#e58a7b;--ok:#93bf9d;
+--serif:"Playfair Display","Didot","Bodoni 72",Georgia,serif;--sans:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--e:cubic-bezier(.2,0,0,1);--navh:64px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100dvh}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1,h2,h3,p{margin:0;font-weight:400}
+h2{font-family:var(--serif);font-size:22px;line-height:1.2;letter-spacing:-.01em}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.num{font-family:var(--serif);font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum","tnum"}
+.mut{color:var(--mut)}.sm{font-size:14px}.row{display:flex;align-items:center;gap:12px}.grow{flex:1}.wrap{flex-wrap:wrap}
+
+/* testata */
+.top{max-width:1120px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.top h1{font-family:var(--serif);font-size:23px;line-height:1.2;letter-spacing:-.01em}
+.tabs{display:flex;gap:4px;margin-left:18px}
+.tabs button{border:0;background:none;color:var(--mut);padding:0 14px;height:44px;border-radius:12px;display:flex;align-items:center;gap:8px;font-size:15px;transition:color .15s,background .15s}
+.tabs svg.i{width:19px;height:19px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-current=page]{color:var(--ink);background:var(--panel)}
+main{max-width:1120px;margin:0 auto;padding:14px 20px 72px;display:block;outline:none}
+main.entra{animation:entra .28s var(--e)}
+@keyframes entra{from{opacity:.2;transform:translateY(6px)}}
+.sec{margin-top:40px}
+.sech{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;min-height:44px}
+.cols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:56px;align-items:start}
+
+/* pulsanti */
+.btn,.ghost{border-radius:12px;min-height:44px;padding:0 18px;font-size:15px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,border-color .15s,color .15s,transform .12s,opacity .15s;white-space:nowrap}
+.btn{border:0;background:var(--acc);color:#161718}
+.btn:hover{opacity:.9}.btn:active,.ghost:active{transform:scale(.97)}
+.btn:disabled{opacity:.4;cursor:default}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink);font-weight:400}
+.ghost:hover{border-color:var(--mut)}
+.ghost.bad{color:var(--bad)}
+.ico{width:44px;height:44px;border:0;background:none;border-radius:50%;display:grid;place-items:center;color:var(--mut);flex:none;transition:color .15s,background .15s}
+.ico:hover{color:var(--ink);background:var(--panel)}
+.link{border:0;background:none;color:var(--mut);padding:0;min-height:44px;font-size:15px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.link:hover{color:var(--ink)}
+.wide{width:100%}
+
+/* campi */
+.f{display:block;margin-top:18px}
+.f>span,.lab{display:block;color:var(--mut);font-size:14px;margin-bottom:7px}
+.in{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:0 14px;font-size:16px;outline:none;transition:border-color .15s;appearance:none}
+textarea.in{padding:12px 14px;min-height:92px;resize:vertical;line-height:1.5}
+select.in{background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(-45deg,transparent 50%,var(--mut) 50%);background-size:6px 6px;background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px;background-repeat:no-repeat;padding-right:38px}
+.in:focus{border-color:var(--acc)}
+.in::placeholder{color:#75777d}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:none;border-radius:99px;min-height:44px;padding:0 16px;font-size:15px;display:inline-flex;align-items:center;gap:8px;transition:background .15s,border-color .15s,color .15s}
+.chip:hover{border-color:var(--mut)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#161718}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1 1 auto;border:0;background:none;color:var(--mut);min-height:40px;border-radius:9px;font-size:15px;padding:0 12px;transition:background .15s,color .15s}
+.seg button[aria-pressed=true]{background:var(--up);color:var(--ink)}
+.sw{appearance:none;width:50px;height:30px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;flex:none;margin:0;transition:background .2s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:var(--ink);transition:transform .2s var(--e)}
+.sw:checked{background:var(--acc)}.sw:checked::after{transform:translateX(20px);background:#161718}
+
+/* righe di elenco */
+.li{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
+button.li:hover .t{color:var(--acc)}
+.li .t{flex:1;overflow-wrap:anywhere;transition:color .15s}
+.li .t small{display:block;color:var(--mut);font-size:14px;line-height:1.35}
+.nil{color:var(--mut);padding:14px 0;max-width:46ch}
+.bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--acc);transition:width .5s var(--e)}
+
+/* finestra: dal basso sul telefono, al centro sul computer */
+dialog{border:0;padding:0;background:var(--panel);color:var(--ink);border-radius:22px;width:min(480px,calc(100vw - 32px));max-height:min(88dvh,820px);overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 70px rgba(0,0,0,.5);outline:none}
+dialog:focus-visible{outline:none}
+dialog[open]{animation:pop .26s var(--e)}
+@keyframes pop{from{opacity:0;transform:translateY(18px)}}
+dialog::backdrop{background:rgba(8,8,9,.62)}
+.shh{position:sticky;top:0;background:var(--panel);z-index:2;display:flex;align-items:center;justify-content:space-between;padding:14px 12px 6px 24px}
+.shb{padding:0 24px 24px}
+.shf{display:flex;gap:10px;margin-top:26px}
+.shf .btn{flex:1}
+
+#toast{position:fixed;left:50%;bottom:26px;translate:-50% 0;z-index:60;background:var(--ink);color:#161718;border-radius:14px;padding:4px 6px 4px 18px;min-height:48px;display:flex;align-items:center;gap:10px;font-size:15px;max-width:calc(100vw - 32px);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .25s var(--e);inset-block-start:auto;margin:0;border:0;width:max-content}
+#toast.on{opacity:1;transform:none;pointer-events:auto}
+#toast button{border:0;background:none;color:#161718;font-weight:600;min-height:40px;padding:0 12px}
+#toast span{padding:8px 12px 8px 0}
+#avviso{max-width:1120px;margin:0 auto;padding:0 20px;color:var(--mut);font-size:14px}
+.load{display:grid;place-items:center;min-height:50vh;color:var(--mut)}
+
+@media(max-width:820px){
+  .top{padding:10px 8px 6px 20px}.top h1{font-size:22px}
+  main{padding:8px 20px calc(var(--navh) + 56px)}
+  .tabs{position:fixed;inset:auto 0 0 0;z-index:20;margin:0;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom));gap:0}
+  .tabs button{flex:1;flex-direction:column;gap:3px;font-size:13px;height:54px;padding:0;justify-content:center;border-radius:12px}
+  .tabs svg.i{width:22px;height:22px}
+  .tabs button[aria-current=page]{background:none;color:var(--acc)}
+  .cols{grid-template-columns:minmax(0,1fr);gap:0}
+  dialog{margin:auto 0 0;width:100vw;max-width:100vw;border-radius:22px 22px 0 0;max-height:92dvh}
+  @keyframes pop{from{transform:translateY(60px);opacity:0}}
+  .shb{padding:0 20px calc(22px + env(safe-area-inset-bottom))}.shh{padding-left:20px}
+  #toast{bottom:calc(var(--navh) + 16px)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
+/* Claude al lavoro */
+.lavora{display:flex;align-items:center;gap:14px;min-height:52px;color:var(--mut)}
+.lavora i{width:10px;height:10px;border-radius:50%;background:var(--acc);flex:none;animation:batte 1.5s ease-in-out infinite}
+@keyframes batte{50%{transform:scale(.55);opacity:.5}}
+.mic[aria-pressed=true]{background:var(--acc);color:#161718}
+.indietro{display:inline-flex;align-items:center;gap:4px;margin-left:-6px;border:0;background:none;color:var(--mut);min-height:44px;padding:0 10px 0 0}
+.indietro:hover{color:var(--ink)}
+.titolo{font-family:var(--serif);font-size:clamp(32px,8vw,48px);line-height:1.08;letter-spacing:-.02em;overflow-wrap:anywhere;text-wrap:balance}
+:root{--acc:#ffc46b;--sos:#cf3527}
+.sos{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:62px;border-radius:16px;background:var(--sos);color:#fff;font-size:20px;font-weight:600;text-decoration:none;transition:transform .12s}
+.sos:active{transform:scale(.98)}
+.sos small{font-weight:400;font-size:15px;opacity:.95}
+.urg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 14px;margin-top:22px}
+.urg button{border:0;background:none;padding:0;text-align:left;display:flex;flex-direction:column}
+.dis{display:block;width:100%;height:auto;border-radius:16px;background:#22272a}
+.urg b{font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.15;margin-top:10px}
+.urg small{color:var(--mut);font-size:14px;line-height:1.3;margin-top:3px}
+.alt{columns:2;column-gap:40px;margin-top:6px}
+.alt .li{break-inside:avoid}
+@media(max-width:820px){.alt{columns:1}}
+.passi{list-style:none;margin:22px 0 0;padding:0;counter-reset:p}
+.passi li{counter-increment:p;display:grid;grid-template-columns:44px minmax(0,1fr);padding:15px 0;border-bottom:1px solid var(--line);font-size:19px;line-height:1.35}
+.passi li::before{content:counter(p);font-family:var(--serif);font-size:30px;line-height:1;color:var(--acc);font-feature-settings:"lnum"}
+.passi small{display:block;color:var(--mut);font-size:16px;line-height:1.4;margin-top:4px}
+.passi .dis{margin-top:14px}
+.mai{margin-top:26px;background:#2b2519;border-radius:16px;padding:16px 18px}
+.mai h2{color:var(--acc);font-size:20px;margin-bottom:6px}
+.mai p{padding:5px 0;font-size:17px;line-height:1.4}
+.quando{margin-top:22px;font-size:17px;line-height:1.45}
+.giu{position:sticky;bottom:calc(var(--navh) + env(safe-area-inset-bottom) + 10px);z-index:5;margin-top:26px}
+@media(min-width:821px){.giu{bottom:18px}}
+.tel{color:var(--acc);text-decoration:none;font-size:18px;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;font-feature-settings:"lnum","tnum"}
+.avv{margin-top:14px;font-size:16px;line-height:1.45;color:var(--ink,#ecece9);max-width:64ch}
+.avv button{border:0;background:none;padding:0;color:var(--acc);font:inherit;text-decoration:underline;text-underline-offset:3px}
+.mio{margin-top:20px;border:1px solid var(--line);border-radius:16px;padding:6px 16px 8px}
+.mio .li{border-bottom:0;min-height:52px}.mio .li+.li{border-top:1px solid var(--line)}
+.mio .t small{font-size:14px}
+.trova{max-width:560px;margin:0 auto}
+.trova h2{font-size:clamp(25px,6.4vw,32px);line-height:1.2;margin-top:18px}
+.trova p{font-size:17px;line-height:1.45;margin-top:8px;color:var(--mut)}
+.trova .risp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.trova .risp .btn,.trova .risp .ghost{min-height:62px;font-size:19px;justify-content:center}
+.lev{transition:transform .28s cubic-bezier(.2,0,0,1)}
+@media(prefers-reduced-motion:reduce){.lev{transition:none}}
+@media(min-width:821px){.urg{grid-template-columns:repeat(4,1fr);gap:26px 20px}}
+</style></head><body><script>
+/* Base comune delle app: elementi, date, dati, finestre, schede. */
+const $=s=>document.querySelector(s);
+
+/* crea un elemento: el('button',{class:'btn',onclick:f},'Testo'). Il testo entra sempre come testo, mai come HTML */
+function el(tag,at,...kids){
+  const n=document.createElement(tag);
+  for(const k in at||{}){const v=at[k];if(v==null||v===false)continue;
+    if(k.startsWith('on'))n.addEventListener(k.slice(2),v);
+    else if(k==='style')n.style.cssText=v;
+    else if(k==='value')n.value=v;
+    else if(k==='checked')n.checked=v;
+    else n.setAttribute(k,v===true?'':v)}
+  n.append(...kids.flat(9).filter(x=>x!=null&&x!==false));
+  return n}
+const SVG='http://www.w3.org/2000/svg';
+function sv(tag,at,...kids){const n=document.createElementNS(SVG,tag);for(const k in at||{})if(at[k]!=null)k.startsWith('on')?n.addEventListener(k.slice(2),at[k]):n.setAttribute(k,at[k]);n.append(...kids.flat(9).filter(x=>x!=null&&x!==false));return n}
+const ICONE={
+  piu:'M12 5v14M5 12h14',meno:'M5 12h14',chiudi:'M6 6l12 12M18 6L6 18',ok:'M5 12.5l4.5 4.5L19 7.5',sx:'M15 5l-7 7 7 7',dx:'M9 5l7 7-7 7',giu:'M5 9l7 7 7-7',su:'M5 15l7-7 7 7',
+  opz:'M4 7h9M19 7h1M4 17h1M11 17h9M16 4.5v5M8 14.5v5',cal:'M5 6h14v14H5zM5 10.5h14M9 3.5V7M15 3.5V7',lista:'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',
+  oggi:'M12 4a8 8 0 100 16 8 8 0 000-16zM12 8v4.5l3 2',grafo:'M5 20V11M12 20V4M19 20v-6',matita:'M4 20l1-4L16.5 4.5l3 3L8 19zM14 7l3 3',cestino:'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',
+  play:'M8 5l11 7-11 7z',pausa:'M8.5 5v14M15.5 5v14',avanti:'M6 5l9 7-9 7zM18.5 5v14',stop:'M7 7h10v10H7z',cerca:'M11 5a6 6 0 100 12 6 6 0 000-12zM15.5 15.5L20 20',copia:'M9 9h11v11H9zM15 9V4H4v11h5',
+  dado:'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.500'};
+const ic=(n,at)=>sv('svg',{class:'i',viewBox:'0 0 24 24','aria-hidden':'true',...at},sv('path',{d:ICONE[n]||n}));
+
+/* ---------- date (sempre ora locale) ---------- */
+const p2=n=>String(n).padStart(2,'0');
+const dk=(d=new Date())=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const kd=k=>new Date(k+'T12:00');
+const piuG=(k,n)=>{const d=kd(k);d.setDate(d.getDate()+n);return dk(d)};
+const diffG=(a,b)=>Math.round((kd(b)-kd(a))/864e5);
+const lun=k=>piuG(k,-((kd(k).getDay()+6)%7));
+const fdata=(k,o)=>kd(k).toLocaleDateString('it-IT',o||{weekday:'long',day:'numeric',month:'long'});
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const quando=k=>{const d=diffG(dk(),k);return d===0?'Oggi':d===-1?'Ieri':d===1?'Domani':cap(fdata(k,{weekday:'short',day:'numeric',month:'short'}))};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const pl=(n,uno,tanti)=>n+' '+(n===1?uno:tanti);
+
+/* ---------- memoria del solo dispositivo: può mancare ---------- */
+const loc={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- dati ----------
+   D.c.<raccolta> = {id: documento}. D.set / D.del salvano subito sullo schermo e poi nel database.
+   Finché il database non risponde le modifiche aspettano in coda (anche se si chiude la pagina).
+   Senza database (copia aperta dal computer) tutto resta su questo dispositivo. */
+const D={c:{},app:'',modo:'attesa',pronto:false,coda:{},corso:{},base:{},noto:{},
+  async avvia(app,raccolte,{comune=false}={}){
+    this.app=app;this.racc=raccolte;for(const r of raccolte){this.c[r]={};this.base[r]={}}
+    this.coda=loc.get(app+':coda',{});
+    const timer=setTimeout(()=>{if(!this.pronto){avviso('Non riesco ancora a leggere i dati salvati. Puoi iniziare: appena si collega salvo tutto.');this.vai()}},10000);
+    let db=null,id=null;
+    try{if(self.claude?.use){db=await claude.use('db');if(db&&!comune){id=await (await claude.use('user'))?.id();if(!id)db=null}}}catch(e){db=null}
+    if(!db){clearTimeout(timer);this.modo='locale';for(const r of raccolte)this.base[r]=loc.get(app+':'+r,{});this.svuota();
+      avviso(self.claude?'I dati restano solo su questo dispositivo.':'');this.vai();return}
+    this.db=db;this.radice=comune?'':'data/users/'+id+'/'+app+'/';
+    let mancano=raccolte.length;
+    for(const r of raccolte)db.collection(this.radice+r).onSnapshot(s=>{
+      const o={};s.docs.forEach(d=>o[d.id]=d.data());this.base[r]=o;
+      if(!s.metadata?.fromCache&&!this.noto[r]){this.noto[r]=1;if(!--mancano){clearTimeout(timer);avviso('');this.modo='db';this.svuota();this.vai();return}}
+      if(this.pronto)this.ricalcola(r);
+    },e=>{clearTimeout(timer);avviso('Collegamento ai dati perso. Riapri la pagina per continuare.');this.vai()});
+  },
+  vai(){for(const r of this.racc)this.fondi(r);this.pronto=true;this.cambia?.()},
+  fondi(r){const o={...this.base[r]};for(const k in this.coda)if(k.startsWith(r+'/')){const id=k.slice(r.length+1),v=this.coda[k];if(v===null)delete o[id];else o[id]=v}
+    for(const k in this.corso)if(k.startsWith(r+'/')&&!(k in this.coda)){const id=k.slice(r.length+1),v=this.corso[k];if(v===null)delete o[id];else o[id]=v}
+    this.c[r]=o},
+  ricalcola(r){this.fondi(r);this.cambia?.(r)},
+  set(r,id,v){this.coda[r+'/'+id]=JSON.parse(JSON.stringify(v));this.dopo(r)},
+  del(r,id){this.coda[r+'/'+id]=null;this.dopo(r)},
+  dopo(r){this.fondi(r);loc.set(this.app+':coda',this.coda);clearTimeout(this.t);this.t=setTimeout(()=>this.cambia?.(r),0);this.svuota()},
+  svuota(){
+    if(this.modo==='locale'){const t=new Set();for(const k in this.coda){const i=k.indexOf('/'),r=k.slice(0,i),id=k.slice(i+1);if(!this.base[r])continue;if(this.coda[k]===null)delete this.base[r][id];else this.base[r][id]=this.coda[k];t.add(r)}
+      this.coda={};loc.set(this.app+':coda',null);t.forEach(r=>loc.set(this.app+':'+r,this.base[r]));return}
+    if(this.modo!=='db')return;
+    for(const k in this.coda)if(!(k in this.corso))this.invia(k)},
+  /* un salvataggio alla volta per documento */
+  async invia(k,prova=0){
+    const v=this.coda[k];delete this.coda[k];this.corso[k]=v;
+    try{const d=this.db.doc(this.radice+k);await(v===null?d.delete():d.set(v));
+      const i=k.indexOf('/'),r=k.slice(0,i),id=k.slice(i+1);if(v===null)delete this.base[r][id];else this.base[r][id]=v;
+      delete this.corso[k];loc.set(this.app+':coda',Object.keys(this.coda).length?this.coda:null);
+      if(k in this.coda)this.invia(k)}
+    catch(e){delete this.corso[k];const c=e?.code;
+      if(prova<6&&(!c||c==='unavailable'||c==='resource_exhausted')){if(!(k in this.coda))this.coda[k]=v;this.corso[k]=this.coda[k];
+        setTimeout(()=>{delete this.corso[k];this.invia(k,prova+1)},1200*2**prova)}
+      else{const r=k.slice(0,k.indexOf('/'));this.ricalcola(r);
+        toast(c==='quota_exceeded'?'Spazio pieno: questa modifica non è stata salvata.':'Questa modifica non è stata salvata.')}}},
+  lista(r){return Object.entries(this.c[r]).map(([id,v])=>({...v,id}))},
+  /* impostazioni: un solo documento */
+  imp(){return this.c.imp?.main||{}},
+  setImp(o){this.set('imp','main',{...this.imp(),...o})}
+};
+function avviso(t){const a=$('#avviso');if(a){a.textContent=t;a.hidden=!t}}
+
+/* ---------- messaggio in basso, con "Annulla" ---------- */
+let toT;
+function toast(t,az,f){
+  let n=$('#toast');if(!n){n=el('div',{id:'toast',role:'status'});document.body.append(n)}
+  const casa=$('dialog[open]')||document.body;if(n.parentNode!==casa)casa.append(n);
+  n.replaceChildren(el('span',{},t),...(az?[el('button',{onclick:()=>{f();n.classList.remove('on')}},az)]:[]));
+  void n.offsetWidth;n.classList.add('on');clearTimeout(toT);toT=setTimeout(()=>n.classList.remove('on'),az?6000:2800)}
+
+/* elimina con "Annulla" */
+function elimina(r,id,testo){const v=D.c[r][id];D.del(r,id);toast(testo||'Eliminato','Annulla',()=>D.set(r,id,v))}
+
+/* ---------- finestre ----------
+   finestre.nome=(b)=>({titolo, corpo:[...], salva}) ; b è la bozza: JSON semplice, sopravvive a un aggiornamento della pagina */
+const finestre={};
+let fin=null;
+function apri(nome,b={}){
+  let d=$('#fin');if(!d){d=el('dialog',{id:'fin'});document.body.append(d);
+    d.addEventListener('close',()=>{const c=fin?.chiusa;fin=null;const t=$('#toast');if(t)document.body.append(t);d.replaceChildren();c?.();D.cambia?.()});
+    let giu=false;d.addEventListener('pointerdown',e=>giu=e.target===d);d.addEventListener('click',e=>{if(e.target===d&&giu)d.close()})}
+  fin={nome,b};disegnaFin();if(!d.open)d.showModal();d.scrollTop=0;
+  const a=d.querySelector('[data-primo]');if(a)a.focus();else d.focus()}
+function disegnaFin(){
+  const d=$('#fin'),v=finestre[fin.nome](fin.b),y=d.scrollTop;fin.chiusa=v.chiusa;d.setAttribute('aria-label',v.titolo);
+  const corpo=v.salva?el('form',{class:'shb',novalidate:true,onsubmit:e=>{e.preventDefault();v.salva()}},v.corpo):el('div',{class:'shb'},v.corpo);
+  tieni(d,()=>d.replaceChildren(el('div',{class:'shh'},el('h2',{},v.titolo),el('button',{class:'ico',type:'button','aria-label':'Chiudi',onclick:chiudi},ic('chiudi'))),corpo));
+  d.scrollTop=y}
+const chiudi=()=>$('#fin')?.close();
+/* ridisegna senza perdere il campo in cui si sta scrivendo (serve data-k) */
+function tieni(box,f){
+  const a=document.activeElement,k=a&&box.contains(a)?a.dataset?.k:null,s=k&&'selectionStart'in a?[a.selectionStart,a.selectionEnd]:null,val=k?a.value:null;f();
+  if(k){const n=[...box.querySelectorAll('[data-k]')].find(x=>x.dataset.k===k);if(n){if(val!=null&&n.value!==val&&/INPUT|TEXTAREA/.test(n.tagName)&&n.type!=='checkbox')n.value=val;n.focus({preventScroll:true});try{if(s&&s[0]!=null)n.setSelectionRange(...s)}catch(e){}}}}
+
+/* pezzi per le finestre: scrivono nella bozza b */
+const campo=(lab,b,k,at={})=>el('label',{class:'f'},el('span',{},lab),el(at.righe?'textarea':'input',{class:'in',id:'f-'+k,'data-k':k,autocomplete:'off',...at,righe:null,value:b[k]??'',oninput:e=>{b[k]=e.target.value;at.poi?.()},poi:null}));
+const scelta=(lab,b,k,op,poi)=>el('div',{class:'f',role:'group','aria-label':lab||null},lab?el('span',{},lab):null,el('div',{class:'chips'},op.map(o=>{const[v,t,x]=Array.isArray(o)?o:[o,o];return el('button',{type:'button',class:'chip','data-k':k+':'+v,'aria-pressed':String(b[k]===v),onclick:()=>{b[k]=v;poi?.();disegnaFin()}},x||null,t)})));
+const segm=(op,val,f,lab)=>el('div',{class:'seg',role:'group','aria-label':lab||null},op.map(([v,t])=>el('button',{type:'button','aria-pressed':String(v===val),'data-k':'seg:'+v,onclick:()=>f(v)},t)));
+const piede=(testo,via)=>el('div',{class:'shf'},via?el('button',{type:'button',class:'ghost bad',onclick:via},'Elimina'):null,el('button',{class:'btn',type:'submit'},testo));
+function errore(b,t){b._err=t;disegnaFin()}
+const err=b=>b._err?el('p',{class:'f',role:'alert',style:'color:var(--bad)'},b._err):null;
+
+/* ---------- schede ---------- */
+const App={vista:'',viste:{},
+  avvia({nome,viste,raccolte,comune,prima}){
+    this.viste=viste;this.nome=nome;
+    const h=location.hash.slice(1);this.vista=viste[h]?h:Object.keys(viste)[0];
+    const nav=el('nav',{class:'tabs','aria-label':'Sezioni'},Object.entries(viste).filter(([,v])=>v.titolo).map(([k,v])=>el('button',{'data-v':k,onclick:()=>this.vai(k)},ic(v.icona),v.titolo)));
+    document.body.prepend(el('header',{class:'top'},el('h1',{},nome),nav,el('span',{class:'grow'}),el('div',{id:'az',class:'row',style:'gap:0'}),el('button',{class:'ico','aria-label':'Impostazioni',onclick:()=>apri('imp',{...D.imp()})},ic('opz'))),el('p',{id:'avviso',role:'status',hidden:true}),el('main',{tabindex:'-1'},el('div',{class:'load'},'Apro i tuoi dati')));
+    if(Object.values(viste).filter(v=>v.titolo).length<2){nav.hidden=true;document.body.style.setProperty('--navh','0px')}
+    addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(viste[v]&&v!==this.vista)this.vai(v)});
+    D.cambia=()=>{if(D.pronto)this.disegna()};
+    /* a mezzanotte la pagina passa al giorno nuovo da sola */
+    let g=dk();setInterval(()=>{if(dk()!==g){g=dk();this.giorno?.();this.disegna()}},20000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dk()!==g){g=dk();this.giorno?.();this.disegna()}});
+    const parti=(s)=>{if(s?.vista&&viste[s.vista])this.vista=s.vista;prima?.(s?.extra);D.avvia(nome.toLowerCase().replace(/[^a-z]/g,''),raccolte,{comune}).catch(e=>{console.error(e)});
+      if(s?.fin&&finestre[s.fin.nome]){const c=D.cambia;D.cambia=r=>{D.cambia=c;c(r);apri(s.fin.nome,s.fin.b)}}};
+    const hot=self.claude?.hot;hot?.snapshot?.(()=>({vista:this.vista,fin:fin&&{nome:fin.nome,b:fin.b},extra:this.extra?.()}));
+    hot?.ready?hot.ready(parti):parti(hot?.data)},
+  vai(v){this.vista=v;try{history.replaceState(null,'','#'+v)}catch(e){}this.disegna();scrollTo(0,0);const m=$('main');m.classList.remove('entra');void m.offsetWidth;m.classList.add('entra')},
+  disegna(){if(fin&&fin.viva)disegnaFin();
+    const m=$('main'),v=this.viste[this.vista];
+    document.querySelectorAll('.tabs [data-v]').forEach(b=>b.dataset.v===this.vista?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+    tieni(m,()=>m.replaceChildren(...[v.vista()].flat(9).filter(Boolean)));v.dopo?.()}};
+
+
+/* ===== Coda della base per le app che non usano l'aiuto di un'intelligenza artificiale =====
+   Prende il posto di ai.js e delle impostazioni comuni quando nella cartella dell'app c'è il file «offline» (vedi unisci.sh).
+   Tutto funziona anche senza internet e fuori dall'account: i dati stanno nel database se c'è, altrimenti nel dispositivo. */
+ICONE.indietro='M15 6l-6 6 6 6';ICONE.condividi='M12 15V4M8 7.500L12 3.500l4 4M6 11H5v9h14v-9h-1';ICONE.cuore='M12 20s-7.500-4.600-7.500-10A4.300 4.300 0 0112 7.200 4.300 4.300 0 0119.500 10c0 5.400-7.500 10-7.500 10z';
+const alto=t=>{if(!t)return;t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};
+const fermo=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const norma=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+async function copia(t,ok){try{await navigator.clipboard.writeText(t);return ok?.(),true}catch(e){
+  const a=el('textarea',{style:'position:fixed;opacity:0;top:0',value:t});($('dialog[open]')||document.body).append(a);a.select();let r=false;try{r=document.execCommand('copy')}catch(e){}a.remove();r?ok?.():toast('Non riesco a copiare: tieni premuto sul testo');return r}}
+/* manda un testo a un'altra app (telefono) o lo copia */
+async function manda(testo,titolo){if(matchMedia('(pointer:coarse)').matches&&navigator.share){try{await navigator.share({title:titolo,text:testo});return}catch(e){if(e?.name==='AbortError')return}}copia(testo,()=>toast('Copiato, incollalo dove vuoi'))}
+/* un file: prima la via dell'artefatto, poi quella del telefono, poi quella del computer */
+async function salvaFile(nome,testo){
+  let dl=null;try{dl=await self.claude?.use?.('downloads')}catch(e){}
+  if(dl){try{await dl.save({filename:nome,data:testo});return}catch(e){if(/declin|cancel|abort/i.test((e?.code||'')+(e?.message||'')))return}}
+  if(self.claude?.use){copia(testo,()=>toast('Copiato: incollalo dove vuoi'));return}
+  const f=new File([testo],nome,{type:nome.endsWith('.ics')?'text/calendar':'application/json'});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch(e){if(e?.name!=='AbortError')toast('Non riesco a salvare il file')}return}
+  const a=el('a',{href:URL.createObjectURL(f),download:nome});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
+/* un file che non è testo (pdf, immagine). ritorna true se è stato consegnato */
+async function salvaBlob(nome,b){
+  let dl=null;try{dl=await self.claude?.use?.('downloads')}catch(e){}
+  if(dl){try{await dl.save({filename:nome,data:b});return true}catch(e){const c=e?.code||'';if(c==='declined')return false;toast(c==='host_unavailable'?'Qui non si possono salvare file: apri l\'app dal browser':c==='rate_limited'?'Aspetta un momento e riprova':'Non riesco a salvare il file');return false}}
+  if(self.claude?.use){toast('Qui non si possono salvare file: apri l\'app dal browser');return false}
+  const f=new File([b],nome,{type:b.type});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return true}catch(e){if(e?.name==='AbortError')return false}}
+  const a=el('a',{href:URL.createObjectURL(b),download:nome});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),20000);return true}
+/* giorni nel calendario del telefono: [{id, k 'AAAA-MM-GG', t titolo, anno: torna ogni anno, sett: avviso anche una settimana prima}]. Avvisi alle 9 */
+function calendario(nome,ev){const g=k=>k.replace(/-/g,''),q=t=>t.replace(/([\\;,])/g,'\\$1').replace(/\s+/g,' '),av=(t,x)=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+q(x),'TRIGGER:'+t,'END:VALARM'];
+  const r=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//'+D.app+'//IT',...ev.flatMap(e=>['BEGIN:VEVENT','UID:'+e.id+'@'+D.app,'DTSTAMP:'+g(dk())+'T000000Z','DTSTART;VALUE=DATE:'+g(e.k),'DTEND;VALUE=DATE:'+g(piuG(e.k,1)),'SUMMARY:'+q(e.t),...(e.anno?['RRULE:FREQ=YEARLY'+(e.fine2?';BYMONTH=2;BYMONTHDAY=-1':'')]:[]),...(e.sett?av('-P6DT15H','Tra una settimana: '+e.t):av('-PT15H','Domani: '+e.t)),...av('PT9H',e.t),'END:VEVENT']),'END:VCALENDAR'];
+  /* righe corte, come vuole il formato */
+  return salvaFile(nome+'.ics',r.map(x=>x.replace(/(.{60})(?=.)/gu,'$1\r\n ')).join('\r\n')+'\r\n')}
+/* rimette i dati di una copia: aggiunge e aggiorna, non cancella niente. Accetta solo raccolte di questa app */
+async function rimetti(file){let o;try{o=JSON.parse(await file.text())}catch(e){toast('Questo file non è una copia dei dati');return}
+  let n=0;for(const r of D.racc)if(o?.[r]&&typeof o[r]==='object')for(const id in o[r])if(/^[\w\-]{1,80}$/.test(id)&&o[r][id]&&typeof o[r][id]==='object'){D.set(r,id,o[r][id]);n++}
+  chiudi();toast(n?'Dati rimessi a posto':'In questo file non c\'è niente per questa app')}
+function impComuni(){
+  const inst=el('button',{type:'button',class:'li',hidden:true},el('span',{class:'t'},'Installa sul computer',el('small',{},'Si apre come una app, con la sua finestra')));
+  (async()=>{try{const d=await self.claude?.use?.('desktop');if(d?.install&&await d.install.state()==='available'){inst.hidden=false;inst.onclick=()=>d.install.request()}}catch(e){}})();
+  const f=el('input',{type:'file',id:'f-copia',accept:'.json,application/json',hidden:true,onchange:e=>{const x=e.target.files[0];if(x)rimetti(x)}});
+  return el('div',{class:'f'},inst,el('button',{type:'button',class:'li',onclick:()=>salvaFile(D.app+'-'+dk()+'.json',JSON.stringify(D.c,null,1))},el('span',{class:'t'},'Salva una copia dei dati',el('small',{},'Un file con tutto quello che hai scritto'))),
+    el('button',{type:'button',class:'li',onclick:()=>f.click()},el('span',{class:'t'},'Rimetti una copia',el('small',{},'Da un file salvato prima: aggiunge, non cancella'))),f)}
+/* ===== I disegni ===== quadro 360x220 */
+const RO='#ff6b57',AR='#f0a742',GI='#ffd977',CY='#7cc9e6',BL='#3f8fb8',GR='#8f989b',GC='#c9d0d1',GS='#4a5357',MU='#30383b',LE='#b07c4a',PE='#edbd98',CA='#4a3126',TE='#46a098',TS='#2f6f6b',PA='#345568',OC='#e2a84f';
+const lin=(d,w,c,o={})=>sv('path',{d,stroke:c,'stroke-width':w,fill:'none','stroke-linecap':'round','stroke-linejoin':'round',...o}),pieno=(d,c,o={})=>sv('path',{d,fill:c,...o}),cer=(x,y,r,c,o={})=>sv('circle',{cx:x,cy:y,r,fill:c,...o}),ret=(x,y,w,h,c,r=4,o={})=>sv('rect',{x,y,width:w,height:h,fill:c,rx:r,...o});
+const terra=(y=196,rx=150)=>sv('ellipse',{cx:180,cy:y,rx,ry:8,fill:'#000',opacity:.28});
+const testa=(x,y,r=17,c=CA)=>[cer(x,y,r,PE),pieno(`M${x-r} ${y}A${r} ${r} 0 01${x+r} ${y}Q${x+r*.5} ${y-r*.55} ${x} ${y-r*.5}T${x-r} ${y}Z`,c)];
+const fiamma=(x,y,k=1)=>sv('g',{transform:`translate(${x} ${y}) scale(${k})`},pieno('M0 0C-26 0 -34 -20 -26 -38C-22 -28 -16 -30 -16 -36C-18 -52 -6 -60 0 -78C6 -62 24 -52 26 -30C28 -10 18 0 0 0Z',RO),pieno('M0 0C-14 0 -18 -12 -12 -24C-8 -18 -4 -22 -2 -36C8 -28 14 -20 13 -12C12 -4 8 0 0 0Z',GI));
+const goccia=(x,y,k=1)=>pieno(`M${x} ${y-9*k}C${x+7*k} ${y} ${x+6*k} ${y+7*k} ${x} ${y+7*k}S${x-7*k} ${y} ${x} ${y-9*k}Z`,CY);
+const sbarra=(x,y,r=20)=>[cer(x,y,r,'none',{stroke:RO,'stroke-width':6}),lin(`M${x-r*.68} ${y-r*.68}L${x+r*.68} ${y+r*.68}`,6,RO)];
+const fre=(d,q,c=GI)=>[lin(d,6,c),pieno(q,c)];
+/* quadro elettrico: s = il salvavita, p = le quattro levette piccole (1 su, 0 giù), ev = quale illuminare */
+const quadroEl=(s,p,ev)=>[ret(52,36,256,150,GC,14),ret(64,50,232,122,'#eef1ef',8),...[-1,0,1,2,3].map(i=>{const su=i<0?s:p[i],x=i<0?78:146+i*36,w=i<0?52:28,ro=ev===i;return sv('g',{},ret(x,66,w,90,ro?'#ffe3a8':'#d9dfdc',6),ret(x+w/2-6,84,12,54,'#5c6569',5),sv('g',{class:'lev',style:`transform:translateY(${su?0:26}px)`},ret(x+w/2-10,84,20,28,i<0?'#2f7d86':su?'#33413f':'#b8442f',5)),i<0?[cer(x+w-9,146,6,OC),lin(`M${x+w-11} 144.500H${x+w-7}M${x+w-9} 144.500V149`,1.3,'#4a3410')]:null)})];
+/* rubinetto a leva sul tubo: aperto = in linea, chiuso = di traverso */
+const leva=(x,su)=>[ret(x-22,110,44,44,GC,8),su?ret(x-10,104,78,14,RO,7):ret(x-7,48,14,72,RO,7),cer(x,111,9,GS)];
+const DIS={
+  gas:()=>[ret(30,30,96,104,BL,6),lin('M78 32V132M32 82H124',5,GC),ret(30,30,96,104,'none',6,{stroke:GC,'stroke-width':6}),...fre('M160 82H138','M144 68V96L126 82Z',CY),terra(200),ret(196,132,132,62,GC,8),ret(196,132,132,16,GS,6),cer(222,164,8,GS),cer(262,164,8,GS),cer(302,164,8,GS),lin('M216 128H308',6,'#5c6569'),lin('M234 112C222 98 246 90 234 74S246 52 236 42M264 108C252 94 276 84 264 68S274 48 266 36M294 112C282 98 306 90 294 74S306 54 296 44',7,OC,{opacity:.85})],
+  rubinetto:()=>{const tx=(x,t,c)=>sv('text',{x,y:190,fill:c,'font-size':22,'text-anchor':'middle','font-family':'var(--sans)'},t);return[ret(14,120,152,24,GR,0),ret(194,120,152,24,GR,0),...leva(80,true),...leva(270,false),tx(90,'Aperto',GC),tx(270,'Chiuso',GI)]},
+  acqua:()=>[ret(0,84,360,30,GR,0),ret(0,84,360,9,'#aeb6b8',0),ret(150,76,18,46,GC,4),ret(212,76,18,46,GC,4),pieno('M180 92L186 78 192 94 203 88 196 104 184 108Z','#22272a'),lin('M190 84C186 58 168 40 146 34M192 82C196 56 214 42 234 36M190 82V30M184 104C176 124 170 134 158 146M196 106C202 126 210 136 220 146',7,CY),goccia(134,48),goccia(248,52),goccia(190,20),sv('ellipse',{cx:190,cy:192,rx:116,ry:14,fill:BL}),sv('ellipse',{cx:178,cy:189,rx:74,ry:6,fill:CY,opacity:.6}),goccia(150,166),goccia(230,168)],
+  padella:()=>[terra(198),ret(70,176,220,16,GS,6),fiamma(164,152,1.15),pieno('M92 146H238L228 172Q226 176 220 176H110Q104 176 102 172Z','#5c6569'),ret(84,140,162,10,GR,5),lin('M246 146L316 136',12,LE),sv('g',{transform:'rotate(-16 250 66)'},pieno('M176 78Q180 44 250 42Q320 44 324 78Z',GC),ret(170,76,160,9,'#aeb6b8',4),cer(250,38,9,GS)),...fre('M306 104Q300 120 284 124','M290 112L292 136 270 128Z')],
+  luce:()=>quadroEl(false,[1,1,0,1],2),
+  quadroOk:()=>quadroEl(true,[1,1,1,1]),
+  mono:()=>[terra(200),ret(60,28,86,118,'#eef1ef',10),ret(74,42,58,34,GS,6),cer(88,98,7,GR),cer(118,98,7,GR),ret(90,8,26,22,GR,3),lin('M84 146V168M104 146V168M124 146V168',6,GR),lin('M136 26C176 6 176 42 214 26S262 40 300 22M150 60C186 46 192 76 226 60S272 74 314 56',11,'#9aa3a5',{opacity:.55}),ret(208,150,128,44,PA,12),ret(200,132,22,62,'#28434f',8),lin('M246 158L276 128',28,TE),...testa(256,104,18),lin('M280 132L268 116',11,PE),lin('M284 84l7-9M294 98l11-3M276 74l1-11',5,GI)],
+  fumo:()=>[ret(118,24,124,174,LE,4),ret(130,36,100,150,'#96653a',4),cer(218,116,6,GI),ret(82,196,196,8,GS,3),pieno('M96 24C80 6 120 -6 136 8C150 -8 184 -4 190 8C210 -6 244 0 246 14C276 8 280 34 258 40C240 56 220 40 208 44C190 58 168 46 160 42C140 56 116 48 112 40C96 44 88 34 96 24Z',GR,{opacity:.9}),lin('M124 192C150 184 170 198 196 190S226 192 238 190',12,CY),lin('M60 150C50 138 70 130 60 116S70 98 62 88M300 150C290 138 310 130 300 116S310 98 302 88',7,GR,{opacity:.7})],
+  terremoto:()=>[terra(204),lin('M56 26L74 58 58 82 82 116 70 140',5,'#5c6569'),lin('M314 20L300 48 318 74 304 98',5,'#5c6569'),ret(96,84,168,14,LE,5),lin('M110 98V200M250 98V200',12,'#96653a'),lin('M168 170L214 176 212 196',20,PA),lin('M166 168L176 136',30,TE),...testa(176,120,16),lin('M180 146L206 130 238 128',10,PE),pieno('M132 66L150 50 158 70Z',GR),pieno('M214 60L238 46 236 72Z',GR),pieno('M276 160L296 150 300 172 282 176Z',GR)],
+  ascensore:()=>[ret(96,16,168,188,GR,8),ret(110,44,140,160,'#eef1ef',3),lin('M180 44V204',4,GR),ret(150,22,60,16,'#22272a',4),lin('M172 30H188',4,RO),lin('M144 170V200M160 170V200',12,PA),ret(134,114,36,60,TE,12),...testa(152,94,16),lin('M166 126L206 122',10,PE),ret(204,98,26,54,GC,6),cer(217,112,7,OC),cer(217,130,5,GR),cer(217,144,4,GR),lin('M232 100l12-8M236 112h14M232 124l11 7',5,GI)],
+  blackout:()=>[ret(24,70,62,130,'#2f383c',3),ret(94,40,70,160,'#39444a',3),ret(172,88,56,112,'#2f383c',3),...[[36,86],[58,86],[36,112],[58,112],[36,138],[58,138],[106,58],[134,58],[106,86],[134,86],[106,114],[134,114],[184,106],[206,106],[184,132],[206,132]].map(([x,y])=>ret(x,y,14,16,'#1d2326',2)),cer(206,38,15,'#e9e6d2'),cer(213,33,13,'#22272a'),pieno('M264 132L176 96V188L264 154Z',GI,{opacity:.35}),ret(262,126,26,34,OC,5),ret(286,132,62,22,'#5c6569',8),ret(306,128,16,6,RO,3)],
+  soffitto:()=>[pieno('M20 20H340V40H252Q222 82 178 82T106 40H20Z',GC),pieno('M124 40Q148 74 180 74T236 40Z','#b9a77e',{opacity:.7}),goccia(180,104,1.2),goccia(170,128),goccia(190,142,.9),terra(204,90),pieno('M128 156H232L220 200H140Z',BL),sv('ellipse',{cx:180,cy:156,rx:52,ry:9,fill:CY}),lin('M130 158Q180 112 230 158',4,GR,{opacity:.6}),ret(282,122,52,74,LE,5),lin('M282 146H334M282 170H334',4,'#96653a')],
+  caldaia:()=>[ret(34,22,120,170,'#eef1ef',12),ret(52,40,84,44,GS,6),lin('M80 62h28',6,RO),cer(66,110,9,GR),cer(122,110,9,GR),ret(52,136,84,38,'#d9dfdc',6),cer(250,100,74,GC),cer(250,100,62,'#fbfbf7'),lin('M203 128A54 54 0 01212 61',9,RO,{'stroke-linecap':'butt'}),lin('M214 59A54 54 0 01262 47',9,'#7fc08a',{'stroke-linecap':'butt'}),lin('M264 47A54 54 0 01297 128',9,GI,{'stroke-linecap':'butt'}),lin('M250 100L214 106',6,'#33413f'),cer(250,100,8,'#33413f')],
+  termo:()=>[terra(204),...[0,1,2,3,4,5].map(i=>sv('g',{},ret(48+i*34,56,28,136,'#eef1ef',12),ret(48+i*34,120,28,72,'#f3b9a4',12),ret(48+i*34,118,28,20,'#f3d3c6',0))),ret(252,66,24,14,GR,3),cer(282,73,9,OC),lin('M282 73L314 50',7,GS),lin('M308 40L322 58',8,GS),lin('M292 92C300 98 294 106 302 112M306 86C314 92 308 100 316 106',5,CY),ret(272,166,40,28,BL,5),sv('ellipse',{cx:292,cy:167,rx:20,ry:4,fill:CY})],
+  scarico:()=>[pieno('M50 92H310Q304 158 236 160H124Q56 158 50 92Z','#eef1ef'),pieno('M70 104H290Q282 146 232 148H128Q78 146 70 104Z',CY),ret(38,80,284,16,GC,8),lin('M180 160V178Q180 198 204 198T228 178',14,GR),pieno('M136 124Q138 86 176 84T216 124Z','#b8442f'),ret(130,120,92,10,'#8f2f20',5),lin('M176 86V16',12,LE),...fre('M250 70V32','M236 40H264L250 18Z'),...fre('M280 28V60','M266 54H294L280 76Z')],
+  wc:()=>[terra(206,110),ret(96,14,120,74,'#eef1ef',8),ret(90,8,132,14,GC,6),ret(142,32,28,14,GR,7),pieno('M112 98H258Q262 146 214 164L208 202H142L146 168Q108 146 112 98Z','#eef1ef'),ret(104,88,162,14,GC,7),lin('M150 104C146 120 158 130 152 146M172 104C168 122 180 132 174 150M194 104C190 120 202 130 196 146',6,CY),lin('M96 66H62V108',7,GR),ret(50,104,24,18,GC,4),cer(62,113,15,'none',{stroke:RO,'stroke-width':5})],
+  gelo:()=>[ret(0,100,360,34,GR,0),ret(0,100,360,10,'#aeb6b8',0),pieno('M118 94H246V140Q240 158 234 140T220 142 208 140T192 142 180 140T166 142 152 140T136 142 118 138Z','#dff1f7'),lin('M182 26V82M158 40L206 68M206 40L158 68M174 32l8 8 8-8M174 76l8-8 8 8',5,CY),pieno('M268 60Q266 48 280 48H320Q334 48 332 60L326 168Q324 176 314 176H286Q276 176 274 168Z','#d97b62'),ret(288,34,24,16,GS,4),lin('M284 80V148M300 80V148M316 80V148',4,'#c0604a')],
+  chiave:()=>[ret(38,12,150,196,LE,4),ret(52,28,122,76,'#96653a',4),ret(52,122,122,76,'#96653a',4),ret(132,92,34,54,GC,8),cer(149,110,8,GS),pieno('M145 112H153L156 132H142Z',GS),cer(286,86,30,'none',{stroke:OC,'stroke-width':13}),lin('M264 108L212 160M226 146L240 160M212 160L226 174',13,OC)]};
+const quadro=d=>d&&DIS[d]?sv('svg',{viewBox:'0 0 360 220',class:'dis','aria-hidden':'true'},DIS[d]()):null;
+/* ===== Le guide =====
+   {n nome, s in breve, d disegno, su:true tra le urgenze, ora:true chiama subito, p passi [testo, dettaglio, disegno], no da non fare, ch chi chiamare e quando, w parole per la ricerca, c voci di "Casa mia" che servono qui, t:true apre "Trova il guasto"}
+   Fonti in app.js (FONTI), lette a dicembre 2026. */
+const GUIDE={
+  gas:{n:'Odore di gas',s:'Finestre, rubinetto, fuori',d:'gas',su:true,f:true,ora:true,w:'metano gpl fuga perdita puzza bombola fornello',c:['gasv','gast'],
+    p:[['Spegni le fiamme e non accendere niente.','Né luci, né campanelli, né elettrodomestici: basta una scintilla. Anche per spegnere una lampada: lasciala com\'è.'],['Apri le finestre.','Se hai le bombole o il GPL apri anche le porte verso l\'esterno: quel gas pesa più dell\'aria e resta in basso.'],['Chiudi il rubinetto del gas, se ci arrivi subito.','È vicino al contatore o alla bombola. La leva di traverso rispetto al tubo vuol dire chiuso.','rubinetto'],['Esci con tutti.','Bussa ai vicini invece di suonare il campanello. Niente ascensore.'],['Chiama da fuori.','Il 112, oppure il pronto intervento gas: il numero è in bolletta, gratuito e risponde sempre.']],
+    no:['Non usare il telefono dentro casa.','Non cercare la perdita con una fiamma.','Non rientrare finché un tecnico non dice che si può.']},
+  acqua:{n:'Un tubo perde',s:'Chiudi l\'acqua di casa',d:'acqua',su:true,w:'allagamento allagata rotto scoppiato rubinetto lavatrice perdita idraulico',c:['acquav','quadro','idra'],
+    p:[['Chiudi il rubinetto generale dell\'acqua.','Spesso è sotto il lavello, in bagno, vicino al contatore o in cantina. Se è tondo gira in senso orario; se è a leva mettila di traverso.','rubinetto'],['Se l\'acqua è vicina a prese o fili, togli la corrente.','Abbassa l\'interruttore generale, ma solo se il quadro è asciutto e non hai i piedi nell\'acqua.'],['Spegni la caldaia o lo scaldabagno.','Così non lavorano a vuoto.'],['Apri tutti i rubinetti finché non esce più niente.','Svuoti i tubi e la perdita si ferma prima. Tieni un secchio d\'acqua per il bagno.'],['Metti un panno stretto intorno al tubo e un secchio sotto.','Poi asciuga e sposta i mobili.'],['Fai qualche foto dei danni e avvisa chi abita sotto.','Le foto servono all\'assicurazione.']],
+    no:['Non toccare prese, fili o elettrodomestici bagnati.'],ch:'Se l\'acqua ha raggiunto l\'impianto elettrico e non riesci a togliere la corrente in sicurezza, esci e chiama il 112.'},
+  padella:{n:'Fuoco in padella',s:'Coperchio, mai acqua',d:'padella',su:true,w:'olio incendio cucina fiamme pentola forno microonde frittura',
+    p:[['Spegni il fornello, se ci arrivi senza passare sopra le fiamme.',''],['Fai scivolare un coperchio sulla padella.','Va bene anche una teglia. Senza aria il fuoco si spegne.','padella'],['Lasciala lì, coperta, finché è fredda.','Se scopri troppo presto può riaccendersi.'],['Le fiamme sono alte o non hai un coperchio? Esci.','Chiudi la porta della cucina, porta fuori tutti e chiama il 112.'],['Se il fuoco è nel forno o nel microonde, tieni lo sportello chiuso e togli la corrente.','Se non si spegne subito, esci e chiama.']],
+    no:['Mai acqua sull\'olio che brucia: esplode in una fiammata.','Non spostare la padella e non portarla fuori.'],ch:'Con le fiamme fuori dalla padella non provare a spegnere: esci e chiama il 112.'},
+  luce:{n:'È saltata la luce',s:'Trova che cosa la fa scattare',d:'luce',su:true,t:true,w:'corrente salvavita elettricità interruttore quadro contatore buio elettricista scatta',c:['quadro','cont','elet','lucet'],
+    p:[['Guarda se manca solo da te.','Se è buio anche dai vicini o sulle scale, il guasto è fuori.'],['Vai al quadro e cerca la levetta abbassata.','Se senti odore di bruciato o vedi fumo non toccare niente.','luce'],['Abbassa tutte le levette piccole, poi rialza il salvavita.','È quello con il tastino T.'],['Rialza le piccole una alla volta.','Quella che fa saltare tutto è la zona col guasto: lasciala giù.'],['Stacca tutte le spine di quella zona e riprova.','Se regge, riattaccale una alla volta: l\'ultima attaccata prima dello scatto è la colpevole.'],['Le levette sono tutte su? Guarda il contatore.','Con troppi elettrodomestici accesi scatta lui. Spegnine qualcuno e rialza la sua leva.']],
+    no:['Non tenere su a forza una levetta che scatta.','Non aprire il quadro e non toccare i fili.'],ch:'Se il salvavita non resta su neanche con tutto staccato, serve un elettricista.'},
+  mono:{n:'Mal di testa vicino a stufa o caldaia',s:'Può essere monossido',d:'mono',su:true,f:true,ora:true,w:'monossido carbonio camino braciere stufa nausea sonno allarme co intossicazione',
+    p:[['Esci subito all\'aria aperta, con tutti e con gli animali.','Il monossido non si vede e non ha odore. Se passi vicino a una finestra spalancala, ma non fermarti.'],['Chiama il 112 da fuori.','Di\' che sospetti il monossido di carbonio.'],['Spegni stufa, camino o caldaia solo se puoi farlo in un attimo.','Altrimenti lascia stare.'],['Fatevi vedere da un medico anche se state meglio.','Con un esame del sangue si capisce se ne avete respirato.']],
+    no:['Non rientrare per prendere qualcosa.','Non metterti a dormire per farti passare il mal di testa.'],ch:'I segni: mal di testa, nausea, vertigini, debolezza, sonno. Il sospetto è forte se li avete in più persone nella stessa casa, o se passano appena uscite.'},
+  fumo:{n:'Fuoco in casa',s:'Fuori, o porta chiusa',d:'fumo',su:true,ora:true,w:'incendio fumo fiamme brucia palazzo scale',
+    p:[['Esci e chiudi le porte dietro di te.','Una porta chiusa rallenta il fuoco e il fumo.'],['Se c\'è fumo stai basso.','Vicino al pavimento si respira meglio. Un panno bagnato davanti a naso e bocca aiuta.'],['Chiama il 112 appena sei fuori.','Indirizzo, piano, se è rimasto qualcuno dentro.'],['Se le scale sono piene di fumo resta in casa.','Chiudi la porta e tappa le fessure con stracci bagnati. Poi vai alla finestra o al balcone e fatti vedere.','fumo']],
+    no:['Mai l\'ascensore.','Non tornare dentro, per nessun motivo.','Niente acqua su prese, fili e apparecchi elettrici.'],ch:'Se ti prendono fuoco i vestiti non correre: fermati, buttati a terra e rotola.'},
+  terremoto:{n:'Terremoto',s:'Sotto un tavolo, poi fuori',d:'terremoto',su:true,w:'scossa trema sisma',c:['gasv','acquav','quadro'],
+    p:[['Durante la scossa resta dove sei.','Mettiti nel vano di una porta in un muro portante, sotto una trave, o sotto un tavolo robusto. Via dal centro della stanza, dai vetri e dai mobili alti.','terremoto'],['Quando finisce guarda come stanno gli altri.',''],['Mettiti le scarpe.','Per terra possono esserci vetri.'],['Chiudi gas, acqua e luce, poi esci.','Usa le scale con prudenza: possono essere rovinate.'],['All\'aperto stai lontano da edifici, alberi e fili.','Se sei vicino al mare allontanati dalla spiaggia e vai in alto.']],
+    no:['Non correre fuori mentre trema.','Niente ascensore.','Non intasare le linee: telefona solo se serve davvero.'],ch:'Raggiungi l\'area di attesa del tuo comune: è scritta nel piano di protezione civile. Conviene cercarla oggi.'},
+  ascensore:{n:'Fermo in ascensore',s:'Premi il campanello e aspetta',d:'ascensore',su:true,w:'bloccato chiuso dentro ascensore',c:['amm','asc'],
+    p:[['Premi il tasto con il campanello e tienilo premuto.','In molti ascensori risponde l\'assistenza, a qualsiasi ora.','ascensore'],['Prova il tasto che apre le porte, poi quello di un altro piano.','A volte basta questo.'],['Se il telefono prende, chiama l\'assistenza.','Il numero è su una targhetta nella cabina.'],['Siediti e aspetta.','La cabina ha prese d\'aria: non resti senza respiro.'],['Nessuno risponde o qualcuno sta male? Chiama il 112.','Mandano i vigili del fuoco.']],
+    no:['Non forzare le porte.','Non provare a uscire se la cabina è fra due piani: è il vero pericolo.']},
+  blackout:{n:'Manca la luce in tutta la zona',s:'Frigo chiuso, spine staccate',d:'blackout',w:'corrente buio blackout frigorifero congelatore surgelati quartiere',c:['lucet','pod'],
+    p:[['Segnala il guasto a chi gestisce la rete.','Il numero è in bolletta. In gran parte d\'Italia è E-Distribuzione, 803 500. Tieni pronto il codice POD.'],['Tieni chiusi frigo e congelatore.','Il congelatore pieno resta freddo circa 48 ore, mezzo pieno circa 24. Per il frigo contano già le prime 6 ore.'],['Stacca televisore, computer e forno.','Al ritorno la corrente può avere degli sbalzi. Lascia accesa una lampada, così te ne accorgi.'],['Fatti luce con una torcia.','È più sicura delle candele. Metti il telefono in risparmio energia.'],['Quando torna riaccendi le cose poco per volta.','Butta la carne, il pesce e i latticini rimasti al caldo: l\'odore non basta per capirlo.']],
+    no:['Non prendere l\'ascensore, neanche se la luce va e viene.','Niente generatori, bracieri o fornelli da campeggio in casa: fanno monossido.'],ch:'Se in casa qualcuno dipende da un apparecchio medico elettrico, chiama subito il 118 o il 112.'},
+  soffitto:{n:'Acqua dal soffitto',s:'Secchio, poi il piano di sopra',d:'soffitto',w:'infiltrazione macchia piove vicino sopra goccia',c:['quadro','amm','assi'],
+    p:[['Corri dal vicino di sopra.','Se non c\'è, chiama l\'amministratore: può far chiudere l\'acqua del palazzo.'],['Metti un secchio e sposta mobili e tappeti.','','soffitto'],['Se l\'acqua esce vicino a una lampada, togli la corrente a quella stanza.','E non accendere quella luce.'],['Se il soffitto fa una pancia non starci sotto.','È pieno d\'acqua e può cedere. Chiudi la stanza e chiama un idraulico.'],['Fotografa tutto, con la data.','Servirà per l\'assicurazione, tua o del palazzo.']],
+    ch:'Se il soffitto scricchiola o si crepa, esci dalla stanza e chiama il 112.'},
+  caldaia:{n:'La caldaia si è bloccata',s:'Guarda la pressione',d:'caldaia',w:'riscaldamento acqua calda fredda pressione bar errore termosifoni codice',c:['cald','gasv'],
+    p:[['Guarda se c\'è la corrente e se il gas è aperto.','Prova un fornello: se non si accende il problema non è la caldaia.'],['Fotografa il codice sul display.','Il libretto dice che cosa vuol dire, e il tecnico te lo chiederà.'],['Leggi la pressione, a impianto freddo.','Di solito è giusta tra 1 e 1,5 bar. Sotto 0,8 può bloccarsi.','caldaia'],['Se è bassa apri piano il rubinetto di carico.','Di solito è sotto la caldaia. Chiudilo bene appena arrivi al valore giusto, e fallo solo se il libretto lo prevede.'],['Premi il tasto di sblocco una volta.','Se si blocca di nuovo non insistere.']],
+    no:['Non aprire la caldaia.','Non coprire le prese d\'aria.'],ch:'Chiama il tecnico se la pressione cala spesso, se lo stesso errore torna o se perde acqua. Con odore di gas o di bruciato spegni tutto e apri la guida «Odore di gas».'},
+  termo:{n:'Un termosifone resta freddo',s:'Fai uscire l\'aria',d:'termo',w:'radiatore calorifero sfiatare sfiato gorgoglia riscaldamento',c:['cald'],
+    p:[['Controlla che sia proprio aria.','Caldo sotto e freddo sopra, o un gorgoglio: è aria. Se è freddo tutto, guarda prima se il suo rubinetto è aperto.'],['Spegni il riscaldamento e aspetta che si raffreddi.','L\'acqua dentro scotta.'],['Metti un bicchiere sotto la valvolina in alto.','E uno straccio per terra.','termo'],['Aprila piano, in senso antiorario.','Con la chiavetta o un cacciavite piatto. Senti un soffio: è l\'aria.'],['Quando esce solo acqua, richiudi.','Basta un filo. Non stringere troppo.'],['Guarda la pressione della caldaia.','Se è scesa va riportata al valore del libretto.']],
+    no:['Non svitare la valvolina del tutto.'],ch:'Col riscaldamento centralizzato la pressione la sistema chi gestisce l\'impianto: avvisa l\'amministratore.'},
+  scarico:{n:'Lavandino o water intasato',s:'La ventosa, fatta bene',d:'scarico',w:'sturare otturato tappato doccia capelli sifone gabinetto wc',c:['idra'],
+    p:[['Riempi il lavandino a metà con acqua calda.','La ventosa deve stare sott\'acqua, se no spinge solo aria.'],['Tappa il buco del troppopieno con uno straccio.','È il foro in alto. Senza tappo la spinta esce da lì.'],['Spingi e tira forte con la ventosa, venti volte.','Poi strappala via di colpo. Ripeti due o tre volte.','scarico'],['Niente? Svita il sifone, con un secchio sotto.','È la curva sotto il lavandino. Puliscilo e rimontalo.'],['Se è il water versa un secchio d\'acqua dall\'alto, tutto insieme.','Non tirare lo sciacquone più volte: può traboccare. Poi prova con la ventosa.']],
+    no:['Mai mescolare prodotti diversi: possono liberare gas velenosi.','Niente acido muriatico: rovina i tubi ed è pericoloso.','Non usare la ventosa se hai appena versato un disgorgante: gli schizzi bruciano.'],ch:'Aceto e bicarbonato insieme non sturano: si annullano a vicenda. Se si intasano più scarichi insieme il problema è più giù: serve un idraulico.'},
+  wc:{n:'Lo sciacquone non smette',s:'Galleggiante o guarnizione',d:'wc',w:'water cassetta scorre acqua perde wc bagno galleggiante',c:['idra','acquav'],
+    p:[['Chiudi il rubinettino della cassetta.','È sul tubo che la riempie, o dentro la cassetta se è nel muro. Così non sprechi acqua.','wc'],['Togli il coperchio e guarda il galleggiante.','Se è incastrato liberalo: deve salire e scendere da solo.'],['L\'acqua supera il tubo del troppopieno?','Allora il galleggiante chiude tardi: abbassalo con la sua vite.'],['L\'acqua è bassa ma scende lo stesso?','È la guarnizione sul fondo: spesso è solo calcare. Toglila, puliscila o comprane una uguale.'],['Riapri e fai una prova.','Qualche goccia di colorante nella cassetta: se dopo dieci minuti il colore è nel water, perde ancora.']]},
+  gelo:{n:'Tubo ghiacciato',s:'Calore piano, mai fiamme',d:'gelo',w:'gelato inverno freddo acqua non esce ghiaccio',c:['acquav','idra'],
+    p:[['Chiudi il rubinetto generale.','Se il tubo si è crepato te ne accorgi solo quando si scioglie.'],['Apri il rubinetto più vicino al punto gelato.','L\'acqua che si scioglie deve poter uscire.'],['Scalda piano, con una borsa d\'acqua calda o panni caldi.','Parti dal lato del rubinetto e vai verso il ghiaccio.','gelo'],['Quando torna a scorrere riapri poco per volta.','E guarda bene se il tubo perde.']],
+    no:['Mai fiamme, cannelli o accendini sul tubo.'],ch:'Se vai via d\'inverno chiudi l\'acqua e svuota i tubi, oppure lascia il riscaldamento al minimo.'},
+  chiave:{n:'Fuori senza chiavi',s:'Prima di chiamare un fabbro',d:'chiave',w:'chiuso serratura fabbro porta chiave spezzata bloccata',c:['copia','amm','assi'],
+    p:[['Pensa a chi ha una copia.','Parenti, vicini, chi abitava lì prima, il proprietario.'],['Guarda se la tua assicurazione manda un fabbro.','Molte polizze sulla casa o del palazzo hanno l\'assistenza giorno e notte.'],['Chiama due o tre fabbri e chiedi il prezzo totale.','Con uscita, notte, festivo e pezzi. Manda una foto della serratura.','chiave'],['Fattelo scrivere prima che cominci.','Basta un messaggio. Paga solo quello, con la fattura.'],['Se la chiave si è spezzata non spingerla dentro.','Se sporge tirala con una pinzetta, tenendo la serratura diritta.']],
+    no:['Non fidarti del primo numero che trovi in rete: spesso è un intermediario.','Non arrampicarti su balconi e finestre.'],ch:'Dentro c\'è un bambino, una persona che sta male o il fornello acceso? Chiama il 112: mandano i vigili del fuoco.'}};
+/* ---- Trova il guasto: domande sì o no. q quadro [salvavita, quattro levette, quale illuminare], sì/no = passo dopo; fine:true ---- */
+const TROVA={
+  via:{t:'È buio anche fuori?',d:'Guarda le scale, i lampioni, le finestre di fronte.',q:[1,[1,1,1,1]],si:'zona',no:'odore'},
+  zona:{t:'Il guasto è fuori casa tua',d:'Segnalalo al numero della bolletta e tieni il frigo chiuso.',q:[1,[1,1,1,1]],fine:'blackout'},
+  odore:{t:'Vicino al quadro c\'è odore di bruciato, fumo o acqua?',d:'Guarda e annusa senza toccare.',q:[1,[1,1,1,1]],si:'stop',no:'giu'},
+  stop:{t:'Non toccare niente',d:'Allontanati e chiama un elettricista. Se vedi fumo o fiamme esci e chiama il 112.',q:[0,[1,1,1,1]],fine:'elet',sos:true},
+  giu:{t:'Nel quadro c\'è una levetta abbassata?',d:'Può essere quella grande col tastino T, il salvavita, o una delle piccole.',q:[0,[1,1,1,1],-1],si:'tutte',no:'conta'},
+  conta:{t:'Allora è scattato il contatore',d:'Spegni forno, lavatrice, phon e quello che consuma di più. Poi vai al contatore e rialza la sua leva. È tornata?',q:[1,[1,1,1,1]],si:'troppa',no:'rete'},
+  troppa:{t:'Erano accese troppe cose insieme',d:'Il contatore stacca quando chiedi più corrente di quella del contratto. Accendile una dopo l\'altra.',q:[1,[1,1,1,1]],fine:true},
+  rete:{t:'Potrebbe essere un guasto della rete',d:'Chiama il numero dei guasti che trovi in bolletta. Ti chiederanno il codice POD.',q:[1,[1,1,1,1]],fine:'blackout'},
+  tutte:{t:'Abbassa tutte le levette piccole, poi rialza quella grande. Resta su?',d:'Le piccole tienile giù per adesso.',q:[1,[0,0,0,0],-1],si:'una',no:'filo'},
+  filo:{t:'Il guasto è nell\'impianto',d:'Il salvavita sta facendo il suo lavoro. Lascialo giù e chiama un elettricista.',q:[0,[0,0,0,0]],fine:'elet'},
+  una:{t:'Rialza le piccole, una alla volta. Ce n\'è una che scatta o fa saltare tutto?',d:'Aspetta qualche secondo fra l\'una e l\'altra.',q:[1,[1,1,0,0],1],si:'spine',no:'pass'},
+  pass:{t:'È tutto a posto',d:'È stato un caso, o c\'erano troppe cose accese. Se succede ancora, fai controllare l\'impianto.',q:[1,[1,1,1,1]],fine:true},
+  spine:{t:'Lasciala giù e stacca tutte le spine di quella zona. Adesso regge?',d:'Togli proprio le spine, anche di frigo, lavatrice e lampade. Poi rialza tutto.',q:[1,[1,0,1,1],1],si:'colpa',no:'zonag'},
+  colpa:{t:'È uno degli apparecchi che hai staccato',d:'Riattaccali uno alla volta. Quello che fa saltare la luce è rotto: non usarlo più finché non è riparato.',q:[1,[1,1,1,1]],fine:true},
+  zonag:{t:'Il guasto è in quella zona',d:'Una presa, una lampada fissa o un filo nel muro. Lascia giù quella levetta: il resto della casa puoi usarlo. Poi chiama un elettricista.',q:[1,[1,0,1,1],1],fine:'elet'}};
+/* ===== Niente panico =====
+   casa/main: le voci di CASA, testo libero */
+let g=null,q='',tr=null,scia=[];App.extra=()=>({g});
+const TEL='M6.500 3.500h3l1.500 4-2 1.500a11 11 0 006 6l1.500-2 4 1.500v3a2 2 0 01-2.200 2A17 17 0 014.500 5.700a2 2 0 012-2.200z';
+const CASA=[['acquav','Rubinetto generale dell\'acqua','Sotto il lavello, a destra'],['gasv','Rubinetto del gas','Sul balcone, vicino al contatore'],['quadro','Quadro elettrico','All\'ingresso, dietro la porta'],['cont','Contatore della luce','Nel sottoscala, il terzo'],['pod','Codice POD, dalla bolletta','IT001E...'],['copia','Chi ha una copia delle chiavi','Vicini del secondo piano'],['gast','Pronto intervento gas, dalla bolletta','','tel'],['lucet','Guasti luce, dalla bolletta','','tel'],['idra','Idraulico','','tel'],['elet','Elettricista','','tel'],['cald','Tecnico della caldaia','','tel'],['amm','Amministratore','','tel'],['asc','Assistenza ascensore','','tel'],['assi','Assicurazione della casa','','tel']];
+const voceC=k=>CASA.find(x=>x[0]===k),mia=()=>D.c.casa?.main||{},tel=t=>'tel:'+t.replace(/[^\d+]/g,'');
+const sos=t=>el('a',{class:'sos',href:'tel:112'},ic(TEL),t||'Chiama il 112');
+const voce=()=>self.speechSynthesis;let parla=false;
+function leggi(G){const s=voce();if(!s)return;if(parla){s.cancel();parla=false;App.disegna();return}s.cancel();parla=true;const t=[...G.p.map((p,i)=>(i+1)+'. '+p[0]+' '+p[1]),...(G.no||[]),G.ch||''].filter(Boolean);t.forEach((x,i)=>{const u=new SpeechSynthesisUtterance(x);u.lang='it-IT';u.rate=.95;const v=s.getVoices().find(v=>v.lang.startsWith('it'));if(v)u.voice=v;if(i===t.length-1)u.onend=()=>{parla=false;if(g)App.disegna()};s.speak(u)});App.disegna()}
+const zitto=()=>{if(parla){voce()?.cancel();parla=false}};
+const apriG=k=>{zitto();tr=null;g=k;App.disegna();scrollTo(0,0)};
+/* una voce di casa: se c'è il numero si chiama, se manca si può scrivere */
+const rigaCasa=k=>{const[,n,,t]=voceC(k),v=mia()[k];return el('div',{class:'li'},el('span',{class:'t'},n.replace(', dalla bolletta',''),v&&!t?el('small',{style:'color:var(--ink);font-size:17px'},v):null),v?(t?el('a',{class:'tel',href:tel(v),'aria-label':'Chiama '+n+', '+v},v):null):el('button',{class:'link',onclick:()=>apri('casa',{solo:k,...mia()})},t?'Scrivi il numero':'Scrivi dov\'è'))};
+function vistaGuai(){if(tr)return vistaTrova();if(g&&GUIDE[g])return vistaGuida(GUIDE[g]);
+  const box=el('div'),f=()=>{const w=norma(q).split(/\s+/).filter(x=>x.length>1),l=Object.entries(GUIDE).filter(([,G])=>w.every(p=>norma([G.n,G.s,G.w].join(' ')).includes(p)));
+    const t=([k,G])=>el('button',{onclick:()=>apriG(k)},quadro(G.d),el('b',{},G.n),el('small',{},G.s));
+    box.replaceChildren(...(w.length?l.length?[el('div',{class:'urg'},l.map(t))]:[el('p',{class:'nil'},'Non trovo questa parola. Prova con la cosa che si è rotta: tubo, luce, caldaia.')]:[el('div',{class:'urg'},l.filter(x=>x[1].su).map(t)),el('section',{class:'sec'},el('h2',{},'Meno urgenti'),el('div',{class:'urg'},l.filter(x=>!x[1].su).map(t)))]))};f();
+  const m=mia(),man=['acquav','gasv','quadro'].filter(k=>!m[k]).length;
+  return[sos(),el('p',{class:'avv'},'Se c\'è pericolo per le persone chiama subito, poi leggi. ',el('button',{onclick:()=>apri('fonti',{})},'Da dove vengono i testi')),el('input',{class:'in',type:'search',style:'margin-top:16px',placeholder:'Che cosa succede? Per esempio: tubo','aria-label':'Cerca che cosa succede','data-k':'q',value:q,oninput:e=>{q=e.target.value;f()}}),man?el('div',{class:'mio'},el('div',{class:'li'},el('span',{class:'t'},'Sai dove si chiude l\'acqua?',el('small',{},'Segna adesso rubinetti e quadro: li ritrovi dentro ogni guida.')),el('button',{class:'ghost',onclick:()=>App.vai('casa')},'Segna'))):null,box]}
+function vistaGuida(G){const due=innerWidth>820,prima=G.d;
+  const passi=el('ol',{class:'passi'},G.p.map(([t,d,i])=>el('li',{},el('div',{},t,d?el('small',{},d):null,i&&!(due&&i===prima)?quadro(i):null))));
+  const no=G.no?.length?el('section',{class:'mai'},el('h2',{},'Da non fare'),G.no.map(t=>el('p',{},t))):null,ch=G.ch?el('p',{class:'quando'},G.ch):null;
+  const cs=G.c?.length?el('section',{class:'mio','aria-label':'Casa mia'},G.c.map(rigaCasa)):null;
+  const tv=G.t?el('button',{class:'btn wide',style:'min-height:58px;font-size:18px;margin-top:16px',onclick:()=>{zitto();tr='via';scia=[];App.disegna();scrollTo(0,0)}},'Guidami con le domande'):null;
+  const leg=voce()?el('button',{class:'ghost',style:'margin-top:16px','aria-pressed':String(parla),onclick:()=>leggi(G)},ic('M5 9.500v5h3.500L13 18.500v-13L8.500 9.500zM16 9.500a4 4 0 010 5M18.500 7a8 8 0 010 10'),parla?'Basta così':'Leggi a voce alta'):null;
+  const ind=el('button',{class:'indietro',onclick:()=>apriG(null)},ic('indietro'),'Tutti i guai'),tit=el('h2',{class:'titolo'},G.n),ur=G.ora||/112/.test(G.ch||'');
+  return due?[ind,el('div',{class:'cols',style:'margin-top:6px'},el('div',{},tit,tv,passi,ch),el('div',{},quadro(prima),ur?el('div',{style:'margin-top:16px'},sos(G.f&&'Esci, poi chiama il 112')):null,cs,leg,no))]
+    :[ind,tit,tv,leg,cs,passi,no,ch,ur?el('div',{class:'giu'},sos(G.f&&'Esci, poi chiama il 112')):null]}
+function vistaTrova(){const S=TROVA[tr],va=k=>{scia.push(tr);tr=k;App.disegna();scrollTo(0,0)},esci=()=>{tr=null;App.disegna();scrollTo(0,0)};
+  const s=sv('svg',{viewBox:'0 0 360 220',class:'dis',role:'img','aria-label':'Il quadro elettrico: salvavita '+(S.q[0]?'su':'giù')},quadroEl(...S.q));
+  return el('div',{class:'trova'},el('button',{class:'indietro',onclick:()=>{if(scia.length){tr=scia.pop();App.disegna()}else esci()}},ic('indietro'),scia.length?'Domanda prima':'Torna alla guida'),s,el('h2',{'aria-live':'polite'},S.t),el('p',{},S.d),
+    S.fine?[S.sos?el('div',{style:'margin-top:18px'},sos()):null,S.fine==='elet'?el('section',{class:'mio'},rigaCasa('elet')):S.fine==='blackout'?el('section',{class:'mio'},rigaCasa('lucet'),rigaCasa('pod')):null,el('div',{class:'risp'},el('button',{class:'ghost',onclick:()=>{tr='via';scia=[];App.disegna()}},'Ricomincia'),S.fine==='blackout'?el('button',{class:'btn',onclick:()=>apriG('blackout')},'Che cosa fare'):el('button',{class:'btn',onclick:()=>apriG(null)},'Finito'))]
+      :el('div',{class:'risp'},el('button',{class:'ghost',onclick:()=>va(S.no)},'No'),el('button',{class:'btn',onclick:()=>va(S.si)},'Sì')))}
+/* ---- Casa mia ---- */
+const foglio=()=>{const m=mia(),l=CASA.filter(x=>m[x[0]]).map(([k,n])=>n.replace(', dalla bolletta','')+': '+m[k]);return'CASA NOSTRA, SE SUCCEDE QUALCOSA\nEmergenze: 112\n\n'+l.join('\n')};
+function vistaCasa(){const m=mia(),c=CASA.filter(x=>m[x[0]]).length,g1=CASA.filter(x=>!x[3]),g2=CASA.filter(x=>x[3]);
+  const s=(t,l)=>el('section',{class:'sec'},el('h2',{},t),l.map(x=>rigaCasa(x[0])));
+  return[el('h2',{class:'titolo'},'Casa mia'),el('p',{class:'mut',style:'margin-top:6px;max-width:56ch'},'Cinque minuti adesso, con calma: gira casa, trova i rubinetti e scrivi dove sono. Resta tutto qui dentro.'),el('div',{class:'row',style:'margin-top:16px;flex-wrap:wrap'},el('button',{class:'btn',onclick:()=>apri('casa',{...m})},c?'Modifica':'Compila'),c?el('button',{class:'ghost',onclick:()=>manda(foglio(),'Casa nostra')},'Manda a chi vive con te'):null),el('div',{class:'cols'},s('Dove sono',g1),s('Chi chiamare',g2))]}
+finestre.casa=b=>{const l=b.solo?CASA.filter(x=>x[0]===b.solo):CASA;return{titolo:b.solo?l[0][1].split(',')[0]:'Casa mia',corpo:[l.map(([k,n,p,t],i)=>campo(b.solo&&!t?'Dov\'è, o com\'è':n,b,k,{placeholder:p||'',maxlength:80,...(t?{type:'tel'}:{}),...(b.solo&&!i?{'data-primo':true}:{})})),err(b),piede('Salva')],salva(){const o={...mia()};for(const[k,n,,t]of l){const v=(b[k]||'').trim();if(t&&v&&v.replace(/\D/g,'').length<3)return errore(b,n.split(',')[0]+': scrivi un numero di telefono.');if(v)o[k]=v;else delete o[k]}D.set('casa','main',o);chiudi();toast('Salvato')}}};
+const FONTI=[['Odore di gas','Indicazioni dei Vigili del Fuoco e del Ministero dell\'Interno riportate da Geopop, febbraio 2026; Regione Valle d\'Aosta per GPL e metano'],['Fuoco e fumo','Regione Valle d\'Aosta; vigili del fuoco di Toronto, New York e Devon per padella e forno'],['Monossido','Istituto Superiore di Sanità, Epicentro'],['Terremoto','Pieghevole «Io non rischio», Protezione Civile'],['Luce e blackout','Altroconsumo, giugno 2026; Comune di Ravenna, protezione civile; Sostariffe'],['Tubi rotti e gelati','Met Office e Which?, servizi inglesi'],['Caldaia, termosifoni, scarichi, fabbro','Altroconsumo; linee guida ENEA riportate da Geopop']];
+finestre.fonti=()=>({titolo:'Da dove vengono i testi',corpo:[el('p',{class:'f'},'Sono un riassunto delle fonti qui sotto, lette a dicembre 2026. Nessun tecnico li ha rivisti. Ascensore, soffitto, sciacquone e qualche consiglio pratico sono scritti a buon senso.'),el('p',{class:'f'},'Se il 112, un vigile del fuoco o un tecnico ti dicono altro, segui loro.'),FONTI.map(([a,b])=>el('div',{class:'li'},el('span',{class:'t'},a,el('small',{},b))))]});
+finestre.imp=()=>({titolo:'Impostazioni',corpo:[el('button',{class:'ghost',type:'button',onclick:()=>apri('fonti',{})},'Da dove vengono i testi'),impComuni()]});
+App.avvia({nome:'Niente panico',comune:true,raccolte:['casa','imp'],prima:x=>{if(x)({g}=x)},viste:{guai:{titolo:'Guai',icona:'M12 4L3 19.500h18zM12 10v4.500M12 17v.01',vista:vistaGuai},casa:{titolo:'Casa mia',icona:'M4 11l8-7 8 7v9h-6v-6h-4v6H4z',vista:vistaCasa}}});
+</script></body></html>
