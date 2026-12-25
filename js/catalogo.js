@@ -1067,6 +1067,24 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/infronte/"
+   },
+   {
+    "id": "sichef",
+    "tinta": "#bfe0ee",
+    "nome": "Sì, chef!",
+    "come": "Spaceteam",
+    "dice": "Telefono in mezzo: l'ordine lo leggi tu, il comando ce l'ha l'altro",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 7,
+    "voglia": [
+     "ridere",
+     "sfida"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/sichef/"
    }
   ]
  },
@@ -2668,6 +2686,24 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/luminarie/"
+   },
+   {
+    "id": "briciole",
+    "tinta": "#2f9c95",
+    "nome": "Briciole",
+    "come": "Pac-Man",
+    "dice": "Un robot aspirapolvere, quaranta case e i gatti alle calcagna",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 4,
+    "voglia": [
+     "sfida",
+     "ridere"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/briciole/"
    }
   ]
  },

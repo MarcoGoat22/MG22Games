@@ -1,0 +1,86 @@
+{
+/* Sì, chef!. Telefono in mezzo: persona 0 in basso, persona 1 in alto (girata). S.g: { modo, liv:portata, fatti:ordini serviti, calma, vinti:[a,b] (gara), serie, vinto }.
+   R è la portata in corso e non si salva: se si esce, la portata ricomincia.
+   R.p[i] = comandi del lato i: {id,tipo,nome,def,v}; R.o[i] = ordine letto dal lato i: {lato,id,v,testo,da,dura}. */
+const g = () => S?.g, M = () => g()?.modo, gara = () => M() === 'gara', segreta = () => M() === 'segreta', altro = i => 1 - i;
+const PORTATE = ['Antipasti', 'Primi', 'Secondi', 'Contorni', 'Dolci'], LIV = [[4, 10, 13], [4, 12, 11.5], [5, 13, 10.5], [6, 14, 9.5], [6, 16, 8.5]], GARA = 12, VUOTO = { calma: 100 };
+const quante = () => M() === 'segreta' ? 3 : 5, liv = () => { const n = g().liv, [c, o, t] = LIV[Math.min(4, n)]; return segreta() ? [[4, 6, 6][n], [8, 9, 10][n], [17, 15, 14][n]] : M() === 'infinito' ? [n < 1 ? 4 : n < 3 ? 5 : 6, 10, Math.max(5, 12.5 - n * .9)] : gara() ? [6, GARA, 0] : [c, o, t]; };
+let R = null;
+const vivo = r => R === r && S.f === 'cucina';
+function nuova(modo) { S.g = { modo, liv: 0, fatti: 0, calma: 100, vinti: [0, 0], festa: 0 }; vai('portata'); }
+
+/* ---------- schermate ---------- */
+V.home = () => `<h1>Sì, chef!</h1><p>Il tuo ordine lo esegue chi hai di fronte. Quindi urla.</p>${tastiHome()}`;
+V.portata = () => { const x = g(), n = x.liv, t = gara() ? `Manche ${x.vinti[0] + x.vinti[1] + 1}` : M() === 'infinito' ? (n ? `Giro ${n + 1}` : 'Cucina aperta') : segreta() ? `Ricetta ${n + 1} di 3` : PORTATE[n];
+  const c = gara() ? `Ognuno per sé: leggi il tuo ordine e tocca i tuoi comandi. Il primo a ${GARA} vince la manche.` : segreta() && n ? ['', 'Sei disegni a testa, e più simili fra loro.', 'Ultima ricetta. Occhio ai dettagli dentro la forma.'][n] : n ? ['', 'Un po\' più svelti di prima.', 'Più comandi, e occhio alle fiamme.', 'Sei comandi a testa. Respirate.', M() === 'infinito' ? 'Ancora più svelti. Fin dove arrivate?' : 'Ultimo sforzo, poi si mangia.'][Math.min(4, n)] : segreta() ? 'I comandi non hanno nome, solo un disegno. Descrivilo a voce a chi hai di fronte.' : 'Telefono in mezzo, uno per lato. Leggi il tuo ordine ad alta voce: di solito il comando ce l\'ha l\'altro.';
+  return `<h2>${t}</h2><p>${c}</p>${!gara() && n ? `<p class="tenue">Calma in cucina: ${Math.round(x.calma)} su 100</p>` : ''}${b('servi', n || gara() && x.vinti[0] + x.vinti[1] ? 'Continuiamo' : 'In cucina!')}`; };
+V.cucina = () => '';
+V.fine = () => { const x = g(), w = x.vinto; return gara() ? `<h2>Vince ${chi(w)}!</h2>${punteggio(...x.vinti)}${premio()}${tastiFine()}` : M() === 'infinito' ? `<h2>${w === 2 ? 'Nuovo record!' : 'Cucina chiusa'}</h2><p>${quanti(x.fatti, 'ordine servito', 'ordini serviti')}. Record: ${L().infinito}.</p>${w === 2 ? premio() : ''}${tastiFine()}` : `<h2>${w === 2 ? 'Applausi in sala!' : 'Si ordina la pizza'}</h2><p>${w === 2 ? `Tutto servito, con ${Math.round(x.calma)} di calma avanzata.` : `Calma finita ${segreta() ? `alla ricetta ${x.liv + 1}` : `ai ${PORTATE[x.liv].toLowerCase()}`}. ${quanti(x.fatti, 'ordine servito', 'ordini serviti')}.`}</p>${w === 2 ? premio() : ''}${tastiFine()}`; };
+
+/* ---------- comandi e ordini ---------- */
+const segno = (f, d) => `<svg viewBox="-1 -1 42 41" class="sg">${FUORI[f]}${DENTRO[d]}</svg>`;
+function pannelli(n) {
+  if (segreta()) { const f = mescola(Object.keys(FUORI)).slice(0, 4), d = mescola(Object.keys(DENTRO)).slice(0, 4), t = mescola(f.flatMap(a => d.map(c => [a, c]))).slice(0, n * 2); return [0, 1].map(l => t.slice(l * n, l * n + n).map(([a, c], i) => ({ id: l * 10 + i, tipo: 't', nome: a + ' ' + c, dis: segno(a, c), v: 0 }))); }
+  const m = { 4: 'ttln', 5: 'tttln', 6: 'tttlns' }[n], p = {}; for (const k of 'tlns') p[k] = mescola(COM[k]);
+  return [0, 1].map(l => mescola([...(l && n < 6 ? m.replace('n', 's') : m)]).map((k, i) => { const d = p[k].pop(); return { id: l * 10 + i, tipo: k, nome: d[0], def: d, v: k === 't' ? 0 : k === 'l' ? caso(2) : k === 'n' ? caso(4) : caso(3) }; }));
+}
+const com = id => R.p[id / 10 | 0][id % 10];
+function ordina(i) { // un ordine nuovo per il lato i
+  const oc = R.o.filter(Boolean).map(o => o.id), pr_ = R.ult[i], lato = gara() ? i : caso(100) < (segreta() ? 100 : 80) ? altro(i) : i; let v = R.p[lato].filter(c => !oc.includes(c.id) && !pr_.includes(c.id)); if (!v.length) v = R.p[lato].filter(c => !oc.includes(c.id)); const c = v[caso(v.length)]; R.ult[i] = [c.id, ...pr_].slice(0, 2);
+  let w = 1, t; if (segreta()) t = c.dis; else if (c.tipo === 't') t = c.def[1]; else if (c.tipo === 'l') { w = 1 - c.v; t = c.def[w ? 1 : 2]; } else if (c.tipo === 'n') { w = (c.v + 1 + caso(3)) % 4; t = c.def[1].replace('{n}', w); } else { w = (c.v + 1 + caso(2)) % 3; t = c.def[2].replace('{x}', c.def[1][w]); }
+  R.o[i] = { id: c.id, v: w, testo: t, resta: 1, dura: liv()[2] }; const e = $(`.la${i} .tk`); e.innerHTML = `<div class="or_${segreta() ? ' dis' : ''}">${t}</div>${gara() ? '' : '<i class="te"></i>'}`; e.className = 'tk'; if (!FERMO) muovi(e, [{ transform: 'translateX(-105%) rotate(-3deg)' }, { transform: 'translateX(3%)', offset: .7 }, { transform: 'none' }], 260, 'ease-out'); soffio(0, .12, 2400, .08);
+}
+const cella = c => `<div class="ce ${c.tipo}" data-id="${c.id}"><b>${c.dis || c.nome}</b>${c.tipo === 't' ? '' : c.tipo === 'l' ? `<span class="lv"><i></i></span>` : `<span class="gr">${(c.tipo === 'n' ? [0, 1, 2, 3] : c.def[1]).map((t, k) => `<button data-c="${c.id}" data-k="${k}">${t}</button>`).join('')}</span>`}${c.tipo === 't' || c.tipo === 'l' ? `<button class="tt" data-c="${c.id}" aria-label="${c.nome}"></button>` : ''}</div>`;
+const ON = { Frigo: ['aperto', 'chiuso'], Gas: ['aperto', 'chiuso'], Finestra: ['aperta', 'chiusa'], Dispensa: ['aperta', 'chiusa'], Coperchio: ['su', 'via'], Grembiule: ['su', 'via'], Cappa: ['accesa', 'spenta'], Radio: ['accesa', 'spenta'], Friggitrice: ['accesa', 'spenta'] };
+function stato(c) { const e = $(`[data-id="${c.id}"]`); if (!e) return; if (c.tipo === 'l') { e.dataset.v = c.v; $('.lv i', e).textContent = (ON[c.nome] || ['acceso', 'spento'])[1 - c.v]; } else if (c.tipo !== 't') $$('button', e).forEach((q, k) => q.classList.toggle('ora', k === c.v)); }
+function monta_() { $('.tg_').innerHTML = [1, 0].map(i => `<div class="la la${i}"><div class="tk"></div><div class="pa n${R.p[i].length}">${R.p[i].map(cella).join('')}</div><div class="ov"></div></div>`).join(`<div class="ba"><button class="pz" data-a="pausa" aria-label="Pausa"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button><div class="cl"><i></i><span></span></div><button class="pz" data-a="audio2" aria-label="Suoni"></button></div>`); R.p.flat().forEach(stato); barra(); iconaAudio(); }
+const iconaAudio = () => { const e = $('[data-a=audio2]'); if (e) e.innerHTML = $('#audio').innerHTML; };
+function barra() { const x = g(), e = $('.cl'); if (!e) return; if (gara()) { e.classList.add('ga'); $('i', e).style.transform = `scaleX(${.5 + (R.n[0] - R.n[1]) / GARA / 2})`; $('span', e).innerHTML = `<em>${R.n[0]}</em><em>${R.n[1]}</em>`; return; } $('i', e).style.transform = `scaleX(${Math.max(0, x.calma) / 100})`; e.classList.toggle('po', x.calma < 35); $('span', e).textContent = `Ordini ${R.fatti}/${R.meta}`; }
+function calma(d) { const x = g(); x.calma = Math.max(0, Math.min(100, x.calma + d)); barra(); if (d < 0) { muovi($('.ba'), [0, 5, -5, 3, 0].map(v => ({ transform: `translateX(${v}px)` })), 220, 'linear'); if (x.calma <= 0) finisci(false); } }
+
+function tocco(id, k) {
+  const r = R; if (!r || !r.via || r.stop || r.fuoco) return; const c = com(id), l = id / 10 | 0; if (r.blocco[l] > performance.now()) return; const e = $(`[data-id="${id}"]`);
+  if (c.tipo === 't') { e.classList.remove('giu'); void e.offsetWidth; e.classList.add('giu'); setTimeout(() => e.classList.remove('giu'), 120); } else if (c.tipo === 'l') c.v = 1 - c.v; else { if (c.v === k) return; c.v = k; }
+  stato(c); soffio(0, .06, 1500, .14); const i = r.o.findIndex(o => o && o.id === id && (c.tipo === 't' || o.v === c.v)); if (i >= 0) return servito(i);
+  if (r.o.some(o => o && o.id === id)) return; // giusto comando, ma non ancora al punto richiesto
+  S_.colpo(); muovi(e, [0, 6, -6, 4, -2, 0].map(v => ({ transform: `translateX(${v}px)` })), 240, 'linear'); if (gara()) { r.pulito[l] = 0; r.blocco[l] = performance.now() + 900; const p = $(`.la${l} .pa`); p.classList.add('fermo'); setTimeout(() => p.classList.remove('fermo'), 900); } else calma(-3);
+}
+function servito(i) { const x = g(), r = R, o = r.o[i], t = $(`.la${i} .tk`); r.o[i] = null; t.classList.add('ok'); t.innerHTML = '<div class="or_">Sì, chef!</div>'; muovi(t, [{ transform: 'scale(1.06)' }, { transform: 'none' }], 200, MOLLA); nota(700 + i * 120, 0, .18, .14); nota(1050 + i * 120, .07, .22, .12); muovi($(`[data-id="${o.id}"]`), [{ filter: 'brightness(1.5)' }, { filter: 'none' }], 260);
+  if (gara()) { r.n[i]++; r.pulito[i]++; barra(); if (r.n[i] >= GARA) return finisci(true, i); if (r.pulito[i] % 4 === 0) dispetto(altro(i)); } else { r.fatti++; x.fatti++; calma(2); if (r.fatti >= r.meta) return finisci(true); if (!segreta() && x.liv >= 2 - (M() === 'infinito') && r.fatti === (r.meta >> 1) && !r.arso) { r.arso = 1; setTimeout(() => vivo(r) && !r.stop && fiamme(), 350); } }
+  setTimeout(() => vivo(r) && !r.stop && !r.o[i] && ordina(i), 420); }
+function dispetto(l) { const e = $(`.la${l} .ov`); e.innerHTML = '<b>Farina!</b>'; e.className = 'ov farina'; soffio(0, .5, 500, .3); muovi(e, [{ opacity: 0, transform: 'scale(.7)' }, { opacity: 1, transform: 'none', offset: .12 }, { opacity: 1, offset: .75 }, { opacity: 0 }], 1900, 'linear'); const r = R; setTimeout(() => { if (vivo(r)) { e.className = 'ov'; e.innerHTML = ''; } }, FERMO ? 1200 : 1900); }
+function fiamme() { const r = R; r.fuoco = { n: [0, 0], fine: performance.now() + 5200 }; [0, 1].forEach(i => { const e = $(`.la${i} .ov`); e.className = 'ov fuoco'; e.innerHTML = `<div class="ff">${'<i></i>'.repeat(7)}</div><b>Fiamme! Soffiate</b><button data-f="${i}">Soffia <em>8</em></button>`; }); soffio(0, .8, 300, .4); nota(220, 0, .5, .2, 'sawtooth', 440); }
+function soffia(i) { const f = R?.fuoco; if (!f || f.n[i] >= 8) return; f.n[i]++; soffio(0, .1, 900, .2); const e = $(`.la${i} .ov`); $('em', e).textContent = 8 - f.n[i] || ''; $('.ff', e).style.transform = `scaleY(${1 - f.n[i] / 8})`; if (f.n[i] === 8) $('button', e).textContent = 'Fatto!'; if (f.n[0] + f.n[1] === 16) spento(true); }
+function spento(ok) { R.fuoco = null; $$('.ov').forEach(e => { e.className = 'ov'; e.innerHTML = ''; }); ok ? (S_.bene(), calma(6)) : (S_.male(), calma(-20)); }
+
+/* ---------- una portata ---------- */
+async function servi() {
+  const x = g(), [n, meta] = liv(); R = { p: pannelli(n), o: [null, null], ult: [[], []], n: [0, 0], fatti: 0, meta, pulito: [0, 0], blocco: [0, 0], via: false }; const r = R; vai('cucina'); monta_();
+  for (const t of ['3', '2', '1', gara() ? 'Via!' : 'Servizio!']) { $$('.ov').forEach(e => { e.className = 'ov conta'; e.innerHTML = `<b>${t}</b>`; muovi(e.firstChild, [{ transform: 'scale(1.7)', opacity: 0 }, { transform: 'none', opacity: 1 }], 220); }); nota(t > '3' ? 880 : 520, 0, .14, .16); await attesa(t.length > 1 ? 600 : 750); if (!vivo(r)) return; }
+  $$('.ov').forEach(e => { e.className = 'ov'; e.innerHTML = ''; }); r.via = true; ordina(0); ordina(1); let pt = performance.now();
+  while (vivo(r) && !r.stop) { const t = performance.now(), d = Math.min(300, t - pt) / 1000; pt = t; if (!r.pausa) { if (r.fuoco) { if ((r.fuoco.fine -= 0) < t) spento(false); } else if (!gara()) for (const i of [0, 1]) { const o = r.o[i]; if (!o) continue; o.resta -= d / o.dura; const e = $(`.la${i} .te`); if (e) { e.style.transform = `scaleX(${Math.max(0, o.resta)})`; e.classList.toggle('po', o.resta < .3); } if (o.resta <= 0) { r.o[i] = null; const k = $(`.la${i} .tk`); k.classList.add('ko'); k.innerHTML = '<div class="or_">Troppo tardi!</div>'; S_.male(); calma(-14); setTimeout(() => vivo(r) && !r.stop && !r.o[i] && ordina(i), 650); } } } await attesa(50); }
+}
+async function finisci(ok, chi_) { const r = R, x = g(); if (r.stop) return; r.stop = true; r.o = [null, null]; ok ? S_.festa() : S_.male(); [0, 1].forEach(i => { const e = $(`.la${i} .ov`); e.className = 'ov conta'; e.innerHTML = `<b>${gara() ? (i === chi_ ? 'Manche tua!' : 'Manche persa') : ok ? 'Servito!' : 'Tutto bruciato!'}</b>`; muovi(e.firstChild, [{ transform: 'scale(.5)' }, { transform: 'none' }], 300, MOLLA); }); if (gara()) x.vinti[chi_]++; else if (ok) { x.liv++; x.calma = Math.min(100, x.calma + 15); } salva(); await attesa(1500); if (!vivo(r)) return; const l = L(); R = null;
+  if (gara()) { if (x.vinti[chi_] < 2) return vai('portata'); x.vinto = chi_; } else if (M() === 'infinito') { if (ok) return vai('portata'); x.vinto = x.fatti > l.infinito && l.infinito ? 2 : -1; l.infinito = Math.max(l.infinito, x.fatti); } else { if (ok && x.liv < quante()) return vai('portata'); x.vinto = ok ? 2 : -1; }
+  if (x.vinto >= 0) vittoria(x.vinto); else salva(true); vai('fine'); }
+
+/* ---------- dita: più tocchi insieme, uno per lato ---------- */
+scenaEl.addEventListener('pointerdown', e => { const q = e.target.closest('[data-c],[data-f]'); if (!q) return; e.preventDefault(); if (q.dataset.f) soffia(+q.dataset.f); else tocco(+q.dataset.c, +q.dataset.k); });
+scenaEl.addEventListener('keydown', e => { const q = e.target.closest?.('[data-c],[data-f]'); if (q && (e.key === 'Enter' || e.key === ' ')) q.dataset.f ? soffia(+q.dataset.f) : tocco(+q.dataset.c, +q.dataset.k); });
+scenaEl.addEventListener('touchmove', e => { if (S.f === 'cucina') e.preventDefault(); }, { passive: false });
+function pausa_() { if (!R || R.stop) return; R.pausa = 1; R.pt = performance.now(); apri(`<h2>Pausa caffè</h2><p>Se uscite, questa portata ricomincia da capo.</p>${b('riparti', 'Si riparte')}${b('lascia', 'Esci dalla cucina', 'sec')}`); }
+document.addEventListener('visibilitychange', () => { if (document.hidden && S?.f === 'cucina' && R?.via && !R.pausa) pausa_(); });
+Object.assign(A, { servi, pausa: pausa_, audio2: () => { A.audio(); iconaAudio(); }, riparti: () => chiudi(), lascia: () => { R = null; dopo = null; chiudi(); vai('portata'); } });
+new MutationObserver(() => { if (velo.hidden && R?.pausa) { if (R.fuoco) R.fuoco.fine += performance.now() - R.pt; R.pausa = 0; } }).observe(velo, { attributes: true, attributeFilter: ['hidden'] });
+
+/* ---------- scena ---------- */
+function scena(f, calmo) { const x = g(); if (f === 'cucina') { if (!R) return vai('portata', true); scenaEl.className = 'gioca'; return; } R = null; const agita = x && f === 'portata' ? x.calma < 50 : f === 'fine' && x.vinto < 0; scenaEl.className = agita ? 'bolle' : ''; $('.tg_').innerHTML = `<div class="po_"><u></u><u></u><u></u><img src="img/corpo.webp" alt=""><img class="cop" src="img/coperchio.webp" alt=""></div>`; if (!calmo) { muovi($('.po_'), [{ transform: 'translateY(50%) scale(.9)' }, { transform: 'translateY(-3%)', offset: .7 }, { transform: 'none' }], 380, 'ease-out'); } if (f === 'fine' && !x.festa) { x.festa = 1; salva(); if (x.vinto >= 0) { festa(); S_.festa(); } else S_.male(); } }
+
+const F_ = h => `<div class="f">${h}</div>`, tk = (t, c = '') => `<div class="tk ${c}"><div class="or_">${t}</div><i class="te" style="transform:scaleX(.7)"></i></div>`;
+parti({ ch: 'si-chef', titoloPrep: 'Allacciate i grembiuli', via: 'Si comincia', colori: ['#1d3fae', '#ff8fa3', '#e2703a', '#ffffff', '#ffd166'], inizio: 'portata', copri: { cucina: 'portata' },
+  modi: [['servizio', 'Servizio completo', 'Insieme: cinque portate, dagli antipasti ai dolci, sempre più svelte.'], ['infinito', 'Cucina sempre aperta', 'Insieme: si va avanti finché regge la calma. Battete il record.'], ['segreta', 'Ricette segrete', 'Insieme: i comandi hanno solo un disegno, da descrivere a parole.'], ['gara', 'Chef contro chef', 'In sfida: ognuno esegue i suoi ordini. Quattro senza errori e voli di farina.']],
+  lib: () => ({ infinito: 0 }), nuova, scena, opzioni: () => '',
+  regole: [{ fig: F_(`<div class="me_"><div class="su_">${tk('Butta la pasta!')}</div><span>telefono in mezzo</span>${tk('Forno a 3!')}</div>`), t: 'Uno per lato', p: 'Appoggiate il telefono fra voi due. Ognuno ha un ordine rosa da leggere e i suoi comandi da toccare.' }, { fig: F_(`<div class="me_">${tk('Accendi la radio!')}<div class="ce l" data-v="0" style="width:62%;height:84px"><b>Radio</b><span class="lv"><i>spenta</i></span></div></div>`), t: 'Urla l\'ordine', p: 'Quasi sempre il comando che ti serve è dall\'altra parte. Leggi a voce alta, e intanto ascolta che cosa chiede l\'altro.' }, { fig: F_('<div class="me_"><div class="cl po"><i style="transform:scaleX(.3)"></i><span>Calma</span></div><div class="fuoco pic"><b>Fiamme!</b></div></div>'), t: 'Non perdete la calma', p: 'Ordini in ritardo e tocchi a caso fanno scendere la barra blu: a zero la cucina chiude. Se scoppia un incendio, soffiate tutti e due.' }],
+  monta: () => { scenaEl.innerHTML = '<div class="tg_"></div>'; },
+  segna: f => { const x = g(); if (!x || f === 'cucina' || f === 'fine') return ''; return gara() ? [0, 1].map(i => `<span>${chi(i)}<b>${x.vinti[i]}</b></span>`).join('') : `<span>Serviti <b>${x.fatti}</b></span>`; } });
+}
