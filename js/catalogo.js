@@ -1085,6 +1085,24 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/sichef/"
+   },
+   {
+    "id": "borghiecolline",
+    "tinta": "#8fbf6a",
+    "nome": "Borghi e colline",
+    "come": "Carcassonne",
+    "dice": "Accosta le tessere e prenditi strade, borghi e abbazie",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 15,
+    "voglia": [
+     "pensare",
+     "sfida"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/borghiecolline/"
    }
   ]
  },
