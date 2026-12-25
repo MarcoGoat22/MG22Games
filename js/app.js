@@ -10,8 +10,9 @@ const CASSETTO = (() => {
   // ---------- che cosa c'è: nuovi arrivi, preferiti, gruppi ----------
   const visti = new Set(leggi('cassetto-visti', [])), OGGI = Date.now();
   const nuovo = a => !!a.dal && !visti.has(a.id) && OGGI - Date.parse(a.dal) < 21 * 864e5;
+  const freschi = new Set([...app.values()].filter(nuovo).map(a => a.id)), prima = l => [...l.filter(a => freschi.has(a.id)), ...l.filter(a => !freschi.has(a.id))]; // i nuovi davanti; l'ordine non cambia finché la pagina è aperta
   let cari = leggi('cassetto-preferiti', []).filter(id => app.has(id));
-  const gruppi = () => [...(cari.length ? [{ id: 'preferiti', nome: 'Preferiti', app: cari.map(id => app.get(id)) }] : []), ...CATALOGO.filter(g => g.app.length)];
+  const gruppi = () => [...(cari.length ? [{ id: 'preferiti', nome: 'Preferiti', app: cari.map(id => app.get(id)) }] : []), ...CATALOGO.filter(g => g.app.length).map(g => ({ ...g, app: prima(g.app) }))];
   const quanti = g => { const n = g.app.length, s = ['utili', 'relax', 'preferiti'].includes(g.id); return n + (n === 1 ? (s ? ' app' : ' gioco') : s ? ' app' : ' giochi'); };
   const disegno = id => `<svg viewBox="0 0 120 120" aria-hidden="true">${ICONE[id] || ICONE._nuova}</svg>`;
   const icona = a => `<a class="icona" href="${a.url}" data-id="${a.id}" title="${a.dice}">${disegno(a.id)}<span>${a.corto || a.nome}${a.come ? ` <small>(${a.come})</small>` : ''}</span>${nuovo(a) ? '<b class="nuovo">nuovo</b>' : ''}</a>`;
@@ -19,7 +20,7 @@ const CASSETTO = (() => {
   // ---------- la casa: mobile coi cassetti chiusi, oppure tutto in vista ----------
   let vista = leggi('cassetto-vista', 'mobile') === 'aperti' ? 'aperti' : 'mobile';
   const nuoviIn = g => g.id === 'preferiti' ? 0 : g.app.filter(nuovo).length;
-  const fronte = g => { const n = nuoviIn(g); return `<span class="cartellino">${g.nome}</span>${POMELLI(g.id)}${n ? `<b class="nuovo">${n === 1 ? 'uno nuovo' : n + ' nuovi'}</b>` : ''}`; };
+  const fronte = g => { const n = nuoviIn(g); return `<span class="cartellino">${g.nome}</span>${POMELLI(g.id)}${n ? `<b class="nuovo">${n === 1 ? '1 nuovo' : n + ' nuovi'}</b>` : ''}`; };
   function disegna() {
     const l = gruppi(); document.body.dataset.vista = vista;
     document.querySelectorAll('#viste button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === vista)));
@@ -145,7 +146,7 @@ const CASSETTO = (() => {
 
   // ---------- il consiglio del gatto: un gioco al giorno, uguale per tutti ----------
   function fumetto(a) { const f = $('fumetto'); if (!a) { f.hidden = true; return; } f.innerHTML = `<p>Oggi giocherei a</p><a class="icona" href="${a.url}" data-id="${a.id}">${disegno(a.id)}<span>${a.nome}<small>${a.dice}</small></span></a>`; f.hidden = false; sveglia(4000); muovi(f, [{ transform: 'scale(.7)', opacity: 0 }, { transform: 'scale(1.03)', opacity: 1, offset: .7 }, { transform: 'none' }], { duration: 260, easing: 'ease-out' }); }
-  const delGiorno = () => { const l = CATALOGO.filter(g => !['utili', 'relax'].includes(g.id)).flatMap(g => g.app), d = new Date(), n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); return l[n * 31 % l.length]; };
+  const delGiorno = () => { const l = CATALOGO.filter(g => !['utili', 'relax'].includes(g.id)).flatMap(g => g.app), d = new Date(); if (d.getMonth() === 11 && [24, 25, 26].includes(d.getDate()) && app.has('panettone')) return app.get('panettone'); const n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); return l[n * 31 % l.length]; };
   $('micio').onclick = ev => { ev.stopPropagation(); $('fumetto').hidden ? fumetto(delGiorno()) : fumetto(); };
   document.addEventListener('click', ev => { if (!$('fumetto').hidden && !ev.target.closest('#fumetto')) fumetto(); });
 

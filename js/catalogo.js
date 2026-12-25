@@ -838,6 +838,24 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/maioliche/"
+   },
+   {
+    "id": "linea",
+    "tinta": "#0a4fd0",
+    "nome": "Linea libera",
+    "come": "Arrows Puzzle Escape",
+    "dice": "Treni incastrati: tocca quelli che possono uscire",
+    "gio": [
+     1,
+     2
+    ],
+    "min": 5,
+    "voglia": [
+     "pensare",
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/linea/"
    }
   ]
  },
@@ -1278,6 +1296,23 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/palazzo/"
+   },
+   {
+    "id": "tascabile",
+    "tinta": "#ffd21f",
+    "nome": "Giallo tascabile",
+    "come": "Murdle",
+    "dice": "Sessanta casi: chi, con che cosa e dove?",
+    "gio": [
+     1,
+     2
+    ],
+    "min": 10,
+    "voglia": [
+     "pensare"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/tascabile/"
    }
   ]
  },
@@ -1319,6 +1354,25 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/sbanca/"
+   },
+   {
+    "id": "panettone",
+    "tinta": "#ffb3c1",
+    "nome": "Dopo il panettone",
+    "corto": "Panettone",
+    "come": "tombola, sette e mezzo",
+    "dice": "Tombola, sette e mezzo e mercante in fiera",
+    "gio": [
+     1,
+     8
+    ],
+    "min": 15,
+    "voglia": [
+     "ridere",
+     "bluff"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/panettone/"
    }
   ]
  },
@@ -1774,6 +1828,38 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/fresco/"
+   },
+   {
+    "id": "cartacanta",
+    "tinta": "#303f70",
+    "nome": "Carta canta",
+    "dice": "Diciotto lettere già pronte: disdette, reclami, rimborsi",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 5,
+    "voglia": [
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/cartacanta/"
+   },
+   {
+    "id": "sanguefreddo",
+    "tinta": "#6e2a22",
+    "nome": "Sangue freddo",
+    "dice": "Primo soccorso passo per passo, con i disegni e il ritmo",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 3,
+    "voglia": [
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/sanguefreddo/"
    }
   ]
  }

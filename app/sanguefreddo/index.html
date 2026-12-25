@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sangue freddo</title>
+<link rel="stylesheet" href="../../font/0fdf2e26e8ac.css">
+<style>
+/* Base comune delle app: antracite, Playfair Display per i titoli, DM Sans per il resto.
+   Ogni app cambia solo --acc (il suo colore) e aggiunge le sue parti. */
+:root{color-scheme:dark;--bg:#161718;--panel:#1f2022;--up:#27282b;--line:#2f3034;--ink:#ecece9;--mut:#9a9ca2;--acc:#d9d9d6;--bad:#e58a7b;--ok:#93bf9d;
+--serif:"Playfair Display","Didot","Bodoni 72",Georgia,serif;--sans:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--e:cubic-bezier(.2,0,0,1);--navh:64px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100dvh}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1,h2,h3,p{margin:0;font-weight:400}
+h2{font-family:var(--serif);font-size:22px;line-height:1.2;letter-spacing:-.01em}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.num{font-family:var(--serif);font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum","tnum"}
+.mut{color:var(--mut)}.sm{font-size:14px}.row{display:flex;align-items:center;gap:12px}.grow{flex:1}.wrap{flex-wrap:wrap}
+
+/* testata */
+.top{max-width:1120px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.top h1{font-family:var(--serif);font-size:23px;line-height:1.2;letter-spacing:-.01em}
+.tabs{display:flex;gap:4px;margin-left:18px}
+.tabs button{border:0;background:none;color:var(--mut);padding:0 14px;height:44px;border-radius:12px;display:flex;align-items:center;gap:8px;font-size:15px;transition:color .15s,background .15s}
+.tabs svg.i{width:19px;height:19px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-current=page]{color:var(--ink);background:var(--panel)}
+main{max-width:1120px;margin:0 auto;padding:14px 20px 72px;display:block;outline:none}
+main.entra{animation:entra .28s var(--e)}
+@keyframes entra{from{opacity:.2;transform:translateY(6px)}}
+.sec{margin-top:40px}
+.sech{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;min-height:44px}
+.cols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:56px;align-items:start}
+
+/* pulsanti */
+.btn,.ghost{border-radius:12px;min-height:44px;padding:0 18px;font-size:15px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,border-color .15s,color .15s,transform .12s,opacity .15s;white-space:nowrap}
+.btn{border:0;background:var(--acc);color:#161718}
+.btn:hover{opacity:.9}.btn:active,.ghost:active{transform:scale(.97)}
+.btn:disabled{opacity:.4;cursor:default}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink);font-weight:400}
+.ghost:hover{border-color:var(--mut)}
+.ghost.bad{color:var(--bad)}
+.ico{width:44px;height:44px;border:0;background:none;border-radius:50%;display:grid;place-items:center;color:var(--mut);flex:none;transition:color .15s,background .15s}
+.ico:hover{color:var(--ink);background:var(--panel)}
+.link{border:0;background:none;color:var(--mut);padding:0;min-height:44px;font-size:15px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.link:hover{color:var(--ink)}
+.wide{width:100%}
+
+/* campi */
+.f{display:block;margin-top:18px}
+.f>span,.lab{display:block;color:var(--mut);font-size:14px;margin-bottom:7px}
+.in{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:0 14px;font-size:16px;outline:none;transition:border-color .15s;appearance:none}
+textarea.in{padding:12px 14px;min-height:92px;resize:vertical;line-height:1.5}
+select.in{background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(-45deg,transparent 50%,var(--mut) 50%);background-size:6px 6px;background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px;background-repeat:no-repeat;padding-right:38px}
+.in:focus{border-color:var(--acc)}
+.in::placeholder{color:#75777d}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:none;border-radius:99px;min-height:44px;padding:0 16px;font-size:15px;display:inline-flex;align-items:center;gap:8px;transition:background .15s,border-color .15s,color .15s}
+.chip:hover{border-color:var(--mut)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#161718}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1 1 auto;border:0;background:none;color:var(--mut);min-height:40px;border-radius:9px;font-size:15px;padding:0 12px;transition:background .15s,color .15s}
+.seg button[aria-pressed=true]{background:var(--up);color:var(--ink)}
+.sw{appearance:none;width:50px;height:30px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;flex:none;margin:0;transition:background .2s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:var(--ink);transition:transform .2s var(--e)}
+.sw:checked{background:var(--acc)}.sw:checked::after{transform:translateX(20px);background:#161718}
+
+/* righe di elenco */
+.li{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
+button.li:hover .t{color:var(--acc)}
+.li .t{flex:1;overflow-wrap:anywhere;transition:color .15s}
+.li .t small{display:block;color:var(--mut);font-size:14px;line-height:1.35}
+.nil{color:var(--mut);padding:14px 0;max-width:46ch}
+.bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--acc);transition:width .5s var(--e)}
+
+/* finestra: dal basso sul telefono, al centro sul computer */
+dialog{border:0;padding:0;background:var(--panel);color:var(--ink);border-radius:22px;width:min(480px,calc(100vw - 32px));max-height:min(88dvh,820px);overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 70px rgba(0,0,0,.5);outline:none}
+dialog:focus-visible{outline:none}
+dialog[open]{animation:pop .26s var(--e)}
+@keyframes pop{from{opacity:0;transform:translateY(18px)}}
+dialog::backdrop{background:rgba(8,8,9,.62)}
+.shh{position:sticky;top:0;background:var(--panel);z-index:2;display:flex;align-items:center;justify-content:space-between;padding:14px 12px 6px 24px}
+.shb{padding:0 24px 24px}
+.shf{display:flex;gap:10px;margin-top:26px}
+.shf .btn{flex:1}
+
+#toast{position:fixed;left:50%;bottom:26px;translate:-50% 0;z-index:60;background:var(--ink);color:#161718;border-radius:14px;padding:4px 6px 4px 18px;min-height:48px;display:flex;align-items:center;gap:10px;font-size:15px;max-width:calc(100vw - 32px);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .25s var(--e);inset-block-start:auto;margin:0;border:0;width:max-content}
+#toast.on{opacity:1;transform:none;pointer-events:auto}
+#toast button{border:0;background:none;color:#161718;font-weight:600;min-height:40px;padding:0 12px}
+#toast span{padding:8px 12px 8px 0}
+#avviso{max-width:1120px;margin:0 auto;padding:0 20px;color:var(--mut);font-size:14px}
+.load{display:grid;place-items:center;min-height:50vh;color:var(--mut)}
+
+@media(max-width:820px){
+  .top{padding:10px 8px 6px 20px}.top h1{font-size:22px}
+  main{padding:8px 20px calc(var(--navh) + 56px)}
+  .tabs{position:fixed;inset:auto 0 0 0;z-index:20;margin:0;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom));gap:0}
+  .tabs button{flex:1;flex-direction:column;gap:3px;font-size:13px;height:54px;padding:0;justify-content:center;border-radius:12px}
+  .tabs svg.i{width:22px;height:22px}
+  .tabs button[aria-current=page]{background:none;color:var(--acc)}
+  .cols{grid-template-columns:minmax(0,1fr);gap:0}
+  dialog{margin:auto 0 0;width:100vw;max-width:100vw;border-radius:22px 22px 0 0;max-height:92dvh}
+  @keyframes pop{from{transform:translateY(60px);opacity:0}}
+  .shb{padding:0 20px calc(22px + env(safe-area-inset-bottom))}.shh{padding-left:20px}
+  #toast{bottom:calc(var(--navh) + 16px)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
+/* Claude al lavoro */
+.lavora{display:flex;align-items:center;gap:14px;min-height:52px;color:var(--mut)}
+.lavora i{width:10px;height:10px;border-radius:50%;background:var(--acc);flex:none;animation:batte 1.5s ease-in-out infinite}
+@keyframes batte{50%{transform:scale(.55);opacity:.5}}
+.mic[aria-pressed=true]{background:var(--acc);color:#161718}
+.indietro{display:inline-flex;align-items:center;gap:4px;margin-left:-6px;border:0;background:none;color:var(--mut);min-height:44px;padding:0 10px 0 0}
+.indietro:hover{color:var(--ink)}
+.titolo{font-family:var(--serif);font-size:clamp(32px,8vw,48px);line-height:1.08;letter-spacing:-.02em;overflow-wrap:anywhere;text-wrap:balance}
+:root{--acc:#ff9b85;--sos:#cf3527}
+.sos{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:62px;border-radius:16px;background:var(--sos);color:#fff;font-size:20px;font-weight:600;text-decoration:none;transition:transform .12s}
+.sos:active{transform:scale(.98)}
+.sos small{font-weight:400;font-size:15px;opacity:.95}
+.urg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 14px;margin-top:22px}
+.urg button{border:0;background:none;padding:0;text-align:left;display:flex;flex-direction:column}
+.dis{display:block;width:100%;height:auto;border-radius:16px;background:#22272a}
+.urg b{font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.15;margin-top:10px}
+.urg small{color:var(--mut);font-size:14px;line-height:1.3;margin-top:3px}
+.alt{columns:2;column-gap:40px;margin-top:6px}
+.alt .li{break-inside:avoid}
+@media(max-width:820px){.alt{columns:1}}
+.passi{list-style:none;margin:22px 0 0;padding:0;counter-reset:p}
+.passi li{counter-increment:p;display:grid;grid-template-columns:44px minmax(0,1fr);padding:15px 0;border-bottom:1px solid var(--line);font-size:19px;line-height:1.35}
+.passi li::before{content:counter(p);font-family:var(--serif);font-size:30px;line-height:1;color:var(--acc);font-feature-settings:"lnum"}
+.passi small{display:block;color:var(--mut);font-size:16px;line-height:1.4;margin-top:4px}
+.passi .dis{margin-top:14px}
+.mai{margin-top:26px;background:#2b1f1e;border-radius:16px;padding:16px 18px}
+.mai h2{color:var(--acc);font-size:20px;margin-bottom:6px}
+.mai p{padding:5px 0;font-size:17px;line-height:1.4}
+.quando{margin-top:22px;font-size:17px;line-height:1.45}
+.giu{position:sticky;bottom:calc(var(--navh) + env(safe-area-inset-bottom) + 10px);z-index:5;margin-top:26px}
+@media(min-width:821px){.giu{bottom:18px}}
+.ritmo{text-align:center;max-width:560px;margin:0 auto}
+.ritmo .cuore{border:0;background:none;padding:0;width:100%;display:block;margin-top:14px}
+.conta{font-family:var(--serif);font-size:104px;line-height:1;font-feature-settings:"lnum","tnum";margin-top:10px;min-height:104px}
+.conta.sof{font-size:44px;display:grid;place-items:center;color:var(--acc)}
+.ritmo .giu .btn{min-height:62px;font-size:20px;width:100%}
+@keyframes premi{0%,100%{transform:none}38%{transform:translateY(var(--pr,7px))}}
+.batte .sale{animation:premi .5454s linear infinite}
+.sch-s{background:#f7f3ea;color:#23262e;border-radius:18px;padding:22px 22px 26px}
+.sch-s h2{font-size:30px}
+.sch-s div{border-top:1px solid #d9d0bd;padding:11px 0 0;margin-top:11px}
+.sch-s span{display:block;font-size:14px;color:#6a6455}
+.sch-s b{font-weight:600;font-size:19px;line-height:1.3;white-space:pre-line;overflow-wrap:anywhere}
+.sch-s .al b{color:#b3261e}
+.sch-s a{color:#1d4f91}
+.tel{color:var(--acc);text-decoration:none;font-size:18px;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;font-feature-settings:"lnum","tnum"}
+@media(prefers-reduced-motion:reduce){.batte .sale{animation:none}}
+</style></head><body><script>
+/* Base comune delle app: elementi, date, dati, finestre, schede. */
+const $=s=>document.querySelector(s);
+
+/* crea un elemento: el('button',{class:'btn',onclick:f},'Testo'). Il testo entra sempre come testo, mai come HTML */
+function el(tag,at,...kids){
+  const n=document.createElement(tag);
+  for(const k in at||{}){const v=at[k];if(v==null||v===false)continue;
+    if(k.startsWith('on'))n.addEventListener(k.slice(2),v);
+    else if(k==='style')n.style.cssText=v;
+    else if(k==='value')n.value=v;
+    else if(k==='checked')n.checked=v;
+    else n.setAttribute(k,v===true?'':v)}
+  n.append(...kids.flat(9).filter(x=>x!=null&&x!==false));
+  return n}
+const SVG='http://www.w3.org/2000/svg';
+function sv(tag,at,...kids){const n=document.createElementNS(SVG,tag);for(const k in at||{})if(at[k]!=null)k.startsWith('on')?n.addEventListener(k.slice(2),at[k]):n.setAttribute(k,at[k]);n.append(...kids.flat(9).filter(x=>x!=null&&x!==false));return n}
+const ICONE={
+  piu:'M12 5v14M5 12h14',meno:'M5 12h14',chiudi:'M6 6l12 12M18 6L6 18',ok:'M5 12.5l4.5 4.5L19 7.5',sx:'M15 5l-7 7 7 7',dx:'M9 5l7 7-7 7',giu:'M5 9l7 7 7-7',su:'M5 15l7-7 7 7',
+  opz:'M4 7h9M19 7h1M4 17h1M11 17h9M16 4.5v5M8 14.5v5',cal:'M5 6h14v14H5zM5 10.5h14M9 3.5V7M15 3.5V7',lista:'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',
+  oggi:'M12 4a8 8 0 100 16 8 8 0 000-16zM12 8v4.5l3 2',grafo:'M5 20V11M12 20V4M19 20v-6',matita:'M4 20l1-4L16.5 4.5l3 3L8 19zM14 7l3 3',cestino:'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',
+  play:'M8 5l11 7-11 7z',pausa:'M8.5 5v14M15.5 5v14',avanti:'M6 5l9 7-9 7zM18.5 5v14',stop:'M7 7h10v10H7z',cerca:'M11 5a6 6 0 100 12 6 6 0 000-12zM15.5 15.5L20 20',copia:'M9 9h11v11H9zM15 9V4H4v11h5',
+  dado:'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.500'};
+const ic=(n,at)=>sv('svg',{class:'i',viewBox:'0 0 24 24','aria-hidden':'true',...at},sv('path',{d:ICONE[n]||n}));
+
+/* ---------- date (sempre ora locale) ---------- */
+const p2=n=>String(n).padStart(2,'0');
+const dk=(d=new Date())=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const kd=k=>new Date(k+'T12:00');
+const piuG=(k,n)=>{const d=kd(k);d.setDate(d.getDate()+n);return dk(d)};
+const diffG=(a,b)=>Math.round((kd(b)-kd(a))/864e5);
+const lun=k=>piuG(k,-((kd(k).getDay()+6)%7));
+const fdata=(k,o)=>kd(k).toLocaleDateString('it-IT',o||{weekday:'long',day:'numeric',month:'long'});
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const quando=k=>{const d=diffG(dk(),k);return d===0?'Oggi':d===-1?'Ieri':d===1?'Domani':cap(fdata(k,{weekday:'short',day:'numeric',month:'short'}))};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const pl=(n,uno,tanti)=>n+' '+(n===1?uno:tanti);
+
+/* ---------- memoria del solo dispositivo: può mancare ---------- */
+const loc={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- dati ----------
+   D.c.<raccolta> = {id: documento}. D.set / D.del salvano subito sullo schermo e poi nel database.
+   Finché il database non risponde le modifiche aspettano in coda (anche se si chiude la pagina).
+   Senza database (copia aperta dal computer) tutto resta su questo dispositivo. */
+const D={c:{},app:'',modo:'attesa',pronto:false,coda:{},corso:{},base:{},noto:{},
+  async avvia(app,raccolte,{comune=false}={}){
+    this.app=app;this.racc=raccolte;for(const r of raccolte){this.c[r]={};this.base[r]={}}
+    this.coda=loc.get(app+':coda',{});
+    const timer=setTimeout(()=>{if(!this.pronto){avviso('Non riesco ancora a leggere i dati salvati. Puoi iniziare: appena si collega salvo tutto.');this.vai()}},10000);
+    let db=null,id=null;
+    try{if(self.claude?.use){db=await claude.use('db');if(db&&!comune){id=await (await claude.use('user'))?.id();if(!id)db=null}}}catch(e){db=null}
+    if(!db){clearTimeout(timer);this.modo='locale';for(const r of raccolte)this.base[r]=loc.get(app+':'+r,{});this.svuota();
+      avviso(self.claude?'I dati restano solo su questo dispositivo.':'');this.vai();return}
+    this.db=db;this.radice=comune?'':'data/users/'+id+'/'+app+'/';
+    let mancano=raccolte.length;
+    for(const r of raccolte)db.collection(this.radice+r).onSnapshot(s=>{
+      const o={};s.docs.forEach(d=>o[d.id]=d.data());this.base[r]=o;
+      if(!s.metadata?.fromCache&&!this.noto[r]){this.noto[r]=1;if(!--mancano){clearTimeout(timer);avviso('');this.modo='db';this.svuota();this.vai();return}}
+      if(this.pronto)this.ricalcola(r);
+    },e=>{clearTimeout(timer);avviso('Collegamento ai dati perso. Riapri la pagina per continuare.');this.vai()});
+  },
+  vai(){for(const r of this.racc)this.fondi(r);this.pronto=true;this.cambia?.()},
+  fondi(r){const o={...this.base[r]};for(const k in this.coda)if(k.startsWith(r+'/')){const id=k.slice(r.length+1),v=this.coda[k];if(v===null)delete o[id];else o[id]=v}
+    for(const k in this.corso)if(k.startsWith(r+'/')&&!(k in this.coda)){const id=k.slice(r.length+1),v=this.corso[k];if(v===null)delete o[id];else o[id]=v}
+    this.c[r]=o},
+  ricalcola(r){this.fondi(r);this.cambia?.(r)},
+  set(r,id,v){this.coda[r+'/'+id]=JSON.parse(JSON.stringify(v));this.dopo(r)},
+  del(r,id){this.coda[r+'/'+id]=null;this.dopo(r)},
+  dopo(r){this.fondi(r);loc.set(this.app+':coda',this.coda);clearTimeout(this.t);this.t=setTimeout(()=>this.cambia?.(r),0);this.svuota()},
+  svuota(){
+    if(this.modo==='locale'){const t=new Set();for(const k in this.coda){const i=k.indexOf('/'),r=k.slice(0,i),id=k.slice(i+1);if(!this.base[r])continue;if(this.coda[k]===null)delete this.base[r][id];else this.base[r][id]=this.coda[k];t.add(r)}
+      this.coda={};loc.set(this.app+':coda',null);t.forEach(r=>loc.set(this.app+':'+r,this.base[r]));return}
+    if(this.modo!=='db')return;
+    for(const k in this.coda)if(!(k in this.corso))this.invia(k)},
+  /* un salvataggio alla volta per documento */
+  async invia(k,prova=0){
+    const v=this.coda[k];delete this.coda[k];this.corso[k]=v;
+    try{const d=this.db.doc(this.radice+k);await(v===null?d.delete():d.set(v));
+      const i=k.indexOf('/'),r=k.slice(0,i),id=k.slice(i+1);if(v===null)delete this.base[r][id];else this.base[r][id]=v;
+      delete this.corso[k];loc.set(this.app+':coda',Object.keys(this.coda).length?this.coda:null);
+      if(k in this.coda)this.invia(k)}
+    catch(e){delete this.corso[k];const c=e?.code;
+      if(prova<6&&(!c||c==='unavailable'||c==='resource_exhausted')){if(!(k in this.coda))this.coda[k]=v;this.corso[k]=this.coda[k];
+        setTimeout(()=>{delete this.corso[k];this.invia(k,prova+1)},1200*2**prova)}
+      else{const r=k.slice(0,k.indexOf('/'));this.ricalcola(r);
+        toast(c==='quota_exceeded'?'Spazio pieno: questa modifica non è stata salvata.':'Questa modifica non è stata salvata.')}}},
+  lista(r){return Object.entries(this.c[r]).map(([id,v])=>({...v,id}))},
+  /* impostazioni: un solo documento */
+  imp(){return this.c.imp?.main||{}},
+  setImp(o){this.set('imp','main',{...this.imp(),...o})}
+};
+function avviso(t){const a=$('#avviso');if(a){a.textContent=t;a.hidden=!t}}
+
+/* ---------- messaggio in basso, con "Annulla" ---------- */
+let toT;
+function toast(t,az,f){
+  let n=$('#toast');if(!n){n=el('div',{id:'toast',role:'status'});document.body.append(n)}
+  const casa=$('dialog[open]')||document.body;if(n.parentNode!==casa)casa.append(n);
+  n.replaceChildren(el('span',{},t),...(az?[el('button',{onclick:()=>{f();n.classList.remove('on')}},az)]:[]));
+  void n.offsetWidth;n.classList.add('on');clearTimeout(toT);toT=setTimeout(()=>n.classList.remove('on'),az?6000:2800)}
+
+/* elimina con "Annulla" */
+function elimina(r,id,testo){const v=D.c[r][id];D.del(r,id);toast(testo||'Eliminato','Annulla',()=>D.set(r,id,v))}
+
+/* ---------- finestre ----------
+   finestre.nome=(b)=>({titolo, corpo:[...], salva}) ; b è la bozza: JSON semplice, sopravvive a un aggiornamento della pagina */
+const finestre={};
+let fin=null;
+function apri(nome,b={}){
+  let d=$('#fin');if(!d){d=el('dialog',{id:'fin'});document.body.append(d);
+    d.addEventListener('close',()=>{const c=fin?.chiusa;fin=null;const t=$('#toast');if(t)document.body.append(t);d.replaceChildren();c?.();D.cambia?.()});
+    let giu=false;d.addEventListener('pointerdown',e=>giu=e.target===d);d.addEventListener('click',e=>{if(e.target===d&&giu)d.close()})}
+  fin={nome,b};disegnaFin();if(!d.open)d.showModal();d.scrollTop=0;
+  const a=d.querySelector('[data-primo]');if(a)a.focus();else d.focus()}
+function disegnaFin(){
+  const d=$('#fin'),v=finestre[fin.nome](fin.b),y=d.scrollTop;fin.chiusa=v.chiusa;d.setAttribute('aria-label',v.titolo);
+  const corpo=v.salva?el('form',{class:'shb',novalidate:true,onsubmit:e=>{e.preventDefault();v.salva()}},v.corpo):el('div',{class:'shb'},v.corpo);
+  tieni(d,()=>d.replaceChildren(el('div',{class:'shh'},el('h2',{},v.titolo),el('button',{class:'ico',type:'button','aria-label':'Chiudi',onclick:chiudi},ic('chiudi'))),corpo));
+  d.scrollTop=y}
+const chiudi=()=>$('#fin')?.close();
+/* ridisegna senza perdere il campo in cui si sta scrivendo (serve data-k) */
+function tieni(box,f){
+  const a=document.activeElement,k=a&&box.contains(a)?a.dataset?.k:null,s=k&&'selectionStart'in a?[a.selectionStart,a.selectionEnd]:null,val=k?a.value:null;f();
+  if(k){const n=[...box.querySelectorAll('[data-k]')].find(x=>x.dataset.k===k);if(n){if(val!=null&&n.value!==val&&/INPUT|TEXTAREA/.test(n.tagName)&&n.type!=='checkbox')n.value=val;n.focus({preventScroll:true});try{if(s&&s[0]!=null)n.setSelectionRange(...s)}catch(e){}}}}
+
+/* pezzi per le finestre: scrivono nella bozza b */
+const campo=(lab,b,k,at={})=>el('label',{class:'f'},el('span',{},lab),el(at.righe?'textarea':'input',{class:'in',id:'f-'+k,'data-k':k,autocomplete:'off',...at,righe:null,value:b[k]??'',oninput:e=>{b[k]=e.target.value;at.poi?.()},poi:null}));
+const scelta=(lab,b,k,op,poi)=>el('div',{class:'f',role:'group','aria-label':lab||null},lab?el('span',{},lab):null,el('div',{class:'chips'},op.map(o=>{const[v,t,x]=Array.isArray(o)?o:[o,o];return el('button',{type:'button',class:'chip','data-k':k+':'+v,'aria-pressed':String(b[k]===v),onclick:()=>{b[k]=v;poi?.();disegnaFin()}},x||null,t)})));
+const segm=(op,val,f,lab)=>el('div',{class:'seg',role:'group','aria-label':lab||null},op.map(([v,t])=>el('button',{type:'button','aria-pressed':String(v===val),'data-k':'seg:'+v,onclick:()=>f(v)},t)));
+const piede=(testo,via)=>el('div',{class:'shf'},via?el('button',{type:'button',class:'ghost bad',onclick:via},'Elimina'):null,el('button',{class:'btn',type:'submit'},testo));
+function errore(b,t){b._err=t;disegnaFin()}
+const err=b=>b._err?el('p',{class:'f',role:'alert',style:'color:var(--bad)'},b._err):null;
+
+/* ---------- schede ---------- */
+const App={vista:'',viste:{},
+  avvia({nome,viste,raccolte,comune,prima}){
+    this.viste=viste;this.nome=nome;
+    const h=location.hash.slice(1);this.vista=viste[h]?h:Object.keys(viste)[0];
+    const nav=el('nav',{class:'tabs','aria-label':'Sezioni'},Object.entries(viste).filter(([,v])=>v.titolo).map(([k,v])=>el('button',{'data-v':k,onclick:()=>this.vai(k)},ic(v.icona),v.titolo)));
+    document.body.prepend(el('header',{class:'top'},el('h1',{},nome),nav,el('span',{class:'grow'}),el('div',{id:'az',class:'row',style:'gap:0'}),el('button',{class:'ico','aria-label':'Impostazioni',onclick:()=>apri('imp',{...D.imp()})},ic('opz'))),el('p',{id:'avviso',role:'status',hidden:true}),el('main',{tabindex:'-1'},el('div',{class:'load'},'Apro i tuoi dati')));
+    if(Object.values(viste).filter(v=>v.titolo).length<2){nav.hidden=true;document.body.style.setProperty('--navh','0px')}
+    addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(viste[v]&&v!==this.vista)this.vai(v)});
+    D.cambia=()=>{if(D.pronto)this.disegna()};
+    /* a mezzanotte la pagina passa al giorno nuovo da sola */
+    let g=dk();setInterval(()=>{if(dk()!==g){g=dk();this.giorno?.();this.disegna()}},20000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dk()!==g){g=dk();this.giorno?.();this.disegna()}});
+    const parti=(s)=>{if(s?.vista&&viste[s.vista])this.vista=s.vista;prima?.(s?.extra);D.avvia(nome.toLowerCase().replace(/[^a-z]/g,''),raccolte,{comune}).catch(e=>{console.error(e)});
+      if(s?.fin&&finestre[s.fin.nome]){const c=D.cambia;D.cambia=r=>{D.cambia=c;c(r);apri(s.fin.nome,s.fin.b)}}};
+    const hot=self.claude?.hot;hot?.snapshot?.(()=>({vista:this.vista,fin:fin&&{nome:fin.nome,b:fin.b},extra:this.extra?.()}));
+    hot?.ready?hot.ready(parti):parti(hot?.data)},
+  vai(v){this.vista=v;try{history.replaceState(null,'','#'+v)}catch(e){}this.disegna();scrollTo(0,0);const m=$('main');m.classList.remove('entra');void m.offsetWidth;m.classList.add('entra')},
+  disegna(){if(fin&&fin.viva)disegnaFin();
+    const m=$('main'),v=this.viste[this.vista];
+    document.querySelectorAll('.tabs [data-v]').forEach(b=>b.dataset.v===this.vista?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+    tieni(m,()=>m.replaceChildren(...[v.vista()].flat(9).filter(Boolean)));v.dopo?.()}};
+
+
+/* ===== Coda della base per le app che non usano l'aiuto di un'intelligenza artificiale =====
+   Prende il posto di ai.js e delle impostazioni comuni quando nella cartella dell'app c'è il file «offline» (vedi unisci.sh).
+   Tutto funziona anche senza internet e fuori dall'account: i dati stanno nel database se c'è, altrimenti nel dispositivo. */
+ICONE.indietro='M15 6l-6 6 6 6';ICONE.condividi='M12 15V4M8 7.500L12 3.500l4 4M6 11H5v9h14v-9h-1';ICONE.cuore='M12 20s-7.500-4.600-7.500-10A4.300 4.300 0 0112 7.200 4.300 4.300 0 0119.500 10c0 5.400-7.500 10-7.500 10z';
+const alto=t=>{if(!t)return;t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};
+const fermo=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const norma=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+async function copia(t,ok){try{await navigator.clipboard.writeText(t);return ok?.(),true}catch(e){
+  const a=el('textarea',{style:'position:fixed;opacity:0;top:0',value:t});($('dialog[open]')||document.body).append(a);a.select();let r=false;try{r=document.execCommand('copy')}catch(e){}a.remove();r?ok?.():toast('Non riesco a copiare: tieni premuto sul testo');return r}}
+/* manda un testo a un'altra app (telefono) o lo copia */
+async function manda(testo,titolo){if(matchMedia('(pointer:coarse)').matches&&navigator.share){try{await navigator.share({title:titolo,text:testo});return}catch(e){if(e?.name==='AbortError')return}}copia(testo,()=>toast('Copiato, incollalo dove vuoi'))}
+/* un file: prima la via dell'artefatto, poi quella del telefono, poi quella del computer */
+async function salvaFile(nome,testo){
+  let dl=null;try{dl=await self.claude?.use?.('downloads')}catch(e){}
+  if(dl){try{await dl.save({filename:nome,data:testo});return}catch(e){if(/declin|cancel|abort/i.test((e?.code||'')+(e?.message||'')))return}}
+  if(self.claude?.use){copia(testo,()=>toast('Copiato: incollalo dove vuoi'));return}
+  const f=new File([testo],nome,{type:nome.endsWith('.ics')?'text/calendar':'application/json'});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch(e){if(e?.name!=='AbortError')toast('Non riesco a salvare il file')}return}
+  const a=el('a',{href:URL.createObjectURL(f),download:nome});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
+/* giorni nel calendario del telefono: [{id, k 'AAAA-MM-GG', t titolo, anno: torna ogni anno, sett: avviso anche una settimana prima}]. Avvisi alle 9 */
+function calendario(nome,ev){const g=k=>k.replace(/-/g,''),q=t=>t.replace(/([\\;,])/g,'\\$1').replace(/\s+/g,' '),av=(t,x)=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+q(x),'TRIGGER:'+t,'END:VALARM'];
+  const r=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//'+D.app+'//IT',...ev.flatMap(e=>['BEGIN:VEVENT','UID:'+e.id+'@'+D.app,'DTSTAMP:'+g(dk())+'T000000Z','DTSTART;VALUE=DATE:'+g(e.k),'DTEND;VALUE=DATE:'+g(piuG(e.k,1)),'SUMMARY:'+q(e.t),...(e.anno?['RRULE:FREQ=YEARLY'+(e.fine2?';BYMONTH=2;BYMONTHDAY=-1':'')]:[]),...(e.sett?av('-P6DT15H','Tra una settimana: '+e.t):av('-PT15H','Domani: '+e.t)),...av('PT9H',e.t),'END:VEVENT']),'END:VCALENDAR'];
+  /* righe corte, come vuole il formato */
+  return salvaFile(nome+'.ics',r.map(x=>x.replace(/(.{60})(?=.)/gu,'$1\r\n ')).join('\r\n')+'\r\n')}
+/* rimette i dati di una copia: aggiunge e aggiorna, non cancella niente. Accetta solo raccolte di questa app */
+async function rimetti(file){let o;try{o=JSON.parse(await file.text())}catch(e){toast('Questo file non è una copia dei dati');return}
+  let n=0;for(const r of D.racc)if(o?.[r]&&typeof o[r]==='object')for(const id in o[r])if(/^[\w\-]{1,80}$/.test(id)&&o[r][id]&&typeof o[r][id]==='object'){D.set(r,id,o[r][id]);n++}
+  chiudi();toast(n?'Dati rimessi a posto':'In questo file non c\'è niente per questa app')}
+function impComuni(){
+  const inst=el('button',{type:'button',class:'li',hidden:true},el('span',{class:'t'},'Installa sul computer',el('small',{},'Si apre come una app, con la sua finestra')));
+  (async()=>{try{const d=await self.claude?.use?.('desktop');if(d?.install&&await d.install.state()==='available'){inst.hidden=false;inst.onclick=()=>d.install.request()}}catch(e){}})();
+  const f=el('input',{type:'file',id:'f-copia',accept:'.json,application/json',hidden:true,onchange:e=>{const x=e.target.files[0];if(x)rimetti(x)}});
+  return el('div',{class:'f'},inst,el('button',{type:'button',class:'li',onclick:()=>salvaFile(D.app+'-'+dk()+'.json',JSON.stringify(D.c,null,1))},el('span',{class:'t'},'Salva una copia dei dati',el('small',{},'Un file con tutto quello che hai scritto'))),
+    el('button',{type:'button',class:'li',onclick:()=>f.click()},el('span',{class:'t'},'Rimetti una copia',el('small',{},'Da un file salvato prima: aggiunge, non cancella'))),f)}
+/* ===== I disegni ===== quadro 360x220. Le persone sono fatte di segmenti morbidi: chi aiuta è verde acqua, chi sta male è ocra */
+const TE='#46a098',TS='#2f6f6b',PA='#345568',PE='#edbd98',CA='#4a3126',OC='#e2a84f',OS='#b9822f',VI='#7d6090',PM='#dca57e',CM='#2d2422',RO='#ff6b57',GR='#8f989b';
+const lin=(d,w,c,o={})=>sv('path',{d,stroke:c,'stroke-width':w,fill:'none','stroke-linecap':'round','stroke-linejoin':'round',...o}),pieno=(d,c,o={})=>sv('path',{d,fill:c,...o}),cer=(x,y,r,c,o={})=>sv('circle',{cx:x,cy:y,r,fill:c,...o}),ret=(x,y,w,h,c,r=4,o={})=>sv('rect',{x,y,width:w,height:h,fill:c,rx:r,...o});
+/* testa con capelli: verso = -1 guarda a sinistra, 1 a destra, 0 di fronte, 2 verso l'alto */
+const testa=(x,y,v,p=PE,c=CA,r=17)=>sv('g',{},v===2?[cer(x,y,r,c),pieno(`M${x-r+4} ${y-r+2}Q${x+r+4} ${y-r-3} ${x+r} ${y+4}Q${x} ${y+r*.5} ${x-r+4} ${y-r+2}Z`,p)]:[cer(x,y,r,p),pieno(v===0?`M${x-r} ${y}A${r} ${r} 0 01${x+r} ${y}Q${x+r*.5} ${y-r*.55} ${x} ${y-r*.5}T${x-r} ${y}Z`:`M${x-v*r*.55} ${y+r*.83}A${r} ${r} 0 01${x+v*r*.6} ${y-r*.8}Q${x+v*2} ${y-r*.35} ${x-v*r*.1} ${y+1}T${x-v*r*.55} ${y+r*.83}Z`,c,v>0?{}:{})]);
+const testaL=(x,y,v,p,c,r=17)=>sv('g',{},cer(x,y,r,c),cer(x+v*r*.3,y+r*.12,r*.8,p));
+const terra=(y=192)=>sv('ellipse',{cx:180,cy:y,rx:152,ry:9,fill:'#000',opacity:.28});
+const fre=(d,q)=>[lin(d,5,RO),pieno(q,RO)];
+const mano=(x,y,r=8,c=PE)=>cer(x,y,r,c);
+/* sdraiato sulla schiena, testa a sinistra */
+const supino=(g='M196 172L262 175 322 176')=>[lin('M108 176L186 180',11,PM),lin(g,20,VI),lin('M104 168L188 170',36,OC),testa(66,166,2,PM,CM,18)];
+const DIS={
+  rcp:()=>[terra(194),supino(),sv('g',{class:'sale'},lin('M206 132L190 186 240 190',19,PA),lin('M206 130L160 78',34,TE),testaL(140,48,-1,PE,CA),lin('M158 82L143 148',13,PE),lin('M160 80L152 116',16,TS),mano(142,150,9)),fre('M100 92V120','M90 116H110L100 132Z')],
+  rcpb:()=>[terra(194),lin('M150 180L200 182 240 183',14,VI),lin('M118 176L152 178',25,OC),testa(90,174,2,PM,CM,17),sv('g',{class:'sale'},lin('M210 136L186 188 236 191',19,PA),lin('M210 134L166 80',34,TE),testaL(146,50,-1,PE,CA),lin('M164 86L136 160',13,PE),lin('M166 82L156 112',16,TS),mano(135,162,8.500)),fre('M100 96V124','M90 120H110L100 136Z')],
+  rcpl:()=>[ret(40,176,280,14,'#3a4246',7),lin('M206 156Q236 140 262 158M206 162Q232 176 262 174',17,OC),lin('M150 156L206 158',48,OC),testa(100,154,2,PM,CM,30),sv('g',{class:'sale',style:'--pr:5px'},pieno('M150 60Q150 20 186 14L230 14Q224 60 206 96L190 134Q180 146 170 134Z',PE),lin('M178 96L176 134',17,PE),lin('M196 92L186 136',17,'#e0ab84'),lin('M172 128Q174 138 180 138',2,'#c98f69')),lin('M214 120Q232 140 226 172',15,PE),fre('M276 82V110','M266 106H286L276 122Z')],
+  pls:()=>[terra(196),lin('M196 172L262 178 324 180',19,'#69507b'),lin('M100 166L190 168',36,OC),lin('M196 166L238 192 290 188',20,VI),lin('M62 178L96 186',11,PM),testaL(68,160,.6,PM,CM,18),lin('M112 160L112 190 80 178',13,OS),mano(78,177,7,PM),lin('M226 130Q258 118 270 148',4.500,RO,{'stroke-dasharray':'9 8'}),pieno('M260 144H280L271 160Z',RO)],
+  chiede:()=>[terra(198),supino(),lin('M206 132L190 186 240 190',19,PA),lin('M206 130L152 96',34,TE),testaL(118,82,-1,PE,CA),lin('M156 100L118 150',13,TS),mano(116,152,8),lin('M160 104L140 150',13,TE),mano(139,152,8),pieno('M20 40Q20 24 36 24H84Q100 24 100 40V54Q100 70 84 70H78L92 84 58 70H36Q20 70 20 54Z','#f3eee2'),sv('text',{x:60,y:54,'text-anchor':'middle','font-size':21,'font-family':'DM Sans,sans-serif','font-weight':600,fill:'#23262e'},'Ehi!')],
+  schiena:()=>[terra(200),lin('M186 192L188 132',20,VI),lin('M186 128L134 92',34,OC),testaL(104,80,-1,PM,CM),lin('M138 100L122 140',12,PM),lin('M250 192L248 126',21,PA),lin('M248 124L240 72',36,TE),testaL(236,40,-1,PE,CA),lin('M238 78L212 46 176 70',14,TS),mano(172,76,9),lin('M242 90L190 128 146 122',13,TE),mano(142,120,8),fre('M150 34L160 58','M150 60L170 52 166 72Z')],
+  pancia:()=>[terra(200),lin('M232 192L226 126',21,PA),lin('M226 124L214 68',36,TE),testaL(216,36,-1,PE,CA),lin('M172 192L174 128',20,VI),lin('M174 126L168 72',34,OC),testaL(160,40,-1,PM,CM),lin('M166 78L140 108 132 140',12,PM),lin('M214 78L200 112 162 108',14,TS),mano(156,106,10),fre('M96 128Q118 124 124 98','M114 100L134 100 126 82Z')],
+  latte1:()=>[lin('M352 80L268 96 128 142',32,TE),lin('M150 134L112 146',26,PE),lin('M262 76L300 56M262 86L304 78',15,OC),lin('M252 84L182 106',42,OC),testaL(140,120,-1,PM,CM,24),lin('M280 14L232 34',26,TS),lin('M232 34L214 58',22,PE),mano(212,62,13),fre('M170 26L182 52','M171 54L192 46 188 68Z')],
+  sangue:()=>[lin('M20 142L340 142',50,PM),pieno('M176 118Q150 108 158 142 156 176 184 168 212 176 208 140 210 110 176 118Z','#c22f25'),ret(148,112,70,60,'#f5f0e6',8),pieno('M172 128Q196 122 198 142 194 160 176 156 164 146 172 128Z','#d9483b',{opacity:.75}),lin('M292 20L226 92',30,TE),lin('M226 92L196 124',22,PE),lin('M184 118L176 146M196 116L190 148M208 118L204 146',12,PE),lin('M78 16L134 92',30,TS),lin('M134 92L164 120',22,'#e0ab84'),fre('M54 72V98','M44 94H64L54 110Z')],
+  laccio:()=>[lin('M20 128L340 128',52,PM),pieno('M250 104Q226 104 234 132 238 156 258 150 276 144 270 122 268 104 250 104Z','#c22f25'),ret(136,96,26,64,'#2a2f33',5),ret(118,84,62,11,'#58626a',5,{transform:'rotate(-14 149 90)'}),lin('M168 176V186H236V176',3,'#ecece9'),sv('text',{x:202,y:208,'text-anchor':'middle','font-size':18,'font-family':'DM Sans,sans-serif',fill:'#ecece9'},'5-7 cm'),sv('g',{},ret(24,24,86,40,'#f5f0e6',6),sv('text',{x:67,y:51,'text-anchor':'middle','font-size':21,'font-family':'DM Sans,sans-serif','font-weight':600,fill:'#23262e'},'14:35'))],
+  petto:()=>[terra(200),ret(250,30,16,166,'#3a4246',4),lin('M224 184L162 138 146 192',21,VI),lin('M226 180L222 104',37,OC),testaL(214,72,-1,PM,CM,18),lin('M220 112L184 142 206 128',13,OS),mano(207,126,8.500,PM),pieno('M172 88l6-14 6 14M190 78',RO,{opacity:0}),lin('M188 96L176 88M184 112L170 112',4.500,RO),lin('M74 192L92 134 124 146 118 192',18,PA),lin('M92 134L104 84',33,TE),testaL(116,54,1,PE,CA),lin('M106 92L140 112 176 118',12,TS),mano(178,118,7)],
+  ictus:()=>[cer(74,96,42,PM),pieno('M32 96A42 42 0 01116 96Q96 72 74 74T32 96Z',CM),cer(58,98,4,'#23262e'),lin('M85 100H95',4,'#23262e'),lin('M54 120Q70 130 78 122L96 128',4,'#7a3a2c'),lin('M152 240V118',26,OC),lin('M198 240V118',26,OC),lin('M175 240V120',40,OC),testa(175,78,0,PM,CM,18),lin('M152 118L136 72',12,PM),lin('M198 118L226 150',12,PM),fre('M238 108V132','M229 130H247L238 145Z'),pieno('M254 60Q254 46 268 46H328Q342 46 342 60V92Q342 106 328 106H282L262 122 266 106Q254 104 254 92Z','#f3eee2'),lin('M268 68q6-8 12 0t12 0 12 0 12 0M268 86q5 7 10 0t14 2 8-6 14 5',3.500,'#23262e')],
+  penna:()=>[lin('M20 160L250 150 330 196',62,VI),lin('M334 20L262 70',30,TE),lin('M262 70L222 82',22,PE),ret(172,56,26,82,'#f0c84b',10),ret(172,56,26,24,'#3f6fb0',8),ret(179,136,12,12,'#e2703a',3),lin('M200 72L176 78M204 88L176 94M202 104L178 110',12,PE),fre('M120 70V98','M110 94H130L120 110Z')],
+  crisi:()=>[terra(196),lin('M196 172L262 178 324 180',19,'#69507b'),lin('M106 168L190 170',36,OC),lin('M196 168L244 190 292 184',20,VI),ret(32,172,74,22,'#7fa6b8',11),testaL(72,156,.6,PM,CM,18),lin('M116 164L104 190 134 194',12,PM),cer(270,68,38,'#f3eee2'),cer(270,68,38,'none',{stroke:'#58626a','stroke-width':5}),lin('M270 68V42M270 68L290 78',4.500,'#23262e'),lin('M40 146L28 138M40 128L30 116M60 116L56 102',4,GR),lin('M150 128L160 116M190 128L198 114',4,GR)],
+  acqua:()=>[pieno('M0 164H360V220H0Z','#3a4246'),pieno('M70 28H206Q226 28 226 50V62H196V54H70Z','#b8c4c6'),ret(56,20,24,46,'#8f989b',4),pieno('M198 62H224V136H198Z','#7cc4e6',{opacity:.85}),lin('M20 150L300 134',42,PM),pieno('M196 116Q222 108 236 122 244 142 220 150 194 152 196 116Z','#d9483b',{opacity:.7}),pieno('M196 112Q212 104 228 112L240 160Q212 170 182 160Z','#7cc4e6',{opacity:.55}),lin('M206 72V108M216 78V112',3,'#e3f4fb'),lin('M184 166L172 184M212 168V188M238 164L250 182',4,'#7cc4e6'),sv('text',{x:306,y:62,'text-anchor':'middle','font-size':38,'font-family':'Playfair Display,Georgia,serif',fill:'#ecece9'},'20'),sv('text',{x:306,y:84,'text-anchor':'middle','font-size':17,'font-family':'DM Sans,sans-serif',fill:'#ecece9'},'minuti')],
+  gambe:()=>[terra(198),ret(268,118,64,12,'#a5703f',4),lin('M276 130V192M324 130V192M324 118V66',8,'#8a5a34'),lin('M184 176L236 118 300 108',20,VI),lin('M104 178L184 180',36,OC),lin('M110 186L186 194',11,PM),testa(66,174,2,PM,CM,18),lin('M214 100Q220 76 246 70',5,RO),pieno('M242 60L262 68 246 82Z',RO)],
+  capo:()=>[terra(200),lin('M150 192V142L198 138V122',21,VI,{opacity:0}),ret(206,142,58,12,'#a5703f',4),lin('M214 154V194M256 154V194M258 142V80',8,'#8a5a34'),lin('M232 134L172 138 168 192',21,VI),lin('M232 130L230 82',36,OC),testaL(222,48,-1,PM,CM,19),lin('M228 88L196 78 206 52',12,PM),ret(192,28,24,28,'#8fd0ea',7),lin('M80 192L84 128',21,PA),lin('M84 126L90 72',35,TE),testaL(98,42,1,PE,CA),lin('M92 80L124 100 156 104',12,TS),mano(158,104,7)],
+  naso:()=>[lin('M264 220L236 150',92,OC),lin('M222 132L198 104',34,PM),cer(168,82,46,PM),pieno('M212 100A46 46 0 00132 50Q160 58 172 78T212 100Z',CM),pieno('M128 88Q112 102 118 108 126 112 136 108Z',PM),cer(146,82,4,'#23262e'),lin('M136 128L148 124',4,'#7a3a2c'),lin('M150 216L128 160',24,OS),lin('M128 160L118 116M132 154L134 110',13,'#c98f69'),pieno('M112 132c4 7 6 10 6 14a6 6 0 01-12 0c0-4 2-7 6-14z','#d9483b'),lin('M210 24Q168 6 128 28',5,RO),pieno('M134 16L114 38 138 40Z',RO)],
+  veleno:()=>[terra(200),ret(70,70,70,122,'#5f9c6d',12),ret(88,44,34,28,'#d9d2c2',5),ret(78,100,54,58,'#f3eee2',5),lin('M94 118L116 142M116 118L94 142',5,'#c22f25'),pieno('M150 184q16-12 34 0 14 10 30 4v6H146z','#5f9c6d',{opacity:.7}),ret(222,48,78,144,'#23262e',13),ret(222,48,78,144,'none',13,{stroke:'#8f989b','stroke-width':4}),ret(231,62,60,98,'#cf3527',5),lin('M250 96q-3 8 6 18t18 7l3-9-8-5-4 4q-7-4-9-9l5-4-3-8z',3,'#fff',{fill:'#fff'}),cer(261,176,6,'#58626a')],
+  zucchero:()=>[terra(200),pieno('M86 60H174L164 192H96Z','#d7e6ea',{opacity:.35}),pieno('M89 92H171L163 188H97Z','#f0a33e'),lin('M146 92L166 34 190 30',7,'#d9483b'),lin('M86 60H174L164 192H96Z',3.500,'#d7e6ea'),...[[214,152],[258,152],[236,112]].map(([x,y])=>[ret(x,y,40,40,'#fbf8f1',5),pieno(`M${x+28} ${y}H${x+36}Q${x+40} ${y} ${x+40} ${y+4}V${y+36}Q${x+40} ${y+40} ${x+36} ${y+40}H${x+28}Z`,'#ddd5c4')])],
+  scossa:()=>[ret(96,26,168,170,'#e7e2d6',12),ret(112,44,136,92,'#cfc8b8',6),...[0,1,2,3].map(i=>[ret(120+i*32,54,24,72,'#f7f4ec',4),ret(126+i*32,i===0?92:92,12,26,i===0?'#cf3527':'#58626a',3)]),ret(112,150,136,30,'#f7f4ec',5),sv('text',{x:180,y:171,'text-anchor':'middle','font-size':17,'font-family':'DM Sans,sans-serif','font-weight':600,fill:'#23262e'},'Tutto giù'),pieno('M46 60L26 104H42L34 140 64 92H47L58 60Z','#f0c84b'),fre('M306 78V112','M296 108H316L306 124Z')],
+  caldo:()=>[terra(200),cer(58,48,24,'#f0c84b'),lin('M58 10V16M58 80V86M20 48H26M90 48H96M31 21L36 26M80 70L85 75M85 21L80 26M36 70L31 75',5,'#f0c84b'),pieno('M150 92Q230 14 330 86Q286 74 240 82T150 92Z','#5f9c6d'),lin('M240 64V196',7,'#8a5a34'),lin('M150 176L208 182 300 186',19,VI,{opacity:0}),lin('M226 184L170 142 148 192',20,PM),lin('M228 180L222 122',35,OC),testaL(212,94,-1,PM,CM,17),ret(190,78,36,10,'#8fd0ea',5),lin('M80 188L98 140 128 148 124 190',17,PA),lin('M98 138L106 104',29,TE),testaL(114,80,1,PE,CA,15),lin('M108 110L142 118',11,TS),ret(142,102,16,26,'#8fd0ea',4),lin('M164 104L174 100M166 112L178 112M164 120L174 124',3.500,'#8fd0ea')],
+  osso:()=>[terra(200),lin('M156 192V150M202 192V150',22,VI),lin('M179 150L179 90',52,OC),testa(179,46,0,PM,CM,21),lin('M150 92L136 134 190 128',14,OS),pieno('M118 122L212 104 206 142Q160 162 118 146Z','#f3eee2'),lin('M206 106L186 66M122 124L168 66',7,'#f3eee2'),lin('M208 92L226 130 214 150',14,OS),lin('M190 126L200 124',13,PM),lin('M108 104L94 96M104 124L88 124M110 144L96 152',4.500,RO)],
+  dente:()=>[terra(200),pieno('M106 52H202L190 192H118Z','#d7e6ea',{opacity:.3}),pieno('M110 96H198L189 188H119Z','#f7f4ec'),lin('M106 52H202L190 192H118Z',3.500,'#d7e6ea'),pieno('M136 122q-10-26 14-24 10 2 16 0 24-4 14 24-4 14-6 28-3 10-7 0l-5-16-5 16q-4 10-7 0-2-14-14-28z','#fff',{stroke:'#c9bfa8','stroke-width':3}),lin('M340 30L284 70',26,TE),lin('M284 70L262 92M284 74L272 102',12,PE),pieno('M238 104q-8-20 10-18 8 2 12 0 18-3 10 18l-5 20q-3 8-5 0l-4-10-4 10q-3 8-5 0z','#fff',{stroke:'#c9bfa8','stroke-width':3,transform:'rotate(180 254 106)'})],
+  salva:()=>[pieno('M0 118Q30 106 60 118T120 118 180 118 240 118 300 118 360 118V220H0Z','#2f6f96'),pieno('M0 118Q30 106 60 118T120 118 180 118 240 118 300 118 360 118V128Q330 118 300 128T240 128 180 128 120 128 60 128 0 128Z','#7cc4e6',{opacity:.6}),testaL(94,108,1,PM,CM,17),lin('M112 126L138 92',12,PM),pieno('M56 128Q90 112 130 130V150H56Z','#2f6f96'),pieno('M282 86H360V220H270Z','#8a7a5c'),lin('M322 86V60',20,PA),lin('M322 58L318 32',30,TE),testaL(312,12,-1,PE,CA,13),lin('M318 40L284 44',11,TS),lin('M284 44Q240 40 210 88',3.500,'#f3eee2'),cer(192,104,20,'none',{stroke:'#f3eee2','stroke-width':12}),lin('M192 84V84.100M192 124V124.100M172 104H172.100M212 104H212.100',12,RO)],
+  puntura:()=>[lin('M20 176L340 168',56,PM),cer(150,146,13,'#d9483b',{opacity:.6}),lin('M150 146L156 134',4,'#23262e'),sv('g',{transform:'translate(96 58) rotate(18)'},sv('ellipse',{cx:-8,cy:-20,rx:12,ry:20,fill:'#d7e6ea',opacity:.8,transform:'rotate(-24)'}),sv('ellipse',{cx:14,cy:-18,rx:11,ry:18,fill:'#d7e6ea',opacity:.8,transform:'rotate(20)'}),sv('ellipse',{cx:0,cy:0,rx:30,ry:17,fill:'#f0c84b'}),lin('M-8-15V15M8-15V15',7,'#23262e'),cer(31,-1,10,'#b98a1e'),cer(35,-3,2.4,'#23262e')),lin('M330 26L262 74',28,TE),lin('M262 74L232 92',20,PE),ret(168,86,78,48,'#8fa9d6',6,{transform:'rotate(24 206 110)'}),lin('M236 92L216 106M244 104L224 118',11,PE)],
+  dae:()=>[pieno('M88 220V104Q88 66 128 60L160 54H200L232 60Q272 66 272 104V220Z',PM),lin('M164 48V20M196 48V20',30,PM,{opacity:0}),ret(160,22,40,40,PM,10),lin('M180 104V176M180 176Q150 172 130 190M180 176Q210 172 230 190',3,'#b87f58',{opacity:.6}),cer(142,128,5,'#b87f58'),cer(218,128,5,'#b87f58'),ret(112,78,44,54,'#f7f4ec',9,{transform:'rotate(-8 134 105)'}),pieno('M137 90L126 108H134L130 122 142 102H134Z','#cf3527'),ret(236,142,40,56,'#f7f4ec',9,{transform:'rotate(8 256 170)'}),pieno('M260 154L249 172H257L253 186 265 166H257Z','#cf3527'),lin('M118 80Q60 60 46 120M272 196Q318 200 322 150',3.500,'#ecece9'),ret(296,92,52,58,'#f0c84b',8),pieno('M322 134c-10-7-16-12-16-20a8 8 0 0116-4 8 8 0 0116 4c0 8-6 13-16 20z','#cf3527')],
+  freddo:()=>[terra(200),lin('M70 34V70M54 43L86 61M86 43L54 61M286 40V76M270 49L302 67M302 49L270 67',4,'#8fd0ea'),pieno('M108 196Q104 116 150 96L180 88 212 96Q256 116 252 196Z','#c65f4c'),pieno('M180 88L212 96Q256 116 252 196H206Q210 130 180 88Z','#9c4436'),lin('M122 160Q180 176 240 158M116 180Q180 194 246 178',4,'#f0c84b',{opacity:.7}),testa(180,62,0,PM,CM,21),lin('M158 48Q180 28 202 48',13,'#3f6fb0'),cer(180,30,8,'#f3eee2')],
+  asma:()=>[testaL(98,102,1,PM,CM,46),cer(120,96,4,'#23262e'),lin('M128 128H138',5,'#7a3a2c'),lin('M66 220V166',80,OC),ret(146,116,62,25,'#d7e6ea',11,{opacity:.75}),pieno('M208 76H236V124Q236 142 218 142H208Z','#3f6fb0'),ret(211,52,22,30,'#b8c4c6',4),lin('M340 190L276 146',28,OS),lin('M276 146L244 106M270 140L232 134',13,PM),fre('M222 14V30','M212 28H232L222 44Z')]};
+const quadro=(k,batte)=>sv('svg',{class:'dis'+(batte?' batte':''),viewBox:'0 0 360 220','aria-hidden':'true'},sv('defs',{},sv('clipPath',{id:'q'+(quadro.n=(quadro.n||0)+1)},sv('rect',{width:360,height:220,rx:0}))),sv('g',{'clip-path':'url(#q'+quadro.n+')'},DIS[k]()));
+/* ===== Le guide =====
+   {n nome, s in breve, d disegno, su:true tra le urgenze, ora:true chiama subito, p passi [testo, dettaglio, disegno], no cose da non fare, ch quando chiamare, w parole per la ricerca, r:chi apre il ritmo}
+   Fonti: linee guida ERC 2025 nella traduzione dell'Italian Resuscitation Council (cap. 4, 9 e 12); per ustioni ERC 2021; LICE per le convulsioni; NHS per naso, fratture, scossa, svenimento, veleni; Altroconsumo e MSD per zecche e animali del mare. Lette a dicembre 2026. */
+const GUIDE={
+  rcp:{n:'Non risponde e non respira',s:'Massaggio cardiaco',d:'rcp',su:true,ora:true,r:'a',w:'arresto cardiaco infarto svenuto incosciente defibrillatore dae rianimazione',
+    p:[['Guarda che il posto sia sicuro, poi chiamalo forte e scuotigli le spalle.','',"chiede"],['Non risponde: chiama il 112 e metti il vivavoce.','Chi risponde ti guida passo per passo. Se c\'è qualcuno, mandalo a prendere il defibrillatore.'],['Guarda il petto per non più di 10 secondi.','Se non si alza, o se fa solo respiri strani e rumorosi ogni tanto, non sta respirando.'],['Metti il palmo al centro del petto, l\'altra mano sopra, braccia dritte.','','rcp'],['Premi forte e veloce: 5 centimetri, 100-120 volte al minuto.','Lascia risalire il petto ogni volta. Non fermarti.'],['Se sai fare i soffi: 30 compressioni, 2 soffi.','Se non li sai fare, o non vuoi, continua solo a premere: va bene lo stesso.'],['Arriva il defibrillatore? Accendilo e fai quello che dice la voce.','Le piastre vanno sulla pelle nuda e asciutta: una sotto la clavicola destra, l\'altra sul fianco sinistro sotto l\'ascella.','dae'],['Continua finché arriva l\'ambulanza o ricomincia a respirare.','Ogni due minuti datevi il cambio.']],
+    no:['Non aver paura di fargli male: senza massaggio non ha possibilità.','Non perdere tempo a cercare il polso.']},
+  bimbo:{n:'Bambino che non respira',s:'Fino all\'adolescenza',d:'rcpl',su:true,ora:true,r:'b',w:'neonato lattante rianimazione pediatrica',
+    p:[['Chiamalo e toccalo. Non risponde: chiama il 112 in vivavoce.',''],['Apri la bocca al respiro: solleva il mento.','Se ha meno di un anno la testa resta dritta, non piegata indietro.'],['Non respira: dai 5 soffi piccoli, di un secondo.','Il petto deve alzarsi. Con un lattante la tua bocca copre bocca e naso insieme.'],['Meno di un anno: circonda il petto con le mani e premi con i due pollici.','Al centro, un terzo dello spessore del petto.','rcpl'],['Più di un anno: una mano sola, o due se serve.','Al centro del petto, un terzo dello spessore.','rcpb'],['30 compressioni e 2 soffi, sempre a 100-120 al minuto.','Se hai fatto il corso pediatrico: 15 e 2. Se non te la senti di soffiare, premi soltanto.'],['Il defibrillatore si usa anche sui bambini.','Sotto i 25 chili, se c\'è, scegli la modalità pediatrica: una piastra davanti e una dietro.']],
+    no:['Non scuotere mai un neonato.','Non cercare oggetti in bocca alla cieca con le dita.']},
+  soffoca:{n:'Sta soffocando',s:'Adulti e bambini oltre un anno',d:'pancia',su:true,w:'boccone cibo gola heimlich ostruzione strozza',
+    p:[['Chiedi: «Stai soffocando?». Se tossisce, fallo tossire.','Finché tossisce forte sta facendo da solo la cosa migliore.'],['Non riesce a tossire: chiama il 112, o fallo chiamare.',''],['Piegalo in avanti e dai fino a 5 colpi decisi tra le scapole.','Con il palmo, uno alla volta: guarda se l\'oggetto esce.','schiena'],['Non basta: abbraccialo da dietro e spingi fino a 5 volte.','Pugno chiuso tra l\'ombelico e lo sterno. Tira forte verso di te e in alto.','pancia'],['Alterna 5 colpi e 5 spinte finché respira.',''],['Se perde i sensi, stendilo e comincia il massaggio cardiaco.','']],
+    no:['Non infilare le dita in bocca alla cieca: puoi spingere più giù.','Con una donna incinta o una persona molto robusta, spingi al centro del petto invece che sulla pancia.'],ch:'Dopo le spinte sulla pancia fallo vedere da un medico, anche se sta bene.'},
+  soffocab:{n:'Un neonato soffoca',s:'Sotto un anno',d:'latte1',su:true,ora:true,w:'lattante boccone bimbo gola',
+    p:[['Se piange o tossisce forte, lascialo tossire e guardalo.',''],['Non riesce: fai chiamare il 112.','Se sei solo, chiama tu in vivavoce mentre cominci.'],['Mettilo a pancia in giù sul tuo avambraccio, testa più bassa del petto.','Tieni ferma la testa con la mano, senza stringere la gola.','latte1'],['Dai fino a 5 colpi tra le scapole.','Con il palmo, decisi ma misurati.'],['Giralo a pancia in su: 5 compressioni al centro del petto.','Con i due pollici, le mani attorno al petto. Come il massaggio, ma più secche e lente.','rcpl'],['Alterna 5 e 5 finché piange, tossisce o respira.',''],['Se si lascia andare, comincia con 5 soffi e poi il massaggio.','']],
+    no:['Mai le spinte sulla pancia sotto un anno.','Togli l\'oggetto dalla bocca solo se lo vedi bene, e con un solo tentativo.']},
+  sangue:{n:'Perde molto sangue',s:'Ferite profonde',d:'sangue',su:true,ora:true,w:'emorragia taglio ferita laccio amputazione',
+    p:[['Premi subito forte sulla ferita, con quello che hai di pulito.','Un panno, una maglietta, la mano. Se puoi, metti i guanti.','sangue'],['Chiama il 112 in vivavoce mentre premi.',''],['Non togliere la pressione per guardare.','Se il panno si inzuppa, mettine un altro sopra.'],['Fallo sdraiare e coprilo.',''],['Un braccio o una gamba che non smette? Serve un laccio.','Largo almeno qualche centimetro, 5-7 cm sopra la ferita e mai su un gomito o un ginocchio. Stringi finché il sangue si ferma e scrivi l\'ora.','laccio']],
+    no:['Non togliere un oggetto conficcato: premi ai lati.','Una volta messo, il laccio lo toglie solo un medico.'],ch:'Se si è staccato un dito: avvolgilo in un panno pulito e umido, chiudilo in un sacchetto, e metti quello in un altro sacchetto con ghiaccio e acqua. Mai a contatto diretto col ghiaccio.'},
+  petto:{n:'Dolore al petto',s:'Può essere un infarto',d:'petto',su:true,ora:true,w:'infarto cuore braccio oppressione',
+    p:[['Chiama il 112 se il dolore stringe o pesa e non passa in pochi minuti.','Può arrivare a braccio, collo, mandibola o schiena, con sudore freddo, nausea o fiato corto. A volte c\'è solo il fiato corto.'],['Fallo sedere comodo e fermo.','Schiena appoggiata, vestiti slacciati.','petto'],['Chiedi al 112 se può masticare un\'aspirina.','Mai se è allergico.'],['Se ha già uno spray o una pastiglia per l\'angina, aiutalo a prenderla.',''],['Resta con lui. Se non risponde più e non respira, comincia il massaggio.','']],
+    no:['Non farlo camminare e non portarlo tu in ospedale.','Non aspettare per vedere se passa.']},
+  ictus:{n:'Faccia storta, parla male',s:'Può essere un ictus',d:'ictus',su:true,ora:true,w:'ictus paralisi braccio debole',
+    p:[['Digli di sorridere.','Un lato della bocca resta giù?','ictus'],['Digli di alzare tutte e due le braccia.','Una cade o non si alza?'],['Digli di ripetere una frase semplice.','Le parole escono confuse o strane?'],['Basta un solo segno: chiama il 112.','Anche se passa dopo poco.'],['Guarda l\'ora in cui è cominciato.','È la prima cosa che chiederanno: alcune cure funzionano solo nelle prime ore.'],['Tienilo sdraiato con la testa un po\' alzata. Se è incosciente ma respira, mettilo su un fianco.','']],
+    no:['Non dargli da bere, da mangiare o medicine, nemmeno l\'aspirina.']},
+  allergia:{n:'Allergia grave',s:'Gonfiore, fiato corto',d:'penna',su:true,ora:true,w:'anafilassi shock ape arachidi adrenalina gonfiore',
+    p:[['Riconoscila: gonfiore di faccia o gola, respiro che fischia, macchie sulla pelle, capogiro.','Di solito in pochi minuti dopo un cibo, una puntura o una medicina.'],['Chiama il 112 e di\' «anafilassi».',''],['Ha la penna di adrenalina? Usala subito, sul lato esterno della coscia.','Anche attraverso i vestiti. Segui le istruzioni scritte sulla penna.','penna'],['Fallo stare seduto se respira male, sdraiato se gli gira la testa.','Non farlo alzare di colpo.'],['Dopo 5 minuti non migliora? Una seconda penna, se c\'è.','']],
+    no:['Non aspettare che l\'antistaminico faccia effetto: qui serve l\'adrenalina.'],ch:'Deve andare in ospedale anche se si riprende: i sintomi possono tornare.'},
+  fianco:{n:'Non risponde ma respira',s:'Mettilo su un fianco',d:'pls',ora:true,w:'svenuto incosciente ubriaco posizione laterale sicurezza coma',
+    p:[['Chiama il 112.',''],['Mettiti in ginocchio accanto a lui e apri verso di te il braccio più vicino.',''],['Porta l\'altra mano sotto la sua guancia e piega il ginocchio lontano.',''],['Tira quel ginocchio verso di te: rotola sul fianco.','','pls'],['Inclina un po\' indietro la testa, con la bocca verso il basso.','Così respira e non soffoca se vomita.'],['Controlla che respiri, almeno ogni minuto.','Se smette, giralo sulla schiena e comincia il massaggio.']],
+    no:['Non muoverlo se è caduto dall\'alto o ha avuto un incidente, a meno che non sia in pericolo o non riesca a respirare.','Non dargli da bere.']},
+  crisi:{n:'Convulsioni',s:'Si irrigidisce e trema',d:'crisi',w:'epilessia attacco febbre bambino trema',
+    p:[['Guarda l\'ora.','','crisi'],['Sposta le cose dure e metti qualcosa di morbido sotto la testa.',''],['Slaccia il colletto e togli gli occhiali.',''],['Appena puoi, giralo su un fianco.',''],['Restagli vicino finché si riprende del tutto.','Dopo può essere confuso: parlagli piano.']],
+    no:['Non tenerlo fermo.','Non mettergli niente in bocca: non può ingoiare la lingua.'],ch:'Chiama il 112 se dura più di 5 minuti, se è la prima volta, se ne arriva un\'altra subito, se si è fatto male, se è incinta o se non si riprende.'},
+  ustione:{n:'Ustione',s:'Acqua corrente, 20 minuti',d:'acqua',w:'bruciatura scottatura olio fuoco ferro',
+    p:[['Allontana dal calore e metti subito sotto l\'acqua corrente fresca.','Per 20 minuti veri. Non gelata.','acqua'],['Togli anelli, orologio e vestiti intorno.','Tranne quello che è attaccato alla pelle.'],['Copri con pellicola da cucina o garza pulita, senza stringere.',''],['Tieni caldo il resto del corpo.','Soprattutto con i bambini.']],
+    no:['Niente ghiaccio, dentifricio, burro, olio o creme.','Non bucare le bolle.'],ch:'Vai al pronto soccorso se è più grande della sua mano, se è su faccia, mani, piedi, genitali o una giuntura, se la pelle è bianca o nera, se è un bambino piccolo o se viene da corrente o prodotti chimici. Se è molto estesa o ha respirato fumo, chiama il 112.'},
+  svenuto:{n:'Sta per svenire',s:'Gira la testa, è pallido',d:'gambe',w:'svenimento mancamento pressione bassa capogiro',
+    p:[['Fallo sdraiare subito e alzagli le gambe.','Su una sedia, uno zaino, le tue ginocchia.','gambe'],['Slaccia i vestiti stretti e fai entrare aria.',''],['Di solito si riprende in un minuto.','Fallo restare sdraiato ancora un po\', poi seduto, poi in piedi.'],['Quando è ben sveglio può bere.','']],
+    no:['Non tenerlo in piedi o seduto.','Niente schiaffi, acqua in faccia o alcol da annusare.'],ch:'Se non si riprende entro un minuto chiama il 112 e controlla che respiri. Chiama anche se ha dolore al petto, se è successo durante uno sforzo, se è incinta o se cadendo ha battuto la testa.'},
+  testa:{n:'Botta in testa',s:'I segnali da guardare',d:'capo',w:'trauma cranico caduta commozione bernoccolo',
+    p:[['Fallo sedere e fermare: basta gioco o sport per oggi.','','capo'],['Freddo sul bernoccolo, avvolto in un panno.','Dieci o quindici minuti.'],['Non lasciarlo solo per le prime 24 ore.','Può dormire: controlla ogni tanto che si svegli normalmente.']],
+    no:['Non farlo guidare.','Se è caduto dall\'alto o ha male al collo, non muoverlo.'],ch:'Chiama il 112 o vai al pronto soccorso se ha perso i sensi, vomita più volte, è confuso o molto assonnato, ha un mal di testa che cresce, vede doppio, ha convulsioni, perde sangue o liquido chiaro da naso o orecchie. Anche senza questi segni se ha meno di un anno, è molto anziano o prende farmaci che fluidificano il sangue.'},
+  veleno:{n:'Ha ingoiato qualcosa',s:'Detersivi, medicine, piante',d:'veleno',w:'avvelenamento intossicazione candeggina funghi antiveleni pastiglie pila',
+    p:[['Se sta male, è assonnato o non respira bene: chiama il 112.',''],['Se sta bene: chiama subito un centro antiveleni, giorno e notte.','I numeri sono qui sotto.'],['Tieni in mano la confezione, il farmaco o la pianta.','Ti chiederanno che cosa, quanto, quando, e quanto pesa.','veleno'],['È finito sulla pelle o negli occhi? Acqua corrente per 20 minuti.','Togli i vestiti bagnati e le lenti a contatto.'],['È gas o fumo? Prima tutti fuori, all\'aria.','']],
+    no:['Non farlo vomitare.','Niente latte, acqua o altro, se non te lo dicono loro.'],ch:'Una pila a bottone ingoiata è sempre un\'urgenza: vai subito al pronto soccorso, anche se sta bene.'},
+  zucchero:{n:'Diabetico che sta male',s:'Zucchero troppo basso',d:'zucchero',w:'ipoglicemia diabete insulina sudore confuso',
+    p:[['Riconoscilo: trema, suda, è confuso, nervoso o strano, all\'improvviso.',''],['È sveglio e riesce a ingoiare? Dagli zucchero.','15-20 grammi: tre o quattro bustine o zollette, oppure un bicchiere piccolo di succo o di bibita non dietetica.','zucchero'],['Aspetta 15 minuti. Se non va meglio, ripeti.',''],['Quando sta bene, uno spuntino.','Pane, biscotti, un frutto.']],
+    no:['Se non è sveglio non mettergli niente in bocca: chiama il 112.','Non dargli insulina.'],ch:'Chiama il 112 se perde i sensi o se dopo due volte non migliora.'},
+  asma:{n:'Attacco d\'asma',s:'Respira a fatica e fischia',d:'asma',w:'inalatore broncospasmo fiato respiro',
+    p:[['Fallo sedere dritto, un po\' in avanti, e parlagli con calma.',''],['Aiutalo a usare il suo spray, quello per le crisi.','Meglio con il distanziatore. La dose è quella scritta dal suo medico.','asma'],['Slaccia i vestiti e allontana fumo, polvere o animali.','']],
+    no:['Non farlo sdraiare.'],ch:'Chiama il 112 se non riesce a finire una frase, se ha le labbra blu, se è esausto, se non ha lo spray o se lo spray non basta.'},
+  naso:{n:'Sangue dal naso',s:'Testa in avanti',d:'naso',w:'epistassi',
+    p:[['Fallo sedere con la testa un po\' in avanti.','','naso'],['Stringi la parte morbida del naso per 10-15 minuti.','Senza lasciare per controllare. Intanto respira con la bocca.'],['Poi niente soffiate, sforzi o bevande bollenti per qualche ora.','']],
+    no:['Non piegare la testa indietro: il sangue va in gola.','Non mettere cotone o fazzoletti in profondità.'],ch:'Vai al pronto soccorso se dopo 15 minuti non smette, se è molto, se viene da un colpo in testa o se gira la testa.'},
+  osso:{n:'Rotto o slogato',s:'Tienilo fermo',d:'osso',w:'frattura distorsione caviglia polso braccio caduta',
+    p:[['Lascialo nella posizione in cui è, e sostienilo.','Un cuscino, una sciarpa al collo, la tua mano.','osso'],['Togli anelli e orologio prima che si gonfi.',''],['Freddo avvolto in un panno, 15-20 minuti.',''],['Se è solo una storta: riposo, freddo, fascia non stretta e piede in alto.','']],
+    no:['Non provare a raddrizzare.','Niente cibo o acqua se può servire un\'operazione.'],ch:'Chiama il 112 se è la gamba, il bacino, la schiena o il collo, se si vede l\'osso, se la parte è fredda o senza sensibilità. Per il resto, pronto soccorso se non riesce ad appoggiare o a muovere.'},
+  puntura:{n:'Punture e morsi',s:'Ape, zecca, medusa, vipera',d:'puntura',w:'vespa calabrone tracina riccio mare insetto ragno cane serpente',
+    p:[['Ape: togli subito il pungiglione raschiando con una tessera.','Poi lava e metti freddo. Se si gonfia la faccia o respira male è un\'allergia grave: chiama il 112.','puntura'],['Zecca: prendila con una pinzetta vicino alla pelle e tira piano, dritto.','Disinfetta dopo. Per 30-40 giorni guarda se compare una macchia rossa che si allarga, o la febbre: in quel caso dal medico.'],['Medusa: sciacqua con acqua di mare e togli i filamenti con una tessera.','Poi freddo, senza ghiaccio a contatto.'],['Tracina, il pesce nella sabbia: piede in acqua calda per almeno 30 minuti.','40-45 gradi: prova prima con la tua mano.'],['Vipera: chiama il 112 e tienilo fermo, con l\'arto immobile.','Togli anelli e scarpe strette.'],['Cane o gatto: lava a lungo con acqua e sapone, poi dal medico.','Può servire l\'antibiotico o l\'antitetanica.']],
+    no:['Zecca: niente olio, alcol o fiammiferi.','Medusa: niente acqua dolce, ammoniaca o pipì.','Vipera: non tagliare, non succhiare, niente laccio o ghiaccio.']},
+  scossa:{n:'Ha preso la scossa',s:'Prima stacca la corrente',d:'scossa',w:'elettrica corrente folgorato salvavita',
+    p:[['Non toccarlo. Stacca la corrente dal quadro.','','scossa'],['Non si può? Allontana il filo con qualcosa di asciutto che non sia metallo.','Una scopa di legno, una sedia di plastica. Stai su qualcosa di asciutto.'],['Se non risponde e non respira: 112 e massaggio cardiaco.',''],['Se c\'è un\'ustione, acqua corrente, ma solo a corrente staccata.','']],
+    no:['Con i tralicci e i cavi della strada resta lontano e chiama il 112.'],ch:'Fallo vedere da un medico anche se sta bene: il cuore può risentirne dopo.'},
+  caldo:{n:'Colpo di calore',s:'Scotta ed è confuso',d:'caldo',w:'sole insolazione estate',
+    p:[['Portalo all\'ombra o al fresco e togli i vestiti in più.',''],['È confuso, agitato o assonnato? Chiama il 112: è grave.',''],['Raffreddalo subito, più che puoi.','Acqua fredda addosso, panni bagnati, aria. Meglio ancora in una vasca, con la testa fuori.','caldo'],['Continua almeno 15 minuti, o finché torna lucido.',''],['Se è ben sveglio, acqua a piccoli sorsi.','']],
+    no:['Niente alcol, né da bere né sulla pelle.','Mai lasciare bambini o animali in auto, nemmeno per poco.']},
+  freddo:{n:'È gelato',s:'Ipotermia',d:'freddo',w:'assideramento neve montagna acqua gelida',
+    p:[['Portalo al riparo dal vento.',''],['Togli i vestiti bagnati e mettilo in coperte asciutte.','Copri anche la testa e isola da terra.','freddo'],['Scalda prima il petto e la schiena, non mani e piedi.',''],['Se è ben sveglio, una bevanda calda e dolce.','']],
+    no:['Niente alcol, docce calde o massaggi.'],ch:'Chiama il 112 se è confuso, assonnato, parla male o ha smesso di tremare.'},
+  annega:{n:'Sta annegando',s:'Aiuta senza entrare',d:'salva',ora:true,w:'mare piscina acqua bagnino',
+    p:[['Chiama aiuto e il 112.',''],['Lancia qualcosa che galleggia, o allunga un bastone.','Resta a riva: chi si butta senza esserne capace spesso annega anche lui.','salva'],['Fuori dall\'acqua: non respira? 5 soffi, poi massaggio cardiaco.','Continua con 30 compressioni e 2 soffi.'],['Defibrillatore: prima asciuga il petto.',''],['Se respira, mettilo su un fianco e coprilo.','']],
+    no:['Non spingere sulla pancia per far uscire l\'acqua.'],ch:'Va visto da un medico anche se sembra a posto.'},
+  dente:{n:'Dente saltato via',s:'Si può salvare',d:'dente',w:'caduta bocca dentista',
+    p:[['Cerca il dente e prendilo dalla corona, mai dalla radice.',''],['Mettilo nel latte, o tra la guancia e i denti se non c\'è rischio di ingoiarlo.','','dente'],['Fagli mordere una garza se sanguina.',''],['Corri dal dentista o al pronto soccorso: entro un\'ora è meglio.','']],
+    no:['Non strofinarlo, non asciugarlo e non metterlo nell\'acqua del rubinetto.','Un dente da latte non si rimette al suo posto.']}};
+/* centri antiveleni aperti giorno e notte, come nelle schede di sicurezza di settembre 2026 */
+const CAV=[['Milano, Niguarda','02 66101029'],['Pavia, Maugeri','0382 24444'],['Bergamo, Papa Giovanni XXIII','800 883300'],['Verona, Borgo Trento','800 011858'],['Firenze, Careggi','055 7947819'],['Roma, Gemelli','06 3054343'],['Roma, Umberto I','06 49978000'],['Roma, Bambino Gesù (bambini)','06 68593726'],['Napoli, Cardarelli','081 5453333'],['Foggia, Riuniti','800 183459']];
+const CASSETTA=['Guanti usa e getta','Garze sterili','Cerotti di varie misure','Bende e una fascia elastica','Rotolo di cerotto','Disinfettante per la pelle','Soluzione fisiologica','Forbici con la punta tonda','Pinzetta','Ghiaccio istantaneo','Termometro','Coperta termica','Pellicola da cucina per le ustioni','Le medicine che prendete sempre','Un foglio con i numeri utili'];
+/* ===== Sangue freddo =====
+   roba/{indice o id} {n, c'è: si, scade:'AAAA-MM'}   cassetta di casa: gli indici sono le voci di CASSETTA
+   chi/{id} {n nome, t telefono, r chi è}
+   imp/main {nome, nato, all, mal, far, sang}  la scheda da mostrare */
+let g=null,q='',rit=null;App.extra=()=>({g});
+const I=()=>D.imp(),tel=t=>'tel:'+t.replace(/[^\d+]/g,'');
+const sos=()=>el('a',{class:'sos',href:'tel:112'},ic(TEL),'Chiama il 112');
+const TEL='M6.500 3.500h3l1.500 4-2 1.500a11 11 0 006 6l1.500-2 4 1.500v3a2 2 0 01-2.200 2A17 17 0 014.500 5.700a2 2 0 012-2.200z';
+/* leggere ad alta voce, così le mani restano libere */
+const voce=()=>self.speechSynthesis;let parla=false;
+function leggi(G){const s=voce();if(!s)return;if(parla){s.cancel();parla=false;App.disegna();return}s.cancel();parla=true;const t=[G.ora?'Chiama il 112.':'',...G.p.map((p,i)=>(i+1)+'. '+p[0]+' '+p[1]),...(G.no||[]),G.ch||''].filter(Boolean);t.forEach((x,i)=>{const u=new SpeechSynthesisUtterance(x);u.lang='it-IT';u.rate=.95;const v=s.getVoices().find(v=>v.lang.startsWith('it'));if(v)u.voice=v;if(i===t.length-1)u.onend=()=>{parla=false;if(g&&!rit)App.disegna()};s.speak(u)});App.disegna()}
+const zitto=()=>{if(parla){voce()?.cancel();parla=false}};
+const apriG=k=>{zitto();g=k;App.disegna();scrollTo(0,0)};
+function vistaAiuto(){if(rit)return vistaRitmo();if(g&&GUIDE[g])return vistaGuida(GUIDE[g]);
+  const box=el('div'),f=()=>{const w=norma(q).split(/\s+/).filter(x=>x.length>1),l=Object.entries(GUIDE).filter(([,G])=>w.every(p=>norma([G.n,G.s,G.w].join(' ')).includes(p)));
+    const t=([k,G])=>el('button',{onclick:()=>apriG(k)},quadro(G.d),el('b',{},G.n),el('small',{},G.s)),r=([k,G])=>el('button',{class:'li',onclick:()=>apriG(k)},el('span',{class:'t'},G.n,el('small',{},G.s)),ic('dx'));
+    box.replaceChildren(...(w.length?l.length?[el('div',{class:'urg'},l.map(t))]:[el('p',{class:'nil'},'Non trovo questa parola. Se hai un dubbio serio chiama il 112: rispondono anche solo per un consiglio su che cosa fare.')]:[el('div',{class:'urg'},l.filter(x=>x[1].su).map(t)),el('section',{class:'sec'},el('h2',{},'E poi'),el('div',{class:'alt'},l.filter(x=>!x[1].su).map(r)))]))};f();
+  return[sos(),el('input',{class:'in',type:'search',style:'margin-top:16px',placeholder:'Che cosa succede? Per esempio: ape','aria-label':'Cerca che cosa succede','data-k':'q',value:q,oninput:e=>{q=e.target.value;f()}}),box,el('p',{class:'mut sm',style:'margin-top:34px;max-width:60ch'},'Se il tasto rosso non fa partire la chiamata, componi il 112 dal telefono: funziona anche senza credito. Nelle zone dove il 112 non è ancora il numero unico risponde il 118: va bene lo stesso. Queste pagine aiutano mentre aspetti, non sostituiscono i soccorritori né un corso.')]}
+const numeriCav=()=>CAV.map(([n,t])=>el('div',{class:'li'},el('span',{class:'t'},n),el('a',{class:'tel',href:tel(t),'aria-label':'Chiama '+n+', '+t},t)));
+function vistaGuida(G){const due=innerWidth>820,prima=G.p.find(p=>p[2])?.[2];
+  const passi=el('ol',{class:'passi'},G.p.map(([t,d,i])=>el('li',{},el('div',{},t,d?el('small',{},d):null,i&&!(due&&i===G.d)?quadro(i):null))));
+  const no=G.no?.length?el('section',{class:'mai'},el('h2',{},'Da non fare'),G.no.map(t=>el('p',{},t))):null,ch=[G.ch?el('p',{class:'quando'},G.ch):null,g==='veleno'?el('section',{class:'sec'},el('h2',{},'Centri antiveleni'),el('p',{class:'mut sm',style:'margin:6px 0 4px'},'Giorno e notte, da tutta Italia. Se uno è occupato prova il successivo.'),numeriCav()):null];
+  const ritmo=G.r?el('button',{class:'btn wide',style:'min-height:58px;font-size:18px;margin-top:16px',onclick:()=>{zitto();rit={chi:G.r,on:false,sof:G.r==='b'};App.disegna();scrollTo(0,0)}},'Dammi il ritmo'):null;
+  const leg=voce()?el('button',{class:'ghost',style:'margin-top:16px','aria-pressed':String(parla),onclick:()=>leggi(G)},ic('M5 9.500v5h3.500L13 18.500v-13L8.500 9.500zM16 9.500a4 4 0 010 5M18.500 7a8 8 0 010 10'),parla?'Basta così':'Leggi a voce alta'):null;
+  const ind=el('button',{class:'indietro',onclick:()=>apriG(null)},ic('indietro'),'Tutto il resto'),tit=el('h2',{class:'titolo'},G.n);
+  return due?[ind,el('div',{class:'cols',style:'margin-top:6px'},el('div',{},tit,ritmo?el('div',{style:'max-width:320px'},ritmo):null,passi,ch),el('div',{},quadro(G.d),el('div',{style:'margin-top:16px'},sos()),leg,no))]
+    :[ind,tit,ritmo,leg,passi,no,ch,el('div',{class:'giu'},sos())]}
+
+/* ---- il ritmo: 110 al minuto. I suoni si preparano un po' prima, così non perdono colpi ---- */
+let ax=null,tm=null,wl=null;
+const BPM=110,PASSO=60/BPM;
+function suona(t,f,d=.05,v=.5){const o=ax.createOscillator(),a=ax.createGain();o.frequency.value=f;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(v,t+.004);a.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(a).connect(ax.destination);o.start(t);o.stop(t+d+.02)}
+function via(){const A=self.AudioContext||self.webkitAudioContext;try{ax??=new A();ax.resume?.()}catch(e){ax=null}
+  const ora=()=>ax?ax.currentTime:performance.now()/1000;rit.on=true;rit.t0=ora()+.15;rit.pros=rit.t0;rit.k=0;rit.fase=rit.chi==='b'&&!rit.fatti5?'cinque':'premi';rit.fatti5=true;rit.eventi=[];if(rit.fase==='cinque')rit.pros+=0;
+  navigator.wakeLock?.request?.('screen').then(w=>wl=w).catch(()=>{});
+  const giro=()=>{if(!rit?.on)return;const n=ora();
+    while(rit.pros<n+.25){if(rit.fase==='cinque'){for(let i=0;i<5;i++)rit.eventi.push([rit.pros+i*2,'s',i+1,5]);if(ax)for(let i=0;i<5;i++)suona(rit.pros+i*2,520,.7,.18);rit.pros+=10.500;rit.fase='premi'}
+      else if(rit.sof&&rit.k===30){for(let i=0;i<2;i++){rit.eventi.push([rit.pros+i*2,'s',i+1,2]);if(ax)suona(rit.pros+i*2,520,.7,.18)}rit.pros+=4.200;rit.k=0}
+      else{rit.k=rit.sof?rit.k+1:rit.k%100+1;rit.eventi.push([rit.pros,'c',rit.k]);if(ax)suona(rit.pros,rit.k%10===0?1175:880);rit.pros+=PASSO}}
+    while(rit.eventi.length&&rit.eventi[0][0]<=n)mostraB(rit.eventi.shift());const s=Math.max(0,Math.floor(n-rit.t0)),c=$('#tempo');if(c)c.textContent=Math.floor(s/60)+':'+p2(s%60)+(s>=115&&s%120>=115||s>=120&&s%120<6?', datevi il cambio':'');tm=setTimeout(giro,25)};giro()}
+function mostraB([,t,k,d]){const c=$('#conta'),b=$('#fig');if(!c)return;if(t==='c'){c.className='conta';c.textContent=k;const s=b?.querySelector('.sale');if(s&&!fermo())s.animate([{transform:'none'},{transform:'translateY('+(rit.chi==='l'?5:7)+'px)',offset:.35},{transform:'none'}],{duration:PASSO*950,easing:'ease-in-out'})}else{c.className='conta sof';c.textContent='Soffia, '+k+' di '+d}}
+function basta(){if(rit)rit.on=false;clearTimeout(tm);wl?.release?.().catch(()=>{});wl=null}
+const CHI={a:['Adulto','rcp','Al centro del petto, 5 centimetri. Lascia risalire ogni volta.'],b:['Bambino','rcpb','Una mano o due al centro del petto, un terzo dello spessore.'],l:['Sotto un anno','rcpl','Due pollici al centro del petto, le mani intorno. Un terzo dello spessore.']};
+function vistaRitmo(){const C=CHI[rit.chi],bim=rit.chi!=='a',ri=()=>{const on=rit.on;basta();if(on)via()};
+  const fig=el('div',{id:'fig'},quadro(C[1])),b=el('button',{class:'btn',onclick:()=>{rit.on?basta():via();App.disegna()}},rit.on?'Fermati':'Comincia');
+  return el('div',{class:'ritmo'},el('div',{style:'text-align:left'},el('button',{class:'indietro',onclick:()=>{basta();rit=null;App.disegna();scrollTo(0,0)}},ic('indietro'),'Le istruzioni')),segm(Object.entries(CHI).map(([k,v])=>[k,v[0]]),rit.chi,k=>{rit.chi=k;rit.sof=k!=='a'||rit.sof;rit.fatti5=false;ri();App.disegna()},'A chi'),el('div',{style:'margin-top:10px'},segm([[false,'Solo compressioni'],[true,'30 e 2 soffi']],rit.sof,v=>{rit.sof=v;rit.k=0;App.disegna()},'Con o senza soffi')),el('div',{style:'margin:12px auto 0;max-width:'+(innerWidth>820?440:310)+'px'},fig),el('div',{id:'conta',class:'conta','aria-hidden':'true'},rit.on?'':'110'),el('p',{id:'tempo',class:'mut',style:'min-height:24px'},rit.on?'':'compressioni al minuto'),el('p',{style:'margin-top:6px;font-size:18px'},C[2]),bim?el('p',{class:'mut sm',style:'margin-top:10px'},'Con un bambino si comincia con 5 soffi, se te la senti.'):null,
+    el('div',{class:'giu',style:'display:grid;gap:10px'},b,sos()))}
+
+/* ---- la scheda per i soccorritori ---- */
+const VOCI=[['all','Allergie',1],['mal','Malattie'],['far','Medicine che prendo'],['sang','Gruppo sanguigno']];
+function vistaScheda(){const i=I(),ch=D.lista('chi'),piena=i.nome||VOCI.some(v=>i[v[0]]);
+  if(!piena&&!ch.length)return el('div',{style:'max-width:560px'},el('h2',{class:'titolo'},'Se tocca a te'),el('p',{class:'mut',style:'margin:12px 0 20px'},'Scrivi allergie, malattie, medicine e chi avvisare. Chi ti aiuta le legge in un attimo. Va bene anche per un genitore o un figlio.'),el('button',{class:'btn',onclick:()=>apri('scheda',{...i})},'Scrivi la scheda'),el('p',{class:'mut sm',style:'margin-top:22px'},'Riempi anche la cartella clinica del telefono: su iPhone è in Salute, e i soccorritori la vedono senza sbloccarlo.'));
+  const anni=i.nato?Math.floor(diffG(i.nato,dk())/365.25):null;
+  return el('div',{class:'cols'},el('div',{class:'sch-s'},el('h2',{},i.nome||'La mia scheda'),anni!=null&&anni>=0?el('span',{style:'font-size:16px'},pl(anni,'anno','anni')+', '+fdata(i.nato,{day:'numeric',month:'long',year:'numeric'})):null,VOCI.map(([k,n,al])=>i[k]?el('div',{class:al?'al':null},el('span',{},n),el('b',{},i[k])):null),ch.length?el('div',{},el('span',{},'Da avvisare'),ch.map(c=>el('b',{style:'display:block;margin-top:4px'},c.n+(c.r?' ('+c.r+')':'')+' ',c.t?el('a',{href:tel(c.t)},c.t):null))):null),
+    el('div',{class:innerWidth>820?'':'sec'},el('button',{class:'btn',onclick:()=>apri('scheda',{...i})},'Modifica la scheda'),el('div',{class:'sech',style:'margin-top:30px'},el('h2',{},'Da avvisare'),el('button',{class:'ghost',onclick:()=>apri('chi',{n:'',t:'',r:''})},ic('piu'),'Aggiungi')),ch.map(c=>el('button',{class:'li',onclick:()=>apri('chi',{...c})},el('span',{class:'t'},c.n,el('small',{},[c.r,c.t].filter(Boolean).join(', '))),ic('matita'))),ch.length?null:el('p',{class:'nil'},'Aggiungi almeno una persona.'),el('p',{class:'mut sm',style:'margin-top:20px'},'La scheda resta su questo dispositivo o nel tuo account. Riempi anche la cartella clinica del telefono: si vede senza sbloccarlo.')))}
+
+/* ---- la cassetta di casa e i numeri ---- */
+const roba=()=>[...CASSETTA.map((n,i)=>({id:'v'+i,n,...D.c.roba['v'+i]})),...D.lista('roba').filter(x=>!/^v\d+$/.test(x.id))];
+const scad=x=>!x.scade?'':x.scade<dk().slice(0,7)?'scaduto':x.scade<=dk(new Date(Date.now()+60*864e5)).slice(0,7)?'presto':'ok';
+function vistaCassetta(){const l=roba(),n=l.filter(x=>x.si).length,sc=l.filter(x=>x.si&&['scaduto','presto'].includes(scad(x)));
+  const riga=x=>{const s=x.si?scad(x):'';return el('div',{class:'li'},el('input',{type:'checkbox',id:'r'+x.id,'data-k':'r'+x.id,checked:!!x.si,style:'width:26px;height:26px;accent-color:var(--acc);flex:none',onchange:e=>D.set('roba',x.id,{n:x.n,si:e.target.checked,scade:x.scade||''})}),el('label',{class:'t',for:'r'+x.id,style:'padding:8px 0'},x.n,x.si&&x.scade?el('small',{style:s==='scaduto'?'color:var(--bad)':s==='presto'?'color:var(--acc)':null},(s==='scaduto'?'Scaduto a ':'Scade a ')+fdata(x.scade+'-15',{month:'long',year:'numeric'})):null),el('button',{class:'ico','aria-label':'Scadenza di '+x.n,onclick:()=>apri('roba',{id:x.id,n:x.n,scade:x.scade||'',mia:!/^v\d+$/.test(x.id),si:!!x.si})},ic('cal')))};
+  return el('div',{class:'cols'},el('section',{},el('h2',{class:'titolo'},n===l.length?'La cassetta è pronta':'La cassetta di casa'),el('p',{class:'mut',style:'margin:8px 0 14px'},n+' di '+l.length+' cose'+(sc.length?', '+(sc.length===1?'una da cambiare':sc.length+' da cambiare'):'')+'.'),l.map(riga),el('button',{class:'ghost',style:'margin-top:16px',onclick:()=>apri('roba',{id:'',n:'',scade:'',mia:true,si:true})},ic('piu'),'Un\'altra cosa')),
+    el('section',{class:innerWidth>820?'':'sec'},el('h2',{},'Centri antiveleni'),el('p',{class:'mut sm',style:'margin:6px 0 4px'},'Rispondono giorno e notte, a chiunque e da tutta Italia. Se uno è occupato prova il successivo.'),numeriCav(),el('h2',{style:'margin-top:34px'},'Altri numeri'),[['Emergenze, in tutta Europa','112'],['Guardia medica, dove attivo','116117'],['Incendi','115'],['Violenza e stalking','1522']].map(([n,t])=>el('div',{class:'li'},el('span',{class:'t'},n),el('a',{class:'tel',href:tel(t),'aria-label':'Chiama '+n+', '+t},t)))))}
+finestre.scheda=b=>({titolo:'La mia scheda',corpo:[campo('Nome',b,'nome',{maxlength:60}),campo('Data di nascita',b,'nato',{type:'date',max:dk()}),campo('Allergie',b,'all',{righe:true,rows:2,maxlength:300,placeholder:'Penicillina, arachidi. Oppure: nessuna'}),campo('Malattie',b,'mal',{righe:true,rows:2,maxlength:300,placeholder:'Diabete, asma'}),campo('Medicine che prendi, con la dose',b,'far',{righe:true,rows:2,maxlength:400,placeholder:'facoltativo'}),campo('Gruppo sanguigno',b,'sang',{maxlength:12,placeholder:'facoltativo'}),piede('Salva')],salva(){D.setImp(Object.fromEntries(['nome','nato','all','mal','far','sang'].map(k=>[k,(b[k]||'').trim()])));chiudi()}});
+finestre.chi=b=>({titolo:b.id?b.n:'Da avvisare',corpo:[campo('Nome',b,'n',{maxlength:40,'data-primo':!b.id}),campo('Telefono',b,'t',{type:'tel',maxlength:24}),campo('Chi è',b,'r',{maxlength:30,placeholder:'Sorella, vicino, medico'}),err(b),piede('Salva',b.id?()=>{chiudi();elimina('chi',b.id,'Tolto')}:null)],salva(){if(!b.n.trim()||!b.t.trim())return errore(b,'Servono nome e telefono.');D.set('chi',b.id||uid(),{n:b.n.trim(),t:b.t.trim(),r:b.r.trim()});chiudi()}});
+finestre.roba=b=>({titolo:b.id?b.n:'Un\'altra cosa',corpo:[b.mia?campo('Che cosa',b,'n',{maxlength:50,'data-primo':!b.id,placeholder:'Spray per le punture'}):null,campo('Scade a',b,'scade',{type:'month',placeholder:'2027-06'}),err(b),piede('Salva',b.id&&b.mia?()=>{chiudi();elimina('roba',b.id,'Tolto')}:null)],salva(){if(!b.n.trim())return errore(b,'Scrivi che cos\'è.');if(b.scade&&!/^\d{4}-(0[1-9]|1[0-2])$/.test(b.scade))return errore(b,'Scrivi anno e mese, per esempio 2027-06.');D.set('roba',b.id||uid(),{n:b.n.trim(),si:b.si||!!b.scade,scade:b.scade});chiudi()}});
+finestre.imp=()=>({titolo:'Impostazioni',corpo:[el('p',{class:'f mut'},'I passi seguono le linee guida europee del 2025 tradotte dall\'Italian Resuscitation Council e, per le cose più piccole, le indicazioni della sanità pubblica. Controllati a dicembre 2026.'),el('p',{class:'f mut'},'Un corso di poche ore vale più di qualsiasi app: chiedi alla Croce Rossa o alle associazioni della tua città.'),impComuni()]});
+const vai0=App.vai.bind(App);App.vai=(...a)=>{zitto();if(rit){basta();rit=null}return vai0(...a)};
+App.avvia({nome:'Sangue freddo',comune:true,raccolte:['roba','chi','imp'],prima:x=>{if(x)({g}=x)},
+  viste:{aiuto:{titolo:'Aiuto',icona:'M12 4v16M4 12h16',vista:vistaAiuto},scheda:{titolo:'La mia scheda',icona:'M4 6h16v13H4zM8 11a2 2 0 104 0 2 2 0 00-4 0zM7 16c.5-1.500 1.500-2 3-2s2.500.5 3 2M15 10h2.500M15 13h2.500',vista:vistaScheda},cassetta:{titolo:'Cassetta',icona:'M4 8h16v11H4zM9 8V5h6v3M12 11v5M9.500 13.500h5',vista:vistaCassetta}}});
+</script></body></html>

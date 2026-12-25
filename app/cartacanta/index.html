@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Carta canta</title>
+<link rel="stylesheet" href="../../font/0fdf2e26e8ac.css">
+<style>
+/* Base comune delle app: antracite, Playfair Display per i titoli, DM Sans per il resto.
+   Ogni app cambia solo --acc (il suo colore) e aggiunge le sue parti. */
+:root{color-scheme:dark;--bg:#161718;--panel:#1f2022;--up:#27282b;--line:#2f3034;--ink:#ecece9;--mut:#9a9ca2;--acc:#d9d9d6;--bad:#e58a7b;--ok:#93bf9d;
+--serif:"Playfair Display","Didot","Bodoni 72",Georgia,serif;--sans:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--e:cubic-bezier(.2,0,0,1);--navh:64px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100dvh}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1,h2,h3,p{margin:0;font-weight:400}
+h2{font-family:var(--serif);font-size:22px;line-height:1.2;letter-spacing:-.01em}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.num{font-family:var(--serif);font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum","tnum"}
+.mut{color:var(--mut)}.sm{font-size:14px}.row{display:flex;align-items:center;gap:12px}.grow{flex:1}.wrap{flex-wrap:wrap}
+
+/* testata */
+.top{max-width:1120px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.top h1{font-family:var(--serif);font-size:23px;line-height:1.2;letter-spacing:-.01em}
+.tabs{display:flex;gap:4px;margin-left:18px}
+.tabs button{border:0;background:none;color:var(--mut);padding:0 14px;height:44px;border-radius:12px;display:flex;align-items:center;gap:8px;font-size:15px;transition:color .15s,background .15s}
+.tabs svg.i{width:19px;height:19px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-current=page]{color:var(--ink);background:var(--panel)}
+main{max-width:1120px;margin:0 auto;padding:14px 20px 72px;display:block;outline:none}
+main.entra{animation:entra .28s var(--e)}
+@keyframes entra{from{opacity:.2;transform:translateY(6px)}}
+.sec{margin-top:40px}
+.sech{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;min-height:44px}
+.cols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:56px;align-items:start}
+
+/* pulsanti */
+.btn,.ghost{border-radius:12px;min-height:44px;padding:0 18px;font-size:15px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,border-color .15s,color .15s,transform .12s,opacity .15s;white-space:nowrap}
+.btn{border:0;background:var(--acc);color:#161718}
+.btn:hover{opacity:.9}.btn:active,.ghost:active{transform:scale(.97)}
+.btn:disabled{opacity:.4;cursor:default}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink);font-weight:400}
+.ghost:hover{border-color:var(--mut)}
+.ghost.bad{color:var(--bad)}
+.ico{width:44px;height:44px;border:0;background:none;border-radius:50%;display:grid;place-items:center;color:var(--mut);flex:none;transition:color .15s,background .15s}
+.ico:hover{color:var(--ink);background:var(--panel)}
+.link{border:0;background:none;color:var(--mut);padding:0;min-height:44px;font-size:15px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.link:hover{color:var(--ink)}
+.wide{width:100%}
+
+/* campi */
+.f{display:block;margin-top:18px}
+.f>span,.lab{display:block;color:var(--mut);font-size:14px;margin-bottom:7px}
+.in{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:0 14px;font-size:16px;outline:none;transition:border-color .15s;appearance:none}
+textarea.in{padding:12px 14px;min-height:92px;resize:vertical;line-height:1.5}
+select.in{background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(-45deg,transparent 50%,var(--mut) 50%);background-size:6px 6px;background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px;background-repeat:no-repeat;padding-right:38px}
+.in:focus{border-color:var(--acc)}
+.in::placeholder{color:#75777d}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:none;border-radius:99px;min-height:44px;padding:0 16px;font-size:15px;display:inline-flex;align-items:center;gap:8px;transition:background .15s,border-color .15s,color .15s}
+.chip:hover{border-color:var(--mut)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#161718}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1 1 auto;border:0;background:none;color:var(--mut);min-height:40px;border-radius:9px;font-size:15px;padding:0 12px;transition:background .15s,color .15s}
+.seg button[aria-pressed=true]{background:var(--up);color:var(--ink)}
+.sw{appearance:none;width:50px;height:30px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;flex:none;margin:0;transition:background .2s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:var(--ink);transition:transform .2s var(--e)}
+.sw:checked{background:var(--acc)}.sw:checked::after{transform:translateX(20px);background:#161718}
+
+/* righe di elenco */
+.li{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
+button.li:hover .t{color:var(--acc)}
+.li .t{flex:1;overflow-wrap:anywhere;transition:color .15s}
+.li .t small{display:block;color:var(--mut);font-size:14px;line-height:1.35}
+.nil{color:var(--mut);padding:14px 0;max-width:46ch}
+.bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--acc);transition:width .5s var(--e)}
+
+/* finestra: dal basso sul telefono, al centro sul computer */
+dialog{border:0;padding:0;background:var(--panel);color:var(--ink);border-radius:22px;width:min(480px,calc(100vw - 32px));max-height:min(88dvh,820px);overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 70px rgba(0,0,0,.5);outline:none}
+dialog:focus-visible{outline:none}
+dialog[open]{animation:pop .26s var(--e)}
+@keyframes pop{from{opacity:0;transform:translateY(18px)}}
+dialog::backdrop{background:rgba(8,8,9,.62)}
+.shh{position:sticky;top:0;background:var(--panel);z-index:2;display:flex;align-items:center;justify-content:space-between;padding:14px 12px 6px 24px}
+.shb{padding:0 24px 24px}
+.shf{display:flex;gap:10px;margin-top:26px}
+.shf .btn{flex:1}
+
+#toast{position:fixed;left:50%;bottom:26px;translate:-50% 0;z-index:60;background:var(--ink);color:#161718;border-radius:14px;padding:4px 6px 4px 18px;min-height:48px;display:flex;align-items:center;gap:10px;font-size:15px;max-width:calc(100vw - 32px);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .25s var(--e);inset-block-start:auto;margin:0;border:0;width:max-content}
+#toast.on{opacity:1;transform:none;pointer-events:auto}
+#toast button{border:0;background:none;color:#161718;font-weight:600;min-height:40px;padding:0 12px}
+#toast span{padding:8px 12px 8px 0}
+#avviso{max-width:1120px;margin:0 auto;padding:0 20px;color:var(--mut);font-size:14px}
+.load{display:grid;place-items:center;min-height:50vh;color:var(--mut)}
+
+@media(max-width:820px){
+  .top{padding:10px 8px 6px 20px}.top h1{font-size:22px}
+  main{padding:8px 20px calc(var(--navh) + 56px)}
+  .tabs{position:fixed;inset:auto 0 0 0;z-index:20;margin:0;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom));gap:0}
+  .tabs button{flex:1;flex-direction:column;gap:3px;font-size:13px;height:54px;padding:0;justify-content:center;border-radius:12px}
+  .tabs svg.i{width:22px;height:22px}
+  .tabs button[aria-current=page]{background:none;color:var(--acc)}
+  .cols{grid-template-columns:minmax(0,1fr);gap:0}
+  dialog{margin:auto 0 0;width:100vw;max-width:100vw;border-radius:22px 22px 0 0;max-height:92dvh}
+  @keyframes pop{from{transform:translateY(60px);opacity:0}}
+  .shb{padding:0 20px calc(22px + env(safe-area-inset-bottom))}.shh{padding-left:20px}
+  #toast{bottom:calc(var(--navh) + 16px)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
+/* Claude al lavoro */
+.lavora{display:flex;align-items:center;gap:14px;min-height:52px;color:var(--mut)}
+.lavora i{width:10px;height:10px;border-radius:50%;background:var(--acc);flex:none;animation:batte 1.5s ease-in-out infinite}
+@keyframes batte{50%{transform:scale(.55);opacity:.5}}
+.mic[aria-pressed=true]{background:var(--acc);color:#161718}
+.indietro{display:inline-flex;align-items:center;gap:4px;margin-left:-6px;border:0;background:none;color:var(--mut);min-height:44px;padding:0 10px 0 0}
+.indietro:hover{color:var(--ink)}
+.titolo{font-family:var(--serif);font-size:clamp(32px,8vw,48px);line-height:1.08;letter-spacing:-.02em;overflow-wrap:anywhere;text-wrap:balance}
+:root{--acc:#9fb6ea}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:22px 14px;margin-top:14px}
+.gr button{border:0;background:none;padding:0;text-align:left;display:flex;flex-direction:column;justify-content:flex-start}
+.gr button:hover .mini{transform:rotate(0) translateY(-4px)}
+.mini{display:block;width:100%;height:auto;transition:transform .25s var(--e);transform:rotate(var(--r));overflow:visible}
+.gr b{display:block;font-weight:500;font-size:16px;line-height:1.25;margin-top:10px}
+.gr small{display:block;color:var(--mut);font-size:14px;line-height:1.35;margin-top:2px}
+.foglio{background:#f6f1e6;color:#23262e;border-radius:3px;padding:34px 30px 40px;font:15.500px/1.55 var(--serif);box-shadow:0 18px 40px rgba(0,0,0,.4);position:relative;overflow:hidden;overflow-wrap:anywhere}
+.foglio p{margin:0 0 12px;white-space:pre-line}
+.foglio .de{margin:18px 0 22px 34%}
+.foglio .og{font-weight:500;margin-bottom:16px}
+.foglio .vu{border-bottom:1.500px dotted #8d8472;color:#7b7263;font-family:var(--sans);font-size:13.500px;padding:0 3px}
+.foglio .fi{margin:26px 0 0 45%;text-align:center;font-size:14px}
+.foglio .fi svg{display:block;width:100%;height:64px;fill:none;stroke:#1f3a7a;stroke-width:2.600;stroke-linecap:round;stroke-linejoin:round}
+.foglio .fi i{display:block;border-top:1px solid #8d8472;font-style:normal;padding-top:4px}
+.timbro{position:absolute;right:20px;top:26px;border:3px solid #b23a3a;color:#b23a3a;border-radius:8px;padding:5px 12px 6px;font:600 17px/1.15 var(--sans);transform:rotate(-9deg);opacity:.82;text-align:center;mix-blend-mode:multiply}
+.timbro small{display:block;font-size:13px;font-weight:500}
+.timbro.batti{animation:batti .42s cubic-bezier(.3,0,.2,1) both}
+@keyframes batti{0%{transform:rotate(-3deg) scale(2.300);opacity:0}55%{transform:rotate(-9deg) scale(.94);opacity:.95}75%{transform:rotate(-9deg) scale(1.030)}100%{transform:rotate(-9deg);opacity:.82}}
+.reg{border-top:1px solid var(--line);padding-top:16px;margin-top:26px}
+.reg p+p{margin-top:10px}
+.sca{font-family:var(--serif);font-size:20px;line-height:1.3;color:var(--acc);margin-bottom:10px}
+.sca.no{color:var(--bad)}
+.att{border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:12px}
+.att.tardi{border-color:var(--bad)}
+.att b{font-weight:500;display:block}
+.pad{display:block;width:100%;aspect-ratio:3/1;background:#f6f1e6;border-radius:12px;touch-action:none;cursor:crosshair;margin-top:14px}
+.pad path{fill:none;stroke:#1f3a7a;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.az{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+@media(max-width:820px){.foglio{padding:26px 20px 32px;font-size:15px}.foglio .de{margin-left:22%}.cols.let{gap:32px}}
+#stampa{display:none}
+@media print{html,body{background:#fff!important}body>*:not(#stampa){display:none!important}#stampa{display:block}#stampa .foglio{background:#fff;box-shadow:none;padding:0;font-size:12pt;overflow:visible}#stampa .timbro{display:none}@page{margin:22mm}}
+</style></head><body><script>
+/* Base comune delle app: elementi, date, dati, finestre, schede. */
+const $=s=>document.querySelector(s);
+
+/* crea un elemento: el('button',{class:'btn',onclick:f},'Testo'). Il testo entra sempre come testo, mai come HTML */
+function el(tag,at,...kids){
+  const n=document.createElement(tag);
+  for(const k in at||{}){const v=at[k];if(v==null||v===false)continue;
+    if(k.startsWith('on'))n.addEventListener(k.slice(2),v);
+    else if(k==='style')n.style.cssText=v;
+    else if(k==='value')n.value=v;
+    else if(k==='checked')n.checked=v;
+    else n.setAttribute(k,v===true?'':v)}
+  n.append(...kids.flat(9).filter(x=>x!=null&&x!==false));
+  return n}
+const SVG='http://www.w3.org/2000/svg';
+function sv(tag,at,...kids){const n=document.createElementNS(SVG,tag);for(const k in at||{})if(at[k]!=null)k.startsWith('on')?n.addEventListener(k.slice(2),at[k]):n.setAttribute(k,at[k]);n.append(...kids.flat(9).filter(x=>x!=null&&x!==false));return n}
+const ICONE={
+  piu:'M12 5v14M5 12h14',meno:'M5 12h14',chiudi:'M6 6l12 12M18 6L6 18',ok:'M5 12.5l4.5 4.5L19 7.5',sx:'M15 5l-7 7 7 7',dx:'M9 5l7 7-7 7',giu:'M5 9l7 7 7-7',su:'M5 15l7-7 7 7',
+  opz:'M4 7h9M19 7h1M4 17h1M11 17h9M16 4.5v5M8 14.5v5',cal:'M5 6h14v14H5zM5 10.5h14M9 3.5V7M15 3.5V7',lista:'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',
+  oggi:'M12 4a8 8 0 100 16 8 8 0 000-16zM12 8v4.5l3 2',grafo:'M5 20V11M12 20V4M19 20v-6',matita:'M4 20l1-4L16.5 4.5l3 3L8 19zM14 7l3 3',cestino:'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',
+  play:'M8 5l11 7-11 7z',pausa:'M8.5 5v14M15.5 5v14',avanti:'M6 5l9 7-9 7zM18.5 5v14',stop:'M7 7h10v10H7z',cerca:'M11 5a6 6 0 100 12 6 6 0 000-12zM15.5 15.5L20 20',copia:'M9 9h11v11H9zM15 9V4H4v11h5',
+  dado:'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.500'};
+const ic=(n,at)=>sv('svg',{class:'i',viewBox:'0 0 24 24','aria-hidden':'true',...at},sv('path',{d:ICONE[n]||n}));
+
+/* ---------- date (sempre ora locale) ---------- */
+const p2=n=>String(n).padStart(2,'0');
+const dk=(d=new Date())=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const kd=k=>new Date(k+'T12:00');
+const piuG=(k,n)=>{const d=kd(k);d.setDate(d.getDate()+n);return dk(d)};
+const diffG=(a,b)=>Math.round((kd(b)-kd(a))/864e5);
+const lun=k=>piuG(k,-((kd(k).getDay()+6)%7));
+const fdata=(k,o)=>kd(k).toLocaleDateString('it-IT',o||{weekday:'long',day:'numeric',month:'long'});
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const quando=k=>{const d=diffG(dk(),k);return d===0?'Oggi':d===-1?'Ieri':d===1?'Domani':cap(fdata(k,{weekday:'short',day:'numeric',month:'short'}))};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const pl=(n,uno,tanti)=>n+' '+(n===1?uno:tanti);
+
+/* ---------- memoria del solo dispositivo: può mancare ---------- */
+const loc={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- dati ----------
+   D.c.<raccolta> = {id: documento}. D.set / D.del salvano subito sullo schermo e poi nel database.
+   Finché il database non risponde le modifiche aspettano in coda (anche se si chiude la pagina).
+   Senza database (copia aperta dal computer) tutto resta su questo dispositivo. */
+const D={c:{},app:'',modo:'attesa',pronto:false,coda:{},corso:{},base:{},noto:{},
+  async avvia(app,raccolte,{comune=false}={}){
+    this.app=app;this.racc=raccolte;for(const r of raccolte){this.c[r]={};this.base[r]={}}
+    this.coda=loc.get(app+':coda',{});
+    const timer=setTimeout(()=>{if(!this.pronto){avviso('Non riesco ancora a leggere i dati salvati. Puoi iniziare: appena si collega salvo tutto.');this.vai()}},10000);
+    let db=null,id=null;
+    try{if(self.claude?.use){db=await claude.use('db');if(db&&!comune){id=await (await claude.use('user'))?.id();if(!id)db=null}}}catch(e){db=null}
+    if(!db){clearTimeout(timer);this.modo='locale';for(const r of raccolte)this.base[r]=loc.get(app+':'+r,{});this.svuota();
+      avviso(self.claude?'I dati restano solo su questo dispositivo.':'');this.vai();return}
+    this.db=db;this.radice=comune?'':'data/users/'+id+'/'+app+'/';
+    let mancano=raccolte.length;
+    for(const r of raccolte)db.collection(this.radice+r).onSnapshot(s=>{
+      const o={};s.docs.forEach(d=>o[d.id]=d.data());this.base[r]=o;
+      if(!s.metadata?.fromCache&&!this.noto[r]){this.noto[r]=1;if(!--mancano){clearTimeout(timer);avviso('');this.modo='db';this.svuota();this.vai();return}}
+      if(this.pronto)this.ricalcola(r);
+    },e=>{clearTimeout(timer);avviso('Collegamento ai dati perso. Riapri la pagina per continuare.');this.vai()});
+  },
+  vai(){for(const r of this.racc)this.fondi(r);this.pronto=true;this.cambia?.()},
+  fondi(r){const o={...this.base[r]};for(const k in this.coda)if(k.startsWith(r+'/')){const id=k.slice(r.length+1),v=this.coda[k];if(v===null)delete o[id];else o[id]=v}
+    for(const k in this.corso)if(k.startsWith(r+'/')&&!(k in this.coda)){const id=k.slice(r.length+1),v=this.corso[k];if(v===null)delete o[id];else o[id]=v}
+    this.c[r]=o},
+  ricalcola(r){this.fondi(r);this.cambia?.(r)},
+  set(r,id,v){this.coda[r+'/'+id]=JSON.parse(JSON.stringify(v));this.dopo(r)},
+  del(r,id){this.coda[r+'/'+id]=null;this.dopo(r)},
+  dopo(r){this.fondi(r);loc.set(this.app+':coda',this.coda);clearTimeout(this.t);this.t=setTimeout(()=>this.cambia?.(r),0);this.svuota()},
+  svuota(){
+    if(this.modo==='locale'){const t=new Set();for(const k in this.coda){const i=k.indexOf('/'),r=k.slice(0,i),id=k.slice(i+1);if(!this.base[r])continue;if(this.coda[k]===null)delete this.base[r][id];else this.base[r][id]=this.coda[k];t.add(r)}
+      this.coda={};loc.set(this.app+':coda',null);t.forEach(r=>loc.set(this.app+':'+r,this.base[r]));return}
+    if(this.modo!=='db')return;
+    for(const k in this.coda)if(!(k in this.corso))this.invia(k)},
+  /* un salvataggio alla volta per documento */
+  async invia(k,prova=0){
+    const v=this.coda[k];delete this.coda[k];this.corso[k]=v;
+    try{const d=this.db.doc(this.radice+k);await(v===null?d.delete():d.set(v));
+      const i=k.indexOf('/'),r=k.slice(0,i),id=k.slice(i+1);if(v===null)delete this.base[r][id];else this.base[r][id]=v;
+      delete this.corso[k];loc.set(this.app+':coda',Object.keys(this.coda).length?this.coda:null);
+      if(k in this.coda)this.invia(k)}
+    catch(e){delete this.corso[k];const c=e?.code;
+      if(prova<6&&(!c||c==='unavailable'||c==='resource_exhausted')){if(!(k in this.coda))this.coda[k]=v;this.corso[k]=this.coda[k];
+        setTimeout(()=>{delete this.corso[k];this.invia(k,prova+1)},1200*2**prova)}
+      else{const r=k.slice(0,k.indexOf('/'));this.ricalcola(r);
+        toast(c==='quota_exceeded'?'Spazio pieno: questa modifica non è stata salvata.':'Questa modifica non è stata salvata.')}}},
+  lista(r){return Object.entries(this.c[r]).map(([id,v])=>({...v,id}))},
+  /* impostazioni: un solo documento */
+  imp(){return this.c.imp?.main||{}},
+  setImp(o){this.set('imp','main',{...this.imp(),...o})}
+};
+function avviso(t){const a=$('#avviso');if(a){a.textContent=t;a.hidden=!t}}
+
+/* ---------- messaggio in basso, con "Annulla" ---------- */
+let toT;
+function toast(t,az,f){
+  let n=$('#toast');if(!n){n=el('div',{id:'toast',role:'status'});document.body.append(n)}
+  const casa=$('dialog[open]')||document.body;if(n.parentNode!==casa)casa.append(n);
+  n.replaceChildren(el('span',{},t),...(az?[el('button',{onclick:()=>{f();n.classList.remove('on')}},az)]:[]));
+  void n.offsetWidth;n.classList.add('on');clearTimeout(toT);toT=setTimeout(()=>n.classList.remove('on'),az?6000:2800)}
+
+/* elimina con "Annulla" */
+function elimina(r,id,testo){const v=D.c[r][id];D.del(r,id);toast(testo||'Eliminato','Annulla',()=>D.set(r,id,v))}
+
+/* ---------- finestre ----------
+   finestre.nome=(b)=>({titolo, corpo:[...], salva}) ; b è la bozza: JSON semplice, sopravvive a un aggiornamento della pagina */
+const finestre={};
+let fin=null;
+function apri(nome,b={}){
+  let d=$('#fin');if(!d){d=el('dialog',{id:'fin'});document.body.append(d);
+    d.addEventListener('close',()=>{const c=fin?.chiusa;fin=null;const t=$('#toast');if(t)document.body.append(t);d.replaceChildren();c?.();D.cambia?.()});
+    let giu=false;d.addEventListener('pointerdown',e=>giu=e.target===d);d.addEventListener('click',e=>{if(e.target===d&&giu)d.close()})}
+  fin={nome,b};disegnaFin();if(!d.open)d.showModal();d.scrollTop=0;
+  const a=d.querySelector('[data-primo]');if(a)a.focus();else d.focus()}
+function disegnaFin(){
+  const d=$('#fin'),v=finestre[fin.nome](fin.b),y=d.scrollTop;fin.chiusa=v.chiusa;d.setAttribute('aria-label',v.titolo);
+  const corpo=v.salva?el('form',{class:'shb',novalidate:true,onsubmit:e=>{e.preventDefault();v.salva()}},v.corpo):el('div',{class:'shb'},v.corpo);
+  tieni(d,()=>d.replaceChildren(el('div',{class:'shh'},el('h2',{},v.titolo),el('button',{class:'ico',type:'button','aria-label':'Chiudi',onclick:chiudi},ic('chiudi'))),corpo));
+  d.scrollTop=y}
+const chiudi=()=>$('#fin')?.close();
+/* ridisegna senza perdere il campo in cui si sta scrivendo (serve data-k) */
+function tieni(box,f){
+  const a=document.activeElement,k=a&&box.contains(a)?a.dataset?.k:null,s=k&&'selectionStart'in a?[a.selectionStart,a.selectionEnd]:null,val=k?a.value:null;f();
+  if(k){const n=[...box.querySelectorAll('[data-k]')].find(x=>x.dataset.k===k);if(n){if(val!=null&&n.value!==val&&/INPUT|TEXTAREA/.test(n.tagName)&&n.type!=='checkbox')n.value=val;n.focus({preventScroll:true});try{if(s&&s[0]!=null)n.setSelectionRange(...s)}catch(e){}}}}
+
+/* pezzi per le finestre: scrivono nella bozza b */
+const campo=(lab,b,k,at={})=>el('label',{class:'f'},el('span',{},lab),el(at.righe?'textarea':'input',{class:'in',id:'f-'+k,'data-k':k,autocomplete:'off',...at,righe:null,value:b[k]??'',oninput:e=>{b[k]=e.target.value;at.poi?.()},poi:null}));
+const scelta=(lab,b,k,op,poi)=>el('div',{class:'f',role:'group','aria-label':lab||null},lab?el('span',{},lab):null,el('div',{class:'chips'},op.map(o=>{const[v,t,x]=Array.isArray(o)?o:[o,o];return el('button',{type:'button',class:'chip','data-k':k+':'+v,'aria-pressed':String(b[k]===v),onclick:()=>{b[k]=v;poi?.();disegnaFin()}},x||null,t)})));
+const segm=(op,val,f,lab)=>el('div',{class:'seg',role:'group','aria-label':lab||null},op.map(([v,t])=>el('button',{type:'button','aria-pressed':String(v===val),'data-k':'seg:'+v,onclick:()=>f(v)},t)));
+const piede=(testo,via)=>el('div',{class:'shf'},via?el('button',{type:'button',class:'ghost bad',onclick:via},'Elimina'):null,el('button',{class:'btn',type:'submit'},testo));
+function errore(b,t){b._err=t;disegnaFin()}
+const err=b=>b._err?el('p',{class:'f',role:'alert',style:'color:var(--bad)'},b._err):null;
+
+/* ---------- schede ---------- */
+const App={vista:'',viste:{},
+  avvia({nome,viste,raccolte,comune,prima}){
+    this.viste=viste;this.nome=nome;
+    const h=location.hash.slice(1);this.vista=viste[h]?h:Object.keys(viste)[0];
+    const nav=el('nav',{class:'tabs','aria-label':'Sezioni'},Object.entries(viste).filter(([,v])=>v.titolo).map(([k,v])=>el('button',{'data-v':k,onclick:()=>this.vai(k)},ic(v.icona),v.titolo)));
+    document.body.prepend(el('header',{class:'top'},el('h1',{},nome),nav,el('span',{class:'grow'}),el('div',{id:'az',class:'row',style:'gap:0'}),el('button',{class:'ico','aria-label':'Impostazioni',onclick:()=>apri('imp',{...D.imp()})},ic('opz'))),el('p',{id:'avviso',role:'status',hidden:true}),el('main',{tabindex:'-1'},el('div',{class:'load'},'Apro i tuoi dati')));
+    if(Object.values(viste).filter(v=>v.titolo).length<2){nav.hidden=true;document.body.style.setProperty('--navh','0px')}
+    addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(viste[v]&&v!==this.vista)this.vai(v)});
+    D.cambia=()=>{if(D.pronto)this.disegna()};
+    /* a mezzanotte la pagina passa al giorno nuovo da sola */
+    let g=dk();setInterval(()=>{if(dk()!==g){g=dk();this.giorno?.();this.disegna()}},20000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dk()!==g){g=dk();this.giorno?.();this.disegna()}});
+    const parti=(s)=>{if(s?.vista&&viste[s.vista])this.vista=s.vista;prima?.(s?.extra);D.avvia(nome.toLowerCase().replace(/[^a-z]/g,''),raccolte,{comune}).catch(e=>{console.error(e)});
+      if(s?.fin&&finestre[s.fin.nome]){const c=D.cambia;D.cambia=r=>{D.cambia=c;c(r);apri(s.fin.nome,s.fin.b)}}};
+    const hot=self.claude?.hot;hot?.snapshot?.(()=>({vista:this.vista,fin:fin&&{nome:fin.nome,b:fin.b},extra:this.extra?.()}));
+    hot?.ready?hot.ready(parti):parti(hot?.data)},
+  vai(v){this.vista=v;try{history.replaceState(null,'','#'+v)}catch(e){}this.disegna();scrollTo(0,0);const m=$('main');m.classList.remove('entra');void m.offsetWidth;m.classList.add('entra')},
+  disegna(){if(fin&&fin.viva)disegnaFin();
+    const m=$('main'),v=this.viste[this.vista];
+    document.querySelectorAll('.tabs [data-v]').forEach(b=>b.dataset.v===this.vista?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+    tieni(m,()=>m.replaceChildren(...[v.vista()].flat(9).filter(Boolean)));v.dopo?.()}};
+
+
+/* ===== Coda della base per le app che non usano l'aiuto di un'intelligenza artificiale =====
+   Prende il posto di ai.js e delle impostazioni comuni quando nella cartella dell'app c'è il file «offline» (vedi unisci.sh).
+   Tutto funziona anche senza internet e fuori dall'account: i dati stanno nel database se c'è, altrimenti nel dispositivo. */
+ICONE.indietro='M15 6l-6 6 6 6';ICONE.condividi='M12 15V4M8 7.500L12 3.500l4 4M6 11H5v9h14v-9h-1';ICONE.cuore='M12 20s-7.500-4.600-7.500-10A4.300 4.300 0 0112 7.200 4.300 4.300 0 0119.500 10c0 5.400-7.500 10-7.500 10z';
+const alto=t=>{if(!t)return;t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};
+const fermo=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const norma=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+async function copia(t,ok){try{await navigator.clipboard.writeText(t);return ok?.(),true}catch(e){
+  const a=el('textarea',{style:'position:fixed;opacity:0;top:0',value:t});($('dialog[open]')||document.body).append(a);a.select();let r=false;try{r=document.execCommand('copy')}catch(e){}a.remove();r?ok?.():toast('Non riesco a copiare: tieni premuto sul testo');return r}}
+/* manda un testo a un'altra app (telefono) o lo copia */
+async function manda(testo,titolo){if(matchMedia('(pointer:coarse)').matches&&navigator.share){try{await navigator.share({title:titolo,text:testo});return}catch(e){if(e?.name==='AbortError')return}}copia(testo,()=>toast('Copiato, incollalo dove vuoi'))}
+/* un file: prima la via dell'artefatto, poi quella del telefono, poi quella del computer */
+async function salvaFile(nome,testo){
+  let dl=null;try{dl=await self.claude?.use?.('downloads')}catch(e){}
+  if(dl){try{await dl.save({filename:nome,data:testo});return}catch(e){if(/declin|cancel|abort/i.test((e?.code||'')+(e?.message||'')))return}}
+  if(self.claude?.use){copia(testo,()=>toast('Copiato: incollalo dove vuoi'));return}
+  const f=new File([testo],nome,{type:nome.endsWith('.ics')?'text/calendar':'application/json'});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch(e){if(e?.name!=='AbortError')toast('Non riesco a salvare il file')}return}
+  const a=el('a',{href:URL.createObjectURL(f),download:nome});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
+/* giorni nel calendario del telefono: [{id, k 'AAAA-MM-GG', t titolo, anno: torna ogni anno, sett: avviso anche una settimana prima}]. Avvisi alle 9 */
+function calendario(nome,ev){const g=k=>k.replace(/-/g,''),q=t=>t.replace(/([\\;,])/g,'\\$1').replace(/\s+/g,' '),av=(t,x)=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+q(x),'TRIGGER:'+t,'END:VALARM'];
+  const r=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//'+D.app+'//IT',...ev.flatMap(e=>['BEGIN:VEVENT','UID:'+e.id+'@'+D.app,'DTSTAMP:'+g(dk())+'T000000Z','DTSTART;VALUE=DATE:'+g(e.k),'DTEND;VALUE=DATE:'+g(piuG(e.k,1)),'SUMMARY:'+q(e.t),...(e.anno?['RRULE:FREQ=YEARLY'+(e.fine2?';BYMONTH=2;BYMONTHDAY=-1':'')]:[]),...(e.sett?av('-P6DT15H','Tra una settimana: '+e.t):av('-PT15H','Domani: '+e.t)),...av('PT9H',e.t),'END:VEVENT']),'END:VCALENDAR'];
+  /* righe corte, come vuole il formato */
+  return salvaFile(nome+'.ics',r.map(x=>x.replace(/(.{60})(?=.)/gu,'$1\r\n ')).join('\r\n')+'\r\n')}
+/* rimette i dati di una copia: aggiunge e aggiorna, non cancella niente. Accetta solo raccolte di questa app */
+async function rimetti(file){let o;try{o=JSON.parse(await file.text())}catch(e){toast('Questo file non è una copia dei dati');return}
+  let n=0;for(const r of D.racc)if(o?.[r]&&typeof o[r]==='object')for(const id in o[r])if(/^[\w\-]{1,80}$/.test(id)&&o[r][id]&&typeof o[r][id]==='object'){D.set(r,id,o[r][id]);n++}
+  chiudi();toast(n?'Dati rimessi a posto':'In questo file non c\'è niente per questa app')}
+function impComuni(){
+  const inst=el('button',{type:'button',class:'li',hidden:true},el('span',{class:'t'},'Installa sul computer',el('small',{},'Si apre come una app, con la sua finestra')));
+  (async()=>{try{const d=await self.claude?.use?.('desktop');if(d?.install&&await d.install.state()==='available'){inst.hidden=false;inst.onclick=()=>d.install.request()}}catch(e){}})();
+  const f=el('input',{type:'file',id:'f-copia',accept:'.json,application/json',hidden:true,onchange:e=>{const x=e.target.files[0];if(x)rimetti(x)}});
+  return el('div',{class:'f'},inst,el('button',{type:'button',class:'li',onclick:()=>salvaFile(D.app+'-'+dk()+'.json',JSON.stringify(D.c,null,1))},el('span',{class:'t'},'Salva una copia dei dati',el('small',{},'Un file con tutto quello che hai scritto'))),
+    el('button',{type:'button',class:'li',onclick:()=>f.click()},el('span',{class:'t'},'Rimetti una copia',el('small',{},'Da un file salvato prima: aggiunge, non cancella'))),f)}
+/* ===== I modelli =====
+   k: {n nome, s sottotitolo, g gruppo, c colore del timbrino, seg disegno, ch campi, ogg, t(v) paragrafi, all allegati, gg giorni per la risposta, entro(v) scadenza, sai cosa sapere, poi se non rispondono, solo (niente destinatario)}
+   campi: [chiave, etichetta, tipo t|d|e|a|s, esempio o opzioni]. v.x('chiave') = valore o spazio da riempire.
+   Regole controllate a dicembre 2026 su MIMIT, Trenitalia, ARERA (TIQV), Brocardi, Altroconsumo, AECI. Il nuovo regolamento europeo sui voli si applica dal 23 ottobre 2027. */
+const GRU={compra:'Acquisti',casa:'Casa e bollette',viaggi:'Viaggi',carte:'Documenti',soldi:'Soldi e altro'};
+const euroV=(v,k)=>{const s=String(v.raw[k]||'').trim();return s?s.replace(/\s*€$/,'')+' euro':v.x(k)};
+const gm=k=>fdata(k,{day:'numeric',month:'long',year:'numeric'});
+const piuMesi=(k,n)=>{const o=kd(k),u=new Date(o.getFullYear(),o.getMonth()+n+1,0,12).getDate();return dk(new Date(o.getFullYear(),o.getMonth()+n,Math.min(o.getDate(),u),12))};
+/* dice quanto tempo resta: [testo, va bene?] */
+const tempo=(k,si,no)=>k?k>=dk()?[si+' '+gm(k)+'.',true]:[no,false]:null;
+const LET={
+  recesso:{n:'Ci ho ripensato',s:'Restituire un acquisto online',g:'compra',seg:'M14 20h20v18H14zM14 27h20M24 20v18M30 13l-6-5-6 5',
+    ch:[['cosa','Che cosa hai comprato','t','Un paio di scarpe blu'],['ord','Numero dell\'ordine','t','12345'],['do','Ordinato il','d'],['dr','Ricevuto il','d']],
+    ogg:()=>'Recesso dal contratto',t:v=>['Con la presente comunico che recedo dal contratto di vendita dei seguenti beni: '+v.x('cosa')+'.','Ordine numero '+v.x('ord')+', effettuato il '+v.x('do')+' e ricevuto il '+v.x('dr')+'.','Esercito il diritto previsto dagli articoli 52 e seguenti del Codice del consumo (D.Lgs. 206/2005). Chiedo il rimborso di tutto quello che ho pagato, comprese le spese di consegna, entro 14 giorni da questa comunicazione e con lo stesso mezzo usato per il pagamento.','Vi prego di indicarmi l\'indirizzo per la restituzione.'],
+    gg:14,entro:v=>v.raw.dr?tempo(piuG(v.raw.dr,14),'Puoi mandarla fino al','I 14 giorni sono passati. Vale ancora solo se il venditore non ti aveva informato del diritto di recesso: in quel caso il termine si allunga di 12 mesi.'):null,
+    sai:['Per gli acquisti online hai 14 giorni da quando ricevi il pacco, senza dover spiegare perché. Poi hai altri 14 giorni per spedire la merce.','Le spese per rimandarla indietro di solito sono tue. Non vale per cose su misura, cibo che scade, prodotti igienici già aperti, biglietti con una data.','Il sito deve avere un tasto del tipo «recedere dal contratto qui»: se lo trovi, usa quello e tieni la conferma.'],
+    poi:'Il venditore può aspettare di avere la merce, o la prova che l\'hai spedita. Se poi non paga, scrivi a un\'associazione di consumatori. Se è in un altro Paese europeo c\'è il Centro europeo consumatori, gratuito.'},
+  garanzia:{n:'Si è rotto',s:'Garanzia legale di due anni',g:'compra',seg:'M24 8l14 5v10c0 9-6 14-14 17-8-3-14-8-14-17V13zM18 24l4 4 8-9',
+    ch:[['cosa','Che cosa','t','Lavatrice, marca e modello'],['da','Consegnato il','d'],['pr','Quanto l\'hai pagato','e','399'],['dif','Che difetto ha','a','Non scarica più l\'acqua'],['vuoi','Che cosa chiedi','s',['la riparazione','la sostituzione']]],
+    ogg:v=>'Difetto di conformità: '+v.x('cosa'),t:v=>['Il '+v.x('da')+' mi avete consegnato questo prodotto: '+v.x('cosa')+', pagato '+euroV(v,'pr')+'.','Il prodotto presenta il seguente difetto: '+v.x('dif')+'.','In base agli articoli 128 e seguenti del Codice del consumo (D.Lgs. 206/2005) chiedo '+v.x('vuoi')+', senza spese a mio carico ed entro un tempo ragionevole.','Se il rimedio richiesto non fosse possibile o non avvenisse in tempi congrui, chiederò la riduzione del prezzo o la risoluzione del contratto con il rimborso.'],
+    all:'copia dello scontrino o della fattura, fotografie del difetto',gg:15,entro:v=>v.raw.da?tempo(piuMesi(v.raw.da,24),'La garanzia legale copre i difetti che compaiono fino al','Sono passati due anni dalla consegna: la garanzia legale vale solo se il difetto è comparso prima, e si può agire fino a 26 mesi dalla consegna.'):null,
+    sai:['Risponde il negozio che te l\'ha venduto, non la marca: non può mandarti dal produttore.','Nel primo anno si presume che il difetto ci fosse già. Dopo può toccare a te dimostrarlo.','Vale per chi compra da un negozio, non tra privati. Lo scontrino può essere anche la ricevuta della carta.'],
+    poi:'Rispondi per iscritto citando questa lettera e rivolgiti a un\'associazione di consumatori o alla conciliazione della Camera di commercio.'},
+  pacco:{n:'Il pacco non arriva',s:'Consegna in ritardo o mai avvenuta',g:'compra',seg:'M10 17l14-7 14 7v15l-14 7-14-7zM10 17l14 7 14-7M24 24v15',
+    ch:[['cosa','Che cosa aspetti','t','Una sedia'],['ord','Numero dell\'ordine','t','12345'],['do','Ordinato il','d'],['pr','Quanto hai pagato','e','89'],['gg','Entro quando la vuoi','s',['7 giorni','10 giorni','15 giorni']]],
+    ogg:v=>'Mancata consegna, ordine '+v.x('ord'),t:v=>['Il '+v.x('do')+' ho ordinato '+v.x('cosa')+' (ordine numero '+v.x('ord')+') e ho pagato '+euroV(v,'pr')+'. A oggi non ho ricevuto nulla.','Ai sensi dell\'articolo 61 del Codice del consumo (D.Lgs. 206/2005) vi invito a consegnare la merce entro '+v.x('gg')+' dal ricevimento di questa lettera.','Trascorso inutilmente questo termine considererò risolto il contratto e dovrete rimborsarmi senza ritardo tutte le somme versate, salvo il risarcimento del danno.'],
+    gg:15,entro:v=>v.raw.do?tempo(piuG(v.raw.do,30),'Se non avete concordato altro, il venditore ha tempo fino al','I 30 giorni previsti dalla legge sono passati: puoi scrivere.'):null,entroOk:true,
+    sai:['Se non c\'è un\'altra data concordata, la merce va consegnata entro 30 giorni dall\'ordine.','Finché non ce l\'hai in mano, se il pacco si perde il problema è del venditore, non tuo. Fa eccezione il corriere scelto da te.'],
+    poi:'Comunica che consideri sciolto il contratto e chiedi il rimborso. Se hai pagato con carta chiedi alla banca il riaccredito, che si chiama chargeback.'},
+  internet:{n:'Disdetta internet o telefono',s:'Con 30 giorni di preavviso',g:'casa',seg:'M12 22a17 17 0 0124 0M17 27a10 10 0 0114 0M24 34h.01M12 10l24 28',
+    ch:[['linea','Numero della linea','t','059 1234567'],['cli','Codice cliente','t','sulla fattura'],['cosa','Che cosa chiudi','s',['la linea fissa e internet','la linea mobile','solo internet']]],
+    ogg:v=>'Recesso dal contratto, linea '+v.x('linea'),t:v=>['Il contratto per la linea '+v.x('linea')+', codice cliente '+v.x('cli')+', è a mio nome.','Comunico il recesso dal contratto per '+v.x('cosa')+', con effetto trascorsi 30 giorni dal ricevimento di questa lettera, ai sensi dell\'articolo 1, comma 3, del D.L. 7/2007 convertito nella legge 40/2007.','Vi chiedo di confermarmi per iscritto la data di cessazione, di indicarmi come restituire gli apparati in noleggio e di non addebitare costi non giustificati. Revoco l\'autorizzazione all\'addebito automatico per i periodi successivi alla cessazione.'],
+    all:'copia del documento d\'identità',gg:30,sai:['Il preavviso non può superare i 30 giorni e l\'operatore può chiederti solo costi giustificati, scritti nel contratto.','Se passi a un altro operatore e vuoi tenere il numero non mandare questa lettera: fa tutto il nuovo operatore, con il codice di migrazione che trovi in fattura.','Controlla se stai ancora pagando il modem o l\'attivazione a rate.'],
+    poi:'Se continuano ad arrivare fatture fai reclamo scritto. Poi c\'è ConciliaWeb, il servizio gratuito dell\'Autorità per le comunicazioni.'},
+  bolletta:{n:'Bolletta sbagliata',s:'Reclamo per luce o gas',g:'casa',seg:'M26 8L14 27h9l-2 13 13-20h-9z',
+    ch:[['tipo','Quale bolletta','s',['energia elettrica','gas']],['pod','Codice POD o PDR','t','è scritto in bolletta'],['cli','Numero cliente','t','sulla bolletta'],['fat','Numero della bolletta','t','2026/123'],['imp','Importo','e','312'],['per','Che cosa non torna','a','I consumi sono il doppio del solito e la lettura non è quella del contatore'],['let','Lettura del contatore oggi','t','facoltativa']],
+    ogg:v=>'Reclamo scritto, bolletta '+v.x('fat'),t:v=>['È a mio nome la fornitura di '+v.x('tipo')+', numero cliente '+v.x('cli')+', codice '+(v.raw.tipo==='gas'?'PDR ':v.raw.tipo?'POD ':'')+v.x('pod')+'.','Contesto la bolletta numero '+v.x('fat')+' di '+euroV(v,'imp')+' per questo motivo: '+v.x('per')+'.',v.raw.let?'La lettura del contatore alla data di oggi è '+v.x('let')+'.':'','Chiedo di verificare i consumi, di rettificare la bolletta e di sospendere ogni azione di recupero sulla parte contestata fino alla vostra risposta. Attendo una risposta scritta e motivata nei termini fissati dall\'Autorità.'],
+    all:'copia della bolletta, fotografia del contatore',gg:30,sai:['Il venditore deve rispondere entro 30 giorni. Per correggere una bolletta già emessa i giorni sono 60, 90 se le bollette arrivano ogni quattro mesi.','Se non rispetta i tempi ti spetta da solo un indennizzo di 30 euro, che cresce con il ritardo.','Paga intanto la parte che non contesti, così eviti solleciti.'],
+    poi:'Puoi chiedere la conciliazione gratuita dell\'Autorità per l\'energia: cerca «Sportello per il consumatore energia e ambiente».'},
+  affitto:{priv:true,n:'Lascio la casa',s:'Disdetta di chi è in affitto',g:'casa',seg:'M10 23L24 10l14 13M14 20v18h20V20M21 38V28h6v10',
+    ch:[['casa','Indirizzo della casa','t','Via dei Tigli 4, Modena'],['dc','Contratto firmato il','d'],['mot','Il motivo','a','Trasferimento della sede di lavoro in un\'altra città'],['usc','Lasci la casa il','d']],
+    ogg:v=>'Recesso dal contratto di locazione, '+v.x('casa'),t:v=>['Abito in affitto nell\'immobile in '+v.x('casa')+', con contratto del '+v.x('dc')+'.','Vi comunico che recedo dal contratto per i seguenti gravi motivi: '+v.x('mot')+'.','Il recesso è esercitato con il preavviso di sei mesi, ai sensi dell\'articolo 3, comma 6, della legge 431/1998 e dell\'articolo 4 della legge 392/1978. Riconsegnerò l\'immobile libero il '+v.x('usc')+'.','Vi chiedo di concordare un giorno per la riconsegna delle chiavi e il verbale, e di restituirmi il deposito cauzionale.'],
+    gg:0,entro:v=>v.raw.usc?v.raw.usc>=piuMesi(dk(),6)?['Il preavviso di sei mesi c\'è: spedita oggi, arriva al '+gm(piuMesi(dk(),6))+'.',true]:['Con sei mesi di preavviso il contratto finisce non prima del '+gm(piuMesi(dk(),6))+'. Fino ad allora l\'affitto va pagato, salvo un accordo.',false]:null,
+    sai:['Va mandata con raccomandata con ricevuta di ritorno. I sei mesi contano da quando la riceve.','I gravi motivi devono essere seri, arrivati dopo la firma e non dipendere solo da una tua scelta: un lavoro altrove, la salute, la famiglia che cresce.','Leggi prima il contratto: a volte permette di andarsene quando si vuole, anche con meno preavviso.'],poi:''},
+  cauzione:{priv:true,n:'Ridammi la cauzione',s:'Il deposito dell\'affitto',g:'casa',seg:'M23 17a7 7 0 11-14 0 7 7 0 0114 0zM21 22l17 16M33 33l4-4M28 28l4-4',
+    ch:[['casa','Indirizzo della casa','t','Via dei Tigli 4, Modena'],['dc','Chiavi riconsegnate il','d'],['imp','Quanto avevi versato','e','1.200'],['iban','Il tuo IBAN','t','facoltativo']],
+    ogg:v=>'Restituzione del deposito cauzionale, '+v.x('casa'),t:v=>['Il '+v.x('dc')+' ho riconsegnato l\'immobile in '+v.x('casa')+', libero da persone e cose.','A oggi non mi è stato restituito il deposito cauzionale di '+euroV(v,'imp')+' versato alla firma del contratto. Non mi è stato contestato alcun danno.','Vi invito a restituire la somma, con gli interessi legali previsti dall\'articolo 11 della legge 392/1978, entro 15 giorni dal ricevimento di questa lettera'+(v.raw.iban?', sul conto '+v.x('iban'):'')+'.','La presente vale come messa in mora ai sensi dell\'articolo 1219 del codice civile.'],
+    all:'copia del verbale di riconsegna',gg:15,sai:['Il deposito serve per danni veri o affitti non pagati, non per il normale consumo della casa: muri ingialliti e buchi dei quadri di solito non contano.','Il proprietario può trattenerlo solo se fa valere i danni: non basta dire che ci sono.'],poi:'Per somme fino a 10.000 euro si va dal giudice di pace. Prima prova con un\'associazione di inquilini.'},
+  condominio:{priv:true,n:'All\'amministratore',s:'Vedere i conti del condominio',g:'casa',seg:'M13 40V10h22v30M19 17h3M26 17h3M19 24h3M26 24h3M19 31h3M26 31h3',
+    ch:[['con','Condominio','t','Via dei Tigli 4'],['int','Il tuo interno','t','7'],['cosa','Che cosa vuoi vedere','a','Fatture della ditta di pulizie e estratto conto del 2026'],['come','Come','s',['prendendone visione nel vostro studio','ricevendone copia per email, a mie spese se previste']]],
+    ogg:v=>'Richiesta di documenti, condominio '+v.x('con'),t:v=>['Ho la proprietà dell\'interno '+v.x('int')+' nel condominio di '+v.x('con')+'.','Ai sensi degli articoli 1129 e 1130-bis del codice civile chiedo di poter esaminare questi documenti: '+v.x('cosa')+', '+v.x('come')+'.','Vi prego di propormi una data entro 15 giorni.'],
+    gg:15,sai:['Ogni proprietario può vedere i documenti di spesa in qualsiasi momento, non solo prima dell\'assemblea, e averne copia pagando le fotocopie.','Non devi spiegare il motivo.'],poi:'Chiedi che la questione finisca all\'ordine del giorno della prossima assemblea.'},
+  acqua:{priv:true,n:'Perde acqua dal soffitto',s:'Danni dal piano di sopra',g:'casa',seg:'M8 12h32M24 18c5 7 8 10 8 14a8 8 0 01-16 0c0-4 3-7 8-14z',
+    ch:[['casa','Il tuo appartamento','t','Via dei Tigli 4, interno 7'],['dal','Da quando','d'],['dove','Che danni ci sono','a','Macchia sul soffitto del bagno e intonaco che cade']],
+    ogg:()=>'Infiltrazioni d\'acqua e richiesta di intervento',t:v=>['Dal '+v.x('dal')+' nel mio appartamento in '+v.x('casa')+' ci sono infiltrazioni d\'acqua che sembrano provenire dalla vostra proprietà. I danni visibili sono: '+v.x('dove')+'.','Vi chiedo di far controllare subito l\'impianto, di riparare la perdita e di risarcire i danni, ai sensi dell\'articolo 2051 del codice civile.','Se avete una polizza per i danni a terzi, vi invito ad avvisare la compagnia e a comunicarmi il numero della pratica. Sono disponibile per un sopralluogo.'],
+    all:'fotografie dei danni',gg:10,sai:['Prima suona il campanello: spesso si risolve con la polizza del palazzo o di chi abita sopra.','Fotografa tutto con la data e non ridipingere prima della visita del perito.','Se la perdita viene da un tubo comune, la lettera va all\'amministratore.'],poi:'Fai scrivere un preventivo dei lavori e senti l\'amministratore: può servire un tecnico che accerti da dove viene l\'acqua.'},
+  volo:{n:'Volo in ritardo o cancellato',s:'Da 250 a 600 euro',g:'viaggi',seg:'M8 27l32-14-9 25-7-10zM24 28l16-15',
+    ch:[['volo','Numero del volo','t','AB 1234'],['pnr','Codice di prenotazione','t','X7K2LM'],['di','Data del volo','d'],['da','Da','t','Roma'],['a','A','t','Lisbona'],['cosa','Che cosa è successo','s',['è arrivato con più di 3 ore di ritardo','è stato cancellato','non mi è stato permesso di salire a bordo']],['km','Quanto è lungo','s',['fino a 1.500 km','oltre 1.500 km, dentro l\'Unione europea','tra 1.500 e 3.500 km','oltre 3.500 km']]],
+    ogg:v=>'Richiesta di compensazione, volo '+v.x('volo'),t:v=>['Ero in possesso di una prenotazione confermata per il volo '+v.x('volo')+' del '+v.x('di')+', da '+v.x('da')+' a '+v.x('a')+', codice '+v.x('pnr')+'. '+(v.raw.cosa?.startsWith('non')?'All\'imbarco ':'Il volo ')+v.x('cosa')+'.','Ai sensi degli articoli 5, 6 e 7 del Regolamento (CE) 261/2004 chiedo la compensazione di '+({'fino a 1.500 km':'250','oltre 1.500 km, dentro l\'Unione europea':'400','tra 1.500 e 3.500 km':'400','oltre 3.500 km':'600'}[v.raw.km]||v.x('km'))+' euro per passeggero, oltre al rimborso delle spese sostenute per pasti, albergo e trasporti documentate in allegato.','Se ritenete che si sia trattato di circostanze eccezionali, vi chiedo di indicarle e di provarle.'],
+    all:'carta d\'imbarco o prenotazione, ricevute delle spese',gg:42,entro:v=>v.raw.di?tempo(piuMesi(v.raw.di,6),'Per stare tranquillo mandala entro il','Sono passati più di sei mesi. Mandala lo stesso: i tribunali italiani non sono d\'accordo sul termine, alcuni ammettono fino a due anni e oltre.'):null,
+    sai:['Vale per i voli che partono dall\'Unione europea, e per quelli che ci arrivano con una compagnia europea.','Conta il ritardo all\'arrivo, dalle 3 ore in su. Per la cancellazione non spetta se ti avevano avvisato almeno 14 giorni prima.','Non spetta per cause fuori dal controllo della compagnia, come il maltempo forte. Un guasto normale invece non è una scusa.','Per i voli oltre 3.500 km con un ritardo tra 3 e 4 ore la cifra può essere dimezzata.'],
+    poi:'Se dopo sei settimane non rispondono o dicono di no, puoi fare reclamo all\'ENAC e chiedere la conciliazione all\'Autorità dei trasporti. Non serve pagare un\'agenzia.'},
+  bagaglio:{n:'Valigia persa o rotta',s:'Reclamo alla compagnia aerea',g:'viaggi',seg:'M12 17h24v21H12zM19 17v-6h10v6M18 17v21M30 17v21',
+    ch:[['volo','Numero del volo','t','AB 1234'],['di','Valigia ricevuta o attesa il','d'],['pir','Numero del modulo PIR','t','fatto in aeroporto'],['cosa','Che cosa è successo','s',['è arrivato danneggiato','è arrivato in ritardo','non è mai arrivato']],['dan','Danni e spese','a','Ruota rotta, valigia da 120 euro. Vestiti comprati: 65 euro']],
+    ogg:v=>'Reclamo per bagaglio, volo '+v.x('volo'),t:v=>['Ho viaggiato con il volo '+v.x('volo')+'. Il mio bagaglio registrato '+v.x('cosa')+' (data: '+v.x('di')+'). Ho segnalato il fatto in aeroporto con il modulo PIR numero '+v.x('pir')+'.','Ai sensi della Convenzione di Montreal del 1999 chiedo il risarcimento dei seguenti danni e spese: '+v.x('dan')+'.'],
+    all:'modulo PIR, etichetta del bagaglio, ricevute, fotografie',gg:30,entro:v=>{if(!v.raw.di||!v.raw.cosa)return null;if(v.raw.cosa.startsWith('non'))return['Dopo 21 giorni la valigia si considera persa e puoi chiedere tutto il valore.',true];const n=v.raw.cosa.includes('ritardo')?21:7;return tempo(piuG(v.raw.di,n),'Va mandata entro il','I '+n+' giorni previsti per il reclamo scritto sono passati: sarà difficile ottenere qualcosa.')},
+    sai:['Valigia rotta: reclamo scritto entro 7 giorni. In ritardo: entro 21 giorni da quando te la ridanno.','Il modulo fatto in aeroporto non basta da solo: serve anche la lettera.','Tieni le ricevute di quello che hai dovuto comprare mentre aspettavi.'],poi:'Puoi chiedere la conciliazione all\'Autorità dei trasporti o andare dal giudice di pace, entro due anni.'},
+  treno:{n:'Treno in ritardo',s:'Il 25 o il 50 per cento',g:'viaggi',seg:'M14 10h20v22H14zM14 22h20M19 27h.01M29 27h.01M18 32l-4 7M30 32l4 7',
+    ch:[['tr','Numero del treno','t','9540'],['di','Data','d'],['da','Da','t','Modena'],['a','A','t','Bologna'],['cod','Codice del biglietto','t','ABC123'],['pr','Prezzo','e','42'],['rit','Ritardo all\'arrivo','s',['tra 60 e 119 minuti','di 120 minuti o più']]],
+    ogg:v=>'Indennizzo per ritardo, treno '+v.x('tr'),t:v=>['Il '+v.x('di')+' ho viaggiato da '+v.x('da')+' a '+v.x('a')+' con il treno '+v.x('tr')+', biglietto '+v.x('cod')+' pagato '+euroV(v,'pr')+'. Il treno è arrivato a destinazione con un ritardo '+v.x('rit')+'.','Ai sensi dell\'articolo 19 del Regolamento (UE) 2021/782 chiedo l\'indennizzo pari al '+(v.raw.rit?.startsWith('di')?'50':v.raw.rit?'25':v.x('rit'))+' per cento del prezzo del biglietto, in denaro e non in buoni.'],
+    all:'copia del biglietto',gg:30,entro:v=>v.raw.di?tempo(piuMesi(v.raw.di,12),'Con Trenitalia puoi chiederlo fino al','È passato più di un anno: con Trenitalia il termine è scaduto.'):null,
+    sai:['Spetta il 25 per cento da 60 a 119 minuti di ritardo, il 50 per cento da 120 minuti.','Di solito è più veloce il modulo sul sito della compagnia: la lettera serve se non lo trovi o se ti hanno detto di no.','Per i regionali ci sono importi minimi: sotto i 4 euro non pagano.'],poi:'Puoi fare reclamo all\'Autorità di regolazione dei trasporti.'},
+  auto:{n:'Autocertificazione',s:'Residenza, nascita, famiglia, studi',g:'carte',solo:true,seg:'M13 8h16l7 7v25H13zM29 8v7h7M18 24l4 4 8-8',
+    ch:[['natoA','Nato o nata a','t','Modena (MO)'],['natoIl','Il','d'],['cosa','Che cosa dichiari','m',['di essere residente in','di essere cittadino italiano','stato civile','stato di famiglia','titolo di studio','disoccupazione','nessuna condanna']],['res','Indirizzo di residenza','t','Via dei Tigli 4, 41121 Modena (MO)',v=>v.cosa?.includes('di essere residente in')],['civ','Stato civile','s',['celibe','nubile','coniugato','coniugata','vedovo','vedova','divorziato','divorziata'],v=>v.cosa?.includes('stato civile')],['fam','Chi c\'è in famiglia: nome, parentela, data di nascita','a','uno per riga',v=>v.cosa?.includes('stato di famiglia')],['tit','Titolo di studio, scuola e anno','t','Diploma di liceo scientifico, Modena, 2019',v=>v.cosa?.includes('titolo di studio')]],
+    ogg:()=>'Dichiarazione sostitutiva di certificazione',sotto:'(articolo 46 del D.P.R. 28 dicembre 2000, n. 445)',
+    t:v=>{const c=v.raw.cosa||[],d={'di essere residente in':()=>'di essere residente in '+v.x('res'),'di essere cittadino italiano':()=>'di avere la cittadinanza italiana','stato civile':()=>'di essere di stato civile: '+v.x('civ'),'stato di famiglia':()=>'che la propria famiglia anagrafica è composta da:\n'+v.x('fam'),'titolo di studio':()=>'di avere il seguente titolo di studio: '+v.x('tit'),disoccupazione:()=>'di essere in stato di disoccupazione','nessuna condanna':()=>'di non aver riportato condanne penali e di non essere destinatario di provvedimenti iscritti nel casellario giudiziale'};
+      return['Io sottoscritto/a '+v.x('_nome')+', nato/a a '+v.x('natoA')+' il '+v.x('natoIl')+', consapevole delle sanzioni penali previste dall\'articolo 76 del D.P.R. 445/2000 per le dichiarazioni false e per gli atti falsi,','DICHIARO',c.length?c.map(k=>'- '+d[k]()).join(';\n')+'.':v.x('cosa')]},
+    gg:0,sai:['Gli uffici pubblici sono obbligati ad accettarla e non possono chiederti il certificato. Dal 2020 la legge vale anche nei rapporti con banche, assicurazioni e altri privati.','Non serve la marca da bollo. Se non firmi davanti all\'impiegato, allega la copia di un documento.','Non si possono autocertificare i certificati medici. E chi dichiara il falso rischia una condanna.'],poi:''},
+  delega:{n:'Delega',s:'Mandare qualcuno al posto tuo',g:'carte',solo:true,seg:'M16 22a6 6 0 100-12 6 6 0 000 12zM8 38c0-7 3-11 8-11M30 27a6 6 0 100-12 6 6 0 000 12zM21 40c0-7 4-10 9-10s9 3 9 10',
+    ch:[['natoA','Tu sei nato o nata a','t','Modena (MO)'],['natoIl','Il','d'],['chi','Chi mandi','t','Nome e cognome'],['dn','Nato o nata a, il','t','Parma (PR), 3 maggio 1990'],['doc','Il suo documento','t','Carta d\'identità CA00000AA'],['cosa','A fare che cosa','a','ritirare la raccomandata numero 123'],['dove','Dove','t','Ufficio postale di via Verdi']],
+    ogg:()=>'Delega',t:v=>['Io sottoscritto/a '+v.x('_nome')+', nato/a a '+v.x('natoA')+' il '+v.x('natoIl')+',','DELEGO',v.x('chi')+', nato/a a '+v.x('dn')+', documento '+v.x('doc')+',','a '+v.x('cosa')+' presso: '+v.x('dove')+'.','La delega vale solo per quanto indicato sopra.'],
+    all:'copia del mio documento d\'identità',gg:0,sai:['Chi va deve portare il suo documento originale e una copia del tuo.','Per poste, banche e referti medici chiedi prima se hanno un loro modulo: spesso accettano solo quello.','Per vendere una casa o cose così non basta: serve la procura dal notaio.'],poi:''},
+  prestito:{n:'Prestito tra amici',s:'Due righe firmate da tutti e due',g:'soldi',solo:true,due:true,seg:'M9 27c5-5 8-5 12-1l5 1c3 1 3 4 0 4h-6M26 28l9-5c3-1 5 2 3 4L26 37H15l-6 2M27 10a5 5 0 100 10 5 5 0 000-10z',
+    ch:[['chi','Chi riceve i soldi','t','Nome e cognome'],['imp','Quanto','e','500'],['come','Come li dai','s',['con bonifico','in contanti']],['di','Il giorno del prestito','d'],['ent','Da restituire entro','d'],['rate','In che modo','s',['in un\'unica volta','a rate mensili uguali']]],
+    ogg:()=>'Scrittura privata di prestito senza interessi',t:v=>['Il giorno '+v.x('di')+' '+v.x('_nome')+' ha prestato a '+v.x('chi')+' la somma di '+euroV(v,'imp')+', consegnata '+v.x('come')+'.','Il prestito è senza interessi. '+v.x('chi')+' dichiara di aver ricevuto la somma e si impegna a restituirla '+v.x('rate')+' entro il '+v.x('ent')+'.','Letto e firmato in due copie, una per ciascuno.'],
+    gg:0,sai:['Meglio il bonifico, con la causale «prestito senza interessi»: resta la prova, e il fisco non lo scambia per un guadagno.','Scrivere due righe non è mancanza di fiducia: protegge l\'amicizia quando la memoria fa scherzi.','Per i contanti c\'è un limite di legge: controlla quello in vigore prima di dare cifre alte.'],poi:''},
+  sollecito:{priv:true,n:'Mi devi dei soldi',s:'Sollecito gentile, o quasi',g:'soldi',seg:'M24 9a15 15 0 100 30 15 15 0 000-30zM29 18c-6-4-10 0-10 6s4 10 10 6M16 22h9M16 26h9',
+    ch:[['imp','Quanto','e','350'],['per','Per che cosa','t','la fattura numero 12, il lavoro in giardino'],['da','Doveva pagare entro','d'],['gg','Quanto tempo dai','s',['7 giorni','10 giorni','15 giorni']],['ton','Il tono','s',['gentile','deciso']]],
+    ogg:()=>'Sollecito di pagamento',t:v=>v.raw.ton==='deciso'?['A oggi non risulta pagata la somma di '+euroV(v,'imp')+' dovuta per '+v.x('per')+', con scadenza il '+v.x('da')+'.','Vi invito a pagare entro '+v.x('gg')+' dal ricevimento di questa lettera, che vale come costituzione in mora ai sensi dell\'articolo 1219 del codice civile e interrompe la prescrizione.','Trascorso questo termine mi rivolgerò a chi di competenza per il recupero del credito, con aggravio di spese a vostro carico.']:['Vi scrivo per la somma di '+euroV(v,'imp')+' relativa a '+v.x('per')+', che andava pagata entro il '+v.x('da')+'. A oggi non mi risulta ancora arrivata.','Forse è solo sfuggita: vi chiedo di provvedere entro '+v.x('gg')+'. Se avete già pagato non tenete conto di questa lettera e mandatemi la ricevuta.','Se c\'è qualche difficoltà parliamone: una soluzione si trova.'],
+    gg:10,sai:['Comincia dal tono gentile: spesso basta. Quello deciso mandalo con raccomandata o PEC, così ha valore di messa in mora.','Tieni una copia di tutto quello che prova il debito: messaggi, fatture, bonifici.'],poi:'Manda la versione decisa con raccomandata. Per somme fino a 10.000 euro si può andare dal giudice di pace.'},
+  abbona:{n:'Disdetta abbonamento',s:'Palestra, rivista, tv, app',g:'soldi',seg:'M12 14h24v22H12zM12 21h24M18 9v8M30 9v8M20 26l8 7M28 26l-8 7',
+    ch:[['cosa','Che abbonamento','t','Abbonamento annuale alla palestra'],['num','Numero di tessera o contratto','t','4567'],['sc','Scade il','d'],['mot','Il motivo','s',['non voglio il rinnovo','motivi di salute','trasferimento']]],
+    ogg:v=>'Disdetta: '+v.x('cosa'),t:v=>v.raw.mot==='motivi di salute'||v.raw.mot==='trasferimento'?['Sono titolare di: '+v.x('cosa')+', numero '+v.x('num')+', con scadenza il '+v.x('sc')+'.',v.raw.mot==='trasferimento'?'Per un trasferimento non posso più usare il servizio. Chiedo di sciogliere il contratto da oggi e di rimborsarmi la parte non utilizzata.':'Per motivi di salute, documentati in allegato, non posso più usare il servizio. Poiché la prestazione è diventata per me impossibile, chiedo di sciogliere il contratto da oggi e di rimborsarmi la parte non utilizzata, ai sensi degli articoli 1463 e seguenti del codice civile.','Chiedo una conferma scritta e la fine di ogni addebito.']:['Sono titolare di: '+v.x('cosa')+', numero '+v.x('num')+', con scadenza il '+v.x('sc')+'.','Comunico che non intendo rinnovarlo. Dalla scadenza revoco ogni autorizzazione all\'addebito su conto o carta.','Chiedo una conferma scritta.'],
+    gg:15,sai:['Cerca nel contratto entro quando va mandata: spesso sono 30 giorni prima della scadenza. Se arriva tardi scatta il rinnovo.','Con un certificato medico si può chiedere di chiudere prima anche se il contratto dice di no. Per un trasferimento dipende dal contratto.','Se l\'hai fatto dal telefono, controlla anche gli abbonamenti nelle impostazioni del tuo negozio di app.'],poi:'Blocca l\'addebito dalla banca, che ti può restituire quelli non dovuti, e scrivi a un\'associazione di consumatori.'},
+  reclamo:{n:'Reclamo per tutto il resto',s:'Un servizio andato storto',g:'soldi',seg:'M10 12h28v20H24l-8 7v-7h-6zM24 17v7M24 28h.01',
+    ch:[['cosa','Di che cosa parli','t','Riparazione dell\'auto del 3 dicembre'],['rif','Numero di pratica o ricevuta','t','facoltativo'],['fat','Che cosa è successo','a','Il lavoro è stato pagato ma il problema è rimasto'],['vuoi','Che cosa vuoi','a','che rifacciate il lavoro senza altre spese']],
+    ogg:v=>'Reclamo: '+v.x('cosa'),t:v=>['Vi scrivo per '+v.x('cosa')+(v.raw.rif?' (riferimento '+v.x('rif')+')':'')+'.',v.x('fat')+(/[.!?]$/.test(v.raw.fat||'')?'':'.'),'Chiedo '+v.x('vuoi')+(/[.!?]$/.test(v.raw.vuoi||'')?'':'.')+' Attendo una risposta scritta entro 15 giorni.'],
+    gg:15,sai:['Un reclamo che funziona è corto: che cosa è successo, quando, che cosa vuoi. Le arrabbiature si tolgono prima di spedire.','Chiedi una cosa precisa: «voglio 40 euro indietro» ottiene più di «sono molto deluso».'],poi:'Riscrivi citando questa lettera e la data, e chiedi il nome di un responsabile.'}};
+/* ===== Carta canta =====
+   lettere/{id} {k modello, v valori, a destinatario, ind suo indirizzo o PEC, at, sped:'AAAA-MM-GG'|'', risp:'AAAA-MM-GG'|''}
+   imp/main {nome, via, citta, tel, mail, luogo, firma (tracciato 300x100)} */
+let corr=null,q='',batti=false;App.extra=()=>({corr,q});
+const X=id=>D.c.lettere[id],metti=(id,o)=>{const x=X(id);if(x)D.set('lettere',id,{...x,...o})};
+const I=()=>D.imp(),VUO='\u0001',FIN='\u0002';
+/* il testo si costruisce una volta sola: gli spazi da riempire sono segnati, poi il foglio li mostra e la copia li fa diventare righe */
+function scrivi(x){const M=LET[x.k],raw=x.v||{},eti=Object.fromEntries(M.ch.map(c=>[c[0],c]));
+  const v={raw,x:k=>{if(k==='_nome')return I().nome?.trim()||VUO+'il tuo nome'+FIN;const c=eti[k],s=raw[k];if(s==null||s===''||Array.isArray(s)&&!s.length)return VUO+c[1].toLowerCase()+FIN;return c[2]==='d'?gm(s):Array.isArray(s)?s.join(', '):String(s).trim().replace(c[2]==='a'?/\.$/:/$^/,'').replace(c[2]==='a'?/^[A-ZÈÀ](?=[a-zàèéìòù' ])/:/^(Un|Una|Uno|Il|Lo|La|I|Gli|Le|L'|Due|Tre)(?=[ '])/,m=>k==='fat'?m:m.toLowerCase())}};
+  const i=I(),mit=[i.nome,i.via,i.citta,[i.tel,i.mail].filter(Boolean).join(', ')].map(s=>s?.trim()).filter(Boolean);
+  return{M,v,mit:mit.length?mit.join('\n'):VUO+'i tuoi dati'+FIN,sal:M.priv?'Alla cortese attenzione di\n':'Spett.le\n',dest:M.solo?'':(x.a?.trim()||VUO+'a chi'+FIN)+(x.ind?.trim()?'\n'+x.ind.trim():''),data:(i.luogo?.trim()?i.luogo.trim()+', ':'')+gm(x.sped||dk()),ogg:M.ogg(v),par:M.t(v).filter(Boolean),all:M.all||'',entro:M.entro?.(v)||null}}
+const righe=s=>s.split(/(\u0001[^\u0002]*\u0002)/).map(p=>p[0]===VUO?el('span',{class:'vu'},p.slice(1,-1)):p);
+const puro=s=>s.replace(/\u0001[^\u0002]*\u0002/g,'__________');
+const manca=L=>[L.mit,L.dest,L.ogg,...L.par].join('').split(VUO).length-1;
+const firma=()=>{const d=I().firma;return d?sv('svg',{viewBox:'0 0 300 100','aria-label':'La tua firma',role:'img'},sv('path',{d})):el('div',{style:'height:44px'})};
+function foglio(x){const L=scrivi(x),g=x.sped&&kd(x.sped);return el('div',{class:'foglio'},x.sped?el('div',{class:'timbro'+(batti?' batti':'')},'Spedita',el('small',{},g.toLocaleDateString('it-IT',{day:'numeric',month:'short',year:'numeric'}))):null,
+    L.M.solo?null:[el('p',{style:x.sped?'padding-right:110px':null},righe(L.mit)),el('p',{class:'de'},righe(L.sal+L.dest)),el('p',{},L.data)],
+    el('p',{class:'og',style:L.M.solo?'text-align:center;font-size:18px;'+(x.sped?'padding-top:56px':''):null},L.M.solo?righe(L.ogg):['Oggetto: ',righe(L.ogg)],L.M.sotto?el('span',{style:'display:block;font-weight:400;font-size:14px'},L.M.sotto):null),
+    L.par.map(p=>el('p',{style:/^[A-Z]{6,}$/.test(p)?'text-align:center;letter-spacing:.06em':null},righe(p))),L.M.solo?el('p',{style:'margin-top:20px'},L.data):el('p',{},'Distinti saluti'),L.all?el('p',{style:'font-size:14px'},'Allegati: '+L.all+'.'):null,
+    L.M.due?el('div',{style:'display:grid;grid-template-columns:1fr 1fr;gap:26px'},el('div',{class:'fi',style:'margin-left:0'},firma(),el('i',{},I().nome||'Chi presta')),el('div',{class:'fi',style:'margin-left:0'},el('div',{style:'height:'+(I().firma?64:44)+'px'}),el('i',{},x.v.chi||'Chi riceve'))):el('div',{class:'fi'},firma(),el('i',{},I().nome||'Firma')))}
+function testo(x){const L=scrivi(x);return puro([L.M.solo?'':L.mit,L.M.solo?'':L.sal+L.dest,L.M.solo?'':L.data,(L.M.solo?'':'Oggetto: ')+L.ogg+(L.M.sotto?'\n'+L.M.sotto:''),...L.par,L.M.solo?L.data:'Distinti saluti',L.all?'Allegati: '+L.all+'.':'',L.M.due?(I().nome||'Chi presta')+' ______________\n\n'+(x.v.chi||'Chi riceve')+' ______________':I().nome||'__________'].filter(Boolean).join('\n\n'))}
+/* stampa: fuori da Claude apre la finestra del telefono o del computer; dentro Claude salva un foglio pronto da aprire e stampare */
+function stampa(x){const f=foglio({...x});f.querySelector('.timbro')?.remove();if(self.claude?.use){salvaFile('lettera.html','<!DOCTYPE html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Lettera</title><style>body{font:12pt/1.55 Georgia,serif;color:#000;max-width:170mm;margin:12mm auto;padding:0 5mm}p{margin:0 0 12px;white-space:pre-line}.de{margin:18px 0 22px 45%}.og{font-weight:bold}.vu{border-bottom:1px dotted #000;color:#777}.fi{margin:26px 0 0 50%;text-align:center}.fi svg{width:100%;height:64px;fill:none;stroke:#1f3a7a;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.fi i{display:block;border-top:1px solid #000;font-style:normal}</style>'+f.innerHTML+'</html>');toast('Apri il file salvato e stampalo');return}
+  $('#stampa')?.remove();document.body.append(el('div',{id:'stampa'},f));try{print()}catch(e){toast('Qui non si può stampare: usa Manda')}}
+
+/* un foglietto col suo segno: i segni stanno in un quadrato di 48 */
+const tinta=g=>({compra:'#b5533c',casa:'#2f6a78',viaggi:'#5a4c9a',carte:'#4a6b3c',soldi:'#9a6a1c'})[g];
+const mini=(k,r)=>sv('svg',{class:'mini',viewBox:'0 0 150 118','aria-hidden':'true',style:'--r:'+r+'deg'},sv('path',{d:'M8 8H142V114H8Z',fill:'#000',opacity:.25}),sv('path',{d:'M5 4H121L143 26V110H5Z',fill:'#f6f1e6'}),sv('path',{d:'M121 4L143 26H121Z',fill:'#d8cfba'}),sv('path',{d:'M16 18H60M16 27H48M16 88H132M16 97H104',stroke:'#c9bfa8','stroke-width':3.500,'stroke-linecap':'round'}),sv('g',{transform:'translate(51 28) rotate(-5 24 24)',fill:'none',stroke:tinta(LET[k].g),'stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'},sv('path',{d:LET[k].seg})));
+const nuova=k=>{const id=uid();D.set('lettere',id,{k,v:{},a:'',ind:'',at:Date.now(),sped:'',risp:''});corr=id;App.vista='scrivi';App.disegna();scrollTo(0,0)};
+function vistaScrivi(){const x=corr&&X(corr);if(x&&LET[x.k])return vistaLettera(corr,x);
+  const box=el('div'),f=()=>{const w=norma(q).split(/\s+/).filter(Boolean),ok=k=>w.every(p=>norma([LET[k].n,LET[k].s,GRU[LET[k].g],...LET[k].sai].join(' ')).includes(p));let r=0;const g=Object.entries(GRU).map(([g,n])=>[n,Object.keys(LET).filter(k=>LET[k].g===g&&ok(k))]).filter(a=>a[1].length);
+    box.replaceChildren(...(g.length?g.map(([n,l])=>el('section',{class:'sec',style:'margin-top:32px'},el('h2',{},n),el('div',{class:'gr'},l.map(k=>el('button',{onclick:()=>nuova(k)},mini(k,[-1.500,1,-.6,1.600][r++%4]),el('b',{},LET[k].n),el('small',{},LET[k].s)))))):[el('p',{class:'nil'},'Questa non c\'è. Per le altre cose usa il reclamo generico.'),el('button',{class:'btn',onclick:()=>{q='';nuova('reclamo')}},'Reclamo per tutto il resto')]))};f();
+  return[el('h2',{class:'titolo'},'Che cosa devi scrivere?'),el('p',{class:'mut',style:'margin-top:8px;max-width:52ch'},'Riempi qualche spazio e la lettera si scrive da sola, con le regole giuste dentro.'),el('input',{class:'in',type:'search',style:'margin-top:18px;max-width:440px',placeholder:'Cerca: bolletta, palestra, volo','aria-label':'Cerca una lettera','data-k':'q',value:q,oninput:e=>{q=e.target.value;f()}}),box]}
+function vistaLettera(id,x){const M=LET[x.k],v=x.v,box=el('div'),inf=el('div'),az=el('div',{class:'az'});
+  /* mentre si scrive cambia solo il foglio, così il campo non perde il cursore */
+  let y=x,tm;const agg=()=>{const L=scrivi(y),n=manca(L);box.replaceChildren(foglio(y));batti=false;inf.replaceChildren(L.entro?el('p',{class:'sca'+(L.entro[1]||M.entroOk?'':' no'),role:'status'},L.entro[0]):'',...M.sai.map(t=>el('p',{class:'mut'},t)));
+    az.replaceChildren(el('button',{class:'btn',onclick:()=>{if(n)toast('Ci sono ancora '+pl(n,'spazio vuoto','spazi vuoti'));manda(testo(y),M.n)}},ic('condividi'),'Manda'),el('button',{class:'ghost',onclick:()=>copia(testo(y),()=>toast('Copiata'))},'Copia'),el('button',{class:'ghost',onclick:()=>stampa(y)},'Stampa'),el('button',{class:'ghost',onclick:()=>apri('firma',{d:I().firma||''})},I().firma?'Cambia firma':'Firma col dito'))};
+  const set=(o,rid)=>{y={...y,...o};if(rid){clearTimeout(tm);metti(id,o)}else{agg();clearTimeout(tm);tm=setTimeout(()=>D.c.lettere[id]&&D.set('lettere',id,y),500)}},sv_=(k,val,r)=>set({v:{...y.v,[k]:val}},r);
+  const campoL=([k,l,t,o,se])=>{if(se&&!se(y.v))return null;const at={class:'in','data-k':'c'+k,autocomplete:'off',value:v[k]??''};
+    if(t==='s'||t==='m')return el('div',{class:'f',role:'group','aria-label':l},el('span',{},l),el('div',{class:'chips'},o.map(z=>{const on=t==='m'?(v[k]||[]).includes(z):v[k]===z;return el('button',{type:'button',class:'chip','data-k':k+z,'aria-pressed':String(on),onclick:()=>{const a=y.v[k]||[];sv_(k,t==='m'?a.includes(z)?a.filter(w=>w!==z):[...a,z]:z,true)}},cap(z).replace('Di essere residente in','Residenza').replace('Di essere cittadino italiano','Cittadinanza italiana'))})));
+    return el('label',{class:'f'},el('span',{},l),t==='a'?el('textarea',{...at,rows:3,maxlength:900,placeholder:o,oninput:e=>sv_(k,e.target.value)}):el('input',{...at,type:t==='d'?'date':'text',maxlength:t==='d'?null:120,inputmode:t==='e'?'decimal':null,placeholder:t==='e'?o+' €':o,oninput:e=>sv_(k,e.target.value)}))};
+  agg();const i=I();
+  return[el('button',{class:'indietro',onclick:()=>{corr=null;App.disegna();scrollTo(0,0)}},ic('indietro'),'Tutte le lettere'),el('h2',{class:'titolo'},M.n),
+    el('div',{class:'cols let',style:'margin-top:8px'},el('div',{},
+        el('button',{class:'li',onclick:()=>apri('dati',{...i})},el('span',{class:'t'},i.nome||'I tuoi dati',el('small',{},i.nome?[i.via,i.citta].filter(Boolean).join(', ')||'Aggiungi l\'indirizzo':'Si scrivono una volta sola')),ic('matita')),
+        M.solo?null:[el('label',{class:'f'},el('span',{},'A chi scrivi'),el('input',{class:'in','data-k':'a',autocomplete:'off',maxlength:90,placeholder:'Nome del negozio o della società',value:x.a,oninput:e=>set({a:e.target.value})})),el('label',{class:'f'},el('span',{},'Indirizzo o PEC'),el('input',{class:'in','data-k':'ind',autocomplete:'off',maxlength:140,placeholder:'facoltativo',value:x.ind,oninput:e=>set({ind:e.target.value})}))],
+        M.ch.map(campoL),el('div',{class:'reg'},el('h2',{style:'margin-bottom:12px'},'Buono a sapersi'),inf)),
+      el('div',{class:innerWidth>820?'fisso':''},box,az,
+        x.sped?el('div',{class:'att'},risposta(id,x)):el('div',{class:'att'},el('b',{},'L\'hai mandata?'),el('p',{class:'mut sm',style:'margin:4px 0 12px'},M.gg?'Segnalo: ti ricordo quando la risposta è in ritardo.':'Segnalo, così sai sempre quando.'),el('button',{class:'ghost',onclick:()=>{clearTimeout(tm);batti=!fermo();D.set('lettere',id,{...y,sped:dk()})}},'Spedita oggi')),
+        el('button',{class:'link',style:'margin-top:14px',onclick:()=>{clearTimeout(tm);corr=null;elimina('lettere',id,'Lettera eliminata')}},'Elimina')))]}
+const entroR=x=>LET[x.k].gg&&x.sped?piuG(x.sped,LET[x.k].gg):'';
+function risposta(id,x){const M=LET[x.k],e=entroR(x),g=e?diffG(dk(),e):0;
+  if(x.risp)return[el('b',{},'Hanno risposto'),el('p',{class:'mut sm'},'Il '+gm(x.risp)+'.'),el('button',{class:'link',onclick:()=>metti(id,{risp:''})},'Non è vero')];
+  return[el('b',{},!e?'Spedita il '+gm(x.sped):g<0?'La risposta è in ritardo di '+pl(-g,'giorno','giorni'):g===0?'La risposta è attesa per oggi':'Aspetti risposta fino al '+gm(e)),e&&g<0&&M.poi?el('p',{class:'mut',style:'margin-top:6px'},M.poi):null,
+    el('div',{class:'az',style:'margin-top:12px'},e?el('button',{class:'ghost',onclick:()=>metti(id,{risp:dk()})},'Hanno risposto'):null,e&&g>=0?el('button',{class:'ghost',onclick:()=>calendario('risposta',[{id,k:e,t:'Hanno risposto? '+M.n+(x.a?', '+x.a:'')}])},'Avviso nel calendario'):null,el('button',{class:'ghost',onclick:()=>metti(id,{sped:'',risp:''})},'Non l\'ho spedita'))]}
+function vistaMie(){const l=D.lista('lettere').filter(x=>LET[x.k]).sort((a,b)=>b.at-a.at),t=x=>entroR(x)&&!x.risp&&entroR(x)<dk(),rit=l.filter(t),att=l.filter(x=>x.sped&&!x.risp&&!t(x)&&entroR(x)),boz=l.filter(x=>!x.sped),fat=l.filter(x=>x.sped&&(x.risp||!entroR(x)));
+  const riga=x=>el('button',{class:'li',onclick:()=>{corr=x.id;App.vai('scrivi');scrollTo(0,0)}},el('span',{class:'t'},LET[x.k].n+(x.a?', '+x.a:''),el('small',{style:t(x)?'color:var(--bad)':null},!x.sped?'Iniziata il '+fdata(dk(new Date(x.at)),{day:'numeric',month:'long'}):x.risp?'Risposta il '+fdata(x.risp,{day:'numeric',month:'long'}):!entroR(x)?'Spedita il '+gm(x.sped):t(x)?'Risposta in ritardo di '+pl(diffG(entroR(x),dk()),'giorno','giorni'):'Risposta entro il '+fdata(entroR(x),{day:'numeric',month:'long'}))),ic('dx'));
+  const s=(n,a)=>a.length?el('section',{style:'margin-bottom:34px'},el('h2',{style:'margin-bottom:6px'},n),a.map(riga)):null;
+  return l.length?el('div',{style:'max-width:680px'},s('Non hanno risposto',rit),s('In attesa',att),s('Da finire',boz),s('Chiuse',fat)):[el('h2',{class:'titolo'},'Ancora nessuna lettera'),el('p',{class:'nil'},'Quelle che inizi restano qui, con la data entro cui devono risponderti.'),el('button',{class:'btn',onclick:()=>App.vai('scrivi')},'Scrivi la prima')]}
+finestre.dati=b=>({titolo:'I tuoi dati',corpo:[campo('Nome e cognome',b,'nome',{maxlength:60,'data-primo':!b.nome,placeholder:'Nome e cognome'}),campo('Via e numero',b,'via',{maxlength:80,placeholder:'Via dei Tigli 4'}),campo('CAP, città, provincia',b,'citta',{maxlength:80,placeholder:'41121 Modena (MO)'}),campo('Telefono',b,'tel',{maxlength:30,inputmode:'tel',placeholder:'facoltativo'}),campo('Email o PEC',b,'mail',{maxlength:80,inputmode:'email',placeholder:'facoltativa'}),campo('Da dove scrivi, per la data',b,'luogo',{maxlength:40,placeholder:'Modena'}),el('p',{class:'f mut sm'},'Finiscono solo nelle tue lettere. Non partono da soli verso nessuno.'),piede('Salva')],
+  salva(){D.setImp(Object.fromEntries(['nome','via','citta','tel','mail','luogo'].map(k=>[k,(b[k]||'').trim()])));chiudi()}});
+finestre.firma=b=>{let giu=false;const p=sv('path',{d:b.d}),s=sv('svg',{class:'pad',viewBox:'0 0 300 100',role:'img','aria-label':'Firma qui'},sv('path',{d:'M20 80H280',style:'stroke:#c9bfa8;stroke-width:1.5'}),p),pt=e=>{const r=s.getBoundingClientRect();return((e.clientX-r.left)/r.width*300).toFixed(1)+' '+((e.clientY-r.top)/r.height*100).toFixed(1)};
+  s.addEventListener('pointerdown',e=>{e.preventDefault();giu=true;s.setPointerCapture(e.pointerId);if(b.d.length<14000)b.d+='M'+pt(e)+'l.1 0';p.setAttribute('d',b.d)});s.addEventListener('pointermove',e=>{if(giu&&b.d.length<16000){b.d+='L'+pt(e);p.setAttribute('d',b.d)}});for(const n of['pointerup','pointercancel'])s.addEventListener(n,()=>giu=false);
+  return{titolo:'La tua firma',corpo:[el('p',{class:'mut'},'Scrivila col dito sulla riga. Va bene per le lettere stampate o mandate come foglio, ma non è una firma digitale: per le cose importanti firma a penna.'),s,el('button',{type:'button',class:'link',onclick:()=>{b.d='';p.setAttribute('d','')}},'Cancella e rifai'),piede('Usa questa')],salva(){D.setImp({firma:b.d});chiudi()}}};
+finestre.imp=()=>({titolo:'Impostazioni',corpo:[el('button',{type:'button',class:'li',onclick:()=>apri('dati',{...I()})},el('span',{class:'t'},'I tuoi dati',el('small',{},I().nome||'Da scrivere'))),el('p',{class:'f mut'},'Le regole sono quelle italiane ed europee controllate a dicembre 2026. Queste lettere aiutano nelle cose di tutti i giorni: se c\'è di mezzo una somma importante o una causa, senti un avvocato o un\'associazione di consumatori.'),el('p',{class:'f mut sm'},'Per avere la prova di averla spedita servono la raccomandata con ricevuta di ritorno o la PEC. Una email normale si può sempre ignorare.'),impComuni()]});
+App.avvia({nome:'Carta canta',comune:true,raccolte:['lettere','imp'],prima:x=>{if(x)({corr,q}=x)},
+  viste:{scrivi:{titolo:'Scrivi',icona:'matita',vista:vistaScrivi},mie:{titolo:'Le mie',icona:'M4 6h16v12H4zM4 7l8 6 8-6',vista:vistaMie}}});
+</script></body></html>
