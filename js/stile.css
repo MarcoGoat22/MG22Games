@@ -11,15 +11,15 @@ button{border:0;background:none;padding:0;cursor:pointer}
 header{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding:26px 18px 0;position:relative;min-height:136px}
 .targa{background:var(--carta);border:5px solid var(--ottone);border-radius:7px;padding:9px 20px 10px;margin-bottom:16px;box-shadow:inset 0 2px 0 #cbb99b,0 1px 0 #f0d59b inset,0 3px 0 var(--ottone-sc),0 7px 10px #1c100a66}
 h1{font:400 clamp(27px,7vw,36px)/1.05 "Gilda Display",Georgia,serif;margin:0;white-space:nowrap}
-#micio{width:128px;margin:0 2px -7px auto;flex:none;z-index:1}#micio svg{display:block;width:100%}
-#micio .occhi{opacity:0;transition:opacity .12s}#micio.sveglio .occhi{opacity:1}#micio .testa{transition:transform .3s var(--e)}#micio.sveglio .testa{transform:translateY(-4px) rotate(-3deg)}
+#micio{position:relative;width:138px;margin:-24px 2px -8px auto;flex:none;z-index:1}#micio>svg{display:block;width:100%;overflow:visible}
+.occhi{opacity:0;transition:opacity .12s}.sveglio .occhi,.desto .occhi{opacity:1}#micio .testa{transition:transform .3s var(--e)}#micio.sveglio .testa{transform:translateY(-4px) rotate(-3deg)}
 #viste{position:absolute;right:18px;top:16px;display:flex;border-radius:12px;background:var(--noce-sc);padding:3px;z-index:2}
 #viste button{width:46px;height:40px;display:grid;place-items:center;border-radius:9px;color:#c9ab93}#viste button[aria-pressed=true]{background:var(--ottone);color:var(--ink)}
 #viste svg{width:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-/* il ripiano: il gatto ci dorme sopra, i tre tasti ci stanno dentro */
-#attrezzi{display:flex;gap:8px;margin:0 8px 14px;padding:10px;border-radius:10px;background:var(--noce-ch);border-top:4px solid #96705a;box-shadow:0 4px 0 var(--noce-sc),0 9px 12px #1c100a66}
-#attrezzi button{flex:1 1 auto;min-height:44px;padding:0 12px;border-radius:9px;background:var(--noce-sc);color:var(--carta);white-space:nowrap}
+/* il ripiano: il gatto ci dorme sopra, i tasti ci stanno dentro */
+#attrezzi{display:flex;gap:6px;margin:0 8px 14px;padding:9px;border-radius:10px;background:var(--noce-ch);border-top:4px solid #96705a;box-shadow:0 4px 0 var(--noce-sc),0 9px 12px #1c100a66}
+#attrezzi button{flex:1 1 auto;min-height:58px;padding:6px 5px 5px;border-radius:9px;background:var(--noce-sc);color:var(--carta);white-space:nowrap;font-size:14px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}#attrezzi svg{width:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}#attrezzi button:active{transform:translateY(1px)}
 #attrezzi [data-f=pesca]{background:var(--ottone);color:var(--ink);font-weight:600}
 
 /* il mobile coi cassetti */
@@ -42,11 +42,6 @@ h1{font:400 clamp(27px,7vw,36px)/1.05 "Gilda Display",Georgia,serif;margin:0;whi
 .frontale .cartellino{font-size:23px;padding:6px 18px 7px}
 .chiude,.quanti{position:absolute;top:50%;transform:translateY(-50%);color:var(--carta);font-size:15px}.chiude{left:20px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--ottone)}.quanti{right:20px}
 body.tirato{overflow:hidden}
-
-/* il consiglio del gatto */
-#fumetto{position:absolute;right:16px;top:calc(100% + 3px);z-index:4;background:var(--carta);border-radius:14px;padding:13px 16px 14px;width:min(290px,calc(100vw - 32px));box-shadow:0 10px 26px #1c100a99;transform-origin:78% 0}
-#fumetto:before{content:"";position:absolute;right:78px;top:-9px;border:solid transparent;border-width:0 9px 10px;border-bottom-color:var(--carta)}
-#fumetto p{margin:0 0 9px}#fumetto .icona,.scaletta .icona{flex-direction:row;text-align:left;gap:12px;padding:0;font-size:16px}#fumetto .icona svg,.scaletta .icona svg{width:56px;flex:none}#fumetto small,.scaletta small{display:block;font-size:14px;opacity:.85;margin-top:2px}
 
 main{flex:1;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:0 14px 20px;align-content:start}
 .vano{background:var(--panno);border-radius:12px;padding:16px 8px 14px;box-shadow:inset 0 9px 9px -4px #2a190f73,inset 5px 0 7px -4px #2a190f40,inset -2px 0 4px -2px #2a190f33,0 2px 0 var(--noce-ch)}
@@ -101,10 +96,36 @@ input{font:inherit;font-size:17px;color:inherit;width:100%;min-height:50px;borde
 .chi{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:7px;align-items:center}.chi span{font-size:15px;margin-right:3px}.chi button{background:var(--carta);padding:0 13px}
 .classifica li{display:grid;grid-template-columns:minmax(80px,auto) 1fr 28px;align-items:center;gap:10px;min-height:36px}.classifica i{height:12px;border-radius:6px;background:var(--ottone);min-width:3px}.classifica b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 .vince{text-align:center;padding:6px 0 18px}.vince svg{width:92px}.vince p{margin:4px 0 0}.vince h3{font-size:32px;margin:0}
+.vince .leggero{margin:6px auto 0}
+
+/* il gatto: croccantini, cose di oggi, guardaroba */
+.crocche{position:absolute;right:2px;bottom:12px;min-width:26px;height:26px;display:grid;place-items:center;padding:0 7px;border-radius:13px;background:var(--carta);color:var(--ink);font-weight:600;font-size:14px;line-height:1;font-variant-numeric:tabular-nums;box-shadow:0 2px 5px #1c100a80}
+.cade{position:absolute;bottom:9px;width:20px;pointer-events:none}.cade svg{display:block}
+.palco{position:relative;cursor:pointer;margin:0 -20px;padding:14px 0 0;background:linear-gradient(#efe0c8,#e4d0b2);border-bottom:13px solid var(--noce-ch);box-shadow:0 4px 0 var(--noce)}.palco>svg{display:block;width:min(330px,84%);margin:-14px auto -10px;overflow:visible}
+.vola{position:absolute;left:0;top:0;width:22px;pointer-events:none;z-index:3}.vola svg{display:block}
+.pappa{padding-top:22px}.pappa p{margin:0 0 10px}.pappa .grosso{margin-top:16px;grid-auto-flow:column;justify-content:center;gap:9px}.pappa .grosso svg{width:26px}.pappa .vuota{margin-top:14px}
+.metro{display:block;height:10px;border-radius:5px;background:var(--panno-sc);overflow:hidden}.metro i{display:block;height:100%;border-radius:5px;background:var(--ottone-sc)}
+.regalo{background:var(--noce);color:var(--carta);border-radius:12px;padding:12px 16px;margin-bottom:16px}.regalo p{margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:0 6px;min-height:44px}.regalo button{margin-left:auto;min-height:40px;padding:0 16px;border-radius:9px;background:var(--ottone);color:var(--ink);font-weight:600}
+.oggi,.scoperti,.giorni,.podio,.voci ul{list-style:none;margin:0;padding:0}.oggi{display:grid;gap:9px}
+.oggi .icona{width:100%;flex-direction:row;text-align:left;gap:12px;padding:9px 12px 9px 9px;font-size:16px;background:#eee1cd}.oggi .icona>svg{width:52px;height:52px;flex:none}.oggi .icona>.pomo{width:52px;height:46px;border-radius:0;box-shadow:none}.oggi .icona span{flex:1}.oggi small,.podio small{display:block;font-size:14px;opacity:.85;margin-top:2px}
+.oggi em{font-style:normal;font-weight:600;display:flex;align-items:center;gap:3px;flex:none}.oggi .icona em svg{width:21px;box-shadow:none;border-radius:0}.fatto em svg{fill:none;stroke:#3c6b45;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.oggi u{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.oggi .tutte{font-size:15px;padding:2px 4px}
+.armadio h4{font:600 15px/1.2 Figtree,sans-serif;margin:18px 0 8px}.capi{display:grid;grid-auto-flow:column;grid-auto-columns:104px;gap:8px;overflow-x:auto;margin:0 -20px;padding:3px 20px 8px;scrollbar-width:none}.capi::-webkit-scrollbar{display:none}
+.capi button{background:#eee1cd;border-radius:12px;padding:8px 6px 10px;font-size:14px;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:6px}.capi svg{width:86px;display:block}.capi button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--ottone-sc)}.capi button:disabled{cursor:default;color:#6b5647}.capi button:disabled svg{filter:brightness(0);opacity:.17}.capi small{font-size:13px}
+
+/* il diario */
+.giorni{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;align-items:end;height:154px}.giorni li{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;font-size:14px}.giorni i{width:100%;max-width:44px;border-radius:5px 5px 0 0;background:var(--noce-ch)}.giorni .adesso i{background:var(--ottone-sc)}.giorni b{font-weight:600;font-variant-numeric:tabular-nums}.giorni span{border-top:2px solid var(--panno-sc);width:calc(100% + 7px);text-align:center;padding-top:5px;margin-top:-5px}.corpo .nota{font-size:14px;margin:6px 0 0}
+.podio{display:grid;gap:10px}.podio .icona{flex-direction:row;text-align:left;gap:12px;font-size:16px;padding:0}.podio .icona svg{width:52px;flex:none}
+.scoperti button{width:100%;display:grid;grid-template-columns:34px 1fr auto;gap:3px 12px;align-items:center;text-align:left;padding:9px 0;min-height:54px}.scoperti .pomo{width:32px;height:34px;grid-row:span 2;filter:grayscale(.75);opacity:.65}.scoperti .pieno .pomo{filter:none;opacity:1}.scoperti b{font-weight:500;font-variant-numeric:tabular-nums}.scoperti .metro{grid-column:2/-1;height:7px}
+.copia p{margin-bottom:10px}.copia .due{display:flex;flex-wrap:wrap;gap:8px}.copia button{min-height:46px;padding:0 18px;border-radius:11px;background:var(--noce);color:var(--carta);font-weight:600}.copia button+button{background:#eadcc6;color:var(--ink)}.copia .esito{padding:12px 0 0;margin:0}
+
+/* la ruota */
+.giostra{position:relative;width:min(100%,330px,48vh);margin:26px auto 0}.giostra:before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 6px 0 #5f431a,0 14px 24px #2a190f59}.disco{position:relative;display:block;width:100%;aspect-ratio:1}.disco text{font:600 20px Figtree,sans-serif}.lancetta{position:absolute;width:36px;left:calc(50% - 18px);top:-16px;transform-origin:50% 24%;filter:drop-shadow(0 3px 3px #2a190f66)}
+#f-ruota .esce{text-align:center;min-height:112px;padding-top:24px;display:grid;align-content:center;justify-items:center}#f-ruota .esce h3{font-size:30px;margin:0 0 4px}#f-ruota .esce p{margin:0;max-width:34ch;font-size:17px}#f-ruota .grosso{margin-top:10px}
+.voci li{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--panno-sc);min-height:46px}.voci li button{width:46px;height:46px;font-size:22px}.voci .uscita span{opacity:.6;text-decoration:line-through}.voci form{display:flex;gap:8px;margin-top:12px}.voci form button{flex:none;padding:0 18px;border-radius:11px;background:var(--noce);color:var(--carta)}
 body.dentro{overflow:hidden;background:var(--noce-sc)}
 
 @media(min-width:700px){
-  header{padding:34px 30px 0}#viste{right:30px;top:22px}#micio{width:138px;margin-right:8px}#attrezzi{margin:0 26px 18px;padding:12px 14px}#attrezzi button{flex:0 1 auto;padding:0 22px}#installa{margin-left:auto}
+  header{padding:34px 30px 0;min-height:164px}#viste{right:30px;top:22px}#micio{width:150px;margin-right:8px}#attrezzi{margin:0 26px 18px;padding:12px 14px}#attrezzi button{flex:0 1 auto;min-height:48px;padding:0 20px;flex-direction:row;font-size:16px;gap:9px}#installa{margin-left:auto}
   [data-vista=mobile] main{grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-flow:row;grid-auto-rows:minmax(128px,150px);gap:12px;margin:0 26px 26px;padding:14px}.buco,.buco:last-child:nth-child(odd){grid-column:span var(--s)}.cartellino{font-size:22px}
   .fodera{padding:42px 26px 40px;min-height:320px}.fodera .icone,#vani .vano.largo .icone{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}.foglio{margin:auto;border-radius:18px;height:min(100% - 60px,820px)}
   main{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;gap:16px;padding:0 26px 28px}

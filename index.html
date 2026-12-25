@@ -23,11 +23,14 @@
     <div id="viste" role="group" aria-label="Come vedere i giochi">
       <button data-v="aperti" aria-label="Tutto in vista" title="Tutto in vista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4H10V10H4ZM14 4H20V10H14ZM4 14H10V20H4ZM14 14H20V20H14Z"/></svg></button><button data-v="mobile" aria-label="Il mobile coi cassetti" title="Il mobile coi cassetti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4H20V20H4ZM4 9.300H20M4 14.600H20M12 6.600V6.700M12 11.900V12M12 17.200V17.300"/></svg></button>
     </div>
-    <button id="micio" aria-label="Il gioco di oggi, scelto dal gatto"></button>
-    <div id="fumetto" role="status" hidden></div>
+    <button id="micio" aria-label="Il gatto"></button>
   </header>
   <nav id="attrezzi" aria-label="Trovare un gioco">
-    <button data-f="cerca">Cerca</button><button data-f="pesca">Cosa giochiamo?</button><button data-f="serata">Serata</button>
+    <button data-f="cerca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 4A6.500 6.500 0 1 1 10.490 4ZM15.500 15.500 20.500 20.500"/></svg>Cerca</button>
+    <button data-f="pesca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4H19Q20 4 20 5V19Q20 20 19 20H5Q4 20 4 19V5Q4 4 5 4ZM8.500 8.500V8.600M15.500 8.500V8.600M12 12V12.100M8.500 15.500V15.600M15.500 15.500V15.600"/></svg>Giochiamo?</button>
+    <button data-f="serata"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4H17V10A5 5 0 0 1 7 10ZM7 6H4Q4 11 7.500 11M17 6H20Q20 11 16.500 11M12 15V20M8 20H16"/></svg>Serata</button>
+    <button data-f="ruota"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3A9 9 0 1 1 11.990 3ZM12 3V21M3 12H21M5.600 5.600 18.400 18.400M18.400 5.600 5.600 18.400"/></svg>Ruota</button>
+    <button data-f="diario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4H18Q19 4 19 5V20H7Q5 20 5 18V5Q5 4 6 4ZM5 18Q5 16 7 16H19M9 8H15"/></svg>Diario</button>
   </nav>
   <aside id="scorta" hidden></aside>
   <main id="vani"></main>
@@ -50,6 +53,9 @@
 <script src="js/finestra.js"></script>
 <script src="js/app.js"></script>
 <script src="js/strumenti.js"></script>
+<script src="js/gatto.js"></script>
+<script src="js/copia.js"></script>
+<script src="js/ruota.js"></script>
 <script src="js/scorta.js"></script>
 </body>
 </html>

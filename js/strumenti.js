@@ -53,7 +53,7 @@
     const inizio = () => { c.innerHTML = `<p>Scrivete chi c’è: il Cassetto prepara una scaletta di giochi adatti e tiene il conto delle vittorie.</p><div class="nomi">${nomi.map((n, i) => `<label><input value="${esc(n)}" data-i="${i}" maxlength="14" placeholder="Persona ${i + 1}" autocomplete="off" autocapitalize="words" aria-label="Nome della persona ${i + 1}">${nomi.length > 2 ? `<button data-a="togli" data-i="${i}" aria-label="Togli la persona ${i + 1}">×</button>` : ''}</label>`).join('')}</div>${nomi.length < 12 ? '<button class="leggero" data-a="aggiungi">Aggiungi una persona</button>' : ''}<h3>Quanti giochi?</h3>${scelte('q', [[3, 'Tre'], [4, 'Quattro'], [6, 'Sei']], quanti)}<button class="grosso" data-a="prepara">Prepara la serata</button>`; };
     const lista = () => {
       const fatti = s.giochi.filter(g => g.chi.length).length, tutti = s.giochi.length && fatti === s.giochi.length, cl = punti(s), alto = cl[0]?.[1] || 0, primi = cl.filter(x => x[1] === alto).map(x => esc(x[0]));
-      c.innerHTML = `${tutti ? `<div class="vince"><svg viewBox="0 0 48 50" aria-hidden="true">${/<svg[^>]*>([\s\S]*)<\/svg>/.exec(POMELLI('sport'))[1]}</svg><p>${primi.length === 1 ? 'La serata è di' : 'La serata finisce pari tra'}</p><h3>${elenca(primi)}</h3></div>` : ''}
+      c.innerHTML = `${tutti ? `<div class="vince"><svg viewBox="0 0 48 50" aria-hidden="true">${/<svg[^>]*>([\s\S]*)<\/svg>/.exec(POMELLI('sport'))[1]}</svg><p>${primi.length === 1 ? 'La serata è di' : 'La serata finisce pari tra'}</p><h3>${elenca(primi)}</h3><button class="leggero" data-a="penitenza">Una penitenza per chi è arrivato ultimo</button></div>` : ''}
 <ol class="scaletta">${s.giochi.map((g, k) => { const a = app.get(g.id); return `<li${g.id === appena && !g.chi.length ? ' class="ora"' : ''}><a class="icona" href="${a.url}" data-id="${a.id}">${disegno(a.id)}<span>${a.nome}<small>${a.come ? `Tipo ${a.come}. ` : ''}Circa ${a.min} minuti</small></span></a>${g.chi.length ? '' : `<button class="cambia" data-a="cambia" data-k="${k}" aria-label="Cambia ${a.nome} con un altro gioco">Cambia</button>`}<div class="chi"><span>${g.id === appena && !g.chi.length ? `Chi ha vinto a ${a.nome}?` : 'Ha vinto'}</span>${s.nomi.map((n, i) => `<button data-a="vince" data-k="${k}" data-i="${i}" aria-pressed="${g.chi.includes(i)}">${esc(n)}</button>`).join('')}</div></li>`; }).join('')}</ol>
 <button class="leggero" data-a="altro">Aggiungi un gioco</button>${fatti ? `<h3>Classifica</h3><ol class="classifica">${cl.map(([n, p]) => `<li><span>${esc(n)}</span><i style="width:${alto ? p / alto * 100 : 0}%"></i><b>${p}</b></li>`).join('')}</ol>` : ''}<button class="leggero" data-a="nuova">Nuova serata</button>`;
     };
@@ -63,6 +63,7 @@
     c.addEventListener('click', ev => {
       const b = ev.target.closest('button'); if (!b) return; const { a, i, k, v } = b.dataset;
       if (v) { quanti = +v; b.parentNode.querySelectorAll('button').forEach(y => y.setAttribute('aria-pressed', String(y === b))); return; }
+      if (a === 'penitenza') return CASSETTO.ruota('penitenze');
       if (a === 'aggiungi') { nomi.push(''); inizio(); c.querySelector('label:last-child input').focus(); return; }
       if (a === 'togli') { nomi.splice(+i, 1); return inizio(); }
       if (a === 'prepara') { s = { nomi: nomi.map((n, j) => n.trim() || 'Persona ' + (j + 1)), giochi: [] }; while (s.giochi.length < quanti) { const g = altro(s.nomi.length, s.giochi); if (!g) break; s.giochi.push(g); } }
@@ -81,5 +82,5 @@
   let dallaSerata = false; document.addEventListener('click', ev => { const i = ev.target.closest('.icona'); if (i) dallaSerata = !!i.closest('#f-serata'); }, true);
 
   document.getElementById('attrezzi').addEventListener('click', ev => ({ cerca, pesca, serata: () => serata() })[ev.target.closest('button')?.dataset.f]?.());
-  CASSETTO.segui();
+  CASSETTO.foglio = foglio;
 }

@@ -2364,6 +2364,42 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/pila/"
+   },
+   {
+    "id": "virtuale",
+    "tinta": "#2a8f49",
+    "nome": "Punta al sette",
+    "come": "Calcio virtuale",
+    "dice": "Schedine e partite animate, coi gettoni finti",
+    "gio": [
+     1,
+     8
+    ],
+    "min": 4,
+    "voglia": [
+     "sfida",
+     "ridere"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/virtuale/"
+   },
+   {
+    "id": "ruota",
+    "tinta": "#0bb3ad",
+    "nome": "Gira e rigira",
+    "come": "Crazy Time",
+    "dice": "La ruota della sagra coi giochi bonus e i gettoni finti",
+    "gio": [
+     1,
+     8
+    ],
+    "min": 3,
+    "voglia": [
+     "ridere",
+     "sfida"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/ruota/"
    }
   ]
  },

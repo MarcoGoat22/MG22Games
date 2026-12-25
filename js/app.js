@@ -1,5 +1,5 @@
 // Il Cassetto: disegna il mobile (o tutti gli scomparti in vista), apre i cassetti e le app.
-// L'elenco sta in catalogo.js, i disegni in icone.js e pomelli.js; cerca, pesca e serata in strumenti.js.
+// L'elenco sta in catalogo.js, i disegni in icone.js e pomelli.js; cerca, pesca e serata in strumenti.js, gatto e diario in gatto.js, ruota.js.
 const CASSETTO = (() => {
   const $ = i => document.getElementById(i), app = new Map(CATALOGO.flatMap(g => g.app.map(a => [a.id, Object.assign(a, { gruppo: g })])));
   const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -34,9 +34,7 @@ const CASSETTO = (() => {
     [...$('vani').children].slice(0, 14).forEach((e, i) => e.animate([{ transform: v === 'mobile' ? 'translateY(-14px)' : 'translateY(18px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300, delay: i * 22, easing: CURVA, fill: 'backwards' }));
   };
 
-  // ---------- il gatto dorme sul ripiano; quando si muove qualcosa apre gli occhi ----------
-  const muso = /<g transform="translate\(60 66\)[^>]*>([\s\S]*)<\/g>$/.exec(ICONE._nuova.trim())[1];
-  $('micio').innerHTML = `<svg viewBox="0 0 156 74" aria-hidden="true"><path class="coda" d="M124 62C152 66 150 42 132 46" fill="none" stroke="#e58f42" stroke-width="11" stroke-linecap="round"/><path d="M30 72C26 40 58 22 92 26C124 30 136 50 132 72Z" fill="#e58f42"/><path d="M96 26C124 31 136 50 132 72H100C116 60 114 38 96 26Z" fill="#bf6a28" opacity=".4"/><path d="M78 26 81 38M92 26 94 39M106 30 105 42" stroke="#bf6a28" stroke-width="4" stroke-linecap="round"/><path d="M56 72C58 62 76 62 78 72Z" fill="#f8e2c8"/><g transform="translate(40 49)"><g class="testa">${muso}<g class="occhi"><path d="M-20-7H-6V4H-20ZM6-7H20V4H6Z" fill="#e58f42"/><circle cx="-13" cy="-2" r="4.300" fill="#2b1a12"/><circle cx="13" cy="-2" r="4.300" fill="#2b1a12"/><circle cx="-14.300" cy="-3.500" r="1.500" fill="#fff"/><circle cx="11.700" cy="-3.500" r="1.500" fill="#fff"/></g></g></g></svg>`;
+  // ---------- il gatto dorme sul ripiano (lo disegna gatto.js); quando si muove qualcosa apre gli occhi ----------
   let sonno = 0; const sveglia = (ms = 1500) => { $('micio').classList.add('sveglio'); clearTimeout(sonno); sonno = setTimeout(() => $('micio').classList.remove('sveglio'), ms); };
 
   // Se la pagina è in secondo piano i movimenti si fermano: non aspettarli mai oltre la loro durata.
@@ -63,7 +61,7 @@ const CASSETTO = (() => {
   const posa = r => ({ left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' }); // misure vere: così il cartellino non si deforma
   async function tira(id) {
     const g = gruppi().find(x => x.id === id); if (!g || aperto === id) return; const mio = ++giro;
-    if (aperto) bottone(aperto)?.classList.remove('fuori'); aperto = id; fumetto(); delete tenute[id]; fodera.style.height = ''; riempi(g); tiretto.hidden = false; fodera.scrollTop = 0; document.body.classList.add('tirato'); sveglia();
+    if (aperto) bottone(aperto)?.classList.remove('fuori'); aperto = id; delete tenute[id]; fodera.style.height = ''; riempi(g); tiretto.hidden = false; fodera.scrollTop = 0; document.body.classList.add('tirato'); sveglia();
     tiretto.getAnimations({ subtree: true }).forEach(a => a.cancel());
     const b = bottone(id), r = b?.getBoundingClientRect(); b?.classList.add('fuori'); frontale.focus({ preventScroll: true });
     if (!r || calmo) return;
@@ -110,11 +108,11 @@ const CASSETTO = (() => {
 
   async function apri(id) {
     const a = app.get(id); if (!a || ora === id) return;
-    if (ora) stacca(); ora = id; clearTimeout(timer); fumetto(); document.querySelectorAll('dialog.foglio[open]').forEach(d => d.close());
+    if (ora) { stacca(); CASSETTO.esce?.(); } ora = id; clearTimeout(timer); document.querySelectorAll('dialog.foglio[open]').forEach(d => d.close());
     attesa.getAnimations?.().forEach(x => x.cancel());
     attesa.style.setProperty('--tinta', a.tinta || '#4a3125'); attesa.className = /^#[b-f]/i.test(a.tinta || '') ? 'chiara' : '';
     $('titolo').textContent = a.nome; $('dove').textContent = aperto ? gruppi().find(g => g.id === aperto)?.nome || 'Cassetto' : 'Cassetto'; $('fuori').href = a.url; $('grande').innerHTML = disegno(id); $('dice').textContent = a.dice; $('vai').hidden = true; stellina(id);
-    const r = (da || trova(id)?.querySelector('svg'))?.getBoundingClientRect(); attesa.hidden = false; segna(id);
+    const r = (da || trova(id)?.querySelector('svg'))?.getBoundingClientRect(); attesa.hidden = false; CASSETTO.entra?.(id); segna(id);
     timer = setTimeout(() => { if (ora === id) ripiego(a); }, 9000); // se tarda, c'è sempre l'altra strada
     await anima(attesa, r, true);
     if (ora !== id) return;
@@ -131,7 +129,7 @@ const CASSETTO = (() => {
   }
   const stacca = () => { clearTimeout(timer); try { dentro?.remove(); } catch {} dentro = null; $('posto').replaceChildren(); };
   async function chiudi() {
-    if (!ora) return; const id = ora; ora = null; da = null; stacca(); disegna(); recenti();
+    if (!ora) return; const id = ora; ora = null; da = null; stacca(); CASSETTO.esce?.(); disegna(); recenti();
     if (aperto) { const g = gruppi().find(x => x.id === aperto); if (g) { riempi(g); bottone(aperto)?.classList.add('fuori'); } else { aperto = null; giro++; document.body.classList.remove('tirato'); history.replaceState(null, '', '#casa'); } }
     attesa.classList.remove('ferma'); attesa.hidden = false; $('vai').hidden = true; casa(true);
     const meta = trova(id) || bottone(app.get(id).gruppo.id); CASSETTO.tornato?.(id);
@@ -154,12 +152,6 @@ const CASSETTO = (() => {
   const torna = () => { history.replaceState(null, '', aperto ? '#c-' + aperto : '#casa'); segui(); };
   $('chiudi').onclick = torna;
   addEventListener('keydown', ev => { if (ev.key !== 'Escape' || document.querySelector('dialog[open]')) return; if (ora) torna(); else if (aperto) casaMia(); });
-
-  // ---------- il consiglio del gatto: un gioco al giorno, uguale per tutti ----------
-  function fumetto(a) { const f = $('fumetto'); if (!a) { f.hidden = true; return; } f.innerHTML = `<p>Oggi giocherei a</p><a class="icona" href="${a.url}" data-id="${a.id}">${disegno(a.id)}<span>${a.nome}<small>${a.dice}</small></span></a>`; f.hidden = false; sveglia(4000); muovi(f, [{ transform: 'scale(.7)', opacity: 0 }, { transform: 'scale(1.03)', opacity: 1, offset: .7 }, { transform: 'none' }], { duration: 260, easing: 'ease-out' }); }
-  const delGiorno = () => { const l = CATALOGO.filter(g => !['utili', 'relax'].includes(g.id)).flatMap(g => g.app), d = new Date(); if (d.getMonth() === 11 && [24, 25, 26].includes(d.getDate()) && app.has('panettone')) return app.get('panettone'); const n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); return l[n * 31 % l.length]; };
-  $('micio').onclick = ev => { ev.stopPropagation(); $('fumetto').hidden ? fumetto(delGiorno()) : fumetto(); };
-  document.addEventListener('click', ev => { if (!$('fumetto').hidden && !ev.target.closest('#fumetto')) fumetto(); });
 
   return { app, icona, disegno, leggi, scrivi, muovi, sveglia, calmo, segui, tornato: null };
 })();
