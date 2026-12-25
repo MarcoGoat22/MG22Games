@@ -2395,6 +2395,24 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/cucu/"
+   },
+   {
+    "id": "scala",
+    "tinta": "#1b57a8",
+    "nome": "Scala B",
+    "come": "Slay the Spire",
+    "dice": "Quindici piani di vicini da zittire a colpi di carte",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 20,
+    "voglia": [
+     "pensare",
+     "ridere"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/scala/"
    }
   ]
  },
@@ -3240,6 +3258,23 @@ const CATALOGO = [
     "dal": "2026-12-25",
     "url": "app/cheturnofaccio/",
     "tema": "tempo"
+   },
+   {
+    "id": "quantaneserve",
+    "tinta": "#a9602a",
+    "nome": "Quanta ne serve?",
+    "dice": "Vernice, piastrelle, parquet, carta e terriccio da comprare",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 2,
+    "voglia": [
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/quantaneserve/",
+    "tema": "casa"
    }
   ]
  }
