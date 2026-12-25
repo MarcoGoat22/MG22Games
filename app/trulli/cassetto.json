@@ -1,0 +1,19 @@
+{
+ "gruppo": "due",
+ "gio": [
+  2,
+  2
+ ],
+ "file": "giochi-in-due/trulli",
+ "id": "trulli",
+ "nome": "Trulli",
+ "dice": "Costruisci il paese e arriva in cima per primo",
+ "tinta": "#f7e3c4",
+ "min": 8,
+ "voglia": [
+  "pensare",
+  "sfida"
+ ],
+ "come": "Santorini",
+ "url": "https://claude.ai/artifact/9bJBRLs9xm7pqzqsC8zCu9"
+}

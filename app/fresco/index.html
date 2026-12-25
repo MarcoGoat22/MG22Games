@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fresco</title>
+<link rel="stylesheet" href="../../font/0fdf2e26e8ac.css">
+<style>
+/* Base comune delle app: antracite, Playfair Display per i titoli, DM Sans per il resto.
+   Ogni app cambia solo --acc (il suo colore) e aggiunge le sue parti. */
+:root{color-scheme:dark;--bg:#161718;--panel:#1f2022;--up:#27282b;--line:#2f3034;--ink:#ecece9;--mut:#9a9ca2;--acc:#d9d9d6;--bad:#e58a7b;--ok:#93bf9d;
+--serif:"Playfair Display","Didot","Bodoni 72",Georgia,serif;--sans:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--e:cubic-bezier(.2,0,0,1);--navh:64px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100dvh}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1,h2,h3,p{margin:0;font-weight:400}
+h2{font-family:var(--serif);font-size:22px;line-height:1.2;letter-spacing:-.01em}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.num{font-family:var(--serif);font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum","tnum"}
+.mut{color:var(--mut)}.sm{font-size:14px}.row{display:flex;align-items:center;gap:12px}.grow{flex:1}.wrap{flex-wrap:wrap}
+
+/* testata */
+.top{max-width:1120px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.top h1{font-family:var(--serif);font-size:23px;line-height:1.2;letter-spacing:-.01em}
+.tabs{display:flex;gap:4px;margin-left:18px}
+.tabs button{border:0;background:none;color:var(--mut);padding:0 14px;height:44px;border-radius:12px;display:flex;align-items:center;gap:8px;font-size:15px;transition:color .15s,background .15s}
+.tabs svg.i{width:19px;height:19px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-current=page]{color:var(--ink);background:var(--panel)}
+main{max-width:1120px;margin:0 auto;padding:14px 20px 72px;display:block;outline:none}
+main.entra{animation:entra .28s var(--e)}
+@keyframes entra{from{opacity:.2;transform:translateY(6px)}}
+.sec{margin-top:40px}
+.sech{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;min-height:44px}
+.cols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:56px;align-items:start}
+
+/* pulsanti */
+.btn,.ghost{border-radius:12px;min-height:44px;padding:0 18px;font-size:15px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,border-color .15s,color .15s,transform .12s,opacity .15s;white-space:nowrap}
+.btn{border:0;background:var(--acc);color:#161718}
+.btn:hover{opacity:.9}.btn:active,.ghost:active{transform:scale(.97)}
+.btn:disabled{opacity:.4;cursor:default}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink);font-weight:400}
+.ghost:hover{border-color:var(--mut)}
+.ghost.bad{color:var(--bad)}
+.ico{width:44px;height:44px;border:0;background:none;border-radius:50%;display:grid;place-items:center;color:var(--mut);flex:none;transition:color .15s,background .15s}
+.ico:hover{color:var(--ink);background:var(--panel)}
+.link{border:0;background:none;color:var(--mut);padding:0;min-height:44px;font-size:15px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.link:hover{color:var(--ink)}
+.wide{width:100%}
+
+/* campi */
+.f{display:block;margin-top:18px}
+.f>span,.lab{display:block;color:var(--mut);font-size:14px;margin-bottom:7px}
+.in{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:0 14px;font-size:16px;outline:none;transition:border-color .15s;appearance:none}
+textarea.in{padding:12px 14px;min-height:92px;resize:vertical;line-height:1.5}
+select.in{background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(-45deg,transparent 50%,var(--mut) 50%);background-size:6px 6px;background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px;background-repeat:no-repeat;padding-right:38px}
+.in:focus{border-color:var(--acc)}
+.in::placeholder{color:#75777d}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:none;border-radius:99px;min-height:44px;padding:0 16px;font-size:15px;display:inline-flex;align-items:center;gap:8px;transition:background .15s,border-color .15s,color .15s}
+.chip:hover{border-color:var(--mut)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#161718}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1 1 auto;border:0;background:none;color:var(--mut);min-height:40px;border-radius:9px;font-size:15px;padding:0 12px;transition:background .15s,color .15s}
+.seg button[aria-pressed=true]{background:var(--up);color:var(--ink)}
+.sw{appearance:none;width:50px;height:30px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;flex:none;margin:0;transition:background .2s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:var(--ink);transition:transform .2s var(--e)}
+.sw:checked{background:var(--acc)}.sw:checked::after{transform:translateX(20px);background:#161718}
+
+/* righe di elenco */
+.li{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
+button.li:hover .t{color:var(--acc)}
+.li .t{flex:1;overflow-wrap:anywhere;transition:color .15s}
+.li .t small{display:block;color:var(--mut);font-size:14px;line-height:1.35}
+.nil{color:var(--mut);padding:14px 0;max-width:46ch}
+.bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--acc);transition:width .5s var(--e)}
+
+/* finestra: dal basso sul telefono, al centro sul computer */
+dialog{border:0;padding:0;background:var(--panel);color:var(--ink);border-radius:22px;width:min(480px,calc(100vw - 32px));max-height:min(88dvh,820px);overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 70px rgba(0,0,0,.5);outline:none}
+dialog:focus-visible{outline:none}
+dialog[open]{animation:pop .26s var(--e)}
+@keyframes pop{from{opacity:0;transform:translateY(18px)}}
+dialog::backdrop{background:rgba(8,8,9,.62)}
+.shh{position:sticky;top:0;background:var(--panel);z-index:2;display:flex;align-items:center;justify-content:space-between;padding:14px 12px 6px 24px}
+.shb{padding:0 24px 24px}
+.shf{display:flex;gap:10px;margin-top:26px}
+.shf .btn{flex:1}
+
+#toast{position:fixed;left:50%;bottom:26px;translate:-50% 0;z-index:60;background:var(--ink);color:#161718;border-radius:14px;padding:4px 6px 4px 18px;min-height:48px;display:flex;align-items:center;gap:10px;font-size:15px;max-width:calc(100vw - 32px);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .25s var(--e);inset-block-start:auto;margin:0;border:0;width:max-content}
+#toast.on{opacity:1;transform:none;pointer-events:auto}
+#toast button{border:0;background:none;color:#161718;font-weight:600;min-height:40px;padding:0 12px}
+#toast span{padding:8px 12px 8px 0}
+#avviso{max-width:1120px;margin:0 auto;padding:0 20px;color:var(--mut);font-size:14px}
+.load{display:grid;place-items:center;min-height:50vh;color:var(--mut)}
+
+@media(max-width:820px){
+  .top{padding:10px 8px 6px 20px}.top h1{font-size:22px}
+  main{padding:8px 20px calc(var(--navh) + 56px)}
+  .tabs{position:fixed;inset:auto 0 0 0;z-index:20;margin:0;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom));gap:0}
+  .tabs button{flex:1;flex-direction:column;gap:3px;font-size:13px;height:54px;padding:0;justify-content:center;border-radius:12px}
+  .tabs svg.i{width:22px;height:22px}
+  .tabs button[aria-current=page]{background:none;color:var(--acc)}
+  .cols{grid-template-columns:minmax(0,1fr);gap:0}
+  dialog{margin:auto 0 0;width:100vw;max-width:100vw;border-radius:22px 22px 0 0;max-height:92dvh}
+  @keyframes pop{from{transform:translateY(60px);opacity:0}}
+  .shb{padding:0 20px calc(22px + env(safe-area-inset-bottom))}.shh{padding-left:20px}
+  #toast{bottom:calc(var(--navh) + 16px)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
+/* Claude al lavoro */
+.lavora{display:flex;align-items:center;gap:14px;min-height:52px;color:var(--mut)}
+.lavora i{width:10px;height:10px;border-radius:50%;background:var(--acc);flex:none;animation:batte 1.5s ease-in-out infinite}
+@keyframes batte{50%{transform:scale(.55);opacity:.5}}
+.mic[aria-pressed=true]{background:var(--acc);color:#161718}
+.indietro{display:inline-flex;align-items:center;gap:4px;margin-left:-6px;border:0;background:none;color:var(--mut);min-height:44px;padding:0 10px 0 0}
+.indietro:hover{color:var(--ink)}
+.titolo{font-family:var(--serif);font-size:clamp(32px,8vw,48px);line-height:1.08;letter-spacing:-.02em;overflow-wrap:anywhere;text-wrap:balance}
+:root{--acc:#8cc9d8}
+.frigo{position:relative;border-radius:22px 22px 14px 14px;background:linear-gradient(105deg,#d9dde0,#b9c0c5);padding:12px 12px 16px;box-shadow:0 18px 40px rgba(0,0,0,.45);perspective:1100px;margin-top:14px}
+.dentro{background:linear-gradient(#f6fafb,#dfe9ec);border-radius:12px;overflow:hidden;box-shadow:inset 0 0 26px rgba(70,110,125,.28);color:#23343b}
+.dentro::before{content:"";display:block;height:7px;margin:9px auto 0;width:40%;border-radius:9px;background:#fffbe2;box-shadow:0 0 26px 12px rgba(255,248,205,.95)}
+.rip{position:relative;padding:14px 10px 0;min-height:104px;border-bottom:5px solid rgba(120,170,185,.55);display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 4px;align-content:flex-end}
+.rip>small{position:absolute;left:12px;top:6px;font-size:13px;color:#5c747d}
+.rip.v{background:linear-gradient(#cfe3e6,#bcd6da);border-bottom:0;border-top:3px solid #fff}
+.rip.v>small{color:#48626b}
+.cosa{border:0;background:none;padding:18px 2px 0;width:76px;display:flex;flex-direction:column;align-items:center;color:inherit;text-align:center}
+.cosa svg{width:46px;height:46px;display:block;overflow:visible;transition:transform .2s var(--e)}
+.cosa:hover svg{transform:translateY(-3px)}
+.cosa.nuova svg{animation:posa .5s cubic-bezier(.2,.8,.3,1.2)}
+@keyframes posa{from{transform:translateY(-34px);opacity:0}}
+.cosa span{font-size:13px;line-height:1.2;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:31px;width:100%}
+.cosa i{font-style:normal;font-size:13px;font-weight:600;line-height:1;padding:4px 8px;border-radius:9px;margin:3px 0 7px;background:#fff;color:#2c6a49}
+.cosa .g1{background:#ffe3a3;color:#6b4300}.cosa .g0{background:#d9553f;color:#fff}
+.sport{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,#eceff1,#c6cdd2 70%,#aeb7bd);transform-origin:0 50%;z-index:3;animation:apre 1.1s .25s cubic-bezier(.5,0,.2,1) forwards;pointer-events:none}
+.sport::after{content:"";position:absolute;right:18px;top:30%;width:9px;height:130px;border-radius:9px;background:linear-gradient(90deg,#8d979d,#dfe4e7,#8d979d)}
+@keyframes apre{70%{opacity:1}100%{transform:rotateY(-108deg);opacity:0;visibility:hidden}}
+.gelo .dentro{background:linear-gradient(#e6f3fb,#bcd8ea)}
+.primo{border-left:3px solid var(--acc);padding:2px 0 2px 14px;margin:14px 0 0}
+.li svg.c{width:38px;height:38px;flex:none}
+.li .num{font-size:19px;text-align:right;white-space:nowrap}.li .num small{display:block;font:13px var(--sans);color:var(--mut)}
+.conta{display:flex;gap:26px;margin-top:12px}.conta .num{font-size:40px;line-height:1.1;display:block}
+</style></head><body><script>
+/* Base comune delle app: elementi, date, dati, finestre, schede. */
+const $=s=>document.querySelector(s);
+
+/* crea un elemento: el('button',{class:'btn',onclick:f},'Testo'). Il testo entra sempre come testo, mai come HTML */
+function el(tag,at,...kids){
+  const n=document.createElement(tag);
+  for(const k in at||{}){const v=at[k];if(v==null||v===false)continue;
+    if(k.startsWith('on'))n.addEventListener(k.slice(2),v);
+    else if(k==='style')n.style.cssText=v;
+    else if(k==='value')n.value=v;
+    else if(k==='checked')n.checked=v;
+    else n.setAttribute(k,v===true?'':v)}
+  n.append(...kids.flat(9).filter(x=>x!=null&&x!==false));
+  return n}
+const SVG='http://www.w3.org/2000/svg';
+function sv(tag,at,...kids){const n=document.createElementNS(SVG,tag);for(const k in at||{})if(at[k]!=null)k.startsWith('on')?n.addEventListener(k.slice(2),at[k]):n.setAttribute(k,at[k]);n.append(...kids.flat(9).filter(x=>x!=null&&x!==false));return n}
+const ICONE={
+  piu:'M12 5v14M5 12h14',meno:'M5 12h14',chiudi:'M6 6l12 12M18 6L6 18',ok:'M5 12.5l4.5 4.5L19 7.5',sx:'M15 5l-7 7 7 7',dx:'M9 5l7 7-7 7',giu:'M5 9l7 7 7-7',su:'M5 15l7-7 7 7',
+  opz:'M4 7h9M19 7h1M4 17h1M11 17h9M16 4.5v5M8 14.5v5',cal:'M5 6h14v14H5zM5 10.5h14M9 3.5V7M15 3.5V7',lista:'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',
+  oggi:'M12 4a8 8 0 100 16 8 8 0 000-16zM12 8v4.5l3 2',grafo:'M5 20V11M12 20V4M19 20v-6',matita:'M4 20l1-4L16.5 4.5l3 3L8 19zM14 7l3 3',cestino:'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',
+  play:'M8 5l11 7-11 7z',pausa:'M8.5 5v14M15.5 5v14',avanti:'M6 5l9 7-9 7zM18.5 5v14',stop:'M7 7h10v10H7z',cerca:'M11 5a6 6 0 100 12 6 6 0 000-12zM15.5 15.5L20 20',copia:'M9 9h11v11H9zM15 9V4H4v11h5',
+  dado:'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.500'};
+const ic=(n,at)=>sv('svg',{class:'i',viewBox:'0 0 24 24','aria-hidden':'true',...at},sv('path',{d:ICONE[n]||n}));
+
+/* ---------- date (sempre ora locale) ---------- */
+const p2=n=>String(n).padStart(2,'0');
+const dk=(d=new Date())=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const kd=k=>new Date(k+'T12:00');
+const piuG=(k,n)=>{const d=kd(k);d.setDate(d.getDate()+n);return dk(d)};
+const diffG=(a,b)=>Math.round((kd(b)-kd(a))/864e5);
+const lun=k=>piuG(k,-((kd(k).getDay()+6)%7));
+const fdata=(k,o)=>kd(k).toLocaleDateString('it-IT',o||{weekday:'long',day:'numeric',month:'long'});
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const quando=k=>{const d=diffG(dk(),k);return d===0?'Oggi':d===-1?'Ieri':d===1?'Domani':cap(fdata(k,{weekday:'short',day:'numeric',month:'short'}))};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const pl=(n,uno,tanti)=>n+' '+(n===1?uno:tanti);
+
+/* ---------- memoria del solo dispositivo: può mancare ---------- */
+const loc={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- dati ----------
+   D.c.<raccolta> = {id: documento}. D.set / D.del salvano subito sullo schermo e poi nel database.
+   Finché il database non risponde le modifiche aspettano in coda (anche se si chiude la pagina).
+   Senza database (copia aperta dal computer) tutto resta su questo dispositivo. */
+const D={c:{},app:'',modo:'attesa',pronto:false,coda:{},corso:{},base:{},noto:{},
+  async avvia(app,raccolte,{comune=false}={}){
+    this.app=app;this.racc=raccolte;for(const r of raccolte){this.c[r]={};this.base[r]={}}
+    this.coda=loc.get(app+':coda',{});
+    const timer=setTimeout(()=>{if(!this.pronto){avviso('Non riesco ancora a leggere i dati salvati. Puoi iniziare: appena si collega salvo tutto.');this.vai()}},10000);
+    let db=null,id=null;
+    try{if(self.claude?.use){db=await claude.use('db');if(db&&!comune){id=await (await claude.use('user'))?.id();if(!id)db=null}}}catch(e){db=null}
+    if(!db){clearTimeout(timer);this.modo='locale';for(const r of raccolte)this.base[r]=loc.get(app+':'+r,{});this.svuota();
+      avviso(self.claude?'I dati restano solo su questo dispositivo.':'');this.vai();return}
+    this.db=db;this.radice=comune?'':'data/users/'+id+'/'+app+'/';
+    let mancano=raccolte.length;
+    for(const r of raccolte)db.collection(this.radice+r).onSnapshot(s=>{
+      const o={};s.docs.forEach(d=>o[d.id]=d.data());this.base[r]=o;
+      if(!s.metadata?.fromCache&&!this.noto[r]){this.noto[r]=1;if(!--mancano){clearTimeout(timer);avviso('');this.modo='db';this.svuota();this.vai();return}}
+      if(this.pronto)this.ricalcola(r);
+    },e=>{clearTimeout(timer);avviso('Collegamento ai dati perso. Riapri la pagina per continuare.');this.vai()});
+  },
+  vai(){for(const r of this.racc)this.fondi(r);this.pronto=true;this.cambia?.()},
+  fondi(r){const o={...this.base[r]};for(const k in this.coda)if(k.startsWith(r+'/')){const id=k.slice(r.length+1),v=this.coda[k];if(v===null)delete o[id];else o[id]=v}
+    for(const k in this.corso)if(k.startsWith(r+'/')&&!(k in this.coda)){const id=k.slice(r.length+1),v=this.corso[k];if(v===null)delete o[id];else o[id]=v}
+    this.c[r]=o},
+  ricalcola(r){this.fondi(r);this.cambia?.(r)},
+  set(r,id,v){this.coda[r+'/'+id]=JSON.parse(JSON.stringify(v));this.dopo(r)},
+  del(r,id){this.coda[r+'/'+id]=null;this.dopo(r)},
+  dopo(r){this.fondi(r);loc.set(this.app+':coda',this.coda);clearTimeout(this.t);this.t=setTimeout(()=>this.cambia?.(r),0);this.svuota()},
+  svuota(){
+    if(this.modo==='locale'){const t=new Set();for(const k in this.coda){const i=k.indexOf('/'),r=k.slice(0,i),id=k.slice(i+1);if(!this.base[r])continue;if(this.coda[k]===null)delete this.base[r][id];else this.base[r][id]=this.coda[k];t.add(r)}
+      this.coda={};loc.set(this.app+':coda',null);t.forEach(r=>loc.set(this.app+':'+r,this.base[r]));return}
+    if(this.modo!=='db')return;
+    for(const k in this.coda)if(!(k in this.corso))this.invia(k)},
+  /* un salvataggio alla volta per documento */
+  async invia(k,prova=0){
+    const v=this.coda[k];delete this.coda[k];this.corso[k]=v;
+    try{const d=this.db.doc(this.radice+k);await(v===null?d.delete():d.set(v));
+      const i=k.indexOf('/'),r=k.slice(0,i),id=k.slice(i+1);if(v===null)delete this.base[r][id];else this.base[r][id]=v;
+      delete this.corso[k];loc.set(this.app+':coda',Object.keys(this.coda).length?this.coda:null);
+      if(k in this.coda)this.invia(k)}
+    catch(e){delete this.corso[k];const c=e?.code;
+      if(prova<6&&(!c||c==='unavailable'||c==='resource_exhausted')){if(!(k in this.coda))this.coda[k]=v;this.corso[k]=this.coda[k];
+        setTimeout(()=>{delete this.corso[k];this.invia(k,prova+1)},1200*2**prova)}
+      else{const r=k.slice(0,k.indexOf('/'));this.ricalcola(r);
+        toast(c==='quota_exceeded'?'Spazio pieno: questa modifica non è stata salvata.':'Questa modifica non è stata salvata.')}}},
+  lista(r){return Object.entries(this.c[r]).map(([id,v])=>({...v,id}))},
+  /* impostazioni: un solo documento */
+  imp(){return this.c.imp?.main||{}},
+  setImp(o){this.set('imp','main',{...this.imp(),...o})}
+};
+function avviso(t){const a=$('#avviso');if(a){a.textContent=t;a.hidden=!t}}
+
+/* ---------- messaggio in basso, con "Annulla" ---------- */
+let toT;
+function toast(t,az,f){
+  let n=$('#toast');if(!n){n=el('div',{id:'toast',role:'status'});document.body.append(n)}
+  const casa=$('dialog[open]')||document.body;if(n.parentNode!==casa)casa.append(n);
+  n.replaceChildren(el('span',{},t),...(az?[el('button',{onclick:()=>{f();n.classList.remove('on')}},az)]:[]));
+  void n.offsetWidth;n.classList.add('on');clearTimeout(toT);toT=setTimeout(()=>n.classList.remove('on'),az?6000:2800)}
+
+/* elimina con "Annulla" */
+function elimina(r,id,testo){const v=D.c[r][id];D.del(r,id);toast(testo||'Eliminato','Annulla',()=>D.set(r,id,v))}
+
+/* ---------- finestre ----------
+   finestre.nome=(b)=>({titolo, corpo:[...], salva}) ; b è la bozza: JSON semplice, sopravvive a un aggiornamento della pagina */
+const finestre={};
+let fin=null;
+function apri(nome,b={}){
+  let d=$('#fin');if(!d){d=el('dialog',{id:'fin'});document.body.append(d);
+    d.addEventListener('close',()=>{const c=fin?.chiusa;fin=null;const t=$('#toast');if(t)document.body.append(t);d.replaceChildren();c?.();D.cambia?.()});
+    let giu=false;d.addEventListener('pointerdown',e=>giu=e.target===d);d.addEventListener('click',e=>{if(e.target===d&&giu)d.close()})}
+  fin={nome,b};disegnaFin();if(!d.open)d.showModal();d.scrollTop=0;
+  const a=d.querySelector('[data-primo]');if(a)a.focus();else d.focus()}
+function disegnaFin(){
+  const d=$('#fin'),v=finestre[fin.nome](fin.b),y=d.scrollTop;fin.chiusa=v.chiusa;d.setAttribute('aria-label',v.titolo);
+  const corpo=v.salva?el('form',{class:'shb',novalidate:true,onsubmit:e=>{e.preventDefault();v.salva()}},v.corpo):el('div',{class:'shb'},v.corpo);
+  tieni(d,()=>d.replaceChildren(el('div',{class:'shh'},el('h2',{},v.titolo),el('button',{class:'ico',type:'button','aria-label':'Chiudi',onclick:chiudi},ic('chiudi'))),corpo));
+  d.scrollTop=y}
+const chiudi=()=>$('#fin')?.close();
+/* ridisegna senza perdere il campo in cui si sta scrivendo (serve data-k) */
+function tieni(box,f){
+  const a=document.activeElement,k=a&&box.contains(a)?a.dataset?.k:null,s=k&&'selectionStart'in a?[a.selectionStart,a.selectionEnd]:null,val=k?a.value:null;f();
+  if(k){const n=[...box.querySelectorAll('[data-k]')].find(x=>x.dataset.k===k);if(n){if(val!=null&&n.value!==val&&/INPUT|TEXTAREA/.test(n.tagName)&&n.type!=='checkbox')n.value=val;n.focus({preventScroll:true});try{if(s&&s[0]!=null)n.setSelectionRange(...s)}catch(e){}}}}
+
+/* pezzi per le finestre: scrivono nella bozza b */
+const campo=(lab,b,k,at={})=>el('label',{class:'f'},el('span',{},lab),el(at.righe?'textarea':'input',{class:'in',id:'f-'+k,'data-k':k,autocomplete:'off',...at,righe:null,value:b[k]??'',oninput:e=>{b[k]=e.target.value;at.poi?.()},poi:null}));
+const scelta=(lab,b,k,op,poi)=>el('div',{class:'f',role:'group','aria-label':lab||null},lab?el('span',{},lab):null,el('div',{class:'chips'},op.map(o=>{const[v,t,x]=Array.isArray(o)?o:[o,o];return el('button',{type:'button',class:'chip','data-k':k+':'+v,'aria-pressed':String(b[k]===v),onclick:()=>{b[k]=v;poi?.();disegnaFin()}},x||null,t)})));
+const segm=(op,val,f,lab)=>el('div',{class:'seg',role:'group','aria-label':lab||null},op.map(([v,t])=>el('button',{type:'button','aria-pressed':String(v===val),'data-k':'seg:'+v,onclick:()=>f(v)},t)));
+const piede=(testo,via)=>el('div',{class:'shf'},via?el('button',{type:'button',class:'ghost bad',onclick:via},'Elimina'):null,el('button',{class:'btn',type:'submit'},testo));
+function errore(b,t){b._err=t;disegnaFin()}
+const err=b=>b._err?el('p',{class:'f',role:'alert',style:'color:var(--bad)'},b._err):null;
+
+/* ---------- schede ---------- */
+const App={vista:'',viste:{},
+  avvia({nome,viste,raccolte,comune,prima}){
+    this.viste=viste;this.nome=nome;
+    const h=location.hash.slice(1);this.vista=viste[h]?h:Object.keys(viste)[0];
+    const nav=el('nav',{class:'tabs','aria-label':'Sezioni'},Object.entries(viste).filter(([,v])=>v.titolo).map(([k,v])=>el('button',{'data-v':k,onclick:()=>this.vai(k)},ic(v.icona),v.titolo)));
+    document.body.prepend(el('header',{class:'top'},el('h1',{},nome),nav,el('span',{class:'grow'}),el('div',{id:'az',class:'row',style:'gap:0'}),el('button',{class:'ico','aria-label':'Impostazioni',onclick:()=>apri('imp',{...D.imp()})},ic('opz'))),el('p',{id:'avviso',role:'status',hidden:true}),el('main',{tabindex:'-1'},el('div',{class:'load'},'Apro i tuoi dati')));
+    if(Object.values(viste).filter(v=>v.titolo).length<2){nav.hidden=true;document.body.style.setProperty('--navh','0px')}
+    addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(viste[v]&&v!==this.vista)this.vai(v)});
+    D.cambia=()=>{if(D.pronto)this.disegna()};
+    /* a mezzanotte la pagina passa al giorno nuovo da sola */
+    let g=dk();setInterval(()=>{if(dk()!==g){g=dk();this.giorno?.();this.disegna()}},20000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dk()!==g){g=dk();this.giorno?.();this.disegna()}});
+    const parti=(s)=>{if(s?.vista&&viste[s.vista])this.vista=s.vista;prima?.(s?.extra);D.avvia(nome.toLowerCase().replace(/[^a-z]/g,''),raccolte,{comune}).catch(e=>{console.error(e)});
+      if(s?.fin&&finestre[s.fin.nome]){const c=D.cambia;D.cambia=r=>{D.cambia=c;c(r);apri(s.fin.nome,s.fin.b)}}};
+    const hot=self.claude?.hot;hot?.snapshot?.(()=>({vista:this.vista,fin:fin&&{nome:fin.nome,b:fin.b},extra:this.extra?.()}));
+    hot?.ready?hot.ready(parti):parti(hot?.data)},
+  vai(v){this.vista=v;try{history.replaceState(null,'','#'+v)}catch(e){}this.disegna();scrollTo(0,0);const m=$('main');m.classList.remove('entra');void m.offsetWidth;m.classList.add('entra')},
+  disegna(){if(fin&&fin.viva)disegnaFin();
+    const m=$('main'),v=this.viste[this.vista];
+    document.querySelectorAll('.tabs [data-v]').forEach(b=>b.dataset.v===this.vista?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+    tieni(m,()=>m.replaceChildren(...[v.vista()].flat(9).filter(Boolean)));v.dopo?.()}};
+
+
+/* ===== Coda della base per le app che non usano l'aiuto di un'intelligenza artificiale =====
+   Prende il posto di ai.js e delle impostazioni comuni quando nella cartella dell'app c'è il file «offline» (vedi unisci.sh).
+   Tutto funziona anche senza internet e fuori dall'account: i dati stanno nel database se c'è, altrimenti nel dispositivo. */
+ICONE.indietro='M15 6l-6 6 6 6';ICONE.condividi='M12 15V4M8 7.500L12 3.500l4 4M6 11H5v9h14v-9h-1';ICONE.cuore='M12 20s-7.500-4.600-7.500-10A4.300 4.300 0 0112 7.200 4.300 4.300 0 0119.500 10c0 5.400-7.500 10-7.500 10z';
+const alto=t=>{if(!t)return;t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};
+const fermo=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const norma=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+async function copia(t,ok){try{await navigator.clipboard.writeText(t);return ok?.(),true}catch(e){
+  const a=el('textarea',{style:'position:fixed;opacity:0;top:0',value:t});($('dialog[open]')||document.body).append(a);a.select();let r=false;try{r=document.execCommand('copy')}catch(e){}a.remove();r?ok?.():toast('Non riesco a copiare: tieni premuto sul testo');return r}}
+/* manda un testo a un'altra app (telefono) o lo copia */
+async function manda(testo,titolo){if(matchMedia('(pointer:coarse)').matches&&navigator.share){try{await navigator.share({title:titolo,text:testo});return}catch(e){if(e?.name==='AbortError')return}}copia(testo,()=>toast('Copiato, incollalo dove vuoi'))}
+/* un file: prima la via dell'artefatto, poi quella del telefono, poi quella del computer */
+async function salvaFile(nome,testo){
+  let dl=null;try{dl=await self.claude?.use?.('downloads')}catch(e){}
+  if(dl){try{await dl.save({filename:nome,data:testo});return}catch(e){if(/declin|cancel|abort/i.test((e?.code||'')+(e?.message||'')))return}}
+  if(self.claude?.use){copia(testo,()=>toast('Copiato: incollalo dove vuoi'));return}
+  const f=new File([testo],nome,{type:nome.endsWith('.ics')?'text/calendar':'application/json'});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch(e){if(e?.name!=='AbortError')toast('Non riesco a salvare il file')}return}
+  const a=el('a',{href:URL.createObjectURL(f),download:nome});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
+/* rimette i dati di una copia: aggiunge e aggiorna, non cancella niente. Accetta solo raccolte di questa app */
+async function rimetti(file){let o;try{o=JSON.parse(await file.text())}catch(e){toast('Questo file non è una copia dei dati');return}
+  let n=0;for(const r of D.racc)if(o?.[r]&&typeof o[r]==='object')for(const id in o[r])if(/^[\w\-]{1,80}$/.test(id)&&o[r][id]&&typeof o[r][id]==='object'){D.set(r,id,o[r][id]);n++}
+  chiudi();toast(n?'Dati rimessi a posto':'In questo file non c\'è niente per questa app')}
+function impComuni(){
+  const inst=el('button',{type:'button',class:'li',hidden:true},el('span',{class:'t'},'Installa sul computer',el('small',{},'Si apre come una app, con la sua finestra')));
+  (async()=>{try{const d=await self.claude?.use?.('desktop');if(d?.install&&await d.install.state()==='available'){inst.hidden=false;inst.onclick=()=>d.install.request()}}catch(e){}})();
+  const f=el('input',{type:'file',id:'f-copia',accept:'.json,application/json',hidden:true,onchange:e=>{const x=e.target.files[0];if(x)rimetti(x)}});
+  return el('div',{class:'f'},inst,el('button',{type:'button',class:'li',onclick:()=>salvaFile(D.app+'-'+dk()+'.json',JSON.stringify(D.c,null,1))},el('span',{class:'t'},'Salva una copia dei dati',el('small',{},'Un file con tutto quello che hai scritto'))),
+    el('button',{type:'button',class:'li',onclick:()=>f.click()},el('span',{class:'t'},'Rimetti una copia',el('small',{},'Da un file salvato prima: aggiunge, non cancella'))),f)}
+/* nome | altre parole per cercarlo | giorni in frigo: da | a | mesi in freezer (0 = meglio di no) | ripiano: p porta, a alto, c centro, b basso, v cassetto, - fuori dal frigo | disegno | nota
+   Carne, pesce e affettati seguono il decalogo del Ministero della Salute (più severo); il resto le tabelle USDA, FDA e delle università americane, prendendo il valore più prudente quando non coincidono. */
+const CIBI=`Avanzi di carne|arrosto polpette spezzatino cotto|3|4|3|c|ciotola|Falli raffreddare, poi in frigo in un contenitore chiuso. Si scaldano una volta sola.
+Pasta cotta|avanzi lasagne al forno|3|5|2|c|ciotola|Con sughi di pesce o panna meglio entro due giorni.
+Riso cotto|risotto insalata di riso avanzi|1|3|2|c|ciotola|Mettilo in frigo presto: a temperatura ambiente è uno dei cibi più delicati.
+Minestra e zuppa|vellutata minestrone brodo passato legumi|3|4|3|c|ciotola|Se la surgeli lascia due dita vuote: congelando cresce.
+Pizza avanzata|focaccia|3|4|2|c|pacco|Torna buona in padella, a fuoco basso con il coperchio.
+Pollo cotto|arrosto petto avanzi|3|4|4|c|ciotola|Togli la carne dall'osso: si raffredda prima e occupa meno.
+Pesce cotto|avanzi|3|4|4|c|ciotola|Freddo in insalata è meglio che scaldato.
+Verdure cotte|contorno grigliate spinaci avanzi|3|4|8|c|ciotola|Finiscono bene in una frittata.
+Sugo di pomodoro fatto in casa|ragù passata|3|4|3|c|barattolo|Surgelalo in porzioni piccole.
+Sugo pronto aperto|passata aperta pomodoro barattolo|4|5|3|c|barattolo|Meglio in un vasetto di vetro che nella lattina.
+Pesto aperto|basilico|3|5|6|c|barattolo|Coprilo con un velo d'olio. Si surgela bene nei cubetti del ghiaccio.
+Affettati sfusi o aperti|salame prosciutto mortadella bresaola tacchino|2|3|1|c|pacco|Avvolgili stretti: l'aria li secca.
+Affettati in busta chiusa|prosciutto confezionato|10|14|1|c|pacco|Vale la data sulla busta. Una volta aperta, tre giorni.
+Wurstel aperti|hot dog salsicce|3|7|1|c|pacco|Vanno cotti anche se sembrano già pronti.
+Pancetta|guanciale bacon|5|7|1|c|pacco|A dadini si surgela bene e si usa senza scongelare.
+Carne macinata|macinato hamburger polpette crude|1|1|3|b|pacco|Va cotta il giorno dopo al massimo, o surgelata subito.
+Carne rossa cruda|bistecca fettine manzo vitello maiale braciole|2|3|6|b|pacco|In basso, chiusa: non deve gocciolare su niente.
+Pollo crudo|tacchino petto cosce|1|2|9|b|pacco|Non lavarlo: gli schizzi portano in giro i batteri.
+Salsiccia fresca|cruda|1|2|1|b|pacco|Bucala dopo, non prima di riporla.
+Pesce fresco|orata merluzzo salmone filetto|1|1|3|b|pesce|Pulito dalle interiora e coperto. Magro resiste anche sei mesi in freezer, grasso due o tre.
+Gamberi, calamari e seppie|crostacei molluschi|1|2|3|b|pesce|Cuocili il giorno che li compri, se puoi.
+Salmone affumicato aperto|pesce affumicato|3|5|2|c|pesce|Chiuso segue la data sulla busta.
+Tonno in scatola aperto|sgombro scatoletta|3|4|2|c|barattolo|Trasferiscilo in un contenitore, coperto d'olio.
+Uova|fresche guscio|21|28|0|c|uova|Vale la data sulla confezione. Non lavarle: il guscio perde la sua protezione.
+Uova sode|bollite|5|7|0|c|uova|Con il guscio durano di più che sgusciate.
+Albumi o tuorli|avanzati meringa|2|4|12|c|uova|Gli albumi si surgelano benissimo. Scrivi quanti sono.
+Latte fresco aperto|intero parzialmente scremato|3|5|3|c|bottiglia|Sulla porta c'è più caldo: meglio un ripiano. Vale prima la data sulla bottiglia.
+Panna aperta|fresca da cucina|3|4|2|c|bottiglia|Avanzata, si surgela nei cubetti e finisce nei sughi.
+Yogurt|vasetto|7|14|2|c|barattolo|Un vasetto aperto, tre o quattro giorni.
+Burro|panetto|30|60|6|p|pacco|Avvolto bene: prende gli odori degli altri cibi.
+Ricotta aperta|formaggio fresco|3|7|0|c|formaggio|Se si forma acqua si scola. Se è acida o rosa si butta.
+Mozzarella|fiordilatte bufala burrata|3|7|0|c|formaggio|Lasciala nel suo liquido e tirala fuori mezz'ora prima.
+Formaggio morbido aperto|stracchino brie gorgonzola caprino crescenza|5|7|0|c|formaggio|Se compare muffa che non è la sua, si butta tutto.
+Formaggio duro aperto|parmigiano grana pecorino|21|30|6|c|formaggio|Un punto di muffa si toglie con due centimetri attorno.
+Formaggio spalmabile aperto|philadelphia cremoso|7|14|0|c|formaggio|Usa sempre un coltello pulito.
+Maionese aperta|salsa|30|60|0|p|barattolo|Quella fatta in casa con uova crude: un giorno.
+Ketchup aperto|salsa|30|180|0|p|bottiglia|
+Senape aperta|salsa|180|240|0|p|barattolo|
+Marmellata aperta|confettura miele|90|180|0|p|barattolo|Cucchiaino pulito. Se c'è muffa si butta tutto il vasetto.
+Olive aperte|sottaceti capperi|14|30|0|c|barattolo|Tenute sempre coperte dal loro liquido.
+Legumi in scatola aperti|fagioli ceci lenticchie mais|3|4|3|c|barattolo|Fuori dalla lattina, in un contenitore.
+Hummus|crema di ceci|5|7|0|c|barattolo|Quello confezionato segue la sua data.
+Tofu aperto|soia|2|5|5|c|pacco|Coperto d'acqua, da cambiare ogni giorno.
+Pasta fresca|ravioli tortellini gnocchi|1|2|2|c|pacco|Si surgela stesa su un vassoio e si butta in acqua ancora gelata.
+Succo di frutta aperto|spremuta bibita|5|7|8|p|bottiglia|La spremuta fatta in casa, un giorno.
+Insalata|lattuga rucola valeriana iceberg|3|7|0|v|foglia|Un foglio di carta da cucina nel sacchetto assorbe l'umido e la salva.
+Insalata in busta aperta|lavata pronta|1|2|0|v|foglia|
+Spinaci e bietole|foglia verde cicoria|3|5|10|v|foglia|Appassiti sono ancora buoni cotti.
+Broccoli e cavolfiore|cavoletti|3|5|10|v|foglia|Anche il gambo si mangia, pelato e a fette.
+Cavolo e verza|cappuccio|7|14|10|v|foglia|
+Carote|radici|14|21|10|v|carota|Togli il ciuffo: ruba acqua. Molli tornano su in acqua fredda.
+Sedano|coste|7|14|10|v|carota|In un bicchiere d'acqua, come un mazzo di fiori.
+Zucchine|verdura|4|5|10|v|carota|Fuori dal frigo se fa fresco e le usi presto.
+Melanzane|verdura|4|7|6|v|carota|
+Peperoni|verdura|5|7|8|v|carota|A strisce si surgelano da crudi.
+Cetrioli|verdura|4|6|0|v|carota|Il freddo li rende molli: nella parte meno gelida.
+Fagiolini|piselli freschi|3|5|8|v|foglia|
+Funghi freschi|champignon porcini|3|5|10|v|carota|Nel sacchetto di carta, mai di plastica. Si lavano solo prima di usarli.
+Asparagi|verdura|2|4|8|v|carota|In piedi con le punte in alto e un dito d'acqua.
+Erbe fresche|prezzemolo basilico menta|2|3|3|v|foglia|Tritate con un filo d'olio nei cubetti del ghiaccio durano mesi. Il basilico sta fuori.
+Fragole e frutti di bosco|lamponi mirtilli more|2|3|10|v|frutta|Si lavano solo al momento di mangiarli.
+Uva|frutta|3|7|1|v|frutta|Gli acini surgelati sono ghiaccioli.
+Ciliegie|frutta|3|7|10|v|frutta|
+Mele|frutta|21|30|8|v|frutta|Tienile lontane dal resto: fanno maturare tutto quello che hanno vicino.
+Pere, pesche e albicocche|susine frutta|3|5|8|v|frutta|Maturano fuori, poi in frigo.
+Melone e anguria tagliati|frutta|2|4|8|c|frutta|Coperti: prendono e danno odori.
+Avocado maturo|frutta|2|5|3|v|frutta|La metà che avanza: con il nocciolo e qualche goccia di limone.
+Arance e limoni|agrumi mandarini|10|14|4|-|frutta|Stanno bene anche fuori, al fresco.
+Pomodori|ciliegini|3|7|8|-|frutta|Fuori dal frigo hanno più sapore. In frigo solo se sono molto maturi.
+Banane|frutta|3|5|3|-|frutta|Annerite e a rondelle nel freezer, poi frullate: è gelato.
+Pane|pagnotta panino|2|4|3|-|pane|In frigo diventa raffermo prima. A fette nel freezer, e dal freezer al tostapane.
+Torta con crema o panna|dolce tiramisù pasticcini|2|3|0|c|pacco|Con uova crude, come il tiramisù, meglio entro due giorni.`.split('\n').map(r=>{const[n,a,da,x,f,r2,d,c]=r.split('|');return{n,a,da:+da,x:+x,f:+f,r:r2,d,c}});
+/* ===== Fresco =====
+   roba/{id} {n, c: indice in CIBI o -1, dove: 'frigo'|'freezer'|'fuori', d: 'AAAA-MM-GG' messo, e: da consumare entro, q: quantità scritta a mano}
+   fatti/{AAAA-MM} {m: mangiati, b: buttati}
+   L'indice in CIBI è la posizione: aggiungere solo in fondo. */
+const RIP={a:'Ripiano alto',c:'Ripiano centrale',b:'In basso, il più freddo',v:'Cassetto',p:'Porta','-':'Fuori dal frigo'},ORD=['p','c','b','v'];
+const ALTRO={n:'Altro',a:'',da:3,x:3,f:2,r:'c',d:'ciotola',c:''};
+let cerca='',nuova_='',aperto=false;App.extra=()=>({cerca});
+const cibo=x=>CIBI[x.c]||ALTRO,resta=x=>diffG(dk(),x.e);
+const piuM=(k,m)=>{const d=kd(k);d.setMonth(d.getMonth()+m);return dk(d)};
+const entro=(c,dove,d)=>dove==='freezer'?piuM(d,c.f||2):piuG(d,c.x);
+const tutto=dove=>D.lista('roba').filter(x=>!dove||x.dove===dove).map(x=>({...x,g:resta(x)})).sort((a,b)=>a.g-b.g);
+const durata=c=>c.da===c.x?pl(c.x,'giorno','giorni'):c.x>=60?Math.round(c.da/30)+(m=>m[1]>m[0]?(m[1]-m[0]===1?' o ':'-')+m[1]:'')([Math.round(c.da/30),Math.round(c.x/30)])+' mesi':c.x>=21?Math.round(c.da/7)+' o '+Math.round(c.x/7)+' settimane':c.da+(c.x-c.da===1?' o ':'-')+c.x+' giorni';
+const DIS={ciotola:['#6fa8bd',s=>[['M8 22H40L36 40Q35 42 33 42H15Q13 42 12 40Z',s],['M6 16H42V23H6Z','#e9f0f2'],['M6 21H42V23H6Z','#b9cdd4']]],pacco:['#d98a5b',s=>[['M9 15H39V42H9Z',s],['M9 15H39V21H9Z','#fff8'],['M15 26H33V36H15Z','#fff4df'],['M18 29.5H30M18 32.5H26',null,'#a78a68']]],barattolo:['#c9523c',s=>[['M12 17H36Q38 19 38 22V39Q38 42 35 42H13Q10 42 10 39V22Q10 19 12 17Z',s],['M12 9H36V17H12Z','#e7c56a'],['M12 14H36V17H12Z','#c39b41'],['M10 25H38V35H10Z','#fff6e2']]],bottiglia:['#f2f5f6',s=>[['M19 12H29V17Q35 21 35 27V40Q35 42 33 42H15Q13 42 13 40V27Q13 21 19 17Z',s],['M18 6H30V12H18Z','#4c86b8'],['M13 28H35V37H13Z','#79b3d9']]],formaggio:['#f3cf62',s=>[['M5 32L34 14Q43 20 43 32V42H5Z',s],['M5 32H43V42H5Z','#e3b53d'],['M17 37m-3 0a3 3 0 106 0a3 3 0 10-6 0M31 36m-2 0a2 2 0 104 0a2 2 0 10-4 0M31 25m-2.500 0a2.500 2.500 0 105 0a2.500 2.500 0 10-5 0','#c99527']]],uova:['#e6b48a',s=>[['M9 31C9 22 13 17 17 17S25 22 25 31Z',s],['M23 31C23 22 27 17 31 17S39 22 39 31Z','#f1cda9'],['M5 29H43L40 42H8Z','#8f9aa0'],['M5 29H43V33H5Z','#a9b4b9']]],pesce:['#7fa6b8',s=>[['M4 30Q17 15 34 27L44 19V41L34 33Q17 45 4 30Z',s],['M12 27m-1.800 0a1.800 1.800 0 103.600 0a1.800 1.800 0 10-3.600 0','#1f3038'],['M19 24Q23 30 19 36',null,'#55798b']]],foglia:['#6eae58',s=>[['M24 43C8 39 5 25 11 18C14 9 21 9 24 12C28 8 36 10 38 18C43 26 39 39 24 43Z',s],['M24 43C17 34 17 24 24 16C31 24 31 34 24 43Z','#9bcb7c'],['M24 41V22',null,'#5b9147']]],carota:['#e8853d',s=>[['M23 43Q14 30 15 21Q24 15 33 21Q33 31 25 43Q24 44 23 43Z',s],['M24 19C16 14 16 8 18 6C22 8 23 12 24 15C25 10 27 7 31 6C32 11 30 16 24 19Z','#5fa04e'],['M17 26H23M26 31H31M19 34H23',null,'#c4662a']]],frutta:['#d9554d',s=>[['M24 17C31 12 41 16 40 27C39 37 31 44 24 41C17 44 9 37 8 27C7 16 17 12 24 17Z',s],['M24 17Q23 11 26 7',null,'#6b4a2f'],['M26 12Q31 5 37 8Q34 14 26 12Z','#6eae58'],['M14 23Q15 20 18 19',null,'#ffffff99']]],pane:['#cf9250',s=>[['M6 27Q6 15 24 15T42 27Q42 32 39 33V42H9V33Q6 32 6 27Z',s],['M16 22L21 29M24 20L29 28M32 21L36 27',null,'#f0cc94']]]};
+const figura=(d,cls)=>{const[c,f]=DIS[d]||DIS.ciotola;return sv('svg',{viewBox:'0 0 48 44',class:cls||null,'aria-hidden':'true'},f(c).map(([p,fill,st])=>sv('path',{d:p,fill:fill||'none',stroke:st||null,'stroke-width':st?2:null,'stroke-linecap':'round'})))};
+const breve=x=>x.g<0?x.dove==='freezer'?'Da usare':'Scaduto':x.g===0?'Oggi':x.g===1?'Domani':x.g<45?x.g+' giorni':Math.round(x.g/30.4)+' mesi';
+const cosa=x=>el('button',{class:'cosa'+(nuova_===x.id?' nuova':''),'data-k':'r'+x.id,'aria-label':x.n+', '+breve(x),onclick:()=>apri('cosa',{id:x.id})},figura(cibo(x).d),el('span',{},x.n),el('i',{class:x.g<=0?'g0':x.g<=1?'g1':''},breve(x)));
+function vai(k,ok){const x=D.c.roba[k],m=dk().slice(0,7),f=D.c.fatti[m]||{m:0,b:0};D.del('roba',k);D.set('fatti',m,{...f,[ok?'m':'b']:f[ok?'m':'b']+1});toast(x.n+(ok?': finito, bravo':': buttato'),'Annulla',()=>{D.set('roba',k,x);D.set('fatti',m,f)})}
+
+function mobile(l,gelo){
+  const st=!aperto&&!fermo();aperto=true;
+  const cassa=gelo?[['Freezer, a meno 18',l,'c']]:ORD.map(r=>[RIP[r],l.filter(x=>{const k=cibo(x).r;return k===r||(r==='c'&&(k==='a'||k==='-'))}),r]);
+  return el('div',{class:'frigo'+(gelo?' gelo':'')},el('div',{class:'dentro'},cassa.map(([t,x,r])=>el('div',{class:'rip '+r},el('small',{},t),x.map(cosa)))),st?el('div',{class:'sport'}):null)}
+function vistaFrigo(){const l=tutto('frigo'),fu=tutto('fuori'),ora=[...l,...fu].filter(x=>x.g<=1).sort((a,b)=>a.g-b.g);
+  return el('div',{class:'cols'},el('div',{},el('h2',{class:'titolo'},!l.length&&!fu.length?'Che cosa hai in frigo?':ora.length?'Prima questi':'Tutto fresco'),
+      ora.length?ora.map(x=>el('div',{class:'li'},figura(cibo(x).d,'c'),el('span',{class:'t'},x.n,el('small',{style:x.g<0?'color:var(--bad)':null},x.g<0?'Il tempo consigliato è finito '+(x.g===-1?'ieri':-x.g+' giorni fa'):x.g===0?'Da finire oggi':'Da finire entro domani')),el('button',{class:'ghost',style:'padding:0 14px',onclick:()=>apri('cosa',{id:x.id})},'Apri'))):el('p',{class:'mut',style:'margin-top:10px;max-width:44ch'},l.length?'Niente da finire entro domani.':'Metti dentro quello che apri o che avanza: ti dico quanto dura e dove sta meglio.'),
+      el('button',{class:'btn wide',style:'margin-top:16px;min-height:54px',onclick:()=>apri('metti',{q:'',dove:'frigo'})},ic('piu'),'Metti in frigo'),
+      mobile(l),fu.length?el('section',{class:'sec'},el('h2',{},'Sul piano della cucina'),fu.map(rigaR)):null),
+    el('section',{class:innerWidth>820?'':'sec'},el('h2',{},'Questo mese'),conti(),el('h2',{style:'margin-top:36px'},'Il frigo giusto'),el('p',{class:'mut',style:'margin-top:8px'},'Tra 4 e 5 gradi. In basso, sopra il cassetto, è il punto più freddo: lì carne e pesce crudi, chiusi. Sulla porta fa più caldo: bibite, burro e salse. Non riempirlo troppo, l\'aria deve girare.')))}
+function conti(){const f=D.c.fatti[dk().slice(0,7)]||{m:0,b:0};return f.m+f.b?el('div',{class:'conta'},el('div',{},el('span',{class:'num',style:'color:var(--ok)'},f.m),el('span',{class:'mut sm'},'finiti')),el('div',{},el('span',{class:'num'},f.b),el('span',{class:'mut sm'},'buttati'))):el('p',{class:'nil'},'Quando finisci una cosa segnala: vedrai quante ne salvi e quante ne butti.')}
+const rigaR=x=>el('button',{class:'li',onclick:()=>apri('cosa',{id:x.id})},figura(cibo(x).d,'c'),el('span',{class:'t'},x.n,x.q?el('small',{},x.q):null),el('span',{class:'num'},breve(x)));
+function vistaFreezer(){const l=tutto('freezer');return el('div',{class:'cols'},el('div',{},el('h2',{class:'titolo'},l.length?pl(l.length,'cosa','cose')+' nel ghiaccio':'Il freezer è vuoto'),el('p',{class:'mut',style:'margin-top:10px;max-width:46ch'},'A meno 18 il cibo resta sicuro. I mesi dicono fino a quando è buono anche il sapore.'),el('button',{class:'btn wide',style:'margin-top:16px;min-height:54px',onclick:()=>apri('metti',{q:'',dove:'freezer'})},ic('piu'),'Metti in freezer'),l.length?mobile(l,true):null),
+    el('section',{class:innerWidth>820?'':'sec'},el('h2',{},'Scongelare'),el('p',{class:'mut',style:'margin-top:8px'},'In frigo, dalla sera prima, in un piatto che raccoglie l\'acqua. Mai sul tavolo per ore. Quello che era crudo si può ricongelare solo dopo averlo cotto.')))}
+function vistaDura(){const q=norma(cerca),l=trova(q);return el('div',{style:'max-width:680px'},el('h2',{class:'titolo'},'Quanto dura?'),el('input',{class:'in','data-k':'cerca',type:'search','aria-label':'Cerca un cibo',placeholder:'Latte, ragù, affettati',style:'margin:16px 0 8px',value:cerca,oninput:e=>{cerca=e.target.value;App.disegna()}}),l.length?l.map(c=>el('button',{class:'li',onclick:()=>apri('scheda',{i:c.i})},figura(c.d,'c'),el('span',{class:'t'},c.n,el('small',{},c.f?'Freezer: '+pl(c.f,'mese','mesi'):'Non si surgela bene')),el('span',{class:'num'},durata(c)))):el('p',{class:'nil'},'Non è nell\'elenco. Per un avanzo cotto la regola è tre giorni in frigo.'))}
+const trova=q=>CIBI.map((c,i)=>({...c,i})).filter(c=>!q||norma(c.n+' '+c.a).includes(q)).sort((a,b)=>q?(norma(b.n).startsWith(q)-norma(a.n).startsWith(q))||a.n.localeCompare(b.n):a.n.localeCompare(b.n));
+const dati=c=>[['In frigo',c.r==='-'?durata(c)+', ma sta meglio fuori':durata(c)],['Dove',RIP[c.r]],['In freezer',c.f?'Fino a '+pl(c.f,'mese','mesi'):'Meglio di no'],c.c?['Consiglio',c.c]:null].filter(Boolean).map(([a,b])=>el('div',{style:'display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px'},el('span',{class:'mut'},a),el('span',{},b)));
+const bozza=(i,dove,n)=>{const c=CIBI[i]||ALTRO;if(dove==='frigo'&&c.r==='-')dove='fuori';return{c:i,n:n||c.n.replace(/ (sfusi o aperti|aperti|aperto|aperte|aperta)$/,''),dove,d:dk(),e:entro(c,dove,dk()),q:''}};
+finestre.scheda=b=>{const c=CIBI[b.i];return{titolo:c.n,corpo:[figura(c.d),dati(c),el('div',{class:'shf'},c.f?el('button',{type:'button',class:'ghost',style:'flex:1',onclick:()=>apri('dentro',bozza(b.i,'freezer'))},'In freezer'):null,el('button',{type:'button',class:'btn',onclick:()=>apri('dentro',bozza(b.i,'frigo'))},c.r==='-'?'Ce l\'ho':'In frigo'))].map((x,i)=>{if(!i)x.style.cssText='width:110px;height:100px;display:block;margin:0 auto 8px';return x})}};
+finestre.metti=b=>{const q=norma(b.q),l=trova(q).filter(c=>b.dove!=='freezer'||c.f);return{titolo:b.dove==='freezer'?'Che cosa surgeli?':'Che cosa metti via?',corpo:[el('input',{class:'in','data-k':'q',type:'search','aria-label':'Cerca',placeholder:'Scrivi: latte, pasta, pollo',value:b.q,oninput:e=>{b.q=e.target.value;disegnaFin()}}),el('div',{style:'margin-top:8px;min-height:50vh'},b.q.trim()?el('button',{type:'button',class:'li',onclick:()=>apri('dentro',bozza(-1,b.dove,cap(b.q.trim())))},figura('ciotola','c'),el('span',{class:'t'},'Scrivo io: '+b.q.trim(),el('small',{},'La data la scegli tu'))):null,l.map(c=>el('button',{type:'button',class:'li',onclick:()=>apri('dentro',bozza(c.i,b.dove))},figura(c.d,'c'),el('span',{class:'t'},c.n),el('span',{class:'mut sm'},b.dove==='freezer'?pl(c.f,'mese','mesi'):durata(c)))))]}};
+finestre.dentro=b=>{const c=CIBI[b.c]||ALTRO;return{titolo:b.id?'Modifica':b.dove==='freezer'?'In freezer':b.dove==='fuori'?'Fuori dal frigo':'In frigo',corpo:[campo('Che cosa',b,'n',{maxlength:40}),el('div',{class:'two'},campo('Aperto o cucinato il',b,'d',{type:'date',max:dk(),onchange:()=>{if(b.d){b.e=entro(c,b.dove,b.d);disegnaFin()}}}),campo('Da finire entro',b,'e',{type:'date'})),el('p',{class:'f mut sm',style:'margin-top:8px'},b.c<0?'Per un avanzo cotto tre giorni sono la regola prudente.':(b.dove==='freezer'?'Buono fino a '+pl(c.f||2,'mese','mesi')+'.':'Di solito '+durata(c)+'.')+' Se sulla confezione c\'è una data più vicina, scrivi quella.'),campo('Quanto, se serve',b,'q',{maxlength:30,placeholder:'Due porzioni'}),c.c?el('p',{class:'primo sm'},c.c):null,err(b),piede('Metti via')],
+  salva(){if(!b.n.trim())return errore(b,'Scrivi che cos\'è.');if(!b.d||!b.e)return errore(b,'Manca una data.');if(b.e<b.d)return errore(b,'La seconda data viene prima della prima.');const id=b.id||uid();D.set('roba',id,{n:b.n.trim(),c:b.c,dove:b.dove,d:b.d,e:b.e,q:b.q.trim()});nuova_=id;setTimeout(()=>nuova_='',900);chiudi();if(!b.id)App.vai(b.dove==='freezer'?'freezer':'frigo')}}};
+finestre.cosa=b=>{const x=D.c.roba[b.id];if(!x)return{titolo:'',corpo:[]};const c=cibo(x),g=resta(x),f=figura(c.d);f.style.cssText='width:110px;height:100px;display:block;margin:0 auto 8px';
+  return{titolo:x.n,corpo:[f,el('p',{style:'text-align:center;font-family:var(--serif);font-size:22px'},g<0?x.dove==='freezer'?'È ora di usarlo':'Tempo scaduto':g===0?'Da finire oggi':'Ancora '+(g<45?pl(g,'giorno','giorni'):Math.round(g/30.4)+' mesi')),el('p',{class:'mut sm',style:'text-align:center;margin-top:4px'},(x.dove==='freezer'?'Nel ghiaccio dal ':'Messo via il ')+fdata(x.d,{day:'numeric',month:'long'})+(x.q?', '+x.q.toLowerCase():'')),
+    g<0?el('p',{class:'f sm'},x.dove==='freezer'?'È ancora sicuro, ma può avere perso sapore.':'Guarda, annusa, e nel dubbio non assaggiarlo. Carne, pesce e avanzi cotti si buttano: i batteri pericolosi non si sentono.'):null,
+    el('div',{class:'shf'},el('button',{type:'button',class:'ghost',style:'flex:1',onclick:()=>{chiudi();vai(b.id,false)}},'Buttato'),el('button',{type:'button',class:'btn',onclick:()=>{chiudi();vai(b.id,true)}},'Finito')),
+    el('div',{class:'row wrap',style:'margin-top:12px'},x.dove!=='freezer'&&c.f&&g>=0?el('button',{type:'button',class:'ghost',onclick:()=>{D.set('roba',b.id,{...x,dove:'freezer',d:dk(),e:entro(c,'freezer',dk())});chiudi();toast(x.n+': in freezer','Annulla',()=>D.set('roba',b.id,x))}},'Surgelalo'):null,x.dove==='freezer'?el('button',{type:'button',class:'ghost',onclick:()=>{D.set('roba',b.id,{...x,dove:'frigo',d:dk(),e:piuG(dk(),1)});chiudi();toast('In frigo a scongelare: usalo entro domani','Annulla',()=>D.set('roba',b.id,x))}},'Scongelalo'):null,el('button',{type:'button',class:'ghost',onclick:()=>apri('dentro',{id:b.id,...x,q:x.q||''})},'Modifica')),
+    c.c?el('p',{class:'primo sm',style:'margin-top:20px'},c.c):null]}};
+finestre.imp=()=>({titolo:'Impostazioni',corpo:[el('p',{class:'f mut'},'I tempi seguono il decalogo del Ministero della Salute per carne, pesce e affettati, e le tabelle dell\'ente americano per la sicurezza dei cibi per il resto. Valgono con il frigo tra 4 e 5 gradi. La data sulla confezione viene sempre prima.'),el('p',{class:'f mut sm'},'In gravidanza, con bambini piccoli o persone fragili meglio stare sotto questi tempi.'),impComuni()]});
+App.avvia({nome:'Fresco',comune:true,raccolte:['roba','fatti','imp'],prima:x=>{if(x)({cerca}=x)},
+  viste:{frigo:{titolo:'Frigo',icona:'M6 3.500h12v17H6zM6 9.500h12M9 6v1.500M9 12v3',vista:vistaFrigo},freezer:{titolo:'Freezer',icona:'M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9M9.500 4.500L12 7l2.500-2.500M9.500 19.500L12 17l2.500 2.500',vista:vistaFreezer},dura:{titolo:'Quanto dura',icona:'cerca',vista:vistaDura}}});
+</script></body></html>

@@ -279,6 +279,77 @@ const CATALOGO = [
      "ridere"
     ],
     "url": "app/mani/"
+   },
+   {
+    "id": "dimostralo",
+    "tinta": "#0d2338",
+    "nome": "Dimostralo!",
+    "dice": "Quante ne sai dire? Rilancia, bluffa e poi dimostralo",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 12,
+    "voglia": [
+     "sfida",
+     "ridere"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/dimostralo/"
+   },
+   {
+    "id": "cactus",
+    "tinta": "#d6f0ea",
+    "nome": "Attenti al cactus!",
+    "come": "Skull",
+    "dice": "Fiori e un cactus sotto i coperchi: scommetti e bluffa",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 12,
+    "voglia": [
+     "bluff",
+     "ridere"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/cactus/"
+   },
+   {
+    "id": "trulli",
+    "tinta": "#f7e3c4",
+    "nome": "Trulli",
+    "come": "Santorini",
+    "dice": "Costruisci il paese e arriva in cima per primo",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 8,
+    "voglia": [
+     "pensare",
+     "sfida"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/trulli/"
+   },
+   {
+    "id": "quadrifoglio",
+    "tinta": "#e4f3cf",
+    "nome": "Quadrifoglio",
+    "come": "So Clover!",
+    "dice": "Un indizio che lega due parole, quattro volte, in squadra",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 15,
+    "voglia": [
+     "parlare",
+     "pensare"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/quadrifoglio/"
    }
   ]
  },
@@ -704,6 +775,30 @@ const CATALOGO = [
   ]
  },
  {
+  "id": "parole",
+  "nome": "Parole",
+  "app": [
+   {
+    "id": "vadoafondo",
+    "tinta": "#0b2a44",
+    "nome": "Vado a fondo",
+    "come": "Krillion",
+    "dice": "Più la risposta è rara, più il gatto scende nel mare",
+    "gio": [
+     1,
+     8
+    ],
+    "min": 6,
+    "voglia": [
+     "pensare",
+     "sfida"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/vadoafondo/"
+   }
+  ]
+ },
+ {
   "id": "rompicapo",
   "nome": "Rompicapo",
   "app": [
@@ -1044,6 +1139,24 @@ const CATALOGO = [
      "pensare"
     ],
     "url": "app/spogliatoio/"
+   },
+   {
+    "id": "ragnatele",
+    "tinta": "#e8202e",
+    "nome": "Via le ragnatele",
+    "come": "Top Binz",
+    "dice": "Il calciatore che nessuno ricorda va all'incrocio",
+    "gio": [
+     1,
+     8
+    ],
+    "min": 6,
+    "voglia": [
+     "pensare",
+     "sfida"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/ragnatele/"
    }
   ]
  },
@@ -1188,6 +1301,65 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/settebello/"
+   },
+   {
+    "id": "sbanca",
+    "tinta": "#0f3a5f",
+    "nome": "Sbanca!",
+    "come": "Balatro",
+    "dice": "Combinazioni, compari strani e una sagra da sbancare",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 20,
+    "voglia": [
+     "pensare",
+     "sfida"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/sbanca/"
+   }
+  ]
+ },
+ {
+  "id": "salagiochi",
+  "nome": "Sala giochi",
+  "app": [
+   {
+    "id": "gomitoli",
+    "tinta": "#1c5a55",
+    "nome": "Gomitoli",
+    "come": "Suika Game",
+    "dice": "Due uguali si fondono, fino al gatto acciambellato",
+    "gio": [
+     1,
+     2
+    ],
+    "min": 5,
+    "voglia": [
+     "calma",
+     "sfida"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/gomitoli/"
+   },
+   {
+    "id": "vulcano",
+    "tinta": "#2a0a33",
+    "nome": "Flipper Vulcano",
+    "dice": "Respingenti, bersagli e un cratere che erutta palle",
+    "gio": [
+     1,
+     4
+    ],
+    "min": 5,
+    "voglia": [
+     "sfida",
+     "ridere"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/vulcano/"
    }
   ]
  },
@@ -1360,6 +1532,88 @@ const CATALOGO = [
     "url": "app/oggi/"
    },
    {
+    "id": "conto",
+    "tinta": "#274638",
+    "nome": "Alla romana",
+    "come": "Splitwise",
+    "dice": "Il conto del ristorante e i gruppi, divisi senza litigi",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 2,
+    "voglia": [
+     "calma",
+     "parlare"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/conto/"
+   },
+   {
+    "id": "contialvolo",
+    "tinta": "#22402a",
+    "nome": "Conti al volo",
+    "dice": "Sconti, percentuali, rate e viaggi, su uno scontrino",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 1,
+    "voglia": [
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/contialvolo/"
+   },
+   {
+    "id": "pesacisu",
+    "tinta": "#33234a",
+    "nome": "Pesaci su",
+    "dice": "I pro e i contro su una bilancia che si inclina davvero",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 5,
+    "voglia": [
+     "pensare"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/pesacisu/"
+   },
+   {
+    "id": "bucato",
+    "tinta": "#2c5f69",
+    "nome": "Bucato",
+    "dice": "Macchie, etichette e che cosa va insieme in lavatrice",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 2,
+    "voglia": [
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/bucato/"
+   },
+   {
+    "id": "soleluna",
+    "tinta": "#2c2a48",
+    "nome": "Sole e luna",
+    "dice": "Alba, tramonto, luna di stasera e cosa arriva in cielo",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 2,
+    "voglia": [
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/soleluna/"
+   },
+   {
     "id": "valigia",
     "tinta": "#1c3f44",
     "nome": "Valigia",
@@ -1390,24 +1644,6 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/dove/"
-   },
-   {
-    "id": "conto",
-    "tinta": "#274638",
-    "nome": "Alla romana",
-    "come": "Splitwise",
-    "dice": "Il conto del ristorante e i gruppi, divisi senza litigi",
-    "gio": [
-     1,
-     1
-    ],
-    "min": 2,
-    "voglia": [
-     "calma",
-     "parlare"
-    ],
-    "dal": "2026-12-25",
-    "url": "app/conto/"
    },
    {
     "id": "ceralacca",
@@ -1459,38 +1695,6 @@ const CATALOGO = [
     "url": "app/quantomanca/"
    },
    {
-    "id": "contialvolo",
-    "tinta": "#22402a",
-    "nome": "Conti al volo",
-    "dice": "Sconti, percentuali, rate e viaggi, su uno scontrino",
-    "gio": [
-     1,
-     1
-    ],
-    "min": 1,
-    "voglia": [
-     "calma"
-    ],
-    "dal": "2026-12-25",
-    "url": "app/contialvolo/"
-   },
-   {
-    "id": "pesacisu",
-    "tinta": "#33234a",
-    "nome": "Pesaci su",
-    "dice": "I pro e i contro su una bilancia che si inclina davvero",
-    "gio": [
-     1,
-     1
-    ],
-    "min": 5,
-    "voglia": [
-     "pensare"
-    ],
-    "dal": "2026-12-25",
-    "url": "app/pesacisu/"
-   },
-   {
     "id": "tieniloamente",
     "tinta": "#1a4a45",
     "nome": "Tienilo a mente",
@@ -1508,38 +1712,6 @@ const CATALOGO = [
     "url": "app/tieniloamente/"
    },
    {
-    "id": "bucato",
-    "tinta": "#2c5f69",
-    "nome": "Bucato",
-    "dice": "Macchie, etichette e che cosa va insieme in lavatrice",
-    "gio": [
-     1,
-     1
-    ],
-    "min": 2,
-    "voglia": [
-     "calma"
-    ],
-    "dal": "2026-12-25",
-    "url": "app/bucato/"
-   },
-   {
-    "id": "soleluna",
-    "tinta": "#2c2a48",
-    "nome": "Sole e luna",
-    "dice": "Alba, tramonto, luna di stasera e cosa arriva in cielo",
-    "gio": [
-     1,
-     1
-    ],
-    "min": 2,
-    "voglia": [
-     "calma"
-    ],
-    "dal": "2026-12-25",
-    "url": "app/soleluna/"
-   },
-   {
     "id": "comesidice",
     "tinta": "#2c3f74",
     "nome": "Come si dice?",
@@ -1554,6 +1726,54 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/comesidice/"
+   },
+   {
+    "id": "chisegna",
+    "tinta": "#27443a",
+    "nome": "Chi segna?",
+    "dice": "Il segnapunti per le carte: fa le somme e dice chi ha vinto",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 20,
+    "voglia": [
+     "parlare"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/chisegna/"
+   },
+   {
+    "id": "sete",
+    "tinta": "#4a5a2c",
+    "nome": "Sete",
+    "dice": "Le piante di casa si afflosciano quando è ora di bagnarle",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 2,
+    "voglia": [
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/sete/"
+   },
+   {
+    "id": "fresco",
+    "tinta": "#28566a",
+    "nome": "Fresco",
+    "dice": "Che cosa hai in frigo e quanti giorni dura ancora",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 2,
+    "voglia": [
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/fresco/"
    }
   ]
  }

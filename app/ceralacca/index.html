@@ -333,6 +333,11 @@ async function salvaFile(nome,testo){
   const f=new File([testo],nome,{type:nome.endsWith('.ics')?'text/calendar':'application/json'});
   if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch(e){if(e?.name!=='AbortError')toast('Non riesco a salvare il file')}return}
   const a=el('a',{href:URL.createObjectURL(f),download:nome});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
+/* giorni nel calendario del telefono: [{id, k 'AAAA-MM-GG', t titolo, anno: torna ogni anno, sett: avviso anche una settimana prima}]. Avvisi alle 9 */
+function calendario(nome,ev){const g=k=>k.replace(/-/g,''),q=t=>t.replace(/([\\;,])/g,'\\$1').replace(/\s+/g,' '),av=(t,x)=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+q(x),'TRIGGER:'+t,'END:VALARM'];
+  const r=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//'+D.app+'//IT',...ev.flatMap(e=>['BEGIN:VEVENT','UID:'+e.id+'@'+D.app,'DTSTAMP:'+g(dk())+'T000000Z','DTSTART;VALUE=DATE:'+g(e.k),'DTEND;VALUE=DATE:'+g(piuG(e.k,1)),'SUMMARY:'+q(e.t),...(e.anno?['RRULE:FREQ=YEARLY'+(e.fine2?';BYMONTH=2;BYMONTHDAY=-1':'')]:[]),...(e.sett?av('-P6DT15H','Tra una settimana: '+e.t):av('-PT15H','Domani: '+e.t)),...av('PT9H',e.t),'END:VEVENT']),'END:VCALENDAR'];
+  /* righe corte, come vuole il formato */
+  return salvaFile(nome+'.ics',r.map(x=>x.replace(/(.{60})(?=.)/gu,'$1\r\n ')).join('\r\n')+'\r\n')}
 /* rimette i dati di una copia: aggiunge e aggiorna, non cancella niente. Accetta solo raccolte di questa app */
 async function rimetti(file){let o;try{o=JSON.parse(await file.text())}catch(e){toast('Questo file non è una copia dei dati');return}
   let n=0;for(const r of D.racc)if(o?.[r]&&typeof o[r]==='object')for(const id in o[r])if(/^[\w\-]{1,80}$/.test(id)&&o[r][id]&&typeof o[r][id]==='object'){D.set(r,id,o[r][id]);n++}
@@ -350,7 +355,7 @@ const QUANDO=[['1m','Tra un mese',1],['6m','Tra sei mesi',6],['1a','Tra un anno'
 const SPUNTI=['Cosa ti preoccupa oggi che tra un anno forse ti farà sorridere?','Descrivi una giornata normale di adesso: tra qualche anno sarà preziosa.','Che cosa speri di avere avuto il coraggio di fare?','Chi sono le persone importanti in questo momento, e perché?','Una cosa che hai imparato da poco e non vuoi dimenticare.','Che cosa ti fa ridere in questo periodo?','Che cosa vorresti dire a te stesso il giorno in cui aprirai questa busta?','Di che cosa sei fiero, anche se nessuno lo ha notato?','Che musica ascolti, che cosa mangi, dove passi le serate?','Che cosa daresti per risolto entro quel giorno?'];
 const PSPUNTI=['Tra un anno abiterò ancora qui','Quel progetto lo avrò finito','La squadra arriverà tra le prime tre','Avrò cambiato telefono','Ci sentiremo ancora ogni settimana'];
 const CARTE=['#e4d6ba','#cfd8d3','#e0c4b4','#c9cfe0','#d9d2c4'];
-let b=nuova(),corr=null,scena=null,spunto=0;
+let b={...nuova(),...loc.get('ceralacca:bozza',{})},corr=null,scena=null,spunto=0;
 function nuova(tipo='lettera'){return{tipo,a:'Me',testo:'',q:'1a',il:'',sicuro:70}}
 App.extra=()=>({b,corr,spunto});
 const B=id=>D.c.buste[id],chiusa=x=>!x.aperta,matura=x=>x.il<=dk();
@@ -377,10 +382,12 @@ const timbro=()=>sv('g',{class:'stampo'},sv('path',{d:'M186 40Q184 24 200 22 216
 function mostra(tipo,x,id,fine){if(fermo()){fine();return}scena?.remove();const s=busta(tinta(id),{foglio:true,tipo:x.tipo});if(tipo==='chiudi')s.append(timbro());
   scena=el('div',{class:'scena'+(tipo==='apri'?' apri':''),role:'status','aria-label':tipo==='apri'?'La busta si apre':'La busta si chiude'},s);document.body.append(scena);const basta=()=>{if(!scena)return;scena.remove();scena=null;fine()};scena.onclick=basta;setTimeout(basta,tipo==='apri'?2150:3150)}
 
-function vistaScrivi(){
+/* quello che stai scrivendo resta qui anche se chiudi l'app; parte solo quando la busta è sigillata */
+const bozza=()=>loc.set('ceralacca:bozza',b.testo.trim()?b:null);
+function vistaScrivi(){bozza();
   const prev=b.tipo==='prev',il=b.q==='altro'?b.il:traMesi(QUANDO.find(x=>x[0]===b.q)[2]);
   return el('div',{class:'cols'},el('div',{},el('div',{style:'margin-bottom:18px'},segm([['lettera','Una lettera'],['prev','Una previsione']],b.tipo,v=>{b.tipo=v;App.disegna()},'Che cosa scrivi')),
-      el('div',{class:'foglio'},el('div',{class:'capo'},cap(fdata(dk(),{day:'numeric',month:'long',year:'numeric'}))),el('textarea',{id:'testo','data-k':'testo','aria-label':prev?'La previsione':'La lettera',placeholder:prev?'Secondo me, quando aprirò questa busta...':'Caro me,',value:b.testo,style:prev?'min-height:128px':null,oninput:e=>{b.testo=e.target.value;alto(e.target)}})),
+      el('div',{class:'foglio'},el('div',{class:'capo'},cap(fdata(dk(),{day:'numeric',month:'long',year:'numeric'}))),el('textarea',{id:'testo','data-k':'testo','aria-label':prev?'La previsione':'La lettera',placeholder:prev?'Secondo me, quando aprirò questa busta...':'Caro me,',value:b.testo,style:prev?'min-height:128px':null,oninput:e=>{b.testo=e.target.value;alto(e.target);bozza()}})),
       prev?el('div',{class:'chips',style:'margin-top:16px'},PSPUNTI.map(t=>el('button',{class:'chip',onclick:()=>{b.testo=t+'.';App.disegna();$('#testo').focus()}},t))):el('div',{class:'row',style:'margin:16px 0 34px;align-items:flex-start'},el('p',{class:'mut grow',style:'padding-top:10px'},SPUNTI[spunto%SPUNTI.length]),el('button',{class:'ghost',onclick:()=>{spunto++;App.disegna()}},'Un altro spunto'))),
     el('div',{},prev?el('label',{class:'f',style:'margin-top:0'},el('span',{},'Quanto ne sei sicuro'),el('div',{class:'row'},el('input',{type:'range',id:'sicuro','data-k':'sicuro',min:50,max:100,step:5,value:b.sicuro,style:'flex:1;accent-color:var(--acc);height:44px',oninput:e=>{b.sicuro=+e.target.value;$('#sic').textContent=b.sicuro+'%'}}),el('span',{class:'num',id:'sic',style:'font-size:24px;min-width:60px;text-align:right'},b.sicuro+'%'))):el('div',{style:'margin-top:-18px'},campo('A chi',b,'a',{maxlength:40,placeholder:'Me'})),
       el('div',{class:'f',role:'group','aria-label':'Quando si apre'},el('span',{},'Quando si apre'),el('div',{class:'chips'},QUANDO.map(([k,t])=>el('button',{type:'button',class:'chip','data-k':'q'+k,'aria-pressed':String(b.q===k),onclick:()=>{b.q=k;App.disegna()}},t)))),
@@ -388,7 +395,7 @@ function vistaScrivi(){
       el('p',{id:'sigla',class:'mut',style:'margin:18px 0'},il?'Si apre '+fdata(il,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'.':'Scegli un giorno.'),
       el('button',{class:'btn wide',style:'min-height:54px;font-size:17px;color:#fff',onclick:sigilla},'Sigilla')))}
 function sigilla(){const t=b.testo.trim(),il=b.q==='altro'?b.il:traMesi(QUANDO.find(x=>x[0]===b.q)[2]);if(!t){$('#testo').focus();toast('Prima scrivi qualcosa');return}if(!il||il<=dk()){toast('Scegli un giorno da domani in poi');return}
-  const id=uid(),x={tipo:b.tipo,a:b.tipo==='prev'?'Me':b.a.trim()||'Me',testo:t,il,d:dk(),aperta:'',esito:'',sicuro:b.sicuro,risposta:''};D.set('buste',id,x);document.activeElement?.blur();mostra('chiudi',x,id,()=>{b=nuova(b.tipo);App.vai('buste');toast('Sigillata. '+manca(il)+' si apre')})}
+  const id=uid(),x={tipo:b.tipo,a:b.tipo==='prev'?'Me':b.a.trim()||'Me',testo:t,il,d:dk(),aperta:'',esito:'',sicuro:b.sicuro,risposta:''};D.set('buste',id,x);document.activeElement?.blur();mostra('chiudi',x,id,()=>{b=nuova(b.tipo);bozza();App.vai('buste');toast('Sigillata. '+manca(il)+' si apre')})}
 
 function vistaBuste(){
   const x=corr&&B(corr);if(x)return vistaLetta(corr,x);

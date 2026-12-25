@@ -1,0 +1,84 @@
+{
+/* Trulli. S.g: { modo, s:stato, di (chi gioca: 0, 1), fase, i (chi si muove), da, dest, turni, pot:[..], basso, liv } squadra: persone 0 = voi, 1 = telefono */
+const g = () => S?.g, altro = i => 1 - i, squadra = () => g()?.modo === 'telefono', AZ = 12 * Math.PI / 180, EL = 52 * Math.PI / 180, ALT = [0, .5, .95, 1.35];
+const POT = { sposa: ['La sposa', 'Può entrare nella casella di un avversario vicino: si scambiano di posto.'], postino: ['Il postino', 'Può fare due passi nello stesso turno, senza tornare da dove è partito.'], capo: ['Il capomastro', 'Può mettere il tetto su una casa di qualunque altezza.'], fornaia: ['La fornaia', 'Può costruire due volte, ma in due posti diversi.'], nonno: ['Il nonno', 'Può costruire due piani uno sull\'altro, senza il tetto.'], caprone: ['Il caprone', 'Può spingere via un avversario, se dietro c\'è posto.'], bambina: ['La bambina', 'Vince anche se salta giù di due piani.'], sindaca: ['La sindaca', 'Se sale di un piano, nel turno dopo gli avversari non possono salire.'] };
+const po = p => g().pot?.[p], pos = (c, z = 0) => { const x = c % 5 - 2, y = 2 - (c / 5 | 0); return [x * Math.cos(AZ) + y * Math.sin(AZ), -((-x * Math.sin(AZ) + y * Math.cos(AZ)) * Math.sin(EL) + z * Math.cos(EL)), (r => 100 + Math.round(r * 60))(x * Math.sin(AZ) - y * Math.cos(AZ) + 3)]; };
+const cima = (s, c) => ALT[s.h[c]] + (s.t[c] ? .5 : 0);
+const opz = (i = g().i) => ({ potere: po(g().di), basso: g().basso === g().di, no: g().passo2 ? g().origine : -1 });
+const gente = p => squadra() && p === 0 ? (() => { const m = g().mano, q = passi(g().s, 0, m, {}); return q.length ? [m] : [1 - m]; })() : [0, 1];
+const possono = p => (squadra() && p === 0 ? gente(0) : [0, 1]).filter(i => passi(g().s, p, i, { potere: po(p), basso: g().basso === p }).length);
+const nomeT = p => squadra() ? (p ? 'Il telefono' : chi(g().mano)) : chi(p);
+
+function nuova(modo) { S.g = { modo, s: { h: Array(25).fill(0), t: Array(25).fill(0), w: [[-1, -1], [-1, -1]] }, di: caso(2), mano: caso(2), fase: 'posa', i: -1, pot: null, basso: -1, turni: 0, liv: L().liv }; const x = g();
+  if (modo === 'personaggi') { const m = mescola(Object.keys(POT)); x.scelte = [m.slice(0, 3), m.slice(3, 6)]; x.pot = [null, null]; return vai('potere'); } if (modo === 'telefono') x.di = 0; vai('gioco'); }
+V.home = () => `<h1>Trulli</h1><p>Costruite un paese, un piano alla volta. Vince chi arriva in cima per primo.</p>${tastiHome()}`;
+V.potere = () => { const x = g(), p = x.pot[x.di] ? altro(x.di) : x.di; return `<div class="grossa t${p}">${chi(p)}, scegli un personaggio</div><div class="poteri">${x.scelte[p].map(k => `<button data-a="potere" data-v="${p}-${k}"><b>${POT[k][0]}</b><span>${POT[k][1]}</span></button>`).join('')}</div>`; };
+V.gioco = () => { const x = g(), f = x.fase, tel = squadra() && x.di === 1, cl = tel ? 2 : squadra() ? x.mano : x.di;
+  const t = { posa: `${x.s.w[x.di].filter(c => c < 0).length === 2 && !squadra() ? 'Scegli dove mettere le tue due persone.' : 'Scegli dove metterla.'}`, muovi: x.passo2 ? 'Puoi fare un altro passo.' : gente(x.di).length > 1 ? 'Muovi una persona. Toccane un\'altra per cambiare.' : 'Muovi la tua persona di un passo.', costruisci: x.tet ? 'Tocca dove mettere il tetto.' : x.casa2 ? 'Puoi costruire ancora, in un altro posto.' : 'Ora costruisci lì accanto.', nonno: 'Aggiungi un altro piano sopra?', pensa: 'Sta pensando…' }[f];
+  const k = []; if (!tel) { if (f === 'costruisci' && !x.casa2 && x.salva) k.push(b('annulla', 'Torna indietro', 'sec')); if (f === 'muovi' && x.passo2) k.push(b('fermo', 'Basta così', 'sec')); if (f === 'costruisci' && po(x.di) === 'capo') k.push(b('tetto', x.tet ? 'Un piano normale' : 'Metto il tetto', x.tet ? 'sec' : '')); if (f === 'costruisci' && x.casa2) k.push(b('fatto', 'Basta così', 'sec')); if (f === 'nonno') k.push(b('fatto', 'No', 'sec'), b('piano2', 'Un altro piano')); }
+  return `<div class="grossa t${cl}">Tocca a ${tel ? 'l telefono' : nomeT(x.di)}</div><p>${t}</p>${x.modo === 'lampo' && f !== 'posa' ? '<div class="tempo"><i></i></div>' : ''}<div class="riga1">${k.join('')}</div>`.replace('a l telefono', 'al telefono'); };
+V.fine = () => { const x = g(), v = x.vinto, m = x.come;
+  if (squadra()) return `<h2>${v === 2 ? 'Il paese è vostro!' : 'Ha vinto il telefono'}</h2><p>${{ cima: v === 2 ? 'Siete arrivati in cima al terzo piano.' : 'È salito in cima prima di voi.', fermo: v === 2 ? 'Lo avete chiuso: non può più muoversi.' : 'Non potete più muovervi.' }[m]}</p>${premio()}${tastiFine()}`;
+  return `<h2>Vince ${chi(v)}!</h2><p>${{ cima: `È in cima, dopo ${quanti(x.turni, 'turno', 'turni')}.`, salto: 'La bambina è saltata giù di due piani.', fermo: `${chi(altro(v))} non può più muoversi.` }[m]}</p>${premio()}${tastiFine()}`; };
+
+/* ---------- scena ---------- */
+const st = (c, z, dz = 0) => { const [x, y, k] = pos(c, z); return `--x:${x.toFixed(3)};--y:${y.toFixed(3)};z-index:${k + dz}`; };
+const pz = (n, c, z, cl = '', d = '') => `<img class="pz ${cl}" ${d} src="img/${n}.webp" alt="" style="${st(c, z, cl.includes('gente') ? 5 : 0)}">`;
+const PERS = [['a0', 'a1'], ['b0', 'b1']];
+let fatti = {}; // pezzi già disegnati
+function pianta(s) { let h = ''; for (let c = 0; c < 25; c++) { for (let l = 1; l <= s.h[c]; l++) h += pz('p' + l, c, ALT[l - 1], '', `data-k="${c}-${l}"`); if (s.t[c]) h += pz('tetto', c, ALT[s.h[c]], '', `data-k="${c}-t"`); } s.w.forEach((v, p) => v.forEach((c, i) => { if (c >= 0) h += pz(figura(p, i), c, ALT[s.h[c]], 'gente', `data-k="w${p}${i}"`); })); return h; }
+const figura = (p, i) => squadra() && p === 0 ? (i ? 'b1' : 'a0') : squadra() ? 'c' + i : PERS[p][i];
+function metti(nuovi) { const x = g(), P_ = $('.piano .pezzi'); if (!x) return; const d = document.createElement('div'); d.innerHTML = pianta(x.s); const vive = new Set();
+  [...d.children].forEach(e => { const k = e.dataset.k, v = $(`[data-k="${k}"]`, P_); vive.add(k); if (v) { if (v.getAttribute('style') !== e.getAttribute('style')) v.setAttribute('style', e.getAttribute('style')); if (v.getAttribute('src') !== e.getAttribute('src')) v.src = e.getAttribute('src'); } else { P_.append(e); if (nuovi) { muovi(e, k[0] === 'w' ? [{ transform: 'translateY(-60px) scale(.8)', opacity: 0 }, { transform: 'none', opacity: 1, offset: .7 }, { transform: 'scale(1.08,.9)', offset: .85 }, { transform: 'none' }] : [{ transform: 'translateY(-110px)', opacity: 0 }, { transform: 'none', opacity: 1, offset: .65 }, { transform: 'scale(1.06,.93)', offset: .8 }, { transform: 'none' }], 380, 'ease-in'); setTimeout(() => S_.colpo(), FERMO ? 0 : 240); } } });
+  $$('.pz', P_).forEach(e => { if (!vive.has(e.dataset.k)) e.remove(); }); }
+function mire() { const x = g(), m = $('.piano .mire'); m.innerHTML = ''; $$('.gente').forEach(e => e.classList.remove('ora')); if (!x || S.f !== 'gioco' || (squadra() && x.di === 1)) return; const s = x.s;
+  const t = (c, cl, a) => { const [X_, Y_] = pos(c, cima(s, c)); return `<button class="dove ${cl}" data-a="${a}" data-v="${c}" style="--x:${X_.toFixed(3)};--y:${Y_.toFixed(3)}" aria-label="Riga ${(c / 5 | 0) + 1}, colonna ${c % 5 + 1}"><i></i></button>`; };
+  if (x.fase === 'posa') m.innerHTML = s.h.map((_, c) => libera(s, c) ? t(c, '', 'posa') : '').join('');
+  if (x.fase === 'muovi') { $(`[data-k="w${x.di}${x.i}"]`)?.classList.add('ora'); m.innerHTML = passi(s, x.di, x.i, opz()).map(c => t(c, s.h[c] === 3 ? 'cima' : '', 'muovi')).join('') + (x.passo2 ? '' : possono(x.di).filter(i => i !== x.i).map(i => t(s.w[x.di][i], 'chi', 'scegli')).join('')); }
+  if (x.fase === 'costruisci') m.innerHTML = cantieri(s, s.w[x.di][x.i], x.casa2 ? x.casa1 : -1).map(c => t(c, 'alto', 'costruisci')).join('');
+  $$('.dove', m).forEach((e, i) => muovi(e, [{ opacity: 0, transform: 'scale(.3)' }, { opacity: 1, transform: 'none' }], 180, SU, i * 12)); }
+function misura() { const p = $('#scena .piano'), w = scenaEl.clientWidth, h = scenaEl.clientHeight; p.style.setProperty('--u', Math.min(w / 6.15, (h - 40) / 5.6) + 'px'); p.style.top = h / 2 + Math.min(w / 6.15, (h - 40) / 5.6) * .18 + 12 + 'px'; }
+let orol = 0;
+function tempo() { clearTimeout(orol); const x = g(); if (!x || x.modo !== 'lampo' || S.f !== 'gioco' || x.fase === 'posa') return; const resta = Math.max(0, x.scade - Date.now()), i = $('.tempo i'); if (i) i.animate([{ transform: `scaleX(${resta / 15000})` }, { transform: 'scaleX(0)' }], { duration: resta, fill: 'both' }); orol = setTimeout(() => { if (g() !== x || S.f !== 'gioco') return; S_.male(); if (x.fase === 'muovi') { const i = x.i, q = passi(x.s, x.di, i, opz()); A.muovi(q[caso(q.length)]); if (S.f === 'gioco' && x.fase === 'costruisci') { const c = cantieri(x.s, x.s.w[x.di][i]); A.costruisci(c[caso(c.length)]); } } else if (x.fase === 'costruisci') { const c = cantieri(x.s, x.s.w[x.di][x.i]); A.costruisci(c[caso(c.length)]); } }, resta); }
+const DEMO = { h: [1, 0, 0, 2, 0, 0, 3, 0, 0, 1, 0, 0, 2, 0, 0, 3, 0, 0, 1, 0, 0, 1, 0, 0, 2], t: [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], w: [[12, 22], [8, 18]] };
+function scena(f, calmo, k) { const x = g(), P_ = $('.piano .pezzi'); misura(); if (f === 'home' || !x) { P_.innerHTML = pianta(DEMO); $('.piano .mire').innerHTML = ''; return; } if (P_.dataset.di !== 'g') { P_.innerHTML = ''; P_.dataset.di = 'g'; } metti(!calmo); mire(); tempo();
+  if (f === 'home') P_.dataset.di = '';
+  if (f === 'gioco' && squadra() && x.di === 1) telefono(k);
+  if (f === 'fine' && !x.festa) { x.festa = 1; salva(); if (x.vinto >= 0) { festa(); S_.festa(); } else S_.male(); const e = $(`[data-k="w${squadra() ? (x.vinto === 2 ? 0 : 1) : x.vinto}${x.i}"]`); e && e.animate([{ transform: 'none' }, { transform: 'translateY(-26px)' }, { transform: 'none' }], { duration: 420, iterations: FERMO ? 1 : 4, easing: 'ease-in-out' }); } }
+
+/* ---------- turni ---------- */
+const agg = () => { salva(); disegna(true); metti(true); };
+function inizioTurno() { const x = g(), p = x.di; x.fase = squadra() && p === 1 ? 'pensa' : 'muovi'; x.passo2 = x.casa2 = x.tet = 0; x.salva = null; x.scade = Date.now() + 15000; const q = possono(p); if (!q.length) return chiudi_(altro(p), 'fermo'); x.i = q.includes(x.ult?.[p]) ? x.ult[p] : q[0]; vai('gioco', true); metti(true); }
+function fineTurno() { const x = g(); x.ult = { ...x.ult, [x.di]: x.i }; if (x.basso === x.di) x.basso = -1; if (po(x.di) === 'sindaca' && x.salito) x.basso = altro(x.di); x.salito = 0; if (squadra() && x.di === 0) x.mano = 1 - x.mano; if (x.di === 1 || !squadra()) x.turni += .5; x.di = altro(x.di); inizioTurno(); }
+function chiudi_(p, come) { const x = g(); x.come = come; x.turni = Math.max(1, Math.ceil(x.turni)); x.vinto = squadra() ? (p === 0 ? 2 : -1) : p; if (x.vinto >= 0) vittoria(x.vinto); salva(); setTimeout(() => g() === x && vai('fine'), FERMO ? 0 : 480); x.fase = 'fine'; $('.piano .mire').innerHTML = ''; }
+async function telefono(k) { const x = g(); if (x.fase === 'posa') { await attesa(500); if (k !== giro) return; const c = [12, 6, 8, 16, 18, 7, 11].filter(c => libera(x.s, c)); x.s.w[1] = [c[0], c[1 + caso(2)]]; x.di = 0; return inizioTurno(); }
+  if (x.fase !== 'pensa') return; await attesa(420); if (k !== giro) return; const m = pensa(x.s, 1, x.liv); if (!m) return chiudi_(0, 'fermo'); const [i, c, d] = m; x.i = i; const da = x.s.w[1][i]; x.s.w[1][i] = c; metti(true); S_.tocco(); if (d < 0) { salva(); return chiudi_(1, 'cima'); } x.fase = 'gira'; await attesa(520); if (g() !== x) return; alza_(x.s, d); metti(true); salva(); await attesa(430); if (g() !== x) return; fineTurno(); }
+Object.assign(A, {
+  liv: v => imposta(l => l.liv = +v),
+  potere: v => { const x = g(), [p, k] = v.split('-'); x.pot[p] = k; vai(x.pot[altro(+p)] ? 'gioco' : 'potere'); },
+  posa: c => { const x = g(), w = x.s.w; if (squadra()) { w[0][x.mano] = +c; if (w[0][1 - x.mano] < 0) { x.mano = 1 - x.mano; return agg(); } x.mano = 1 - x.mano; x.di = 1; return agg(); } const i = w[x.di].indexOf(-1); w[x.di][i] = +c; if (i === 1) { x.di = altro(x.di); if (w[x.di][0] >= 0) return inizioTurno(); } agg(); },
+  scegli: c => { const x = g(); x.i = x.s.w[x.di].indexOf(+c); agg(); },
+  muovi: c => { c = +c; const x = g(), s = x.s, p = x.di, da = s.w[p][x.i]; x.salva = x.passo2 ? x.salva : JSON.stringify([s, x.i]); const q = chiE(s, c); if (q) s.w[q[0]][q[1]] = po(p) === 'sposa' ? da : oltre(da, c); s.w[p][x.i] = c; const su = s.h[c] - s.h[da]; if (su > 0) { x.salito = 1; nota(392 * 2 ** (s.h[c] * 4 / 12), 0, .4); } else S_.tocco();
+    if (s.h[c] === 3 && su > 0) { metti(); return chiudi_(p, 'cima'); } if (po(p) === 'bambina' && su <= -2) { metti(); return chiudi_(p, 'salto'); }
+    if (po(p) === 'postino' && !x.passo2) { x.passo2 = 1; x.origine = da; if (passi(s, p, x.i, opz()).length) return agg(); } x.passo2 = 0; cantiere(); },
+  fermo: () => { g().passo2 = 0; cantiere(); },
+  annulla: () => { const x = g(); [x.s, x.i] = JSON.parse(x.salva); x.salva = null; x.salito = 0; x.fase = 'muovi'; x.passo2 = x.tet = 0; agg(); },
+  tetto: () => { const x = g(); x.tet = x.tet ? 0 : 1; agg(); },
+  costruisci: c => { c = +c; const x = g(), s = x.s, p = x.di; alza_(s, c, x.tet); x.tet = 0; if (s.t[c]) nota(784, .2, .6); if (!x.casa2) { if (po(p) === 'fornaia' && cantieri(s, s.w[p][x.i], c).length) { x.casa2 = 1; x.casa1 = c; return agg(); } if (po(p) === 'nonno' && !s.t[c] && s.h[c] < 3) { x.fase = 'nonno'; x.casa1 = c; return agg(); } } fine2(); },
+  piano2: () => { alza_(g().s, g().casa1); fine2(); }, fatto: () => fine2(false)
+});
+function cantiere() { const x = g(); x.fase = 'costruisci'; if (!cantieri(x.s, x.s.w[x.di][x.i]).length) return fineTurno(); agg(); }
+function fine2(m = true) { if (m) { metti(true); $('.piano .mire').innerHTML = ''; salva(); } fineTurno(); }
+const vecchiaEsci = A.aCasa; A.aCasa = () => { clearTimeout(orol); vecchiaEsci(); }; const vecchiaR = A.riprendi; A.riprendi = () => { const x = g(); if (x.modo === 'lampo') x.scade = Date.now() + 15000; if (x.fase === 'gira') { x.fase = 'pensa'; if (x.di === 1 && squadra()) x.di = 1; } vecchiaR(); };
+
+const quadro = (h, w, extra = '', u = 44, top = 58) => { const s = { h: Array(25).fill(0), t: Array(25).fill(0), w }; h.forEach(([c, l, t]) => { s.h[c] = l; s.t[c] = t || 0; }); return `<div class="f"><div class="piano" style="--u:${u}px;top:${top}%"><img class="paese" src="img/paese.webp" alt=""><div>${pianta(s)}</div>${extra}</div></div>`; };
+const segno = (c, z, cl) => { const [X_, Y_] = pos(c, z); return `<span class="dove ${cl}" style="--x:${X_};--y:${Y_}"><i></i></span>`; };
+parti({ ch: 'trulli', titoloPrep: 'Un paese da costruire', via: 'Prima pietra', colori: ['#c7502e', '#1d5f8a', '#ffc93c', '#fffaf0', '#6f9a4a'], inizio: 'gioco', copri: {},
+  modi: [['classica', 'Classica', 'In sfida: ti muovi, costruisci, provi a salire. Cinque minuti.'], ['personaggi', 'Gente del paese', 'In sfida: ognuno sceglie un personaggio con un potere speciale.'], ['telefono', 'Voi contro il telefono', 'In squadra: una persona a testa, si decide insieme.'], ['lampo', 'Lampo', 'In sfida: quindici secondi a turno, poi decide il caso.']],
+  lib: () => ({ liv: 2 }), nuova, scena,
+  opzioni: l => l.modo === 'telefono' ? `<section><h3>Quanto è bravo il telefono</h3>${seg('liv', [[1, 'Alle prime armi'], [2, 'Esperto'], [3, 'Tosto']], l.liv)}</section>` : '',
+  regole: [{ fig: quadro([[12, 1], [13, 2]], [[11, -1], [-1, -1]], segno(12, .5, '') + segno(6, 0, '') + segno(16, 0, '')), t: 'Prima ti muovi', p: 'Muovi una delle tue persone in una casella vicina. Puoi salire di un solo piano alla volta, e scendere quanto vuoi.' }, { fig: quadro([[12, 1], [13, 2], [7, 3, 1]], [[12, -1], [-1, -1]], segno(13, .95, 'alto') + segno(11, 0, 'alto')), t: 'Poi costruisci', p: 'Subito dopo aggiungi un piano accanto a chi si è mosso. Sopra il terzo piano va il tetto: lì non ci sale più nessuno.' }, { fig: quadro([[12, 3], [11, 2], [13, 1]], [[12, -1], [13, -1]]), t: 'In cima si vince', p: 'Vince chi sale per primo su un terzo piano. Vedi l\'altro pronto a salire? Mettigli un tetto davanti. E se non può più muoversi, vinci tu.' }],
+  monta: () => { scenaEl.innerHTML = '<div class="piano"><img class="paese" src="img/paese.webp" alt=""><div class="pezzi"></div><div class="mire"></div></div>'; new ResizeObserver(misura).observe(scenaEl); if (S.g?.fase === 'gira') S.g.fase = 'pensa'; if (S.g?.modo === 'lampo') S.g.scade = Date.now() + 15000; },
+  segna: f => { const x = g(); return squadra() ? `<span class="${x.di === 0 ? 'tocca' : ''}">Voi due</span><span class="${x.di ? 'tocca' : ''}">Telefono</span>` : [0, 1].map(i => `<span class="${x.di === i && f === 'gioco' ? 'tocca' : ''}">${chi(i)}${x.pot?.[i] && f === 'gioco' ? `<button class="link pot" style="min-height:26px" data-a="chePot" data-v="${i}">potere</button>` : ''}</span>`).join(''); } });
+A.chePot = i => apri(`<h2>${POT[g().pot[i]][0]}</h2><p>${chi(i)}: ${POT[g().pot[i]][1]}</p>${b('chiudi', 'Tutto chiaro')}`);
+}

@@ -1,0 +1,16 @@
+:root{--fondo:#2a0a33;--ink:#ffe9c7;--foglio:#ffe9c7;--foglioi:#33103b;--testo:Outfit,system-ui,sans-serif;--titolo:Bungee,Outfit,sans-serif;--rc:10px;--tondo:#4a1650;--velo:rgba(24,4,30,.7);--bolla:#ffe9c7;--bollai:#33103b;--fuoco:#ffc53d}
+body{font-weight:500}h1,h2,h3{font-family:var(--titolo);font-weight:400;line-height:1.05}
+.b{background:#ff6b2c;color:#33103b;border-radius:10px;font-family:var(--titolo);font-weight:400;font-size:18px;border-bottom:5px solid #b83512;min-height:58px}.b:active{border-bottom-width:2px}
+.b small{display:block;font:500 16px/1.2 var(--testo)}.b.sec{background:#ffe9c7;border-color:#c9a578}.foglio .b.sec{background:#f3bd8b;border-color:#c98850}
+.foglio{border-radius:18px 18px 0 0}.foglio h2{font-size:25px}.seg{background:#4a1650;border-radius:10px;padding:4px}.seg [aria-pressed=true]{background:#ffc53d;color:#33103b;border-radius:7px}
+.home{position:relative;overflow:hidden}.home>*{position:relative}.scena{position:absolute!important;inset:0;width:100%;height:100%}
+.home h1{text-align:center;color:#ffc53d;font-size:clamp(46px,14.2vw,64px);text-shadow:0 3px 0 #d4371c,0 6px 0 #33103b;line-height:.92}.home h1 span{display:block;font-size:.52em;color:#ffe9c7;text-shadow:0 2px 0 #33103b}
+.menu{display:grid;gap:10px;margin-top:auto}.link{justify-self:center;font-weight:700}
+.v.gioco{padding:calc(max(10px,env(safe-area-inset-top)) + 46px) 0 env(safe-area-inset-bottom);overflow:hidden;animation:none}
+.barra{position:absolute;left:58px;right:58px;top:max(8px,env(safe-area-inset-top));height:48px;display:grid;place-content:center;text-align:center;font:400 27px/1 var(--titolo);color:#ffc53d;font-variant-numeric:tabular-nums}.barra small{font:500 15px/1.25 var(--testo);color:#ffe9c7}
+#c{flex:1;min-height:0;width:100%;display:block;touch-action:none}
+.lista{display:grid;gap:8px;margin-top:14px}.lista div{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;background:#431349;border-radius:10px;padding:9px 12px;line-height:1.25}.lista b{display:block;font-size:18px}.lista svg{width:40px;height:40px}.lista .no2{opacity:.6}.lista .ok{background:#ffe9c7;color:#33103b}
+.conto{display:grid;gap:6px;font-size:18px}.conto p{display:flex;justify-content:space-between;border-bottom:2px solid #33103b22;padding-bottom:4px}.conto b{font-family:var(--titolo);font-weight:400}.conto .primo{color:#c5300f}
+.grande{font:400 42px/1 var(--titolo);text-align:center;color:#d4371c}.centro{text-align:center}
+.nomi input{background:#ffe9c7;color:#33103b;border-color:#ffc53d}
+@media (min-width:700px){#c{max-width:560px}}

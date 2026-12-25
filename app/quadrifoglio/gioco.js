@@ -1,0 +1,83 @@
+{
+/* Quadrifoglio. S.g: { modo, giro, primo, tr:[ {foglie:[5][4 parole], ind:[4]} , ..], chi (chi scrive), lato, posti:[indice foglia nei posti 0-4], rot:[per foglia], ferme:[..], prova, pt:[..], punti } secco: { otto, due:[i,j], ind, scelte, n } */
+const g = () => S?.g, altro = i => 1 - i, secco = () => g()?.modo === 'secco', META = { insieme: 8, facile: 8, amore: 8, secco: 11 }, MAX = { insieme: 12, facile: 12, amore: 12, secco: 16 }, TURNI = 8;
+const LATI = [[0, 1], [1, 2], [2, 3], [3, 0]]; // posti che si affacciano su ogni lato: alto, destra, basso, sinistra
+const norma = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]/g, '');
+function pesca(n) { const l = L(), am = g().modo === 'amore', M = am ? AMORE : PAROLE, k = am ? 'usA' : 'us'; let v = M.filter(p => !l[k].includes(p)); if (v.length < n) { l[k] = []; v = M; } v = mescola(v).slice(0, n); l[k].push(...v); salva(true); return v; }
+const parolaSu = (f, r, d) => f[(d - r + 4) % 4]; // parola che si legge sul lato d di una foglia girata r volte
+const coppia = (t, lato) => LATI[lato].map(s => t.foglie[s][lato]);
+function nuova(modo) { S.g = { modo, primo: caso(2), punti: 0, n: 0, lato: 0 }; const x = g(); if (secco()) return turnoSecco(); x.tr = [0, 1].map(() => { const p = pesca(20); return { foglie: [0, 1, 2, 3, 4].map(i => p.slice(i * 4, i * 4 + 4)), ind: ['', '', '', ''] }; }); x.chi = x.primo; vai('scrivi1'); }
+function turnoSecco() { const x = g(); x.otto = pesca(8); x.due = mescola([0, 1, 2, 3, 4, 5, 6, 7]).slice(0, 2); x.ind = ''; x.scelte = []; x.chi = (x.primo + x.n) % 2; vai('sPronto'); }
+
+/* ---------- schermate ---------- */
+V.home = () => `<h1>Quadrifoglio</h1><p>Un indizio per legare due parole. Quattro volte, e poi si rimettono a posto le foglie.</p>${tastiHome()}`;
+const scrivi = () => { const x = g(), t = x.tr[x.chi], c = coppia(t, x.lato);
+  return `<div class="passi">${[0, 1, 2, 3].map(i => `<i class="${i === x.lato ? 'ora' : t.ind[i].trim() ? 'ok' : ''}"></i>`).join('')}</div><div class="coppia"><span>${c[0]}</span><i>+</i><span>${c[1]}</span></div><input type="text" id="ind" maxlength="16" value="${esc(t.ind[x.lato])}" placeholder="${chi(x.chi)}, una parola sola" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Indizio per ${c[0]} e ${c[1]}"><div class="due">${x.lato ? b('indietro', 'Indietro', 'sec') : b('cambiaF', 'Altre parole', 'sec', '', t.ind.some(q => q.trim()))}${b('lato', x.lato < 3 ? 'Gira' : 'Ho finito', '', '', !buono())}</div>`; };
+const buono = () => { const x = g(), t = secco() ? x.ind : x.tr[x.chi].ind[x.lato], c = secco() ? x.due.map(i => x.otto[i]) : coppia(x.tr[x.chi], x.lato), n = norma(t); return n.length > 1 && !c.some(p => { const q = norma(p); return n === q || (q.length > 3 && n.includes(q.slice(0, -1))) || (n.length > 3 && q.includes(n.slice(0, -1))); }); };
+V.scrivi1 = scrivi; V.scrivi2 = scrivi;
+V.cambio = () => `<h2>Ora ${chi(altro(g().primo))}</h2><p>Il primo quadrifoglio è pronto e nascosto. Ora tocca al secondo: passa il telefono.</p>${b('secondo', 'Tocca a me')}`;
+V.cambio2 = () => { const x = g(); return `<h2>${chi(altro(x.chi))} rimette a posto</h2><p>Le foglie di ${chi(x.chi)} si sono mescolate${x.modo === 'facile' ? '' : ', e ce n\'è una di troppo'}. ${chi(x.chi)} guarda e tace.</p>${b('gioca', 'Vediamo le foglie')}`; };
+V.risolvi = () => { const x = g(); return `<p>${x.prova ? '<b>Seconda e ultima prova.</b> Quelle col bordo giallo sono giuste.' : `Tocca una foglia per girarla, trascinala per scambiarla${x.modo === 'facile' ? '' : '. Quella in più va in basso a destra'}.`}</p><div class="due">${b('ruota', 'Gira tutto', 'sec')}${b('controlla', 'Controlla')}</div>`; };
+V.esito = () => { const x = g(), p = x.presi; return `<h2>${p === 6 ? 'Perfetto al primo colpo!' : p === 4 ? 'Tutte a posto' : p >= 2 ? 'Quasi un trifoglio' : 'Che groviglio'}</h2><p>${p === 6 ? 'Sei punti.' : `${quanti(p, 'foglia giusta', 'foglie giuste')}: ${quanti(p, 'punto', 'punti')}.`} ${p < 4 ? 'Queste erano le parole di partenza.' : ''}</p>${b('avanti', x.chi === x.primo ? `Il quadrifoglio di ${chi(altro(x.chi))}` : 'Com\'è finita')}`; };
+V.sPronto = () => { const x = g(); return `<h2>${chi(x.chi)} dà l'indizio</h2><p>Vedrai otto parole, due in giallo. Una sola parola tua deve far trovare quelle due.</p>${b('sScrivi', 'Mostrami le parole')}`; };
+V.sScrivi = () => { const x = g(); return `<div class="coppia"><span>${x.otto[x.due[0]]}</span><i>+</i><span>${x.otto[x.due[1]]}</span></div><input type="text" id="ind" maxlength="16" value="${esc(x.ind)}" placeholder="Una parola sola" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Indizio">${b('sDai', 'Ecco l\'indizio', '', '', !buono())}`; };
+V.sIndovina = () => { const x = g(); return `<div class="coppia"><i>${esc(x.ind)}</i></div><p>${chi(altro(x.chi))}, quali sono le due parole?</p>${b('sConferma', 'Sono queste', '', '', x.scelte.length < 2)}`; };
+V.sEsito = () => { const x = g(), p = x.presi; return `<h2>${['Niente, stavolta', 'Una su due', 'Telepatia!'][p]}</h2><p>«${esc(x.ind)}» era per ${x.otto[x.due[0]]} e ${x.otto[x.due[1]]}.</p>${b('sAvanti', x.n + 1 < TURNI ? 'Prossimo indizio' : 'Com\'è finita')}`; };
+V.fine = () => { const x = g(), p = x.punti, m = MAX[x.modo]; return `<h2>${p === m ? 'Quadrifoglio d\'oro' : p >= META[x.modo] ? 'Che fortuna sfacciata' : 'Serviva un po\' più di fortuna'}</h2><p>${quanti(p, 'punto', 'punti')} su ${m}. ${x.vinto === 2 ? `Ne bastavano ${META[x.modo]}.` : `Per vincere ne servono ${META[x.modo]}.`} ${x.record ? '<b>È il vostro record.</b>' : `Il vostro record è ${L().record[x.modo] || 0}.`}</p>${premio()}${tastiFine()}`; };
+
+/* ---------- scena ---------- */
+const GIRA = '<svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.500-5.400M19 3v4.500h-4.500"/></svg>';
+const foglia = (f, s, r, cl = '') => `<div class="foglia ${cl}" data-s="${s}" role="button" tabindex="0" aria-label="Foglia: ${f.join(', ')}"><div style="rotate:${r * 90}deg">${f.map(p => `<b>${p}</b>`).join('')}<i>${cl.includes('ferma') ? OK : GIRA}</i></div></div>`;
+let ang = 0; // quanto è girato tutto il quadrifoglio (gradi, cresce sempre)
+const indizi = (ii, ora = -1) => ii.map((t, k) => t == null ? '' : `<div class="ind ${k === ora ? 'ora' : ''}" style="rotate:${k * 90}deg"><span class="${t ? '' : 'vuoto'}">${t ? esc(t) : '?'}</span></div>`).join('');
+const FIN = [['sole', 'mare', 'bici', 'neve'], ['gelato', 'gatto', 'treno', 'cuore'], ['festa', 'luna', 'sogno', 'libro'], ['bacio', 'pizza', 'notte', 'oro']];
+function monta_(f) { const x = g(), T = $('.trif'); scenaEl.classList.toggle('sec', !!x && secco());
+  $('.otto').hidden = !(x && secco() && ['sScrivi', 'sIndovina', 'sEsito'].includes(f)); T.hidden = !$('.otto').hidden;
+  if (!$('.otto').hidden) { $('.otto').innerHTML = x.otto.map((p, i) => { const due = x.due.includes(i), sc = x.scelte.includes(i); return `<button data-a="sTocca" data-v="${i}" class="${f === 'sScrivi' ? (due ? 'su' : '') : f === 'sIndovina' ? (sc ? 'su' : '') : due && sc ? 'bene' : due ? 'su' : sc ? 'giu' : ''}" ${f === 'sIndovina' ? '' : 'tabindex="-1"'}>${p}</button>`; }).join(''); return; }
+  let h = '', extra = ''; scenaEl.classList.toggle('lavoro', f === 'risolvi'); if (f === 'scrivi1' || f === 'scrivi2') { const t = x.tr[x.chi]; h = t.foglie.slice(0, 4).map((q, s) => foglia(q, s, 0, 'muta')).join('') + indizi(t.ind.map((v, k) => k <= x.lato || v ? v : ''), x.lato); gira(-x.lato * 90); }
+  else if (f === 'risolvi') { const t = x.tr[x.chi]; const una = (q, s) => q < 0 ? '' : foglia(t.foglie[q], s, x.rot[q], x.ferme.includes(s) ? 'ferma' : ''); h = x.posti.slice(0, 4).map(una).join('') + indizi(t.ind); extra = una(x.posti[4], 4); }
+  else if (f === 'esito') { const t = x.tr[x.chi]; h = t.foglie.slice(0, 4).map((q, s) => foglia(q, s, 0, x.giuste.includes(s) ? 'ferma' : 'muta')).join('') + indizi(t.ind); }
+  else { h = f === 'home' || f === 'fine' ? FIN.map((q, s) => foglia(q, s, 0, 'muta')).join('') + indizi(['estate', null, null, null]) : ''; }
+  $('.strato').innerHTML = h; $('.extra').innerHTML = extra; $('.lady').hidden = f === 'risolvi'; }
+const gira = (a) => { ang = a; $('.trif').style.rotate = a + 'deg'; };
+function scena(f, calmo, k) { const x = g(); if (!['scrivi1', 'scrivi2', 'risolvi'].includes(f)) gira(Math.round(ang / 360) * 360); monta_(f); if (calmo) return;
+  if (f === 'home' || f === 'fine' || f === 'risolvi') $$('#scena .foglia').forEach((e, i) => muovi(e, [{ transform: 'scale(0) rotate(-60deg)' }, { transform: 'none' }], 420, MOLLA, i * 70));
+  if (f === 'sScrivi' || f === 'sIndovina') $$('.otto button').forEach((e, i) => muovi(e, [{ transform: 'scale(.6)', opacity: 0 }, { transform: 'none', opacity: 1 }], 260, MOLLA, i * 30));
+  if (f === 'fine' && x.vinto === 2 && !x.festa) { x.festa = 1; salva(); festa(); S_.festa(); } muovi($('.lady'), [{ transform: 'rotate(-8deg)' }, { transform: 'rotate(8deg)' }, { transform: 'none' }], 500); }
+
+/* ---------- foglie: tocco = gira, trascino = scambia ---------- */
+let pr_ = null;
+scenaEl.addEventListener('pointerdown', e => { const f = e.target.closest('.foglia'); if (S.f !== 'risolvi' || !f || f.classList.contains('ferma')) return; const q = f.getBoundingClientRect(); pr_ = { f, x: e.clientX, y: e.clientY, mosso: false }; try { scenaEl.setPointerCapture(e.pointerId); } catch {} });
+scenaEl.addEventListener('pointermove', e => { if (!pr_) return; const dx = e.clientX - pr_.x, dy = e.clientY - pr_.y; if (!pr_.mosso && Math.hypot(dx, dy) < 9) return; pr_.mosso = true; pr_.f.classList.add('presa'); const a = pr_.f.dataset.s === '4' ? 0 : -ang * Math.PI / 180, X_ = dx * Math.cos(a) - dy * Math.sin(a), Y_ = dx * Math.sin(a) + dy * Math.cos(a); pr_.f.style.transform = `translate(${X_}px,${Y_}px) scale(1.06)`; $$('#scena .foglia').forEach(o => o.classList.toggle('sopra', o === sotto(e))); });
+const sotto = e => { let m = null, d = 1e9; $$('#scena .foglia').forEach(o => { if (o === pr_.f || o.classList.contains('ferma')) return; const q = o.getBoundingClientRect(), k = Math.hypot(q.left + q.width / 2 - e.clientX, q.top + q.height / 2 - e.clientY); if (k < d && k < q.width * .62) { d = k; m = o; } }); return m; };
+const lascia = (e, no) => { if (!pr_) return; const { f, mosso } = pr_, x = g(), s = +f.dataset.s; const o = mosso && !no ? sotto(e) : null; pr_ = null; if (!x || S.f !== 'risolvi') return;
+  if (!mosso) { if (no) return; const q = x.posti[s]; x.rot[q]++; salva(); f.firstChild.style.rotate = x.rot[q] * 90 + 'deg'; S_.tocco(); return; }
+  if (o) { const z = +o.dataset.s; [x.posti[s], x.posti[z]] = [x.posti[z], x.posti[s]]; salva(); S_.tocco(); monta_('risolvi'); [s, z].forEach(v => muovi($(`#scena .foglia[data-s="${v}"]`), [{ transform: 'scale(.82)' }, { transform: 'none' }], 260, MOLLA)); } else { f.classList.remove('presa'); muovi(f, [{ transform: f.style.transform }, { transform: 'none' }], 240).finished.then(() => f.style.transform = '', () => {}); f.style.transform = ''; $$('.sopra').forEach(q => q.classList.remove('sopra')); } };
+scenaEl.addEventListener('pointerup', e => lascia(e)); scenaEl.addEventListener('pointercancel', e => lascia(e, true));
+
+Object.assign(A, {
+  lato: () => { const x = g(); document.activeElement?.blur(); if (x.lato < 3) { x.lato++; salva(); disegna(true); S_.tocco(); return; } x.lato = 0; if (x.chi === x.primo) vai('cambio'); else { x.chi = x.primo; vai('cambio2'); } },
+  indietro: () => { const x = g(); x.lato--; salva(); disegna(true); }, cambiaF: () => { const x = g(), p = pesca(20); x.tr[x.chi].foglie = [0, 1, 2, 3, 4].map(i => p.slice(i * 4, i * 4 + 4)); salva(); disegna(true); $$('#scena .foglia').forEach((e, i) => muovi(e, [{ transform: 'rotateY(90deg)' }, { transform: 'none' }], 300, MOLLA, i * 40)); },
+  secondo: () => { const x = g(); x.chi = altro(x.primo); x.lato = 0; vai('scrivi2'); },
+  gioca: () => { const x = g(), n = x.modo === 'facile' ? 4 : 5; do x.posti = mescola(Array.from({ length: n }, (_, i) => i)); while (x.posti.slice(0, 4).every((q, i) => q === i)); if (n === 4) x.posti.push(-1); x.rot = [0, 0, 0, 0, 0].map(() => caso(4)); x.ferme = []; x.prova = 0; vai('risolvi'); },
+  ruota: () => { gira(ang - 90); S_.tocco(); },
+  controlla: () => { const x = g(); if (pr_) return; x.giuste = [0, 1, 2, 3].filter(s => x.posti[s] === s && x.rot[s] % 4 === 0); const n = x.giuste.length;
+    if (n === 4 || x.prova) { x.presi = n === 4 && !x.prova ? 6 : n; x.punti += x.presi; if (n === 4) { festa(); S_.festa(); } else S_.male(); return vai('esito'); }
+    x.prova = 1; x.ferme = x.giuste; salva(); disegna(true); $$('#scena .foglia').forEach(e => { if (e.classList.contains('ferma')) muovi(e, [{ transform: 'scale(1.12)' }, { transform: 'none' }], 360, MOLLA); else if (e.dataset.s !== '4') scuoti(e, 6); }); n ? S_.bene() : S_.male(); },
+  avanti: () => { const x = g(); if (x.chi === x.primo) { x.chi = altro(x.primo); return vai('cambio2'); } fineP(); },
+  sScrivi: () => vai('sScrivi'), sDai: () => { document.activeElement?.blur(); g().ind = g().ind.trim(); const x = g(), v = mescola([0, 1, 2, 3, 4, 5, 6, 7]); x.otto = v.map(i => x.otto[i]); x.due = x.due.map(i => v.indexOf(i)); vai('sIndovina'); },
+  sTocca: v => { const x = g(); if (S.f !== 'sIndovina') return; v = +v; const i = x.scelte.indexOf(v); if (i >= 0) x.scelte.splice(i, 1); else { if (x.scelte.length > 1) x.scelte.shift(); x.scelte.push(v); } salva(); disegna(true); },
+  sConferma: () => { const x = g(); x.presi = x.scelte.filter(i => x.due.includes(i)).length; x.punti += x.presi; x.presi === 2 ? (festa(), S_.bene()) : S_.male(); vai('sEsito'); },
+  sAvanti: () => { const x = g(); x.n++; if (x.n < TURNI) return turnoSecco(); fineP(); }
+});
+function fineP() { const x = g(), l = L(); x.vinto = x.punti >= META[x.modo] ? 2 : -1; if (x.punti > (l.record[x.modo] || 0)) { x.record = !!l.record[x.modo]; l.record = { ...l.record, [x.modo]: x.punti }; salva(true); } if (x.vinto === 2) vittoria(2); vai('fine'); }
+carta.addEventListener('input', e => { if (e.target.id !== 'ind') return; const x = g(), v = e.target.value.replace(/\s+/g, ''); if (v !== e.target.value) e.target.value = v; if (secco()) x.ind = v; else { x.tr[x.chi].ind[x.lato] = v; const s = $('.ind.ora span'); if (s) { s.textContent = v || '?'; s.classList.toggle('vuoto', !v); } const c = $('[data-a=cambiaF]'); if (c) c.disabled = true; } salva(); $('[data-a=lato],[data-a=sDai]', carta).disabled = !buono(); });
+visualViewport?.addEventListener('resize', () => { const v = visualViewport, su = innerHeight - v.height > 120; $('#app').style.height = su ? v.height + 'px' : ''; document.body.classList.toggle('tastiera', su); if (su) scrollTo(0, 0); });
+
+parti({ ch: 'quadrifoglio', titoloPrep: 'Quattro indizi, una foglia alla volta', via: 'Cerchiamo la fortuna', colori: ['#c9241a', '#ffcf3f', '#3f9b4a', '#ffffff', '#cfe9a8'], inizio: 'cambio', copri: { scrivi1: 'scrivi1', scrivi2: 'cambio', sScrivi: 'sPronto' },
+  modi: [['insieme', 'Con la foglia in più', 'In squadra: un quadrifoglio a testa, più una foglia intrusa.'], ['facile', 'Trifoglio facile', 'In squadra: solo le quattro foglie giuste, per cominciare.'], ['amore', 'Foglie innamorate', 'In squadra: parole di casa, di coppia e di ricordi.'], ['secco', 'Colpo secco', 'In squadra: otto turni veloci, un indizio per due parole su otto.']],
+  lib: () => ({ us: [], usA: [], record: {} }), nuova, scena,
+  regole: [{ fig: `<div class="f"><span>estate</span>${foglia(FIN[0], 9, 0, 'muta')}${foglia(FIN[1], 9, 0, 'muta')}</div>`, t: 'Una parola che ne lega due', p: 'Di nascosto, guarda le due parole vicine in alto e scrivi un indizio che le unisce. «Sole» e «gelato»? Estate. Poi giri e continui, quattro volte.' }, { fig: `<div class="f">${foglia(FIN[2], 9, 1, '')}${foglia(FIN[3], 9, 2, '')}</div>`, t: 'Le foglie si mescolano', p: 'L\'altra persona riceve le foglie in disordine. Tocca per girarle, trascina per scambiarle, finché ogni indizio torna. Tu guardi senza parlare.' }, { fig: '<div class="f"><img src="img/quadrifoglio.webp" alt=""></div>', t: 'Due prove in tutto', p: 'Tutte giuste al primo colpo valgono 6 punti. Alla seconda prova, un punto per ogni foglia giusta. Con 8 punti in due avete vinto.' }],
+  monta: () => { scenaEl.innerHTML = '<div class="trif"><img class="fondo" src="img/quadrifoglio.webp" alt=""><div class="strato"></div><img class="lady" src="img/coccinella.webp" alt=""></div><div class="extra"></div><div class="otto" hidden></div>'; },
+  segna: f => { const x = g(); return `<span>${secco() ? `Indizio <b>${x.n + 1}</b> di ${TURNI}` : `Di ${chi(x.chi)}`}</span><span><b>${x.punti}</b> ${x.punti === 1 ? 'punto' : 'punti'}</span>`; } });
+}

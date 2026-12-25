@@ -1,0 +1,50 @@
+// Disegni: gomitoli, gatto, cestino di vimini, maglia
+const LAN = (() => {
+  const COL = [['#d23b3b', '#8f1f27'], ['#f08a2b', '#b3560e'], ['#f7cb3a', '#bd8a10'], ['#93c648', '#5a8820'], ['#2fb0a0', '#12695f'], ['#58b4ec', '#2272a8'], ['#4c5cc4', '#28337f'], ['#a35fcd', '#663089'], ['#f58ab4', '#b84a78'], ['#fff1d8', '#c3a676'], ['#f0913c', '#b0581a']];
+  const NOMI = ['rosso', 'arancione', 'giallo', 'verde', 'verde acqua', 'azzurro', 'blu', 'viola', 'rosa', 'bianco', 'gatto'], TAU = Math.PI * 2;
+  // gomitolo di raggio 1 nel contesto già scalato
+  function gomitolo(c, l) {
+    const [a, b] = COL[l]; c.save(); c.beginPath(); c.arc(0, 0, .97, 0, TAU); c.fillStyle = a; c.fill(); c.clip(); c.lineCap = 'round';
+    // tre matasse incrociate
+    const mat = (rot, n, da, cv, col, w) => { c.save(); c.rotate(rot); for (let i = 0; i < n; i++) { const y = da + i * w * 1.75; c.beginPath(); c.moveTo(-1.2, y + cv); c.quadraticCurveTo(0, y - cv, 1.2, y + cv); c.strokeStyle = col; c.lineWidth = w * .42; c.stroke(); } c.restore(); };
+    const w = [.2, .17, .15, .135, .125, .115, .105, .1, .09, .085][l]; const n = Math.ceil(1.1 / w / 1.75) + 1;
+    mat(.5 + l * .7, n * 2, -1.1, .12, b, w);
+    c.save(); c.rotate(2.2 + l); c.beginPath(); c.moveTo(-1.1, -.1); c.quadraticCurveTo(0, -.75, 1.1, -.1); c.lineTo(1.1, 1.2); c.quadraticCurveTo(0, .35, -1.1, 1.2); c.closePath(); c.fillStyle = l === 9 ? '#e2574c' : a; c.fill(); c.lineWidth = .05; c.strokeStyle = b; c.stroke(); c.clip(); for (let i = 0; i < n * 1.3; i++) { const y = -.1 + i * w * 1.6; c.beginPath(); c.moveTo(-1.1, y); c.quadraticCurveTo(0, y - .7, 1.1, y); c.strokeStyle = l === 9 ? '#9d2c28' : b; c.lineWidth = w * .42; c.stroke(); } c.restore();
+    c.save(); c.rotate(-.9 + l); c.beginPath(); c.moveTo(.35, -1.1); c.quadraticCurveTo(-.05, 0, .35, 1.1); c.lineTo(1.2, 1.1); c.lineTo(1.2, -1.1); c.closePath(); c.fillStyle = l === 9 ? '#2fb0a0' : a; c.fill(); c.lineWidth = .05; c.strokeStyle = b; c.stroke(); c.clip(); for (let i = 1; i < n; i++) { const x = .35 + i * w * 1.5; c.beginPath(); c.moveTo(x, -1.1); c.quadraticCurveTo(x - .4, 0, x, 1.1); c.strokeStyle = l === 9 ? '#12695f' : b; c.lineWidth = w * .42; c.stroke(); } c.restore();
+    c.restore(); c.beginPath(); c.arc(0, 0, .96, 0, TAU); c.strokeStyle = b; c.lineWidth = .08; c.stroke();
+    c.beginPath(); c.arc(0, 0, .72, 3.7, 4.5); c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = .1; c.lineCap = 'round'; c.stroke();
+  }
+  const SC = '#6b3410', AR = '#f0913c', CH = '#fbd9a8', RI = '#c9661d';
+  // il gatto acciambellato: il premio
+  function ciambella(c) { c.lineJoin = c.lineCap = 'round'; c.lineWidth = .05; c.strokeStyle = SC; c.fillStyle = AR; c.beginPath(); c.arc(0, 0, .96, 0, TAU); c.fill(); c.stroke(); c.save(); c.clip(); c.strokeStyle = RI; c.lineWidth = .13; for (const a of [-2.7, -2.25, -1.8, -1.35, -.9]) { c.beginPath(); c.moveTo(Math.cos(a) * 1.05, Math.sin(a) * 1.05); c.lineTo(Math.cos(a) * .62, Math.sin(a) * .62); c.stroke(); } c.restore();
+    c.strokeStyle = SC; c.lineWidth = .05; c.fillStyle = AR; c.beginPath(); c.moveTo(.93, -.1); c.bezierCurveTo(1, .7, .3, 1.02, -.35, .82); c.bezierCurveTo(-.62, .72, -.5, .42, -.25, .5); c.bezierCurveTo(.2, .62, .52, .4, .55, .02); c.stroke(); c.fill(); c.fillStyle = CH; c.beginPath(); c.moveTo(-.35, .82); c.bezierCurveTo(-.62, .72, -.5, .42, -.25, .5); c.lineTo(-.1, .87); c.closePath(); c.fill(); c.stroke();
+    c.save(); c.translate(-.2, .1); c.rotate(-.16); testa(c, .52, 'dorme'); c.restore(); }
+  function testa(c, s, occhi, gx = 0, gy = 0) { c.save(); c.scale(s, s); c.lineJoin = c.lineCap = 'round'; c.lineWidth = .09; c.strokeStyle = SC; c.fillStyle = AR; for (const k of [-1, 1]) { c.beginPath(); c.moveTo(k * .92, -.1); c.lineTo(k * .86, -1.02); c.lineTo(k * .25, -.7); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#f7b4a0'; c.beginPath(); c.moveTo(k * .76, -.45); c.lineTo(k * .74, -.8); c.lineTo(k * .48, -.65); c.closePath(); c.fill(); c.fillStyle = AR; } c.beginPath(); c.ellipse(0, 0, 1, .8, 0, 0, TAU); c.fill(); c.stroke(); c.strokeStyle = RI; c.lineWidth = .11; for (const x of [-.24, 0, .24]) { c.beginPath(); c.moveTo(x, -.7); c.lineTo(x * .8, -.44); c.stroke(); } c.fillStyle = CH; c.beginPath(); c.ellipse(0, .33, .46, .32, 0, 0, TAU); c.fill(); c.strokeStyle = SC; c.lineWidth = .07;
+    if (occhi === 'dorme' || occhi === 'gioia') { for (const k of [-1, 1]) { c.beginPath(); if (occhi === 'dorme') c.arc(k * .45, -.1, .17, .25, Math.PI - .25); else c.arc(k * .45, .02, .17, Math.PI + .25, -.25); c.stroke(); } } else for (const k of [-1, 1]) { c.fillStyle = '#fff'; c.beginPath(); c.ellipse(k * .45, -.08, .23, occhi === 'paura' ? .29 : .25, 0, 0, TAU); c.fill(); c.stroke(); c.fillStyle = '#2b1a10'; c.beginPath(); c.arc(k * .45 + gx * .09, -.08 + gy * .1, occhi === 'paura' ? .08 : .13, 0, TAU); c.fill(); }
+    c.fillStyle = '#d9614f'; c.beginPath(); c.moveTo(-.1, .17); c.lineTo(.1, .17); c.lineTo(0, .29); c.closePath(); c.fill(); c.beginPath(); c.moveTo(-.17, .4); c.quadraticCurveTo(-.05, .5, 0, .33); c.quadraticCurveTo(.05, .5, .17, .4); c.stroke(); c.lineWidth = .045; for (const k of [-1, 1]) for (const y of [.18, .36]) { c.beginPath(); c.moveTo(k * .62, y); c.lineTo(k * 1.16, y + (y - .27) * .6); c.stroke(); } c.restore(); }
+  const cache = {};
+  function timbro(l, px) { const k = l + ':' + px; if (cache[k]) return cache[k]; const e = document.createElement('canvas'); e.width = e.height = px; const c = e.getContext('2d'); c.translate(px / 2, px / 2); c.scale(px / 2 / 1.02, px / 2 / 1.02); l === 10 ? ciambella(c) : gomitolo(c, l); return cache[k] = e; }
+  const pulisci = () => { for (const k in cache) delete cache[k]; };
+  // riempie i <canvas data-l="n"> di una schermata
+  const riempi = () => document.querySelectorAll('canvas[data-l]').forEach(e => { e.width = e.height = 200; e.getContext('2d').drawImage(timbro(+e.dataset.l, 200), 0, 0); });
+  const tag = (l, cl = '') => `<canvas data-l="${l}" class="${cl}" aria-label="${l < 10 ? 'gomitolo ' + NOMI[l] : 'gatto acciambellato'}"></canvas>`;
+
+  /* maglia: ogni punto è una V. Le lettere e i disegni sono fatti a punti, come un maglione vero */
+  const F = { G: '01110 10001 10000 10111 10001 10001 01110', O: '01110 10001 10001 10001 10001 10001 01110', M: '10001 11011 10101 10101 10001 10001 10001', I: '111 010 010 010 010 010 111', T: '11111 00100 00100 00100 00100 00100 00100', L: '1000 1000 1000 1000 1000 1000 1111' };
+  const GATTO = ['..k......k...', '..kk....kk...', '..aaaaaaaa...', '.aaaaaaaaaa..', '.awkaaaawka..', '.awkaaaawka..', '.aaacrrcaaa..', '.aaccccccaa..', '..aaccccaa...', '...aaaaaa....'];
+  function maglia(cv) { const r = cv.getBoundingClientRect(), d = Math.min(3, devicePixelRatio || 1); cv.width = r.width * d; cv.height = r.height * d; const c = cv.getContext('2d'); const N = 47, u = cv.width / N, h = u * .84, nr = Math.ceil(cv.height / h) + 1, g = Array.from({ length: nr }, () => Array(N).fill('')); const K = { r: '#d8443c', c: '#fff3da', y: '#f2b632', a: '#f0913c', k: '#4a2310', w: '#ffffff', v: '#134642', p: '#f58ab4' };
+    const px = (x, y, k) => { if (g[y] && x >= 0 && x < N) g[y][x] = k; }; const top = Math.max(9, Math.round(r.height * .125 / (h / d)));
+    // greche
+    for (let x = 0; x < N; x++) { const z = Math.abs((x + 1) % 6 - 3); px(x, top - 5 + z - 1 - 1, 'y'); px(x, top - 5 + z, 'r'); px(x, top + 13 + 0 + z, 'r'); px(x, top + 15 + z, 'y'); }
+    let x = 2; for (const l of 'GOMITOLI') { const m = F[l].split(' '); m.forEach((w, j) => [...w].forEach((b, i) => { if (b === '1') px(x + i, top + 2 + j + ((l === 'O') ? 0 : 0), 'c'); })); x += m[0].length + 1; }
+    const yy = top + 23; GATTO.forEach((w, j) => [...w].forEach((b, i) => { if (b !== '.') px(17 + i, yy + j, b); }));
+    for (const [cx, k] of [[7, 'r'], [39, 'y']]) for (let j = -4; j <= 4; j++) for (let i = -4; i <= 4; i++) if (i * i + j * j < 19) px(cx + i, yy + 5 + j, (i + j + 20) % 3 === 0 ? 'v' : k); for (let i = 0; i < 6; i++) { px(12 + i, yy + 9 + (i % 2), 'r'); px(29 + i, yy + 9 + (i % 2), 'y'); }
+    for (let j = 0; j < nr; j++) for (let i = 0; i < N; i++) if (!g[j][i] && j > yy + 14 && (j % 6 === 0) && ((i + (j / 6 % 2) * 4) % 8 === 2)) g[j][i] = 'v';
+    c.lineCap = 'round'; for (let j = 0; j < nr; j++) for (let i = 0; i < N; i++) { const X = i * u, Y = j * h, k = g[j][i]; c.fillStyle = k ? K[k] : '#1f635d'; for (const s of [0, 1]) { c.beginPath(); const x0 = s ? X + u : X, m = X + u / 2, q = s ? -1 : 1; c.moveTo(x0 + q * u * .04, Y); c.quadraticCurveTo(x0 + q * u * .3, Y + h * .1, m, Y + h * .72); c.lineTo(m, Y + h * 1.42); c.quadraticCurveTo(x0 + q * u * .05, Y + h * 1.05, x0 + q * u * .04, Y); c.fill(); if (s) { c.fillStyle = 'rgba(0,0,0,.09)'; c.fill(); } } } }
+
+  // cestino di vimini attorno all'area di gioco (unità di gioco)
+  function cesto(c, W, H) { const t = 5.2; c.fillStyle = '#4a3222'; c.fillRect(0, 0, W, H); for (let y = 0, j = 0; y < H; y += 5.2, j++) for (let x = (j % 2) * -5; x < W; x += 10) { c.fillStyle = '#5a3f2b'; c.beginPath(); c.roundRect(Math.max(0, x + .4), y + .5, Math.min(W - x - .4, x < 0 ? 4.2 : 9.2), 4.2, 1.8); c.fill(); } const v = (x, y, w, h, o) => { c.fillStyle = '#d29a55'; c.beginPath(); c.roundRect(x, y, w, h, Math.min(w, h) * .45); c.fill(); c.strokeStyle = '#7d4d1d'; c.lineWidth = .5; c.stroke(); c.strokeStyle = '#efc489'; c.lineWidth = .55; c.beginPath(); if (o) { c.moveTo(x + 1.2, y + h * .3); c.lineTo(x + w - 1.2, y + h * .3); } else { c.moveTo(x + w * .3, y + 1.2); c.lineTo(x + w * .3, y + h - 1.2); } c.stroke(); };
+    for (let i = 0; i < 15; i++) { const y = 1 + i * (H + 3) / 15; v(-t + (i % 2 ? .5 : -.5), y, t - .4, (H + 3) / 15 - .4, 1); v(W + .4 + (i % 2 ? -.5 : .5), y, t - .4, (H + 3) / 15 - .4, 1); } for (let i = 0; i < 12; i++) v(-t + i * (W + 2 * t) / 12, H + .3 + (i % 2 ? .4 : -.2), (W + 2 * t) / 12 - .3, 5, 1);
+    for (const x of [-t - 1.4, W - .4]) v(x, -4, t + 1.8, 5.4, 1); }
+  return { COL, NOMI, timbro, pulisci, riempi, tag, testa, maglia, cesto, AR, SC, CH };
+})();

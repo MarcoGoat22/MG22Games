@@ -1,0 +1,19 @@
+{
+ "gruppo": "due",
+ "gio": [
+  2,
+  2
+ ],
+ "file": "giochi-in-due/attenti-al-cactus",
+ "id": "cactus",
+ "nome": "Attenti al cactus!",
+ "dice": "Fiori e un cactus sotto i coperchi: scommetti e bluffa",
+ "tinta": "#d6f0ea",
+ "min": 12,
+ "voglia": [
+  "bluff",
+  "ridere"
+ ],
+ "come": "Skull",
+ "url": "https://claude.ai/artifact/YVyPCftBLXckTfZAouhH2o"
+}

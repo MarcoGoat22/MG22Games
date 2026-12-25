@@ -1,0 +1,29 @@
+:root{color-scheme:light;--titoli:"Bagel Fat One","Arial Rounded MT Bold",system-ui,sans-serif;--peso:400;--testo:"Nunito","Avenir Next",system-ui,sans-serif;
+--fondo:#d6f0ea;--ink:#173d33;--tenue:#4d6f66;--campo:#ffffff;--carta:#fffaf0;--carta-ink:#173d33;--fuoco:#1b6fd1;--tondo:#fffaf0;--tondo-ink:#173d33;
+--tasto:#d9446f;--tasto-ink:#ffffff;--tasto-sotto:#98274a;--tasto2:#ffd166;--tasto2-ink:#3b2a00;--tasto2-sotto:#d19f2d;--fig:#bfe6f2;--premio:#1b7a5a;--premio-ink:#ffffff}
+body{font-weight:600}h1{color:#1b7a5a;font-size:clamp(35px,10.4vw,48px)}h3{font-weight:800}.b{font-weight:800}
+#scena{overflow:clip;background:#bfe0e6 url(img/serra.webp) 50% 0/cover;container-type:size}
+#carta{border-radius:30px 30px 0 0}
+.serra{position:absolute;inset:56px 0 12px;display:grid;grid-template-rows:1fr 1fr;gap:4px}
+.serra.una{grid-template-rows:1fr;inset:20% 0 9%}
+.ripiano{position:relative;display:flex;justify-content:center;align-items:flex-end;padding:0 10px 13px;gap:1.5%;container-type:size}
+.ripiano::before{content:"";position:absolute;left:3px;right:3px;bottom:-4px;height:32px;background:url(img/asse.webp) 50% 0/100% 100%;filter:drop-shadow(0 5px 5px #173d3344)}
+.serra.una .ripiano::before{height:40px;bottom:-9px}
+.targa{position:absolute;left:10px;top:2px;background:#fffaf0;border-radius:99px;padding:4px 11px;font:800 14px/1.2 var(--testo);z-index:3;display:flex;gap:6px;align-items:center}
+.targa i{width:9px;height:9px;border-radius:50%;background:#e4572e}.targa i.v{opacity:.22}.r1 .targa i{background:#1b8a8f}
+.vaso{position:relative;height:100%;width:min(23%,92cqh);transition:opacity .2s;touch-action:manipulation}
+.sei .vaso{width:min(16%,92cqh)}
+.vaso img{position:absolute;bottom:0;left:50%;translate:-50% 0;max-width:none}
+.vaso .c{width:min(100%,86cqh);height:auto;z-index:2;transform-origin:50% 100%}.vaso .d{height:min(94cqh,150px);width:auto;max-width:138%;object-fit:contain;object-position:50% 100%;z-index:1}
+.vaso.via{opacity:0;pointer-events:none}.vaso.via.tuo{opacity:.28}.vaso:not(.aperto) .d{display:none}.vaso.aperto .c{display:none}
+.vaso.toccabile .c{animation:invita 1.5s ease-in-out infinite}.vaso:nth-child(odd).toccabile .c{animation-delay:.4s}
+@keyframes invita{0%,60%,100%{transform:none}70%{transform:rotate(-4deg)}80%{transform:rotate(4deg)}}
+.vaso.scelto .d{filter:drop-shadow(0 0 0 #fff) drop-shadow(0 0 9px #fff)}.vaso.scelto{translate:0 -10px}
+.vaso.cade .d{filter:drop-shadow(0 0 14px #ff2d55)}
+.vaso.mai{opacity:.45;pointer-events:none}
+.conta{display:grid;grid-template-columns:56px 1fr 56px;align-items:center;gap:6px}.conta b{font:400 40px/1 var(--titoli);color:#1b7a5a}
+.pm{height:52px;border-radius:50%;width:52px;justify-self:center;background:#173d33;color:#fff;font:800 30px/1 var(--testo)}.pm:disabled{opacity:.3}
+.grossa{font:400 clamp(23px,6.6vw,30px)/1.12 var(--titoli);text-wrap:balance;color:#1b7a5a}
+.f1,.f2,.f3{position:absolute;inset:0;background:url(img/serra.webp) 50% 0/cover;display:flex;align-items:flex-end;justify-content:center;gap:1%;padding:0 4% 7%}
+.f1 img{height:68%}.f2 img{height:60%}.f2 b,.f3 b{position:absolute;top:8%;left:50%;translate:-50%;background:#fffaf0;color:#1b7a5a;border-radius:99px;padding:6px 20px;font:400 24px/1.1 var(--titoli);white-space:nowrap}.f3 img{height:66%}
+@media(max-height:600px){.serra{inset:52px 0 8px}.targa{font-size:13px;padding:3px 9px}.conta b{font-size:32px}.pm{height:46px;width:46px}}

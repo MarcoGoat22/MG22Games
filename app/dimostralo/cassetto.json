@@ -1,0 +1,18 @@
+{
+ "gruppo": "due",
+ "gio": [
+  2,
+  2
+ ],
+ "file": "giochi-in-due/dimostralo",
+ "id": "dimostralo",
+ "nome": "Dimostralo!",
+ "dice": "Quante ne sai dire? Rilancia, bluffa e poi dimostralo",
+ "tinta": "#0d2338",
+ "min": 12,
+ "voglia": [
+  "sfida",
+  "ridere"
+ ],
+ "url": "https://claude.ai/artifact/19aAC67VKkvLm4YK8yJbdV"
+}
