@@ -2454,6 +2454,24 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/sindaco/"
+   },
+   {
+    "id": "gattolancio",
+    "tinta": "#25418f",
+    "nome": "Gatto da lancio",
+    "come": "Angry Birds",
+    "dice": "Fionda, gatti e castelli pieni di lumache",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 3,
+    "voglia": [
+     "ridere",
+     "sfida"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/gattolancio/"
    }
   ]
  },

@@ -1,6 +1,7 @@
 // Il Cassetto: disegna il mobile (o tutti gli scomparti in vista), apre i cassetti e le app.
 // L'elenco sta in catalogo.js, i disegni in icone.js e pomelli.js; cerca, pesca e serata in strumenti.js, gatto e diario in gatto.js, ruota.js.
 const CASSETTO = (() => {
+  CATALOGO.forEach(g => { g.app = g.app.filter(a => a.url !== 'X'); }); // giochi ancora senza link: per ora solo nel sito
   const $ = i => document.getElementById(i), app = new Map(CATALOGO.flatMap(g => g.app.map(a => [a.id, Object.assign(a, { gruppo: g })])));
   const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const leggi = (k, v) => { try { return JSON.parse(localStorage.getItem(k)) ?? v; } catch { return v; } };
