@@ -1,0 +1,19 @@
+{
+ "gruppo": "due",
+ "gio": [
+  2,
+  2
+ ],
+ "file": "giochi-in-due/romanzo-a-quattro-mani",
+ "id": "romanzo",
+ "nome": "Romanzo a quattro mani",
+ "dice": "Parole segrete dentro una storia misteriosa, da leggere ad alta voce",
+ "tinta": "#c81e52",
+ "min": 8,
+ "voglia": [
+  "ridere",
+  "parlare"
+ ],
+ "come": "Mad Libs",
+ "url": "https://claude.ai/artifact/WTn6PmkaqtDhyndpSyuAM5"
+}

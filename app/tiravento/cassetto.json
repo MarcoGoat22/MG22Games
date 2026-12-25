@@ -1,0 +1,19 @@
+{
+ "gruppo": "due",
+ "gio": [
+  2,
+  2
+ ],
+ "file": "giochi-in-due/tira-vento",
+ "id": "tiravento",
+ "nome": "Tira vento",
+ "dice": "Tre pedine in fila fanno mulino, e il mulino ne porta via una",
+ "tinta": "#d2502e",
+ "min": 8,
+ "voglia": [
+  "pensare",
+  "sfida"
+ ],
+ "come": "Tria",
+ "url": "X"
+}

@@ -942,6 +942,96 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/grandecosi/"
+   },
+   {
+    "id": "annodati",
+    "tinta": "#7d58c9",
+    "nome": "Annodati",
+    "come": "Twister",
+    "dice": "Dita sui colori e mani che si intrecciano: chi molla perde",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 5,
+    "voglia": [
+     "ridere",
+     "sfida"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/annodati/"
+   },
+   {
+    "id": "puntapiedi",
+    "tinta": "#1c2350",
+    "nome": "In punta di piedi",
+    "come": "Mosca cieca",
+    "dice": "Uno cammina a occhi chiusi, l'altro lo guida a voce fino al letto",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 8,
+    "voglia": [
+     "ridere",
+     "parlare"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/puntapiedi/"
+   },
+   {
+    "id": "romanzo",
+    "tinta": "#c81e52",
+    "nome": "Romanzo a quattro mani",
+    "come": "Mad Libs",
+    "dice": "Parole segrete dentro una storia misteriosa, da leggere ad alta voce",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 8,
+    "voglia": [
+     "ridere",
+     "parlare"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/romanzo/"
+   },
+   {
+    "id": "ultimocioccolatino",
+    "tinta": "#40160f",
+    "nome": "L'ultimo cioccolatino",
+    "come": "Azul",
+    "dice": "Pesca tutti gli uguali e riempi la scatola più bella",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 15,
+    "voglia": [
+     "pensare",
+     "sfida"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/ultimocioccolatino/"
+   },
+   {
+    "id": "tiravento",
+    "tinta": "#d2502e",
+    "nome": "Tira vento",
+    "come": "Tria",
+    "dice": "Tre pedine in fila fanno mulino, e il mulino ne porta via una",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 8,
+    "voglia": [
+     "pensare",
+     "sfida"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/tiravento/"
    }
   ]
  },

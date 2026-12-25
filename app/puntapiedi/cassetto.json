@@ -1,0 +1,19 @@
+{
+ "gruppo": "due",
+ "gio": [
+  2,
+  2
+ ],
+ "file": "giochi-in-due/in-punta-di-piedi",
+ "id": "puntapiedi",
+ "nome": "In punta di piedi",
+ "dice": "Uno cammina a occhi chiusi, l'altro lo guida a voce fino al letto",
+ "tinta": "#1c2350",
+ "min": 8,
+ "voglia": [
+  "ridere",
+  "parlare"
+ ],
+ "come": "Mosca cieca",
+ "url": "https://claude.ai/artifact/Rv55gmNvMVY8c9nkkEJqUt"
+}
