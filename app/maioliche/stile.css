@@ -1,0 +1,27 @@
+:root{--fondo:#ffd84f;--ink:#152c5e;--foglio:#fffdf5;--foglioi:#152c5e;--testo:Mulish,system-ui,sans-serif;--titolo:"Yeseva One",Georgia,serif;--rc:12px;--tondo:#152c5e;--tondoi:#fff;--velo:rgba(18,36,80,.6);--bolla:#152c5e;--fuoco:#c93a35}
+body{background:#ffd84f}
+h1,h2,h3{font-family:var(--titolo);font-weight:400;line-height:1.05}
+.home{padding-top:0;padding-left:0;padding-right:0}
+.parete{position:relative;flex:1 1 auto;min-height:210px;max-height:56vh;overflow:hidden;background:#12306b}
+.parete canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.targa{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:#fffdf5;border-radius:14px;padding:12px 26px 14px;box-shadow:0 0 0 5px #1d4fa3,0 0 0 9px #fffdf5,0 12px 22px rgba(8,18,52,.45)}
+.targa h1{font-size:clamp(38px,11vw,50px);white-space:nowrap}
+.menu{display:grid;gap:10px;padding:18px 18px max(16px,env(safe-area-inset-bottom))}
+.b{border-radius:14px;background:#1d4fa3;color:#fff;font-weight:800;box-shadow:inset 0 0 0 3px #1d4fa3,inset 0 0 0 5px #ffffff59}
+.b small{display:block;font-weight:600;font-size:15px;margin-top:2px}
+.b.sec{background:#fffdf5;color:#152c5e;box-shadow:inset 0 0 0 3px #fffdf5,inset 0 0 0 5px #1d4fa340}
+.foglio{border-radius:22px 22px 0 0}.foglio h2{font-size:28px}.foglio .b.sec{background:#e4ecf8;box-shadow:none}
+.link{font-weight:800;margin:0 auto;display:block}
+.fig canvas{display:block;width:210px;height:auto;margin:auto}
+.gioco{padding-left:12px;padding-right:12px;overflow:hidden}
+.barra{position:relative;display:flex;align-items:center;justify-content:center;margin:-50px 58px 8px;min-height:44px;text-align:center}
+.barra b{font:400 34px/1 var(--titolo);font-variant-numeric:tabular-nums;display:block}.barra small{display:block;font-weight:800;font-size:15px;margin-top:2px}
+.obiettivo{display:flex;align-items:center;gap:8px;font:400 30px/1 var(--titolo)}.obiettivo canvas{width:38px;height:38px}
+#campo{position:relative;flex:1;touch-action:none;margin:0 -12px}
+#campo canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.punti{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}.punti div{border-radius:12px;background:#ffe899;padding:7px 12px;display:flex;align-items:center;font-weight:800;transition:background .2s,color .2s}.punti b{margin-left:auto;font:400 25px var(--titolo)}.punti .tocca{background:#1d4fa3;color:#fff}.punti span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pareti{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:16px}
+.pareti button{aspect-ratio:1;border-radius:10px;font:400 22px var(--titolo);background:#ffe899;color:#152c5e;position:relative}
+.pareti .fatto{background:#1d4fa3;color:#fff;box-shadow:inset 0 0 0 3px #1d4fa3,inset 0 0 0 5px #ffffff73}.pareti .ora{background:#c93a35;color:#fff}.pareti button:disabled{opacity:.55}
+.finale{text-align:center}.finale h2{font-size:32px}.finale .n{font:400 54px/1.1 var(--titolo);white-space:nowrap}
+@media (max-height:620px){.menu{gap:8px;padding-top:14px}.b{min-height:46px}}

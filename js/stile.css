@@ -8,25 +8,63 @@ button{border:0;background:none;padding:0;cursor:pointer}
 [hidden]{display:none!important}
 
 #casa{min-height:100%;display:flex;flex-direction:column;max-width:1120px;margin:auto}
-header{display:flex;align-items:flex-end;gap:14px;padding:26px 18px 0;position:relative}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding:26px 18px 0;position:relative;min-height:136px}
 .targa{background:var(--carta);border:5px solid var(--ottone);border-radius:7px;padding:9px 20px 10px;margin-bottom:16px;box-shadow:inset 0 2px 0 #cbb99b,0 1px 0 #f0d59b inset,0 3px 0 var(--ottone-sc),0 7px 10px #1c100a66}
 h1{font:400 clamp(27px,7vw,36px)/1.05 "Gilda Display",Georgia,serif;margin:0;white-space:nowrap}
-#micio{width:138px;margin:0 6px -7px auto;flex:none;z-index:1}
-#installa{order:-1;position:absolute;right:170px;bottom:24px;color:var(--carta);background:#0003;border-radius:22px;padding:11px 18px}
+#micio{width:128px;margin:0 2px -7px auto;flex:none;z-index:1}#micio svg{display:block;width:100%}
+#micio .occhi{opacity:0;transition:opacity .12s}#micio.sveglio .occhi{opacity:1}#micio .testa{transition:transform .3s var(--e)}#micio.sveglio .testa{transform:translateY(-4px) rotate(-3deg)}
+#viste{position:absolute;right:18px;top:16px;display:flex;border-radius:12px;background:var(--noce-sc);padding:3px;z-index:2}
+#viste button{width:46px;height:40px;display:grid;place-items:center;border-radius:9px;color:#c9ab93}#viste button[aria-pressed=true]{background:var(--ottone);color:var(--ink)}
+#viste svg{width:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* il ripiano: il gatto ci dorme sopra, i tre tasti ci stanno dentro */
+#attrezzi{display:flex;gap:8px;margin:0 8px 14px;padding:10px;border-radius:10px;background:var(--noce-ch);border-top:4px solid #96705a;box-shadow:0 4px 0 var(--noce-sc),0 9px 12px #1c100a66}
+#attrezzi button{flex:1 1 auto;min-height:44px;padding:0 12px;border-radius:9px;background:var(--noce-sc);color:var(--carta);white-space:nowrap}
+#attrezzi [data-f=pesca]{background:var(--ottone);color:var(--ink);font-weight:600}
+
+/* il mobile coi cassetti */
+[data-vista=mobile] main{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(100px,132px);gap:9px;align-content:start;flex:0 0 auto;margin:0 8px 16px;padding:10px;background:#2b1a13;border-radius:12px;box-shadow:0 2px 0 var(--noce-ch)}
+[data-vista=mobile] #casa{padding-bottom:0}
+.buco{border-radius:7px;background:#170d08;box-shadow:inset 0 8px 10px #000a}.buco:last-child:nth-child(odd){grid-column:1/-1}
+.cass,.frontale{color:var(--ink);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;width:100%;height:100%;border-radius:7px;background-color:#7a5138;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='110' fill='none' stroke='%23391f12' stroke-opacity='.3' stroke-width='1.6'%3E%3Cpath d='M0 9C70 3 120 18 190 10S280 4 320 9M0 24C60 20 130 34 200 25S290 20 320 24M0 41C50 38 90 46 128 46C160 46 170 34 205 36S290 43 320 41M0 57C40 57 84 52 120 58C150 63 180 62 214 55S290 56 320 57M0 72C60 78 120 66 190 74S290 76 320 72M0 88C70 82 150 96 210 88S290 86 320 88M0 102C80 106 140 97 210 104S300 100 320 102M136 52C150 49 166 48 178 52C166 57 150 56 136 52'/%3E%3C/svg%3E"),linear-gradient(#ffffff14,#0000001f);background-position:var(--p,0) var(--q,0),0 0;
+ box-shadow:inset 0 2px 0 #b98663,inset 0 -4px 0 #4e2f1f,inset 3px 0 0 #8f6246,inset -3px 0 0 #5f3c29,0 3px 5px #0009}
+.cass{filter:brightness(calc(1 + var(--l,0)));touch-action:manipulation;transition:transform .15s var(--e)}
+.cass:active{transform:scale(1.03) translateY(3px)}.cass.fuori{visibility:hidden}
+.cartellino{font:400 clamp(17px,4.6vw,21px)/1.1 "Gilda Display",Georgia,serif;background:var(--carta);border:3px solid var(--ottone);border-radius:5px;padding:5px 11px 6px;max-width:calc(100% - 20px);box-shadow:inset 0 2px 0 #cbb99b,0 2px 0 var(--ottone-sc),0 4px 6px #1c100a55;text-wrap:balance}
+.pomo{width:42px;height:44px;display:block;flex:none}.frontale .pomo{width:36px;height:38px}
+.nuovo{position:absolute;font-weight:600;font-size:12px;line-height:1;background:#b23a2a;color:#fff6ea;padding:4px 7px 5px;border-radius:4px;box-shadow:0 2px 4px #1c100a66}
+.cass .nuovo{right:9px;bottom:11px}.icona .nuovo{top:-5px;right:0}
+
+/* un cassetto aperto, visto da sopra: il fondo coi giochi e davanti il frontale */
+#tiretto{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.velo{position:absolute;inset:0;background:#1c100ad9}
+.fodera{position:relative;width:min(100%,1040px);max-height:calc(100% - 104px - env(safe-area-inset-bottom,0px) - max(46px,env(safe-area-inset-top,0px) + 20px));min-height:min(56%,430px);overflow-y:auto;overscroll-behavior:contain;background:var(--panno);padding:34px 12px 34px;border:solid #4e2f1f;border-width:9px 9px 0;border-radius:10px 10px 0 0;box-shadow:inset 0 22px 18px -12px #2a190f80,inset 12px 0 12px -8px #2a190f59,inset -12px 0 12px -8px #2a190f40;transform-origin:0 0;margin-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+.frontale{position:absolute;bottom:0;left:max(0px,50% - 532px);width:min(100%,1064px);height:calc(104px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);border-radius:8px 8px 0 0;overflow:hidden;gap:6px;box-shadow:inset 0 3px 0 #c29069,inset 0 -4px 0 #4e2f1f,0 -9px 14px #1c100a80}
+.frontale .cartellino{font-size:23px;padding:6px 18px 7px}
+.chiude,.quanti{position:absolute;top:50%;transform:translateY(-50%);color:var(--carta);font-size:15px}.chiude{left:20px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--ottone)}.quanti{right:20px}
+body.tirato{overflow:hidden}
+
+/* il consiglio del gatto */
+#fumetto{position:absolute;right:16px;top:calc(100% + 3px);z-index:4;background:var(--carta);border-radius:14px;padding:13px 16px 14px;width:min(290px,calc(100vw - 32px));box-shadow:0 10px 26px #1c100a99;transform-origin:78% 0}
+#fumetto:before{content:"";position:absolute;right:78px;top:-9px;border:solid transparent;border-width:0 9px 10px;border-bottom-color:var(--carta)}
+#fumetto p{margin:0 0 9px}#fumetto .icona,.scaletta .icona{flex-direction:row;text-align:left;gap:12px;padding:0;font-size:16px}#fumetto .icona svg,.scaletta .icona svg{width:56px;flex:none}#fumetto small,.scaletta small{display:block;font-size:14px;opacity:.85;margin-top:2px}
 
 main{flex:1;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:0 14px 20px;align-content:start}
 .vano{background:var(--panno);border-radius:12px;padding:16px 8px 14px;box-shadow:inset 0 9px 9px -4px #2a190f73,inset 5px 0 7px -4px #2a190f40,inset -2px 0 4px -2px #2a190f33,0 2px 0 var(--noce-ch)}
-h2{font:400 21px/1.1 "Gilda Display",Georgia,serif;margin:0 0 11px 12px}
+.vano h2{margin:0 0 11px 12px}
+h2{font:400 21px/1.1 "Gilda Display",Georgia,serif;margin:0}
 .icone{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 2px}
-.icona{display:flex;flex-direction:column;align-items:center;gap:7px;padding:2px;font-size:13px;line-height:1.2;text-align:center;border-radius:14px;touch-action:manipulation}
+.icona{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;padding:2px;font-size:13px;line-height:1.2;text-align:center;border-radius:14px;touch-action:manipulation}
 .icona svg{width:min(64px,17vw);aspect-ratio:1;border-radius:23%;display:block;box-shadow:0 1px 1px #2a190f55,0 5px 9px #2a190f4d;transition:transform .16s var(--e),filter .16s}
 .icona:active svg{transform:scale(.9);filter:brightness(.82)}
 .icona span{max-width:100%;overflow-wrap:break-word;text-wrap:balance}
+.icona small{display:block;font-size:11.5px;line-height:1.2;margin-top:1px;opacity:.82}
 
-#fronte{position:sticky;bottom:0;background:var(--noce-ch);border-top:4px solid #96705a;box-shadow:0 -8px 14px #1c100a66;display:flex;justify-content:center;align-items:center;min-height:74px;padding:11px 14px max(11px,env(safe-area-inset-bottom,0px));border-radius:14px 14px 0 0}
+#fronte{margin-top:auto;position:sticky;bottom:0;background:var(--noce-ch);border-top:4px solid #96705a;box-shadow:0 -8px 14px #1c100a66;display:flex;justify-content:center;align-items:center;min-height:74px;padding:11px 14px max(11px,env(safe-area-inset-bottom,0px));border-radius:14px 14px 0 0}
 #recenti{display:flex;gap:clamp(16px,6vw,30px);justify-content:center}
 #recenti:empty{display:none}#recenti:not(:empty)+.maniglia{display:none}
-#recenti .icona{padding:0}#recenti .icona span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#recenti .icona{padding:0}#recenti .nuovo{display:none}#recenti .icona span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #recenti .icona svg{width:min(56px,15vw)}
 .maniglia{width:130px;height:17px;border-radius:9px;background:var(--ottone);box-shadow:inset 0 4px 0 #f0d59b,0 5px 0 #35221a80}
 
@@ -34,22 +72,45 @@ h2{font:400 21px/1.1 "Gilda Display",Georgia,serif;margin:0 0 11px 12px}
 #aperta{height:100vh;height:100dvh}
 .barra{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:46px;flex:none;background:var(--noce-sc);color:var(--carta);padding:0 6px;z-index:2;font-size:15px}
 .barra strong{font:400 18px/1 "Gilda Display",Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.barra button,.barra a{display:flex;align-items:center;gap:4px;height:46px;padding:0 8px}.barra a{justify-self:end}
+.barra button,.barra a{display:flex;align-items:center;gap:4px;height:46px;padding:0 8px}.lato{justify-self:end;display:flex}
+#stella{width:44px;justify-content:center}#stella svg{width:23px;stroke-width:1.8}#stella[aria-pressed=true] svg{fill:var(--ottone);stroke:var(--ottone)}#dove{max-width:27vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .barra svg{width:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #posto{height:calc(100% - 46px)}
 #attesa{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:var(--tinta,#4a3125);text-align:center;padding:24px;color:#fff;transform-origin:0 0;overflow:hidden}
 #attesa.ferma{inset:46px 0 0}
-#attesa.chiara{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:var(--tinta,#4a3125);text-align:center;padding:24px;color:#fff;transform-origin:0 0;overflow:hidden}
-#attesa.ferma{inset:46px 0 0}
+#attesa.chiara{color:var(--ink)}
 #grande svg{width:128px;border-radius:29px;display:block;box-shadow:0 10px 24px #0005}
 #dice{margin:0;font-size:17px;max-width:30ch}
 #vai{background:var(--carta);color:var(--ink);border-radius:26px;padding:14px 26px;font-weight:600}
+/* i fogli: cerca, cosa giochiamo, serata */
+.foglio{border:0;padding:0;margin:auto auto 0;width:min(100%,620px);max-width:none;height:calc(100% - max(28px,env(safe-area-inset-top,0px) + 10px));max-height:900px;background:var(--carta);color:var(--ink);border-radius:18px 18px 0 0;overflow:hidden}
+.foglio[open]{display:flex;flex-direction:column}.foglio::backdrop{background:#1c100ab8}
+.testa{display:flex;align-items:center;justify-content:space-between;padding:14px 8px 8px 20px}dialog .testa h2{font-size:28px;outline:0}
+.via{width:48px;height:48px;display:grid;place-items:center}.via svg{width:24px;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.corpo{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 20px calc(28px + env(safe-area-inset-bottom,0px));position:relative}
+.corpo p{margin:0 0 12px;line-height:1.45}.corpo h3{font:400 21px/1.2 "Gilda Display",Georgia,serif;margin:20px 0 10px}
+input{font:inherit;font-size:17px;color:inherit;width:100%;min-height:50px;border-radius:11px;border:2px solid var(--panno-sc);background:#fffaf0;padding:8px 14px;appearance:none}input:focus{outline:0;border-color:var(--ottone-sc)}
+#f-cerca .corpo{padding:0 12px 28px}#f-cerca input{margin:0 8px 12px;width:calc(100% - 16px);position:sticky;top:0;z-index:2}.esito{padding:0 8px}.esito:empty{display:none}
+.scelte{display:flex;flex-wrap:wrap;gap:8px}.scelte button,.chi button{min-height:44px;min-width:46px;padding:0 15px;border-radius:10px;background:#eadcc6}.scelte button[aria-pressed=true],.chi button[aria-pressed=true]{background:var(--noce);color:var(--carta)}
+.grosso{display:grid;place-items:center;width:100%;min-height:54px;border-radius:13px;background:var(--ottone);color:var(--ink);font-weight:600;font-size:17px;margin-top:24px;padding:0 16px;box-shadow:0 3px 0 var(--ottone-sc)}.grosso:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ottone-sc)}.grosso:disabled{background:var(--panno);box-shadow:none;cursor:default}
+.leggero,.detto button{min-height:46px;display:block;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--ottone-sc)}
+.uscito{text-align:center;padding-top:14px}.finestra{width:168px;height:168px;margin:0 auto 18px;border-radius:40px;overflow:hidden;box-shadow:0 0 0 6px var(--ottone),0 3px 0 6px var(--ottone-sc),0 14px 26px #2a190f59}.striscia svg{display:block;width:168px;height:168px}
+.detto h3{font-size:30px;margin:0 0 4px}.detto p{margin:0 0 6px}.detto .grosso{margin:18px 0 8px;grid-auto-flow:row;border-radius:13px}.detto button{display:inline-block;margin:0 12px}
+.nomi{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px}.nomi label{position:relative}.nomi button{position:absolute;right:2px;top:3px;width:44px;height:44px;font-size:22px}
+.scaletta,.classifica{list-style:none;margin:0;padding:0}.scaletta{display:grid;gap:10px}.scaletta li{background:#eee1cd;border-radius:14px;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 8px;align-items:center}.scaletta li.ora{box-shadow:0 0 0 3px var(--ottone)}
+.cambia{min-height:44px;padding:0 8px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--ottone-sc);font-size:15px}
+.chi{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:7px;align-items:center}.chi span{font-size:15px;margin-right:3px}.chi button{background:var(--carta);padding:0 13px}
+.classifica li{display:grid;grid-template-columns:minmax(80px,auto) 1fr 28px;align-items:center;gap:10px;min-height:36px}.classifica i{height:12px;border-radius:6px;background:var(--ottone);min-width:3px}.classifica b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.vince{text-align:center;padding:6px 0 18px}.vince svg{width:92px}.vince p{margin:4px 0 0}.vince h3{font-size:32px;margin:0}
 body.dentro{overflow:hidden;background:var(--noce-sc)}
 
 @media(min-width:700px){
-  header{padding:34px 30px 0}main{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:0 26px 28px}
+  header{padding:34px 30px 0}#viste{right:30px;top:22px}#micio{width:138px;margin-right:8px}#attrezzi{margin:0 26px 18px;padding:12px 14px}#attrezzi button{flex:0 1 auto;padding:0 22px}#installa{margin-left:auto}
+  [data-vista=mobile] main{grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-flow:row;grid-auto-rows:minmax(128px,150px);gap:12px;margin:0 26px 26px;padding:14px}.buco,.buco:last-child:nth-child(odd){grid-column:span var(--s)}.cartellino{font-size:22px}
+  .fodera{padding:42px 26px 40px;min-height:320px}.fodera .icone,#vani .vano.largo .icone{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}.foglio{margin:auto;border-radius:18px;height:min(100% - 60px,820px)}
+  main{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;gap:16px;padding:0 26px 28px}
   .vano{padding:24px 16px 24px}.vano.largo{grid-column:1/-1}.vano.largo .icone{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
   .icona{font-size:14px}.icona svg{width:76px}h2{font-size:23px}
 }
-@media(hover:hover){.icona:hover svg{transform:translateY(-4px)}.icona:active svg{transform:scale(.93)}}
+@media(hover:hover){.cass:hover{transform:translateY(3px) scale(1.015)}.icona:hover svg{transform:translateY(-4px)}.icona:active svg{transform:scale(.93)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
