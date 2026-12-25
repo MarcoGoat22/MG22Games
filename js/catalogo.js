@@ -1032,6 +1032,24 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/romanzo/"
+   },
+   {
+    "id": "infronte",
+    "tinta": "#ffd400",
+    "nome": "Ce l'hai in fronte",
+    "come": "Heads Up!",
+    "dice": "Telefono in fronte: l'altro racconta, mima o fa i rumori",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 8,
+    "voglia": [
+     "ridere",
+     "parlare"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/infronte/"
    }
   ]
  },
