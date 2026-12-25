@@ -1,0 +1,64 @@
+(() => {
+  const { $, suono } = B, g = () => B.S.g, L = () => B.S.lib, N = { 5: 'cinque', 6: 'sei' };
+  const SI = {}; for (const k of [5, 6]) { SI[k] = new Set(PAR.da[k].split(' ')); for (let i = 0; i < PAR.si[k].length; i += k) SI[k].add(PAR.si[k].slice(i, i + k)); PAR.da[k] = PAR.da[k].split(' '); }
+  const MODI = { gio: ['Del giorno', 5, 6, 1], cin: ['Cinque lettere', 5, 6, 1], sei: ['Sei lettere', 6, 6, 1], due: ['Due piatti', 5, 7, 2], cat: ['A catena', 5, 6, 1] };
+  const M = q => MODI[q.m], norm = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  // prima le lettere al posto giusto, poi quelle spostate, senza contarle due volte
+  function esito(t, p) { const o = Array(p.length).fill('n'), r = {}; for (let i = 0; i < p.length; i++) t[i] === p[i] ? o[i] = 'g' : r[p[i]] = (r[p[i]] || 0) + 1; for (let i = 0; i < p.length; i++) if (o[i] !== 'g' && r[t[i]]) { o[i] = 'p'; r[t[i]]--; } return o; }
+  // parole senza ripetizioni: un mazzo mescolato per ogni lunghezza, ricordato
+  function pesca(k) { const l = L(); if (!l.mazzo[k]?.length) l.mazzo[k] = B.mischia(PAR.da[k].map((_, i) => i)); return PAR.da[k][l.mazzo[k].pop()]; }
+  const delGiorno = d => { const a = B.mischia(PAR.da[5], B.semi(2026)); return a[(d % a.length + a.length) % a.length]; };
+  let occ = false;
+
+  function nuova(m) { const [, k, , np] = MODI[m]; B.S.g = { m, p: m === 'gio' ? [delGiorno(B.giorno())] : Array.from({ length: np }, () => pesca(k)), t: [], s: '', d: B.giorno(), cat: 0 }; B.vai('gioca'); }
+  const presa = (q, i) => q.t.indexOf(q.p[i]);
+  const riga = (t, p, cl, k) => `<div class="r ${cl}">${Array.from({ length: k }, (_, i) => `<i class="${t.e ? t.e[i] : t.s[i] ? 's' : ''}" style="--i:${i}">${(t.s[i] || '').toUpperCase()}</i>`).join('')}</div>`;
+  function piatti(q, gira = -1, festa = false) {
+    const [, k, n, np] = M(q); return q.p.map((p, j) => { const pr = presa(q, j); let h = ''; for (let i = 0; i < n; i++) { const vis = i < q.t.length && (pr < 0 || i <= pr), at = i === q.t.length && pr < 0 && !q.fine; h += riga({ s: vis ? q.t[i] : at ? q.s : '', e: vis ? esito(q.t[i], p) : null }, p, vis && i === gira ? 'gira' : vis && festa && i === pr ? 'festa' : '', k); } return `<div class="pia ${pr >= 0 && gira < 0 ? 'ok' : ''}">${h}</div>`; }).join(''); }
+  const TA = ['qwertyuiop', 'asdfghjkl', '<zxcvbnm>'], VAL = { g: 3, p: 2, n: 1 }, COL = { g: '#2c8a4b', p: '#f5b82e', n: '#b3bdd1', undefined: '#e3e9f5' };
+  function tasti(q) { const st = q.p.map((p, j) => { const o = {}, pr = presa(q, j); q.t.forEach((t, i) => { if (pr >= 0 && i > pr) return; esito(t, p).forEach((e, z) => { if (!o[t[z]] || VAL[e] > VAL[o[t[z]]]) o[t[z]] = e; }); }); return o; });
+    return TA.map((r, i) => `<div>${i === 1 ? '<span class="h"></span>' : ''}${[...r].map(c => { if (c === '<') return '<button class="z" data-a="invio">Invio</button>'; if (c === '>') return '<button class="z" data-a="canc" aria-label="Cancella una lettera"><svg viewBox="0 0 24 24"><path d="M9 5h11v14H9l-6-7ZM12 9.500l5 5m0-5-5 5"/></svg></button>'; const a = st.map(o => o[c]); if (a.length === 1) return `<button class="${a[0] || ''}" data-a="let" data-v="${c}">${c.toUpperCase()}</button>`; const u = a[0] === a[1]; return `<button class="${u ? a[0] || '' : 'd'}" style="--s1:${COL[a[0]]};--s2:${COL[a[1]]}" data-a="let" data-v="${c}">${c.toUpperCase()}</button>`; }).join('')}${i === 1 ? '<span class="h"></span>' : ''}</div>`).join(''); }
+  function misura() { const e = $('.vass'), q = g(); if (!e || !q) return; const [, k, n, np] = M(q), W = e.clientWidth, H = e.clientHeight, gp = np > 1 ? 4 : 6, d = Math.min(62, ((W - 10 * (np - 1)) / np - 30 - gp * (k - 1)) / k, (H - 30 - gp * (n - 1)) / n); e.style.setProperty('--d', Math.floor(d) + 'px'); B.$$('.pia').forEach(x => x.style.setProperty('--g', gp + 'px')); }
+  function rifai(gira, festa) { const q = g(); if (!$('.vass')) return; $('.vass').innerHTML = piatti(q, gira, festa); misura(); }
+  function lettera(c) { const q = g(); if (occ || !q || q.fine || B.S.f !== 'gioca' || !$('#velo').hidden) return; if (q.s.length < M(q)[1]) { q.s += c; B.salva(); suono.nota(500 + q.s.length * 40, 0, .05, .04); rifai(); } }
+  function canc() { const q = g(); if (occ || !q || q.fine) return; q.s = q.s.slice(0, -1); B.salva(); rifai(); suono.nota(300, 0, .05, .03); }
+  function scuoti(t) { const n = g().t.length; B.$$('.pia').forEach(p => { const r = p.children[n]; if (r) { r.classList.remove('no'); void r.offsetWidth; r.classList.add('no'); } }); B.dico(t); suono.male(); B.vibra(30); }
+  function invio() {
+    const q = g(); if (occ || !q || q.fine || !$('#velo').hidden) return; const [, k, n] = M(q); if (q.s.length < k) return scuoti(`Servono ${N[k]} lettere`); if (!SI[k].has(q.s)) return scuoti('Questa parola non la conosco'); if (q.t.includes(q.s)) return scuoti('L\'hai già provata');
+    q.t.push(q.s); q.s = ''; const i = q.t.length - 1; q.fine = q.p.every((_, j) => presa(q, j) >= 0) || q.t.length >= n; const vince = q.p.every((_, j) => presa(q, j) >= 0); if (q.fine) q.v = vince; occ = true; if (q.m === 'cat' && vince) q.fine = false; B.salva(); rifai(i);
+    const e = esito(q.t[i], q.p[0]); for (let z = 0; z < k; z++) suono.nota({ g: 660, p: 520, n: 330 }[e[z]], .2 + z * .13, .1, .06);
+    setTimeout(() => { occ = false; if (g() !== q || B.S.f !== 'gioca') return; $('.tas').innerHTML = tasti(q); const f = q.p.some((_, j) => presa(q, j) === i); rifai(-1, f); if (f) { suono.bene(); B.vibra([20, 40, 20]); }
+      if (q.m === 'cat' && vince) { q.cat++; occ = true; B.dico(B.uno(['Buona!', 'Un altro cucchiaio', 'Che fame!', 'Avanti così'])); return setTimeout(() => { occ = false; if (g() !== q) return; q.t = [q.p[0]]; q.p = [pesca(5)]; if (q.t[0] === q.p[0]) q.p = [pesca(5)]; B.salva(true); B.disegna(true); }, 1300); }
+      if (q.fine) setTimeout(() => g() === q && fine(), vince ? 900 : 500); }, k * 130 + 330);
+  }
+  const FR = [['Al primo colpo. Hai sbirciato nella pentola?', 'Due cucchiai e via!', 'Che palato fino.', 'Buona, e ancora calda.', 'Tiepida, ma buona.', 'All\'ultimo cucchiaio!', 'Raschiando il piatto!'], ['La nonna scuote la testa, ma ti fa il bis.', 'Si è sciolta nel brodo.', 'Era lì sul fondo del piatto.']];
+  function fine() {
+    const q = g(), l = L(), [t, k, n] = M(q); if (!q.reg) { q.reg = true; if (q.m === 'cat') q.rec = B.segna('cat', q.cat > 0, q.cat); else { B.segna(q.m, q.v, 0); const d = l.di[q.m] ||= []; const i = q.v ? q.t.length : 0; d[i] = (d[i] || 0) + 1; if (q.m === 'gio') l.gio = { d: q.d, q: { m: 'gio', p: q.p, t: q.t, s: '', d: q.d, v: q.v, fine: true, reg: true } }; } B.salva(true); q.v ? suono.folla() : suono.male(); }
+    const st = B.st(q.m), d = l.di[q.m] || [], mx = Math.max(1, ...d.slice(1).map(x => x || 0)); let h;
+    if (q.m === 'cat') h = `<h2>${q.rec ? 'Nuovo record' : 'Fine della catena'}</h2><p class="par">${q.cat}</p><p class="cen">${q.cat === 1 ? 'parola mangiata di fila' : 'parole mangiate di fila'}. L'ultima era <b>${q.p[0].toUpperCase()}</b>. Il tuo record è ${st.r}.</p>`;
+    else h = `<p class="par ${q.v ? '' : 'no'}">${q.p.map(x => x.toUpperCase()).join('<br>')}</p><p class="cen">${q.v ? FR[0][q.t.length - 1] : q.fr ||= B.uno(FR[1])}</p><div class="num"><span><b>${st.g}</b>partite</span><span><b>${st.g ? Math.round(st.v / st.g * 100) : 0}%</b>indovinate</span><span><b>${st.s}</b>di fila</span></div><ol class="ist" aria-label="In quanti tentativi">${Array.from({ length: n }, (_, i) => `<li class="${q.v && q.t.length === i + 1 ? 'q' : ''}">${i + 1}<span style="--w:${(d[i + 1] || 0) / mx * 100}%">${d[i + 1] || 0}</span></li>`).join('')}</ol>`;
+    h += q.m === 'gio' ? `<div class="due">${B.b('copia', 'Copia i pallini', 'ro')}${B.b('gioca', 'Gioca ancora', '', 'cin')}</div><p class="cen">Domani ce n'è un'altra.</p>` : B.b('gioca', q.m === 'cat' ? 'Ricomincia' : 'Un altro piatto', 'ro', q.m); B.apri(h + B.b('_casa', 'Torna all\'inizio', 'sec'));
+  }
+  async function copia() { const q = g(), s = `Pastina del giorno ${q.d}: ${q.v ? q.t.length : 'X'}/6\n` + q.t.map(t => esito(t, q.p[0]).map(e => ({ g: '🟢', p: '🟡', n: '⚪' })[e]).join('')).join('\n'); try { await navigator.clipboard.writeText(s); B.dico('Copiato: incollalo dove vuoi'); } catch { const t = document.createElement('textarea'); t.value = s; document.body.append(t); t.select(); const ok = document.execCommand('copy'); t.remove(); B.dico(ok ? 'Copiato: incollalo dove vuoi' : 'Il telefono non lascia copiare'); } }
+  const PASTA = (t, x, y, r, i, s = 62) => `<g transform="translate(${x} ${y}) rotate(${r})"><text class="l" style="--i:${i}" text-anchor="middle" font-family="Sniglet" font-weight="800" font-size="${s}" fill="#f8d77a" stroke="#a8661a" stroke-width="7" paint-order="stroke" stroke-linejoin="round">${t}</text></g>`;
+  const scena = () => `<svg viewBox="0 0 360 340" aria-hidden="true"><ellipse cx="180" cy="206" rx="172" ry="122" fill="#1f2f5c" opacity=".22"/><ellipse cx="180" cy="190" rx="172" ry="122" fill="#fff" stroke="#1f2f5c" stroke-width="8"/><ellipse cx="180" cy="190" rx="136" ry="92" fill="#dfe6f3"/><ellipse cx="180" cy="196" rx="132" ry="86" fill="#e9962c"/><path d="M52 180C70 110 290 110 308 180C280 138 80 138 52 180Z" fill="#c9761a" opacity=".55"/><g fill="#f6c25a" opacity=".75"><circle cx="92" cy="226" r="9"/><circle cx="252" cy="246" r="7"/><circle cx="272" cy="166" r="6"/><circle cx="120" cy="156" r="6"/></g><g fill="#2c8a4b" stroke="#16552c" stroke-width="3" stroke-linejoin="round"><path d="M196 262q22 -18 42 0q-20 18 -42 0Z"/><path d="M196 262q-20 -16 -38 2q18 14 38 -2Z"/></g>${[['P', 86, 206, -14], ['A', 126, 184, 8], ['S', 161, 208, -6], ['T', 193, 178, 10], ['I', 221, 208, -8], ['N', 252, 184, 7], ['A', 282, 218, 14]].map((a, i) => PASTA(a[0], a[1], a[2], a[3], i, 56)).join('')}<g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".9">${[128, 180, 232].map((x, i) => `<path class="vap" style="animation-delay:${i * -1.300}s" d="M${x} 58q-14 -16 0 -30t0 -30"/>`).join('')}</g></svg>`;
+  addEventListener('resize', misura);
+  addEventListener('keydown', e => { if (B.S?.f !== 'gioca' || e.metaKey || e.ctrlKey) return; if (e.key === 'Enter' && $('#velo').hidden) { e.preventDefault(); invio(); } else if (e.key === 'Backspace') canc(); else { const c = norm(e.key); if (/^[a-z]$/.test(c)) lettera(c); } });
+  const fig = (w, e) => `<div class="r">${[...w].map((c, i) => `<i class="${e[i]}">${c}</i>`).join('')}</div>`;
+  window.__P = { esito, delGiorno };
+  B.avvia({
+    chiave: 'pastina', lib: { mazzo: {}, di: {}, gio: null },
+    viste: {
+      home() { const l = L(), q = g(), f = l.gio?.d === B.giorno() ? l.gio.q : null, r = B.st('cat').r, ap = q && !q.fine && (q.m !== 'gio' || q.d === B.giorno()) ? q : null; return `<div class="v home"><div class="scena">${scena()}</div><div class="menu">${ap ? B.b('riprendi', `Riprendi<small>${M(ap)[0].toLowerCase()}, ${ap.t.length === 1 ? 'un tentativo fatto' : ap.t.length + ' tentativi fatti'}</small>`, 'ro') : ''}${B.b('gioca', `Parola del giorno<small>${f ? f.v ? `presa in ${f.t.length}, serie di ${B.st('gio').s}` : 'domani va meglio' : 'uguale per tutti'}</small>`, ap ? '' : 'ro', 'gio')}<div class="due">${B.b('gioca', 'Cinque lettere', 'sec', 'cin')}${B.b('gioca', 'Sei lettere', 'sec', 'sei')}${B.b('gioca', 'Due piatti<small>due parole insieme</small>', 'sec', 'due')}${B.b('gioca', `A catena<small>${r ? 'record ' + r : 'finché ce la fai'}</small>`, 'sec', 'cat')}</div><button class="link" data-a="regole">Come si gioca</button></div></div>`; },
+      gioca() { const q = g(); return `<div class="v gioco"><div class="su"><b>${q.m === 'cat' ? `Catena: ${q.cat}` : M(q)[0]}</b></div><div class="vass">${piatti(q)}</div><div class="tas">${tasti(q)}</div></div>`; }
+    },
+    dopo: { gioca() { occ = false; misura(); const q = g(); if (q.fine) setTimeout(() => g() === q && fine(), 250); } },
+    regole: [
+      [fig('BRODO', 'sssss'), 'Pesca la parola', 'Nel piatto c\'è una parola nascosta. Scrivine una vera, della stessa lunghezza, e guarda che colore prendono le lettere.'],
+      [fig('BRODO', 'gpnnn'), 'Basilico e zafferano', 'Verde: la lettera è al posto giusto. Giallo: c\'è, ma in un altro posto. Grigia: non c\'è.'],
+      [fig('PASTA', 'ggggg'), 'Sei cucchiaiate', 'Hai sei tentativi, sette con due piatti. Nella catena la parola trovata diventa il primo tentativo di quella dopo. Gli accenti non contano.']
+    ],
+    fonte: 'Parole accettate: FrequencyWords di Hermit Dave (CC BY-SA 4.0).',
+    azioni: { gioca: m => B.prima(() => { const l = L(), q = g(); if (m === 'gio') { if (l.gio?.d === B.giorno()) { B.S.g = JSON.parse(JSON.stringify(l.gio.q)); return B.vai('gioca'); } if (q?.m === 'gio' && !q.fine && q.d === B.giorno()) return B.vai('gioca'); } nuova(m); }), let: lettera, canc, invio, copia }
+  });
+})();

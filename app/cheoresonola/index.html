@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Che ore sono là?</title>
+<link rel="stylesheet" href="../../font/4c0413833342.css">
+<style>
+/* Base comune delle app: antracite, Playfair Display per i titoli, DM Sans per il resto.
+   Ogni app cambia solo --acc (il suo colore) e aggiunge le sue parti. */
+:root{color-scheme:dark;--bg:#161718;--panel:#1f2022;--up:#27282b;--line:#2f3034;--ink:#ecece9;--mut:#9a9ca2;--acc:#d9d9d6;--bad:#e58a7b;--ok:#93bf9d;
+--serif:"Playfair Display","Didot","Bodoni 72",Georgia,serif;--sans:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--e:cubic-bezier(.2,0,0,1);--navh:64px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100dvh}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1,h2,h3,p{margin:0;font-weight:400}
+h2{font-family:var(--serif);font-size:22px;line-height:1.2;letter-spacing:-.01em}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.num{font-family:var(--serif);font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum","tnum"}
+.mut{color:var(--mut)}.sm{font-size:14px}.row{display:flex;align-items:center;gap:12px}.grow{flex:1}.wrap{flex-wrap:wrap}
+
+/* testata */
+.top{max-width:1120px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.top h1{font-family:var(--serif);font-size:23px;line-height:1.2;letter-spacing:-.01em}
+.tabs{display:flex;gap:4px;margin-left:18px}
+.tabs button{border:0;background:none;color:var(--mut);padding:0 14px;height:44px;border-radius:12px;display:flex;align-items:center;gap:8px;font-size:15px;transition:color .15s,background .15s}
+.tabs svg.i{width:19px;height:19px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-current=page]{color:var(--ink);background:var(--panel)}
+main{max-width:1120px;margin:0 auto;padding:14px 20px 72px;display:block;outline:none}
+main.entra{animation:entra .28s var(--e)}
+@keyframes entra{from{opacity:.2;transform:translateY(6px)}}
+.sec{margin-top:40px}
+.sech{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;min-height:44px}
+.cols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:56px;align-items:start}
+
+/* pulsanti */
+.btn,.ghost{border-radius:12px;min-height:44px;padding:0 18px;font-size:15px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,border-color .15s,color .15s,transform .12s,opacity .15s;white-space:nowrap}
+.btn{border:0;background:var(--acc);color:#161718}
+.btn:hover{opacity:.9}.btn:active,.ghost:active{transform:scale(.97)}
+.btn:disabled{opacity:.4;cursor:default}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink);font-weight:400}
+.ghost:hover{border-color:var(--mut)}
+.ghost.bad{color:var(--bad)}
+.ico{width:44px;height:44px;border:0;background:none;border-radius:50%;display:grid;place-items:center;color:var(--mut);flex:none;transition:color .15s,background .15s}
+.ico:hover{color:var(--ink);background:var(--panel)}
+.link{border:0;background:none;color:var(--mut);padding:0;min-height:44px;font-size:15px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.link:hover{color:var(--ink)}
+.wide{width:100%}
+
+/* campi */
+.f{display:block;margin-top:18px}
+.f>span,.lab{display:block;color:var(--mut);font-size:14px;margin-bottom:7px}
+.in{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:0 14px;font-size:16px;outline:none;transition:border-color .15s;appearance:none}
+textarea.in{padding:12px 14px;min-height:92px;resize:vertical;line-height:1.5}
+select.in{background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(-45deg,transparent 50%,var(--mut) 50%);background-size:6px 6px;background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px;background-repeat:no-repeat;padding-right:38px}
+.in:focus{border-color:var(--acc)}
+.in::placeholder{color:#75777d}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:none;border-radius:99px;min-height:44px;padding:0 16px;font-size:15px;display:inline-flex;align-items:center;gap:8px;transition:background .15s,border-color .15s,color .15s}
+.chip:hover{border-color:var(--mut)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#161718}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1 1 auto;border:0;background:none;color:var(--mut);min-height:40px;border-radius:9px;font-size:15px;padding:0 12px;transition:background .15s,color .15s}
+.seg button[aria-pressed=true]{background:var(--up);color:var(--ink)}
+.sw{appearance:none;width:50px;height:30px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;flex:none;margin:0;transition:background .2s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:var(--ink);transition:transform .2s var(--e)}
+.sw:checked{background:var(--acc)}.sw:checked::after{transform:translateX(20px);background:#161718}
+
+/* righe di elenco */
+.li{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
+button.li:hover .t{color:var(--acc)}
+.li .t{flex:1;overflow-wrap:anywhere;transition:color .15s}
+.li .t small{display:block;color:var(--mut);font-size:14px;line-height:1.35}
+.nil{color:var(--mut);padding:14px 0;max-width:46ch}
+.bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--acc);transition:width .5s var(--e)}
+
+/* finestra: dal basso sul telefono, al centro sul computer */
+dialog{border:0;padding:0;background:var(--panel);color:var(--ink);border-radius:22px;width:min(480px,calc(100vw - 32px));max-height:min(88dvh,820px);overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 70px rgba(0,0,0,.5);outline:none}
+dialog:focus-visible{outline:none}
+dialog[open]{animation:pop .26s var(--e)}
+@keyframes pop{from{opacity:0;transform:translateY(18px)}}
+dialog::backdrop{background:rgba(8,8,9,.62)}
+.shh{position:sticky;top:0;background:var(--panel);z-index:2;display:flex;align-items:center;justify-content:space-between;padding:14px 12px 6px 24px}
+.shb{padding:0 24px 24px}
+.shf{display:flex;gap:10px;margin-top:26px}
+.shf .btn{flex:1}
+
+#toast{position:fixed;left:50%;bottom:26px;translate:-50% 0;z-index:60;background:var(--ink);color:#161718;border-radius:14px;padding:4px 6px 4px 18px;min-height:48px;display:flex;align-items:center;gap:10px;font-size:15px;max-width:calc(100vw - 32px);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .25s var(--e);inset-block-start:auto;margin:0;border:0;width:max-content}
+#toast.on{opacity:1;transform:none;pointer-events:auto}
+#toast button{border:0;background:none;color:#161718;font-weight:600;min-height:40px;padding:0 12px}
+#toast span{padding:8px 12px 8px 0}
+#avviso{max-width:1120px;margin:0 auto;padding:0 20px;color:var(--mut);font-size:14px}
+.load{display:grid;place-items:center;min-height:50vh;color:var(--mut)}
+
+@media(max-width:820px){
+  .top{padding:10px 8px 6px 20px}.top h1{font-size:22px}
+  main{padding:8px 20px calc(var(--navh) + 56px)}
+  .tabs{position:fixed;inset:auto 0 0 0;z-index:20;margin:0;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom));gap:0}
+  .tabs button{flex:1;flex-direction:column;gap:3px;font-size:13px;height:54px;padding:0;justify-content:center;border-radius:12px}
+  .tabs svg.i{width:22px;height:22px}
+  .tabs button[aria-current=page]{background:none;color:var(--acc)}
+  .cols{grid-template-columns:minmax(0,1fr);gap:0}
+  dialog{margin:auto 0 0;width:100vw;max-width:100vw;border-radius:22px 22px 0 0;max-height:92dvh}
+  @keyframes pop{from{transform:translateY(60px);opacity:0}}
+  .shb{padding:0 20px calc(22px + env(safe-area-inset-bottom))}.shh{padding-left:20px}
+  #toast{bottom:calc(var(--navh) + 16px)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
+/* Claude al lavoro */
+.lavora{display:flex;align-items:center;gap:14px;min-height:52px;color:var(--mut)}
+.lavora i{width:10px;height:10px;border-radius:50%;background:var(--acc);flex:none;animation:batte 1.5s ease-in-out infinite}
+@keyframes batte{50%{transform:scale(.55);opacity:.5}}
+.mic[aria-pressed=true]{background:var(--acc);color:#161718}
+.indietro{display:inline-flex;align-items:center;gap:4px;margin-left:-6px;border:0;background:none;color:var(--mut);min-height:44px;padding:0 10px 0 0}
+.indietro:hover{color:var(--ink)}
+.titolo{font-family:var(--serif);font-size:clamp(32px,8vw,48px);line-height:1.08;letter-spacing:-.02em;overflow-wrap:anywhere;text-wrap:balance}
+:root{--acc:#f4c27a}
+.ora{margin-top:22px}
+.ora .su{display:flex;align-items:flex-end;gap:12px}
+.ora .su>button{flex:1;min-width:0;border:0;background:none;padding:0;text-align:left;min-height:44px}
+.ora .su b{display:block;font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.15;overflow-wrap:anywhere}
+.ora .su small{color:var(--mut);font-size:14px}
+.ora .h{font-family:var(--serif);font-size:42px;line-height:1;font-feature-settings:"lnum","tnum";white-space:nowrap;text-align:right}
+.ora .h small{display:block;font-family:var(--sans);font-size:14px;line-height:1.2;color:var(--mut);margin-bottom:3px}
+.stri{position:relative;height:74px;border-radius:16px;margin-top:9px;overflow:hidden;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.stri svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stri span{position:absolute;bottom:7px;transform:translateX(-50%);font-size:13px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.65);pointer-events:none;font-feature-settings:"tnum"}
+.stri em{position:absolute;top:6px;font-style:normal;font-size:13px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.65);padding-left:6px;border-left:1.5px solid rgba(255,255,255,.75);height:18px;line-height:18px;pointer-events:none;white-space:nowrap}
+.ago{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.35);pointer-events:none}
+.ago::before{content:"";position:absolute;top:50%;left:50%;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.5);transform:translate(-50%,-50%)}
+.buo{position:absolute;bottom:0;height:5px;background:var(--acc);pointer-events:none}
+.frase{font-size:19px;line-height:1.4;margin-top:12px;max-width:52ch}
+.frase b{color:var(--acc);font-weight:500}
+.cors{width:100%;accent-color:var(--acc);height:44px;margin-top:8px}
+.gg{display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.gg .t{flex:1;font-size:17px;min-width:120px}
+.volo{display:block;width:100%;height:auto;margin-top:18px;border-radius:18px;background:#1b2338}
+.tratta{border-top:1px solid var(--line);padding:16px 0}
+.tratta .r{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.tratta .f{margin:0}
+.tratta .cit{display:flex;width:100%;min-height:52px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;background:none;padding:0 14px;font-size:18px;text-align:left}
+.gros{font-family:var(--serif);font-size:clamp(40px,11vw,58px);line-height:1.05;margin-top:20px;font-feature-settings:"lnum"}
+</style></head><body><script>
+/* Base comune delle app: elementi, date, dati, finestre, schede. */
+const $=s=>document.querySelector(s);
+
+/* crea un elemento: el('button',{class:'btn',onclick:f},'Testo'). Il testo entra sempre come testo, mai come HTML */
+function el(tag,at,...kids){
+  const n=document.createElement(tag);
+  for(const k in at||{}){const v=at[k];if(v==null||v===false)continue;
+    if(k.startsWith('on'))n.addEventListener(k.slice(2),v);
+    else if(k==='style')n.style.cssText=v;
+    else if(k==='value')n.value=v;
+    else if(k==='checked')n.checked=v;
+    else n.setAttribute(k,v===true?'':v)}
+  n.append(...kids.flat(9).filter(x=>x!=null&&x!==false));
+  return n}
+const SVG='http://www.w3.org/2000/svg';
+function sv(tag,at,...kids){const n=document.createElementNS(SVG,tag);for(const k in at||{})if(at[k]!=null)k.startsWith('on')?n.addEventListener(k.slice(2),at[k]):n.setAttribute(k,at[k]);n.append(...kids.flat(9).filter(x=>x!=null&&x!==false));return n}
+const ICONE={
+  piu:'M12 5v14M5 12h14',meno:'M5 12h14',chiudi:'M6 6l12 12M18 6L6 18',ok:'M5 12.5l4.5 4.5L19 7.5',sx:'M15 5l-7 7 7 7',dx:'M9 5l7 7-7 7',giu:'M5 9l7 7 7-7',su:'M5 15l7-7 7 7',
+  opz:'M4 7h9M19 7h1M4 17h1M11 17h9M16 4.5v5M8 14.5v5',cal:'M5 6h14v14H5zM5 10.5h14M9 3.5V7M15 3.5V7',lista:'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',
+  oggi:'M12 4a8 8 0 100 16 8 8 0 000-16zM12 8v4.5l3 2',grafo:'M5 20V11M12 20V4M19 20v-6',matita:'M4 20l1-4L16.5 4.5l3 3L8 19zM14 7l3 3',cestino:'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',
+  play:'M8 5l11 7-11 7z',pausa:'M8.5 5v14M15.5 5v14',avanti:'M6 5l9 7-9 7zM18.5 5v14',stop:'M7 7h10v10H7z',cerca:'M11 5a6 6 0 100 12 6 6 0 000-12zM15.5 15.5L20 20',copia:'M9 9h11v11H9zM15 9V4H4v11h5',
+  dado:'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.500'};
+const ic=(n,at)=>sv('svg',{class:'i',viewBox:'0 0 24 24','aria-hidden':'true',...at},sv('path',{d:ICONE[n]||n}));
+
+/* ---------- date (sempre ora locale) ---------- */
+const p2=n=>String(n).padStart(2,'0');
+const dk=(d=new Date())=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const kd=k=>new Date(k+'T12:00');
+const piuG=(k,n)=>{const d=kd(k);d.setDate(d.getDate()+n);return dk(d)};
+const diffG=(a,b)=>Math.round((kd(b)-kd(a))/864e5);
+const lun=k=>piuG(k,-((kd(k).getDay()+6)%7));
+const fdata=(k,o)=>kd(k).toLocaleDateString('it-IT',o||{weekday:'long',day:'numeric',month:'long'});
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const quando=k=>{const d=diffG(dk(),k);return d===0?'Oggi':d===-1?'Ieri':d===1?'Domani':cap(fdata(k,{weekday:'short',day:'numeric',month:'short'}))};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const pl=(n,uno,tanti)=>n+' '+(n===1?uno:tanti);
+
+/* ---------- memoria del solo dispositivo: può mancare ---------- */
+const loc={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- dati ----------
+   D.c.<raccolta> = {id: documento}. D.set / D.del salvano subito sullo schermo e poi nel database.
+   Finché il database non risponde le modifiche aspettano in coda (anche se si chiude la pagina).
+   Senza database (copia aperta dal computer) tutto resta su questo dispositivo. */
+const D={c:{},app:'',modo:'attesa',pronto:false,coda:{},corso:{},base:{},noto:{},
+  async avvia(app,raccolte,{comune=false}={}){
+    this.app=app;this.racc=raccolte;for(const r of raccolte){this.c[r]={};this.base[r]={}}
+    this.coda=loc.get(app+':coda',{});
+    const timer=setTimeout(()=>{if(!this.pronto){avviso('Non riesco ancora a leggere i dati salvati. Puoi iniziare: appena si collega salvo tutto.');this.vai()}},10000);
+    let db=null,id=null;
+    try{if(self.claude?.use){db=await claude.use('db');if(db&&!comune){id=await (await claude.use('user'))?.id();if(!id)db=null}}}catch(e){db=null}
+    if(!db){clearTimeout(timer);this.modo='locale';for(const r of raccolte)this.base[r]=loc.get(app+':'+r,{});this.svuota();
+      avviso(self.claude?'I dati restano solo su questo dispositivo.':'');this.vai();return}
+    this.db=db;this.radice=comune?'':'data/users/'+id+'/'+app+'/';
+    let mancano=raccolte.length;
+    for(const r of raccolte)db.collection(this.radice+r).onSnapshot(s=>{
+      const o={};s.docs.forEach(d=>o[d.id]=d.data());this.base[r]=o;
+      if(!s.metadata?.fromCache&&!this.noto[r]){this.noto[r]=1;if(!--mancano){clearTimeout(timer);avviso('');this.modo='db';this.svuota();this.vai();return}}
+      if(this.pronto)this.ricalcola(r);
+    },e=>{clearTimeout(timer);avviso('Collegamento ai dati perso. Riapri la pagina per continuare.');this.vai()});
+  },
+  vai(){for(const r of this.racc)this.fondi(r);this.pronto=true;this.cambia?.()},
+  fondi(r){const o={...this.base[r]};for(const k in this.coda)if(k.startsWith(r+'/')){const id=k.slice(r.length+1),v=this.coda[k];if(v===null)delete o[id];else o[id]=v}
+    for(const k in this.corso)if(k.startsWith(r+'/')&&!(k in this.coda)){const id=k.slice(r.length+1),v=this.corso[k];if(v===null)delete o[id];else o[id]=v}
+    this.c[r]=o},
+  ricalcola(r){this.fondi(r);this.cambia?.(r)},
+  set(r,id,v){this.coda[r+'/'+id]=JSON.parse(JSON.stringify(v));this.dopo(r)},
+  del(r,id){this.coda[r+'/'+id]=null;this.dopo(r)},
+  dopo(r){this.fondi(r);loc.set(this.app+':coda',this.coda);clearTimeout(this.t);this.t=setTimeout(()=>this.cambia?.(r),0);this.svuota()},
+  svuota(){
+    if(this.modo==='locale'){const t=new Set();for(const k in this.coda){const i=k.indexOf('/'),r=k.slice(0,i),id=k.slice(i+1);if(!this.base[r])continue;if(this.coda[k]===null)delete this.base[r][id];else this.base[r][id]=this.coda[k];t.add(r)}
+      this.coda={};loc.set(this.app+':coda',null);t.forEach(r=>loc.set(this.app+':'+r,this.base[r]));return}
+    if(this.modo!=='db')return;
+    for(const k in this.coda)if(!(k in this.corso))this.invia(k)},
+  /* un salvataggio alla volta per documento */
+  async invia(k,prova=0){
+    const v=this.coda[k];delete this.coda[k];this.corso[k]=v;
+    try{const d=this.db.doc(this.radice+k);await(v===null?d.delete():d.set(v));
+      const i=k.indexOf('/'),r=k.slice(0,i),id=k.slice(i+1);if(v===null)delete this.base[r][id];else this.base[r][id]=v;
+      delete this.corso[k];loc.set(this.app+':coda',Object.keys(this.coda).length?this.coda:null);
+      if(k in this.coda)this.invia(k)}
+    catch(e){delete this.corso[k];const c=e?.code;
+      if(prova<6&&(!c||c==='unavailable'||c==='resource_exhausted')){if(!(k in this.coda))this.coda[k]=v;this.corso[k]=this.coda[k];
+        setTimeout(()=>{delete this.corso[k];this.invia(k,prova+1)},1200*2**prova)}
+      else{const r=k.slice(0,k.indexOf('/'));this.ricalcola(r);
+        toast(c==='quota_exceeded'?'Spazio pieno: questa modifica non è stata salvata.':'Questa modifica non è stata salvata.')}}},
+  lista(r){return Object.entries(this.c[r]).map(([id,v])=>({...v,id}))},
+  /* impostazioni: un solo documento */
+  imp(){return this.c.imp?.main||{}},
+  setImp(o){this.set('imp','main',{...this.imp(),...o})}
+};
+function avviso(t){const a=$('#avviso');if(a){a.textContent=t;a.hidden=!t}}
+
+/* ---------- messaggio in basso, con "Annulla" ---------- */
+let toT;
+function toast(t,az,f){
+  let n=$('#toast');if(!n){n=el('div',{id:'toast',role:'status'});document.body.append(n)}
+  const casa=$('dialog[open]')||document.body;if(n.parentNode!==casa)casa.append(n);
+  n.replaceChildren(el('span',{},t),...(az?[el('button',{onclick:()=>{f();n.classList.remove('on')}},az)]:[]));
+  void n.offsetWidth;n.classList.add('on');clearTimeout(toT);toT=setTimeout(()=>n.classList.remove('on'),az?6000:2800)}
+
+/* elimina con "Annulla" */
+function elimina(r,id,testo){const v=D.c[r][id];D.del(r,id);toast(testo||'Eliminato','Annulla',()=>D.set(r,id,v))}
+
+/* ---------- finestre ----------
+   finestre.nome=(b)=>({titolo, corpo:[...], salva}) ; b è la bozza: JSON semplice, sopravvive a un aggiornamento della pagina */
+const finestre={};
+let fin=null;
+function apri(nome,b={}){
+  let d=$('#fin');if(!d){d=el('dialog',{id:'fin'});document.body.append(d);
+    d.addEventListener('close',()=>{const c=fin?.chiusa;fin=null;const t=$('#toast');if(t)document.body.append(t);d.replaceChildren();c?.();D.cambia?.()});
+    let giu=false;d.addEventListener('pointerdown',e=>giu=e.target===d);d.addEventListener('click',e=>{if(e.target===d&&giu)d.close()})}
+  fin={nome,b};disegnaFin();if(!d.open)d.showModal();d.scrollTop=0;
+  const a=d.querySelector('[data-primo]');if(a)a.focus();else d.focus()}
+function disegnaFin(){
+  const d=$('#fin'),v=finestre[fin.nome](fin.b),y=d.scrollTop;fin.chiusa=v.chiusa;d.setAttribute('aria-label',v.titolo);
+  const corpo=v.salva?el('form',{class:'shb',novalidate:true,onsubmit:e=>{e.preventDefault();v.salva()}},v.corpo):el('div',{class:'shb'},v.corpo);
+  tieni(d,()=>d.replaceChildren(el('div',{class:'shh'},el('h2',{},v.titolo),el('button',{class:'ico',type:'button','aria-label':'Chiudi',onclick:chiudi},ic('chiudi'))),corpo));
+  d.scrollTop=y}
+const chiudi=()=>$('#fin')?.close();
+/* ridisegna senza perdere il campo in cui si sta scrivendo (serve data-k) */
+function tieni(box,f){
+  const a=document.activeElement,k=a&&box.contains(a)?a.dataset?.k:null,s=k&&'selectionStart'in a?[a.selectionStart,a.selectionEnd]:null,val=k?a.value:null;f();
+  if(k){const n=[...box.querySelectorAll('[data-k]')].find(x=>x.dataset.k===k);if(n){if(val!=null&&n.value!==val&&/INPUT|TEXTAREA/.test(n.tagName)&&n.type!=='checkbox')n.value=val;n.focus({preventScroll:true});try{if(s&&s[0]!=null)n.setSelectionRange(...s)}catch(e){}}}}
+
+/* pezzi per le finestre: scrivono nella bozza b */
+const campo=(lab,b,k,at={})=>el('label',{class:'f'},el('span',{},lab),el(at.righe?'textarea':'input',{class:'in',id:'f-'+k,'data-k':k,autocomplete:'off',...at,righe:null,value:b[k]??'',oninput:e=>{b[k]=e.target.value;at.poi?.()},poi:null}));
+const scelta=(lab,b,k,op,poi)=>el('div',{class:'f',role:'group','aria-label':lab||null},lab?el('span',{},lab):null,el('div',{class:'chips'},op.map(o=>{const[v,t,x]=Array.isArray(o)?o:[o,o];return el('button',{type:'button',class:'chip','data-k':k+':'+v,'aria-pressed':String(b[k]===v),onclick:()=>{b[k]=v;poi?.();disegnaFin()}},x||null,t)})));
+const segm=(op,val,f,lab)=>el('div',{class:'seg',role:'group','aria-label':lab||null},op.map(([v,t])=>el('button',{type:'button','aria-pressed':String(v===val),'data-k':'seg:'+v,onclick:()=>f(v)},t)));
+const piede=(testo,via)=>el('div',{class:'shf'},via?el('button',{type:'button',class:'ghost bad',onclick:via},'Elimina'):null,el('button',{class:'btn',type:'submit'},testo));
+function errore(b,t){b._err=t;disegnaFin()}
+const err=b=>b._err?el('p',{class:'f',role:'alert',style:'color:var(--bad)'},b._err):null;
+
+/* ---------- schede ---------- */
+const App={vista:'',viste:{},
+  avvia({nome,viste,raccolte,comune,prima}){
+    this.viste=viste;this.nome=nome;
+    const h=location.hash.slice(1);this.vista=viste[h]?h:Object.keys(viste)[0];
+    const nav=el('nav',{class:'tabs','aria-label':'Sezioni'},Object.entries(viste).filter(([,v])=>v.titolo).map(([k,v])=>el('button',{'data-v':k,onclick:()=>this.vai(k)},ic(v.icona),v.titolo)));
+    document.body.prepend(el('header',{class:'top'},el('h1',{},nome),nav,el('span',{class:'grow'}),el('div',{id:'az',class:'row',style:'gap:0'}),el('button',{class:'ico','aria-label':'Impostazioni',onclick:()=>apri('imp',{...D.imp()})},ic('opz'))),el('p',{id:'avviso',role:'status',hidden:true}),el('main',{tabindex:'-1'},el('div',{class:'load'},'Apro i tuoi dati')));
+    if(Object.values(viste).filter(v=>v.titolo).length<2){nav.hidden=true;document.body.style.setProperty('--navh','0px')}
+    addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(viste[v]&&v!==this.vista)this.vai(v)});
+    D.cambia=()=>{if(D.pronto)this.disegna()};
+    /* a mezzanotte la pagina passa al giorno nuovo da sola */
+    let g=dk();setInterval(()=>{if(dk()!==g){g=dk();this.giorno?.();this.disegna()}},20000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dk()!==g){g=dk();this.giorno?.();this.disegna()}});
+    const parti=(s)=>{if(s?.vista&&viste[s.vista])this.vista=s.vista;prima?.(s?.extra);D.avvia(nome.toLowerCase().replace(/[^a-z]/g,''),raccolte,{comune}).catch(e=>{console.error(e)});
+      if(s?.fin&&finestre[s.fin.nome]){const c=D.cambia;D.cambia=r=>{D.cambia=c;c(r);apri(s.fin.nome,s.fin.b)}}};
+    const hot=self.claude?.hot;hot?.snapshot?.(()=>({vista:this.vista,fin:fin&&{nome:fin.nome,b:fin.b},extra:this.extra?.()}));
+    hot?.ready?hot.ready(parti):parti(hot?.data)},
+  vai(v){this.vista=v;try{history.replaceState(null,'','#'+v)}catch(e){}this.disegna();scrollTo(0,0);const m=$('main');m.classList.remove('entra');void m.offsetWidth;m.classList.add('entra')},
+  disegna(){if(fin&&fin.viva)disegnaFin();
+    const m=$('main'),v=this.viste[this.vista];
+    document.querySelectorAll('.tabs [data-v]').forEach(b=>b.dataset.v===this.vista?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+    tieni(m,()=>m.replaceChildren(...[v.vista()].flat(9).filter(Boolean)));v.dopo?.()}};
+
+
+/* ===== Coda della base per le app che non usano l'aiuto di un'intelligenza artificiale =====
+   Prende il posto di ai.js e delle impostazioni comuni quando nella cartella dell'app c'è il file «offline» (vedi unisci.sh).
+   Tutto funziona anche senza internet e fuori dall'account: i dati stanno nel database se c'è, altrimenti nel dispositivo. */
+ICONE.indietro='M15 6l-6 6 6 6';ICONE.condividi='M12 15V4M8 7.500L12 3.500l4 4M6 11H5v9h14v-9h-1';ICONE.cuore='M12 20s-7.500-4.600-7.500-10A4.300 4.300 0 0112 7.200 4.300 4.300 0 0119.500 10c0 5.400-7.500 10-7.500 10z';
+const alto=t=>{if(!t)return;t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};
+const fermo=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const norma=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+async function copia(t,ok){try{await navigator.clipboard.writeText(t);return ok?.(),true}catch(e){
+  const a=el('textarea',{style:'position:fixed;opacity:0;top:0',value:t});($('dialog[open]')||document.body).append(a);a.select();let r=false;try{r=document.execCommand('copy')}catch(e){}a.remove();r?ok?.():toast('Non riesco a copiare: tieni premuto sul testo');return r}}
+/* manda un testo a un'altra app (telefono) o lo copia */
+async function manda(testo,titolo){if(matchMedia('(pointer:coarse)').matches&&navigator.share){try{await navigator.share({title:titolo,text:testo});return}catch(e){if(e?.name==='AbortError')return}}copia(testo,()=>toast('Copiato, incollalo dove vuoi'))}
+/* un file: prima la via dell'artefatto, poi quella del telefono, poi quella del computer */
+async function salvaFile(nome,testo){
+  let dl=null;try{dl=await self.claude?.use?.('downloads')}catch(e){}
+  if(dl){try{await dl.save({filename:nome,data:testo});return}catch(e){if(/declin|cancel|abort/i.test((e?.code||'')+(e?.message||'')))return}}
+  if(self.claude?.use){copia(testo,()=>toast('Copiato: incollalo dove vuoi'));return}
+  const f=new File([testo],nome,{type:nome.endsWith('.ics')?'text/calendar':'application/json'});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch(e){if(e?.name!=='AbortError')toast('Non riesco a salvare il file')}return}
+  const a=el('a',{href:URL.createObjectURL(f),download:nome});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
+/* un file che non è testo (pdf, immagine). ritorna true se è stato consegnato */
+async function salvaBlob(nome,b){
+  let dl=null;try{dl=await self.claude?.use?.('downloads')}catch(e){}
+  if(dl){try{await dl.save({filename:nome,data:b});return true}catch(e){const c=e?.code||'';if(c==='declined')return false;toast(c==='host_unavailable'?'Qui non si possono salvare file: apri l\'app dal browser':c==='rate_limited'?'Aspetta un momento e riprova':'Non riesco a salvare il file');return false}}
+  if(self.claude?.use){toast('Qui non si possono salvare file: apri l\'app dal browser');return false}
+  const f=new File([b],nome,{type:b.type});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return true}catch(e){if(e?.name==='AbortError')return false}}
+  const a=el('a',{href:URL.createObjectURL(b),download:nome});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),20000);return true}
+/* giorni nel calendario del telefono: [{id, k 'AAAA-MM-GG', t titolo, anno: torna ogni anno, sett: avviso anche una settimana prima}]. Avvisi alle 9 */
+function calendario(nome,ev){const g=k=>k.replace(/-/g,''),q=t=>t.replace(/([\\;,])/g,'\\$1').replace(/\s+/g,' '),av=(t,x)=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+q(x),'TRIGGER:'+t,'END:VALARM'];
+  const r=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//'+D.app+'//IT',...ev.flatMap(e=>['BEGIN:VEVENT','UID:'+e.id+'@'+D.app,'DTSTAMP:'+g(dk())+'T000000Z','DTSTART;VALUE=DATE:'+g(e.k),'DTEND;VALUE=DATE:'+g(piuG(e.k,1)),'SUMMARY:'+q(e.t),...(e.anno?['RRULE:FREQ=YEARLY'+(e.fine2?';BYMONTH=2;BYMONTHDAY=-1':'')]:[]),...(e.sett?av('-P6DT15H','Tra una settimana: '+e.t):av('-PT15H','Domani: '+e.t)),...av('PT9H',e.t),'END:VEVENT']),'END:VCALENDAR'];
+  /* righe corte, come vuole il formato */
+  return salvaFile(nome+'.ics',r.map(x=>x.replace(/(.{60})(?=.)/gu,'$1\r\n ')).join('\r\n')+'\r\n')}
+/* rimette i dati di una copia: aggiunge e aggiorna, non cancella niente. Accetta solo raccolte di questa app */
+async function rimetti(file){let o;try{o=JSON.parse(await file.text())}catch(e){toast('Questo file non è una copia dei dati');return}
+  let n=0;for(const r of D.racc)if(o?.[r]&&typeof o[r]==='object')for(const id in o[r])if(/^[\w\-]{1,80}$/.test(id)&&o[r][id]&&typeof o[r][id]==='object'){D.set(r,id,o[r][id]);n++}
+  chiudi();toast(n?'Dati rimessi a posto':'In questo file non c\'è niente per questa app')}
+function impComuni(){
+  const inst=el('button',{type:'button',class:'li',hidden:true},el('span',{class:'t'},'Installa sul computer',el('small',{},'Si apre come una app, con la sua finestra')));
+  (async()=>{try{const d=await self.claude?.use?.('desktop');if(d?.install&&await d.install.state()==='available'){inst.hidden=false;inst.onclick=()=>d.install.request()}}catch(e){}})();
+  const f=el('input',{type:'file',id:'f-copia',accept:'.json,application/json',hidden:true,onchange:e=>{const x=e.target.files[0];if(x)rimetti(x)}});
+  return el('div',{class:'f'},inst,el('button',{type:'button',class:'li',onclick:()=>salvaFile(D.app+'-'+dk()+'.json',JSON.stringify(D.c,null,1))},el('span',{class:'t'},'Salva una copia dei dati',el('small',{},'Un file con tutto quello che hai scritto'))),
+    el('button',{type:'button',class:'li',onclick:()=>f.click()},el('span',{class:'t'},'Rimetti una copia',el('small',{},'Da un file salvato prima: aggiunge, non cancella'))),f)}
+/* ===== posizione del sole e colori del cielo ===== formule abbreviate di Meeus, le stesse di Sole e luna */
+const RAD=Math.PI/180,sn=x=>Math.sin(x*RAD),cs=x=>Math.cos(x*RAD),g360=x=>((x%360)+360)%360,g180=x=>g360(x+180)-180;
+const TT=d=>(d/864e5+2440587.5+.0008-2451545)/36525;
+function eq(lon,lat,T){const e=23.4392911-.0130042*T,y=sn(lon)*cs(e)-Math.tan(lat*RAD)*sn(e),x=cs(lon);return{ra:g360(Math.atan2(y,x)/RAD),de:Math.asin(sn(lat)*cs(e)+cs(lat)*sn(e)*sn(lon))/RAD}}
+function sole(d){const T=TT(d),L=280.46646+36000.76983*T,M=357.52911+35999.05029*T,C=(1.914602-.004817*T)*sn(M)+(.019993-.000101*T)*sn(2*M)+.000289*sn(3*M),o=125.04-1934.136*T,lon=g360(L+C-.00569-.00478*sn(o));return{lon,lat:0,...eq(lon,0,T)}}
+/* altezza e direzione (gradi, da nord verso est) */
+function alt(p,d,la,lo){const j=d/864e5+2440587.5-2451545,H=280.46061837+360.98564736629*j+lo-p.ra,h=Math.asin(sn(la)*sn(p.de)+cs(la)*cs(p.de)*cs(H))/RAD,a=g360(Math.atan2(sn(H),cs(H)*sn(la)-Math.tan(p.de*RAD)*cs(la))/RAD+180);return{h,a}}
+const CIELO=[[-18,'#070b18','#101a33'],[-12,'#0b1330','#1d2a52'],[-6,'#1b2a5c','#6a5a86'],[-2,'#34477f','#d98a6e'],[2,'#5b7fb0','#f4b98a'],[8,'#5f9bd0','#d8dfdc'],[25,'#3f8bd0','#a9d3ea'],[60,'#2f7fcb','#9bcdee']];
+function mescola(a,b,t){const n=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const x=n(a),y=n(b);return'#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('')}
+function tinte(h){if(h<=-18)return CIELO[0].slice(1);for(let i=1;i<CIELO.length;i++)if(h<CIELO[i][0]){const a=CIELO[i-1],b=CIELO[i],t=(h-a[0])/(b[0]-a[0]);return[mescola(a[1],b[1],t),mescola(a[2],b[2],t)]}return CIELO.at(-1).slice(1)}
+/* ===== Le città ===== nome|paese|fuso|latitudine|longitudine */
+const CITTA=Object.fromEntries(`Roma|Italia|Europe/Rome|41.9|12.5
+Milano|Italia|Europe/Rome|45.5|9.2
+Napoli|Italia|Europe/Rome|40.9|14.3
+Palermo|Italia|Europe/Rome|38.1|13.4
+Londra|Regno Unito|Europe/London|51.5|-0.1
+Dublino|Irlanda|Europe/Dublin|53.3|-6.3
+Lisbona|Portogallo|Europe/Lisbon|38.7|-9.1
+Madrid|Spagna|Europe/Madrid|40.4|-3.7
+Barcellona|Spagna|Europe/Madrid|41.4|2.2
+Tenerife|Canarie, Spagna|Atlantic/Canary|28.3|-16.5
+Parigi|Francia|Europe/Paris|48.9|2.4
+Bruxelles|Belgio|Europe/Brussels|50.8|4.4
+Amsterdam|Paesi Bassi|Europe/Amsterdam|52.4|4.9
+Berlino|Germania|Europe/Berlin|52.5|13.4
+Monaco di Baviera|Germania|Europe/Berlin|48.1|11.6
+Zurigo|Svizzera|Europe/Zurich|47.4|8.5
+Vienna|Austria|Europe/Vienna|48.2|16.4
+Praga|Repubblica Ceca|Europe/Prague|50.1|14.4
+Budapest|Ungheria|Europe/Budapest|47.5|19
+Varsavia|Polonia|Europe/Warsaw|52.2|21
+Copenaghen|Danimarca|Europe/Copenhagen|55.7|12.6
+Oslo|Norvegia|Europe/Oslo|59.9|10.8
+Stoccolma|Svezia|Europe/Stockholm|59.3|18.1
+Helsinki|Finlandia|Europe/Helsinki|60.2|24.9
+Reykjavik|Islanda|Atlantic/Reykjavik|64.1|-21.9
+Zagabria|Croazia|Europe/Zagreb|45.8|16
+Belgrado|Serbia|Europe/Belgrade|44.8|20.5
+Tirana|Albania|Europe/Tirane|41.3|19.8
+La Valletta|Malta|Europe/Malta|35.9|14.5
+Atene|Grecia|Europe/Athens|38|23.7
+Sofia|Bulgaria|Europe/Sofia|42.7|23.3
+Bucarest|Romania|Europe/Bucharest|44.4|26.1
+Chișinău|Moldavia|Europe/Chisinau|47|28.9
+Kiev|Ucraina|Europe/Kiev|50.5|30.5
+Mosca|Russia|Europe/Moscow|55.8|37.6
+Istanbul|Turchia|Europe/Istanbul|41|29
+Tbilisi|Georgia|Asia/Tbilisi|41.7|44.8
+Gerusalemme|Gerusalemme|Asia/Jerusalem|31.8|35.2
+Beirut|Libano|Asia/Beirut|33.9|35.5
+Amman|Giordania|Asia/Amman|32|35.9
+Riad|Arabia Saudita|Asia/Riyadh|24.7|46.7
+Doha|Qatar|Asia/Qatar|25.3|51.5
+Dubai|Emirati Arabi|Asia/Dubai|25.2|55.3
+Teheran|Iran|Asia/Tehran|35.7|51.4
+Il Cairo|Egitto|Africa/Cairo|30|31.2
+Sharm el-Sheikh|Egitto|Africa/Cairo|27.9|34.3
+Tunisi|Tunisia|Africa/Tunis|36.8|10.2
+Algeri|Algeria|Africa/Algiers|36.8|3.1
+Casablanca|Marocco|Africa/Casablanca|33.6|-7.6
+Marrakech|Marocco|Africa/Casablanca|31.6|-8
+Dakar|Senegal|Africa/Dakar|14.7|-17.5
+Accra|Ghana|Africa/Accra|5.6|-0.2
+Lagos|Nigeria|Africa/Lagos|6.5|3.4
+Addis Abeba|Etiopia|Africa/Addis_Ababa|9|38.8
+Nairobi|Kenya|Africa/Nairobi|-1.3|36.8
+Zanzibar|Tanzania|Africa/Dar_es_Salaam|-6.2|39.2
+Città del Capo|Sudafrica|Africa/Johannesburg|-33.9|18.4
+Johannesburg|Sudafrica|Africa/Johannesburg|-26.2|28
+Antananarivo|Madagascar|Indian/Antananarivo|-18.9|47.5
+Port Louis|Mauritius|Indian/Mauritius|-20.2|57.5
+Victoria|Seychelles|Indian/Mahe|-4.6|55.5
+Malé|Maldive|Indian/Maldives|4.2|73.5
+Karachi|Pakistan|Asia/Karachi|24.9|67
+Nuova Delhi|India|Asia/Kolkata|28.6|77.2
+Mumbai|India|Asia/Kolkata|19.1|72.9
+Colombo|Sri Lanka|Asia/Colombo|6.9|79.9
+Kathmandu|Nepal|Asia/Kathmandu|27.7|85.3
+Dacca|Bangladesh|Asia/Dhaka|23.8|90.4
+Yangon|Myanmar|Asia/Yangon|16.8|96.2
+Bangkok|Thailandia|Asia/Bangkok|13.8|100.5
+Phuket|Thailandia|Asia/Bangkok|7.9|98.4
+Hanoi|Vietnam|Asia/Ho_Chi_Minh|21|105.8
+Singapore|Singapore|Asia/Singapore|1.4|103.8
+Kuala Lumpur|Malesia|Asia/Kuala_Lumpur|3.1|101.7
+Giacarta|Indonesia|Asia/Jakarta|-6.2|106.8
+Bali|Indonesia|Asia/Makassar|-8.7|115.2
+Manila|Filippine|Asia/Manila|14.6|121
+Hong Kong|Cina|Asia/Hong_Kong|22.3|114.2
+Pechino|Cina|Asia/Shanghai|39.9|116.4
+Shanghai|Cina|Asia/Shanghai|31.2|121.5
+Taipei|Taiwan|Asia/Taipei|25|121.6
+Seul|Corea del Sud|Asia/Seoul|37.6|127
+Tokyo|Giappone|Asia/Tokyo|35.7|139.7
+Osaka|Giappone|Asia/Tokyo|34.7|135.5
+Perth|Australia|Australia/Perth|-32|115.9
+Adelaide|Australia|Australia/Adelaide|-34.9|138.6
+Brisbane|Australia|Australia/Brisbane|-27.5|153
+Melbourne|Australia|Australia/Melbourne|-37.8|145
+Sydney|Australia|Australia/Sydney|-33.9|151.2
+Auckland|Nuova Zelanda|Pacific/Auckland|-36.8|174.8
+Papeete|Polinesia francese|Pacific/Tahiti|-17.5|-149.6
+Honolulu|Hawaii, Stati Uniti|Pacific/Honolulu|21.3|-157.9
+Anchorage|Alaska, Stati Uniti|America/Anchorage|61.2|-149.9
+Los Angeles|Stati Uniti|America/Los_Angeles|34.1|-118.2
+San Francisco|Stati Uniti|America/Los_Angeles|37.8|-122.4
+Seattle|Stati Uniti|America/Los_Angeles|47.6|-122.3
+Las Vegas|Stati Uniti|America/Los_Angeles|36.2|-115.1
+Denver|Stati Uniti|America/Denver|39.7|-105
+Chicago|Stati Uniti|America/Chicago|41.9|-87.6
+Houston|Stati Uniti|America/Chicago|29.8|-95.4
+New York|Stati Uniti|America/New_York|40.7|-74
+Boston|Stati Uniti|America/New_York|42.4|-71.1
+Miami|Stati Uniti|America/New_York|25.8|-80.2
+Toronto|Canada|America/Toronto|43.7|-79.4
+Montréal|Canada|America/Toronto|45.5|-73.6
+Vancouver|Canada|America/Vancouver|49.3|-123.1
+Città del Messico|Messico|America/Mexico_City|19.4|-99.1
+Cancún|Messico|America/Cancun|21.2|-86.9
+L'Avana|Cuba|America/Havana|23.1|-82.4
+Santo Domingo|Repubblica Dominicana|America/Santo_Domingo|18.5|-69.9
+San José|Costa Rica|America/Costa_Rica|9.9|-84.1
+Panama|Panama|America/Panama|9|-79.5
+Caracas|Venezuela|America/Caracas|10.5|-66.9
+Bogotà|Colombia|America/Bogota|4.7|-74.1
+Quito|Ecuador|America/Guayaquil|-0.2|-78.5
+Lima|Perù|America/Lima|-12|-77
+La Paz|Bolivia|America/La_Paz|-16.5|-68.1
+Santiago del Cile|Cile|America/Santiago|-33.4|-70.7
+Buenos Aires|Argentina|America/Argentina/Buenos_Aires|-34.6|-58.4
+Montevideo|Uruguay|America/Montevideo|-34.9|-56.2
+San Paolo|Brasile|America/Sao_Paulo|-23.6|-46.6
+Rio de Janeiro|Brasile|America/Sao_Paulo|-22.9|-43.2
+Salvador de Bahia|Brasile|America/Bahia|-13|-38.5
+Praia|Capo Verde|Atlantic/Cape_Verde|14.9|-23.5`.split('\n').map(r=>{const[n,p,z,a,o]=r.split('|');return[n,{p,z,a:+a,o:+o}]}));
+/* ---- ore ---- */
+const FMT={};
+const parti=(z,t)=>{const f=FMT[z]||(FMT[z]=new Intl.DateTimeFormat('en-CA',{timeZone:z,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'})),o={};for(const x of f.formatToParts(new Date(t)))o[x.type]=x.value;return{k:o.year+'-'+o.month+'-'+o.day,h:+o.hour%24,m:+o.minute,s:+o.second}};
+/* minuti di differenza da Greenwich in quell'istante */
+const scarto=(z,t)=>{const p=parti(z,t);return Math.round((Date.parse(p.k+'T'+p2(p.h)+':'+p2(p.m)+':'+p2(p.s)+'Z')-Math.floor(t/1000)*1000)/6e4)};
+/* l'istante in cui in quel fuso è il giorno k, ora hh:mm. Se quell'ora salta per il cambio dell'ora, va alla prima che esiste */
+const istante=(z,k,hm)=>{const u=Date.parse(k+'T'+hm+':00Z');let t=u-scarto(z,u)*6e4;t=u-scarto(z,t)*6e4;const p=parti(z,t);if(p2(p.h)+':'+p2(p.m)!==hm){const a=u-scarto(z,t-864e5)*6e4;return a}return t};
+const hmT=(z,t)=>{const p=parti(z,t);return p.h+':'+p2(p.m)};
+const durT=m=>{const s=Math.abs(Math.round(m)),h=Math.floor(s/60),r=s%60;return h?(h+(h===1?' ora':' ore'))+(r?' e '+r+' minuti':''):r+' minuti'};
+const diffT=m=>!m?'stessa ora':(m>0?'+':'−')+(Math.abs(m)%60?Math.floor(Math.abs(m)/60)+' ore e '+Math.abs(m)%60:Math.abs(m)/60+(Math.abs(m)===60?' ora':' ore'));
+/* ===== Che ore sono là? =====
+   posti/{id} {c città, e etichetta, o ordine}
+   imp/main {mia città, a,b dalle-alle per me, la,lb per gli altri, volo {da,a,k,h,k2,h2}} */
+let sp=null,gs=0;App.extra=()=>({sp,gs});
+const I=()=>D.imp(),qui=(()=>{let z='Europe/Rome';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||z}catch(e){}if(z==='Europe/Rome')return'Roma';return Object.keys(CITTA).find(k=>CITTA[k].z===z)||'Roma'})(),mia=()=>CITTA[I().mia]?I().mia:qui;
+const zM=()=>CITTA[mia()].z,oggi=()=>piuG(parti(zM(),Date.now()).k,gs),inizio=()=>istante(zM(),oggi(),'00:00'),fine=()=>istante(zM(),piuG(oggi(),1),'00:00');
+/* istante scelto: null = adesso */
+const T=()=>sp==null?Date.now():inizio()+sp*(fine()-inizio());
+const fasce=()=>({a:I().a??8,b:I().b??22,la:I().la??9,lb:I().lb??21});
+const dentro=(h,a,b)=>a<=b?h>=a&&h<b:h>=a||h<b;
+/* i quarti d'ora comodi per tutti nel giorno mostrato */
+function comodi(l){const F=fasce(),a=inizio(),b=fine(),r=[];let da=null;for(let t=a;t<=b;t+=9e5){const okk=t<b&&dentro((p=>p.h+p.m/60)(parti(zM(),t)),F.a,F.b)&&l.every(x=>dentro((p=>p.h+p.m/60)(parti(CITTA[x.c].z,t)),F.la,F.lb));if(okk&&da==null)da=t;if(!okk&&da!=null){r.push([da,t]);da=null}}return r}
+/* se non c'è un orario comodo: quello che disturba meno */
+function menoPeggio(l){const F=fasce(),fuori=(h,a,b)=>dentro(h,a,b)?0:Math.min((a-h+24)%24,(h-b+24)%24),a=inizio();let m=null;for(let t=a;t<fine();t+=18e5){const v=Math.max(fuori((p=>p.h+p.m/60)(parti(zM(),t)),F.a,F.b),...l.map(x=>fuori((p=>p.h+p.m/60)(parti(CITTA[x.c].z,t)),F.la,F.lb)));if(!m||v<m[0])m=[v,t]}return m[1]}
+const giornoN=(z,t)=>{const d=diffG(parti(zM(),t).k,parti(z,t).k);return d===0?'':d===1?'il giorno dopo':d===-1?'il giorno prima':''};
+/* la striscia: 24 ore del mio giorno, col cielo di quella città */
+function striscia(n,buoni){const c=CITTA[n],a=inizio(),b=fine(),L=b-a,box=el('div',{class:'stri',role:'presentation'}),st=[];for(let i=0;i<=48;i++){const t=a+L*i/48,h=alt(sole(t),t,c.a,c.o).h,[x,y]=tinte(h);st.push(`${mescola(x,y,.55)} ${(i/48*100).toFixed(1)}%`)}box.style.background='linear-gradient(90deg,'+st.join(',')+')';
+  const s=sv('svg',{viewBox:'0 0 480 74',preserveAspectRatio:'none','aria-hidden':'true'}),pt=[];let sd=n.length*97+n.charCodeAt(0);const R=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  for(let i=0;i<70;i++){const x=R()*480,y=R()*50+4,t=a+L*x/480;if(alt(sole(t),t,c.a,c.o).h<-9)s.append(sv('ellipse',{cx:x,cy:y,rx:.75,ry:.85,fill:'#fff',opacity:(.4+R()*.5).toFixed(2)}))}
+  let d='';for(let i=0;i<=96;i++){const t=a+L*i/96,h=alt(sole(t),t,c.a,c.o).h,y=Math.min(80,56-h*.62);d+=(i?'L':'M')+(i*5)+' '+y.toFixed(1)}s.append(sv('path',{d,fill:'none',stroke:'rgba(255,255,255,.55)','stroke-width':1.6,'vector-effect':'non-scaling-stroke','stroke-dasharray':'3 4'}));box.append(s);
+  /* ore del posto, e dove cambia il giorno */
+  for(let t=Math.ceil(a/18e5)*18e5;t<b;t+=9e5){const p=parti(c.z,t),x=(t-a)/L*100;if(p.m===0&&p.h%6===0&&x>3&&x<97)box.append(el('span',{style:`left:${x}%`},p.h));if(p.m===0&&p.h===0&&x>1&&x<86)box.append(el('em',{style:`left:${x}%`},fdata(p.k,{weekday:'short',day:'numeric'})))}
+  for(const[u,v]of buoni)box.append(el('i',{class:'buo',style:`left:${(u-a)/L*100}%;width:${(v-u)/L*100}%`}));
+  box.append(el('i',{class:'ago'}));
+  const m=e=>{const r=box.getBoundingClientRect(),q=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),mi=(b-a)/6e4;sp=Math.min((mi-5)/mi,Math.round(q*mi/5)*5/mi);segna()};let giu=null;
+  box.addEventListener('pointerdown',e=>{if(e.button)return;giu=[e.clientX,e.clientY,e.pointerType!=='touch'];if(giu[2]){try{box.setPointerCapture(e.pointerId)}catch(_){}m(e)}});box.addEventListener('pointermove',e=>{if(!giu)return;if(!giu[2]){if(Math.abs(e.clientX-giu[0])<5)return;giu[2]=true;try{box.setPointerCapture(e.pointerId)}catch(_){}}m(e)});box.addEventListener('pointerup',e=>{if(giu&&!giu[2])m(e);giu=null});box.addEventListener('pointercancel',()=>giu=null);return box}
+/* aggiorna solo le ore, senza ridisegnare */
+let vivi=[];
+function segna(){const t=T(),a=inizio(),q=(t-a)/(fine()-a)*100;for(const v of vivi){const z=CITTA[v.c].z,g=giornoN(z,t);v.h.replaceChildren(el('small',{},g||(v.io?(sp==null?'adesso':''):'')),hmT(z,t));v.a.style.left=q+'%';v.a.hidden=q<0||q>100}const f=document.querySelector('.fq');if(f)f.replaceChildren(...stato(t));const r=document.querySelector('.cors');if(r&&document.activeElement!==r)r.value=Math.round(q*2.88);const b=document.querySelector('.ades');if(b)b.hidden=sp==null&&!gs}
+function stato(t){const l=D.lista('posti'),F=fasce();if(!l.length)return[];const sv1=l.filter(x=>{const p=parti(CITTA[x.c].z,t);return!dentro(p.h+p.m/60,F.la,F.lb)}),n=x=>x.e||x.c;return[sv1.length?el('span',{},'Alle '+hmT(zM(),t)+(sv1.length===1?' è scomodo per ':' è scomodo per ')+elenco(sv1.map(n))+'.'):el('span',{},'Alle '+hmT(zM(),t)+' va bene per tutti.')]}
+const elenco=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' e '+l.at(-1);
+const riga=(c,e,id)=>{const io=!id,h=el('div',{class:'h'}),st=striscia(c,riga.b),dif=scarto(CITTA[c].z,T())-scarto(zM(),T());vivi.push({c,io,h,a:st.querySelector('.ago')});return el('section',{class:'ora'},el('div',{class:'su'},el('button',{'aria-label':'Modifica '+(e||c),onclick:()=>io?apri('citta',{q:'',per:'mia'}):apri('posto',{id,c,e:e||''})},el('b',{},e||c),el('small',{},(e?c+', ':'')+(io?'qui':diffT(dif)))),h),st)};
+function vistaOre(){vivi=[];const l=D.lista('posti').sort((a,b)=>a.o-b.o),ok=l.length?comodi(l):[];riga.b=ok;const agg=el('button',{class:l.length?'ghost':'btn',onclick:()=>apri('citta',{q:'',per:'nuova'})},ic('piu'),'Aggiungi una città');
+  const k=oggi(),gio=el('div',{class:'gg'},el('button',{class:'ico','aria-label':'Giorno prima','data-k':'gp',onclick:()=>{gs--;sp??=.5;App.disegna()}},ic('indietro')),el('span',{class:'t',style:'text-align:center'},gs===0?'Oggi, '+fdata(k,{weekday:'long',day:'numeric',month:'long'}):cap(fdata(k,{weekday:'long',day:'numeric',month:'long'}))),el('button',{class:'ico','aria-label':'Giorno dopo','data-k':'gd',onclick:()=>{gs++;sp??=.5;App.disegna()}},ic('dx')));
+  let fr;if(l.length){if(ok.length)fr=el('p',{class:'frase'},'Potete sentirvi ',...ok.map(([u,v],i)=>[i?' o ':'',el('b',{},'dalle '+hmT(zM(),u)+' alle '+(v>=fine()?'24:00':hmT(zM(),v)))]).flat(),', ora tua.');else{const t=menoPeggio(l);fr=el('p',{class:'frase'},'Nessun orario è comodo per tutti. Il meno peggio è ',el('b',{},'alle '+hmT(zM(),t)),': '+elenco(l.map(x=>'le '+hmT(CITTA[x.c].z,t)+' per '+(x.e||x.c)))+'.')}}
+  const nota=l.map(x=>{const d=cambio(x.c);return d?el('p',{class:'mut sm',style:'margin-top:8px'},d):null}).filter(Boolean).slice(0,2);
+  setTimeout(segna,0);
+  return[l.length?null:[el('h2',{class:'titolo'},'Che ore sono da loro?'),el('p',{class:'mut',style:'margin-top:10px;max-width:46ch'},'Aggiungi la città di un amico, di un parente o del prossimo viaggio. Poi scorri il cielo con il dito.')],l.length?fr:null,riga(mia(),''),l.map(x=>riga(x.c,x.e,x.id)),el('input',{type:'range',class:'cors',min:0,max:287,step:1,'aria-label':'Ora del giorno',value:0,oninput:e=>{sp=e.target.value/288;segna()}}),gio,el('div',{class:'row',style:'margin-top:10px;flex-wrap:wrap'},agg,l.length?el('button',{class:'ghost',onclick:()=>{const t=T();manda('Ci sentiamo '+fdata(parti(zM(),t).k,{weekday:'long',day:'numeric',month:'long'})+'?\n'+[{c:mia()},...l].map(x=>(x.e?x.e+' ('+x.c+')':x.c)+': '+hmT(CITTA[x.c].z,t)+(giornoN(CITTA[x.c].z,t)?', '+giornoN(CITTA[x.c].z,t):'')).join('\n'),'Orario')}},'Manda questo orario'):null,el('button',{class:'link ades',onclick:()=>{sp=null;gs=0;App.disegna()}},'Torna ad adesso')),l.length?el('p',{class:'mut fq',style:'margin-top:14px',role:'status'}):null,nota]}
+/* il prossimo cambio di differenza entro sei settimane: avvisa */
+function cambio(c){const z=CITTA[c].z,t0=Date.now(),d=t=>scarto(z,t)-scarto(zM(),t),a=d(t0);for(let i=1;i<=42;i++)if(d(t0+i*864e5)!==a)return c+': dal '+fdata(parti(zM(),t0+i*864e5).k,{day:'numeric',month:'long'})+' la differenza cambia per l\'ora legale, da '+diffT(a)+' a '+diffT(d(t0+i*864e5))+'.';return''}
+setInterval(()=>{if(sp==null&&!document.hidden&&App.vista==='ore'&&D.pronto)segna()},5000);
+finestre.citta=b=>{const box=el('div',{style:'margin-top:10px'}),f=()=>{const w=norma(b.q);box.replaceChildren(...Object.entries(CITTA).filter(([n,c])=>!w||norma(n+' '+c.p).includes(w)).slice(0,w?40:200).map(([n,c])=>el('button',{type:'button',class:'li',style:'min-height:54px',onclick:()=>scegli(b.per,n)},el('span',{class:'t'},n,el('small',{},c.p)),el('span',{class:'mut'},hmT(c.z,Date.now())))));if(!box.children.length)box.append(el('p',{class:'nil'},'Non c\'è. Scegli una città grande dello stesso paese: di solito l\'ora è la stessa.'))};f();
+  return{titolo:b.per==='mia'?'Dove sei tu?':'Quale città?',corpo:[campo('Cerca città o paese',b,'q',{type:'search','data-primo':matchMedia('(pointer:fine)').matches,poi:f}),box]}};
+function scegli(per,n){if(per==='mia'){D.setImp({mia:n});chiudi()}else if(per==='nuova'){const l=D.lista('posti');if(l.length>=8){chiudi();return toast('Al massimo otto città')}const id=uid();D.set('posti',id,{c:n,e:'',o:Date.now()});apri('posto',{id,c:n,e:'',nuova:true})}else{const v={...volo()};v[per]=n;D.setImp({volo:v});chiudi()}}
+finestre.posto=b=>({titolo:b.c,corpo:[campo('Chi c\'è lì? Se vuoi',b,'e',{maxlength:24,placeholder:'Mia sorella'}),piede(b.nuova?'Fatto':'Salva',()=>{chiudi();elimina('posti',b.id,'Tolta')})],salva(){const o=D.c.posti[b.id];if(o)D.set('posti',b.id,{...o,e:b.e.trim()});chiudi()}});
+/* ---- il volo ---- */
+const volo=()=>{const v=I().volo,k=piuG(dk(),30);return v?.da&&CITTA[v.da]&&CITTA[v.a]?v:{da:'Roma',a:'New York',k,h:'10:30',k2:k,h2:'14:10'}};
+const dist=(p,q)=>{const r=Math.PI/180,x=Math.sin((q.a-p.a)*r/2)**2+Math.cos(p.a*r)*Math.cos(q.a*r)*Math.sin((q.o-p.o)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+function vistaVolo(){const v={...volo()},ris=el('div',{role:'status'}),fig=el('div');let tm;
+  const calc=()=>{const A=CITTA[v.da],B=CITTA[v.a],okk=/^\d{4}-\d\d-\d\d$/.test(v.k)&&/^\d\d:\d\d$/.test(v.h)&&/^\d{4}-\d\d-\d\d$/.test(v.k2)&&/^\d\d:\d\d$/.test(v.h2);if(!okk){ris.replaceChildren(el('p',{class:'mut',style:'margin-top:18px'},'Completa giorni e orari, come sono scritti sul biglietto.'));fig.replaceChildren();return}
+    const t1=istante(A.z,v.k,v.h),t2=istante(B.z,v.k2,v.h2),m=(t2-t1)/6e4,df=scarto(B.z,t2)-scarto(A.z,t2),km=dist(A,B);
+    if(m<=0||m>72*60){ris.replaceChildren(el('p',{class:'gros'},'Non torna'),el('p',{class:'mut',style:'margin-top:6px'},m<=0?'Così arrivi prima di partire. Controlla il giorno di arrivo.':'Sono più di tre giorni di viaggio: controlla le date.'));fig.replaceChildren();return}
+    const sf=Math.abs(df),pi=km/m*60>1150;ris.replaceChildren(el('p',{class:'gros'},durT(m)),el('p',{class:'mut',style:'margin-top:4px'},pi?'Sembra troppo poco per '+Math.round(km/100)*100+' chilometri: controlla gli orari.':'Dalla partenza all\'arrivo, scali compresi.'),el('p',{class:'frase'},!df?'Non c\'è fuso: l\'ora è la stessa.':'Quando atterri, a '+v.da+' sono le ',df?el('b',{},hmT(A.z,t2)):null,df?'. L\'orologio va '+(df>0?'avanti':'indietro')+' di '+durT(sf)+'.':null),sf>=180?el('p',{class:'mut',style:'margin-top:8px;max-width:56ch;line-height:1.45'},df>0?'Verso est la giornata si accorcia ed è più faticoso: i giorni prima vai a letto un po\' prima, e appena arrivi cerca la luce del mattino.':'Verso ovest la giornata si allunga: il primo giorno cerca la luce del pomeriggio e resta in piedi fino a sera.'):null);
+    disegna(A,B,t1,t2)};
+  /* l'arco del volo, con il cielo che attraversi */
+  const disegna=(A,B,t1,t2)=>{const s=sv('svg',{viewBox:'0 0 360 190',class:'volo','aria-hidden':'true'}),g=sv('linearGradient',{id:'gv'}),dl=((B.o-A.o+540)%360)-180;for(let i=0;i<=12;i++){const q=i/12,t=t1+(t2-t1)*q,h=alt(sole(t),t,A.a+(B.a-A.a)*q,A.o+dl*q).h,[x,y]=tinte(h);g.append(sv('stop',{offset:q,'stop-color':mescola(x,y,.45)}))}
+    s.append(sv('defs',{},g),sv('rect',{width:360,height:190,fill:'url(#gv)'}),sv('path',{d:'M0 160Q90 142 180 158T360 152V190H0Z',fill:'rgba(12,18,34,.55)'}),sv('path',{d:'M40 140Q180 8 320 140',fill:'none',stroke:'rgba(255,255,255,.75)','stroke-width':2.5,'stroke-dasharray':'2 8','stroke-linecap':'round'}));
+    const giuu=dl<0,pl=sv('g',{transform:'translate(180 74)'+(giuu?' scale(-1 1)':'')},sv('path',{d:'M-30 2Q-32 -7 -20 -7H14Q30 -6 36 1Q30 7 14 7H-18Z',fill:'#fff'}),sv('path',{d:'M-4 1L-20 20H-11L12 3Z',fill:'#dfe6ee'}),sv('path',{d:'M-24 -5L-36 -20H-28L-13 -6Z',fill:'#f4c27a'}),...[-8,-1,6,13].map(x=>sv('circle',{cx:x,cy:-1.5,r:1.8,fill:'#5b7fb0'})));
+    const tx=(x,y,t,a,z=14)=>sv('text',{x,y,fill:'#fff','font-size':z,'text-anchor':a,'font-family':'var(--sans)'},t),sx=giuu?[v.a,B,t2]:[v.da,A,t1],dx=giuu?[v.da,A,t1]:[v.a,B,t2];
+    s.append(pl,sv('circle',{cx:40,cy:140,r:5,fill:'#fff'}),sv('circle',{cx:320,cy:140,r:5,fill:'#fff'}),tx(16,166,sx[0].slice(0,18),'start'),tx(16,182,hmT(sx[1].z,sx[2]),'start',13),tx(344,166,dx[0].slice(0,18),'end'),tx(344,182,hmT(dx[1].z,dx[2]),'end',13));fig.replaceChildren(s)};
+  const cam=()=>{calc();clearTimeout(tm);tm=setTimeout(()=>{if(/\d{4}-/.test(v.k)&&v.h&&/\d{4}-/.test(v.k2)&&v.h2)D.setImp({volo:{...v}})},600)};
+  const inp=(lab,k,type)=>el('label',{class:'f'},el('span',{},lab),el('input',{class:'in',type,'data-k':'v'+k,value:v[k],oninput:e=>{const p=v[k];v[k]=e.target.value;if(k==='k'&&v.k2&&/^\d{4}/.test(p)&&/^2\d{3}/.test(v.k)){v.k2=piuG(v.k,Math.max(0,Math.min(3,diffG(p,v.k2)||0)));const z=document.querySelector('[data-k=vk2]');if(z)z.value=v.k2}cam()}}));
+  const tr=(t,per,k,h)=>el('section',{class:'tratta'},el('h2',{},t),el('button',{class:'cit',style:'margin-top:10px',onclick:()=>apri('citta',{q:'',per})},v[per],ic('dx')),el('div',{class:'r'},inp('Giorno',k,'date'),inp('Ora del posto',h,'time')));
+  calc();return el('div',{class:'cols'},el('div',{},el('h2',{class:'titolo'},'Quanto dura il volo?'),el('p',{class:'mut',style:'margin:6px 0 14px;max-width:48ch'},'Sul biglietto ogni orario è quello del posto. Qui vedi quanto stai davvero in viaggio.'),tr('Parti da','da','k','h'),tr('Arrivi a','a','k2','h2')),el('div',{},fig,ris))}
+finestre.imp=()=>{const F=fasce(),ore=Array.from({length:24},(_,i)=>i),s=(lab,k,v)=>el('label',{class:'f',style:'margin:0'},el('span',{},lab),el('select',{class:'in',onchange:e=>{D.setImp({[k]:+e.target.value})}},ore.map(h=>el('option',{value:h,selected:h===v||null},h+':00'))));
+  return{titolo:'Impostazioni',corpo:[el('div',{class:'f'},el('span',{},'Quando ti va di parlare'),el('div',{class:'r',style:'display:grid;grid-template-columns:1fr 1fr;gap:10px'},s('Dalle','a',F.a),s('Alle','b',F.b))),el('div',{class:'f'},el('span',{},'Quando si può chiamare gli altri'),el('div',{class:'r',style:'display:grid;grid-template-columns:1fr 1fr;gap:10px'},s('Dalle','la',F.la),s('Alle','lb',F.lb))),el('p',{class:'f mut'},'Fusi e ora legale vengono dal tuo telefono: tienilo aggiornato, perché ogni tanto un paese cambia le regole.'),impComuni()]}};
+Object.assign(ICONE,{mondo:'M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c3 3 3.500 6 3.500 9s-.5 6-3.500 9c-3-3-3.500-6-3.500-9S9 6 12 3z',aereo:'M3 13.500l18-8-5 14-4-6zM12 13.500l9-8'});
+App.giorno=()=>{};
+App.avvia({nome:'Che ore sono là?',comune:true,raccolte:['posti','imp'],prima:x=>{if(x)({sp,gs}=x)},viste:{ore:{titolo:'Ore',icona:'mondo',vista:vistaOre},volo:{titolo:'Volo',icona:'aereo',vista:vistaVolo}}});
+</script></body></html>

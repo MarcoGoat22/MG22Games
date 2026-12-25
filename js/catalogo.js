@@ -1387,6 +1387,24 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/vadoafondo/"
+   },
+   {
+    "id": "pastina",
+    "tinta": "#d8402c",
+    "nome": "Pastina",
+    "come": "Wordle",
+    "dice": "La parola nascosta nel brodo, in sei cucchiaiate",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 3,
+    "voglia": [
+     "pensare",
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/pastina/"
    }
   ]
  },
@@ -3046,6 +3064,23 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/tegliagiusta/"
+   },
+   {
+    "id": "cheoresonola",
+    "tinta": "#17264f",
+    "nome": "Che ore sono là?",
+    "dice": "L'ora nel mondo, quando chiamare e quanto dura il volo",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 2,
+    "voglia": [
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/cheoresonola/",
+    "tema": "fuori"
    }
   ]
  }
