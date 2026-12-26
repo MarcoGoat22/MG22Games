@@ -40,4 +40,5 @@ parti({ ch: 'sciolga', titoloPrep: 'È arrivato il sole', via: 'Si comincia', co
   lib: () => ({ record: 0, modo: 'duello', viste: [] }), nuova, scena, opzioni: () => '',
   regole: [{ fig: F_(righe('CAROTA', ['A', 'O', 'T'])), t: 'Una lettera alla volta', p: 'Scegli una lettera. Se c\'è, appare in tutti i suoi posti. Gli accenti non contano: È vale E.' }, { fig: F_(im(1) + im(4) + im(7)), t: 'Se sbagli, si scioglie', p: 'Ogni lettera sbagliata scioglie un po\' il pupazzo. Dopo otto errori resta una pozzanghera.' }, { fig: F_(im(0) + righe('SOLE', ['S', 'O'])), t: 'Indizi e parole vostre', p: 'Un indizio aiuta ma costa un po\' di neve. Nelle Parole vostre chi scrive prende tre punti se l\'altro non indovina.' }],
   monta: () => { scenaEl.innerHTML = '<div class="tt"></div>'; }, segna: f => { const x = g(); return !x ? '' : sol() ? `<span>Parola <b>${x.n}/${x.tot}</b></span>` : due() ? '' : [0, 1].map(i => `<span class="${f === 'gioco' && x.di === i ? 'tocca' : ''}">${chi(i)}<b>${x.punti[i]}</b></span>`).join(''); } });
+self.STANZA_GESTI = { get occ() { return occ; }, set occ(x) { occ = x; } };
 }

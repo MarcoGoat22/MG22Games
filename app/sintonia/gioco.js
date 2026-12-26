@@ -1,4 +1,5 @@
 {
+self.MOTORE_ = { get S() { return S; }, set S(x) { S = x; }, disegna: c => disegna(c) };
 const $ = s => document.querySelector(s), testo = $('#testo'), base = $('#base'), prep = $('#prep'), velo = $('#velo');
 const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const caso = n => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; };
@@ -13,6 +14,7 @@ let S = vuoto(), db = null, timerDb = 0;
 try { const x = JSON.parse(localStorage.getItem(CH)); if (x && x.v === 1) S = { ...vuoto(), ...x, lib: { ...vuoto().lib, ...x.lib } }; } catch {}
 const L = () => S.lib;
 function salva(lib) {
+  if (self.STANZA_?.salvata(lib)) return;
   if (lib) S.lib.t = Date.now();
   try { localStorage.setItem(CH, JSON.stringify(S)); } catch {}
   if (lib && db) { clearTimeout(timerDb); timerDb = setTimeout(() => db.set(JSON.parse(JSON.stringify(S.lib))).catch(() => {}), 900); }
@@ -98,7 +100,8 @@ function segna() {
   const g = S.g, e = $('#segna'); if (!g || S.f === 'home' || S.f === 'prep' || S.f === 'fine') return e.textContent = '';
   e.textContent = g.sq ? `${g.nomi[0]} ${g.pt[0]}, ${g.nomi[1]} ${g.pt[1]}` : `Giro ${Math.min(g.tot, S.f === 'esito' ? g.n : g.n + 1)} di ${g.tot}, ${quanti(somma(), 'punto', 'punti')}`;
 }
-function disegna() {
+function disegna(calmo) { if (calmo && S.f === 'cerca') R.metti(S.g.v, true); else disegna_(); self.STANZA_?.disegnato(); }
+function disegna_() {
   const f = S.f, g = S.g; $('#esci').hidden = f === 'home'; clearTimeout(poi); if (f === 'esito') poi = setTimeout(scopri, 850); else segna(); // il risultato arriva dopo che le ante si sono aperte
   const piena = f === 'prep' || f === 'fine'; clearTimeout(viaPrep); prep.classList.remove('va');
   if (piena) prep.hidden = false; else if (!prep.hidden) { prep.classList.add('va'); viaPrep = setTimeout(() => { prep.hidden = true; prep.innerHTML = ''; prep.classList.remove('va'); }, 230); } $('#palco').inert = piena;
@@ -120,7 +123,7 @@ function disegna() {
 let nasc = 0, poi = 0, viaPrep = 0;
 function scopri() { segna(); if (S.f === 'esito') R.gatto(S.g.storia.at(-1).p >= 3); }
 let cambio = 0; // un doppio tocco per sbaglio non deve saltare una schermata
-function vai(f) { S.f = f; cambio = Date.now(); salva(); disegna(); tieniSveglio(); }
+function vai(f) { if (self.STANZA_?.ferma()) return; S.f = f; cambio = Date.now(); salva(); disegna(); tieniSveglio(); }
 // lo schermo non si spegne mentre si gioca (dove il telefono lo permette)
 let sveglio = null;
 async function tieniSveglio() { try { if (S.g && !['home', 'prep', 'fine'].includes(S.f)) { if (!sveglio && !document.hidden) { sveglio = await navigator.wakeLock.request('screen'); sveglio.addEventListener('release', () => sveglio = null); } } else { await sveglio?.release(); sveglio = null; } } catch {} }

@@ -43,4 +43,5 @@ parti({ ch: 'nanna', titoloPrep: 'Si fa tardi', via: 'Buonanotte', colori: ['#ff
   lib: () => ({ record: 0, modo: 'classica' }), nuova, scena, opzioni: () => '',
   regole: [{ fig: F_(dado(5) + dado(3)), t: 'Tira i dadi', p: 'Somma i due dadi: qui fa otto. Quando restano solo finestre dal 6 in giù puoi tirare anche un dado solo.' }, { fig: F_(fin(1, false) + fin(2, true, true) + fin(6, true, true)), t: 'Spegni le finestre', p: 'Scegli finestre accese che facciano la stessa somma: per otto va bene l\'8, oppure 2 e 6, oppure 1, 3 e 4. Poi tiri ancora.' }, { fig: F_(fin(4, true) + fin(9, true)), t: 'Quando non si può', p: 'Se nessuna somma torna, il turno finisce e le luci rimaste sono i tuoi punti: qui tredici. Vince chi ne ha meno.' }],
   monta: () => { scenaEl.innerHTML = '<div class="st"></div>'; }, segna: f => { const x = g(); return !x ? '' : ins() ? `<span>Palazzo <b>${x.pal + 1}/3</b></span><span>Ninne nanne <b>${x.ril}</b></span>` : [0, 1].map(i => `<span class="${f === 'gioco' && x.di === i ? 'tocca' : ''}">${chi(i)}${com() ? '' : `<b>${x.pt[i]}</b>`}</span>`).join(''); } });
+self.STANZA_GESTI = { get occ() { return occ; }, set occ(x) { occ = x; } };
 }

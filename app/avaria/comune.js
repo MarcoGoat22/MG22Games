@@ -16,6 +16,7 @@ const K = (() => {
 
   /* salvataggio: S.lib (nomi, impostazioni, carte vostre) anche nel proprio account; S.g (partita) solo su questo telefono */
   function salva(lib) {
+    if (self.STANZA_?.salvata(lib)) return;
     if (lib) S.lib.t = Date.now();
     try { localStorage.setItem(C.chiave, JSON.stringify(S)); } catch {}
     if (lib && db) { clearTimeout(timerDb); timerDb = setTimeout(() => db.set(structuredCloneSicuro(S.lib)).catch(() => {}), 900); }
@@ -66,13 +67,13 @@ const K = (() => {
     if (fermo) { p.firstElementChild.classList.add('fermo'); if ($('.scorri')) $('.scorri').scrollTop = y; }
     $('#esci').hidden = S.f === 'home'; $('#segna').textContent = S.g && C.segna && !['home', 'prep', 'fine'].includes(S.f) ? C.segna() : '';
     C.dopo?.[S.f]?.(fermo); C.ogni?.(S.f, fermo); tieniSveglio();
-    if (S.f === 'fine') siede();
+    if (S.f === 'fine') siede(); self.STANZA_?.disegnato();
   }
   function siede() { // a fine partita, se la classifica lascia posto, il gatto si siede sul bordo in basso
     const c = $('.scorri'), z = $('.base'), u = c?.lastElementChild; if (!z || !u || c.getBoundingClientRect().bottom - u.getBoundingClientRect().bottom < 150) return;
     z.insertAdjacentHTML('afterbegin', `<div class="siede" aria-hidden="true"><svg viewBox="-42 -120 100 122">${gatto('su')}</svg></div>`);
   }
-  function vai(f) { S.f = f; cambio = Date.now(); salva(); disegna(); $('.coriandoli')?.remove(); if (f === 'fine' && !S.g?.vecchio && (!C.festa || C.festa())) coriandoli(); }
+  function vai(f) { if (self.STANZA_?.ferma()) return; S.f = f; cambio = Date.now(); salva(); disegna(); $('.coriandoli')?.remove(); if (f === 'fine' && !S.g?.vecchio && (!C.festa || C.festa())) coriandoli(); }
   function coriandoli() { // pochi pezzetti di carta nei colori del gioco, una volta sola
     if (matchMedia('(prefers-reduced-motion:reduce)').matches) return; const c = document.createElement('div'), col = ['--vivo', '--b', '--b2', '--sel']; c.className = 'coriandoli'; c.setAttribute('aria-hidden', 'true');
     c.innerHTML = Array.from({ length: 34 }, (_, i) => `<i style="left:${Math.random() * 100}%;background:var(${col[i % 4]},var(--vivo));animation-delay:${(Math.random() * .7).toFixed(2)}s;animation-duration:${(2 + Math.random() * 1.4).toFixed(2)}s;--r:${Math.round(Math.random() * 720 - 360)}deg;--x:${Math.round(Math.random() * 90 - 45)}px"></i>`).join(''); document.body.append(c); setTimeout(() => c.remove(), 4300);
@@ -145,5 +146,5 @@ const K = (() => {
   const occhi = { su: '<circle cx="-11" cy="-3" r="4" fill="#33251f"/><circle cx="11" cy="-3" r="4" fill="#33251f"/><circle cx="-12.300" cy="-4.500" r="1.300" fill="#fff"/><circle cx="9.700" cy="-4.500" r="1.300" fill="#fff"/>', chiusi: '<path d="M-16-3Q-11 1-6-3M6-3Q11 1 16-3" stroke="#33251f" stroke-width="2" fill="none" stroke-linecap="round"/>' };
   const testa = (o = 'su') => `<g>${GT}${occhi[o]}</g>`;
   const gatto = (o = 'su') => `<g><path class="coda" d="M22-8C48-4 54-26 42-40" stroke="#e58f42" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M-26 0C-34-34-20-66 0-66S34-34 26 0Z" fill="#e58f42"/><path d="M6-65C22-58 32-30 26 0H8C20-20 18-46 6-65Z" fill="#c26d2a" opacity=".5"/><path d="M-9 0C-14-20-8-42 0-42S14-20 9 0Z" fill="#f6dcc0" opacity=".85"/><ellipse cx="-12" cy="-2" rx="9" ry="5" fill="#f0a35c"/><ellipse cx="12" cy="-2" rx="9" ry="5" fill="#f0a35c"/><g transform="translate(0 -78)">${testa(o)}</g></g>`;
-  return { $, esc, caso, mischia, righe, mmss, lungo, get S() { return S; }, salva, vai, disegna, b, seg, persone, squadre, puliti, nomi, mazzi, carte, pesca, id, apri, chiudi, suono, avvia, home, testa, gatto, premuto, X };
+  return { $, esc, caso, mischia, righe, mmss, lungo, get S() { return S; }, set S(x) { S = x; }, get C() { return C; }, salva, vai, disegna, b, seg, persone, squadre, puliti, nomi, mazzi, carte, pesca, id, apri, chiudi, suono, avvia, home, testa, gatto, premuto, X };
 })();

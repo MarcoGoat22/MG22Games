@@ -44,4 +44,5 @@ parti({ ch: 'cinquina', titoloPrep: 'Accendete le luci', via: 'Si gioca', colori
   regole: [{ fig: F_([5, 5, 2, 5, 1], [0, 1, 3]), t: 'Lancia tre volte', p: 'Lancia i cinque dadi. Poi tocca quelli che vuoi tenere e rilancia gli altri, fino a due volte.' }, { fig: Fr([['Full', 25], ['Scala lunga', 40, 1], ['Cinquina', 50]]), t: 'Scegli una casella', p: 'I numeri gialli dicono quanto vale il tuo lancio in ogni casella. Scegline una e segna: ogni casella si usa una volta sola.' }, { fig: Fr([['A 63, +35', '+35', 1], ['Scala corta', 0]]), t: 'Punti in più', p: 'Se le caselle da uno a sei arrivano a 63 ci sono 35 punti in più. Se niente va bene, si segna uno zero. Una seconda cinquina vale 100 punti extra.' }],
   monta: () => { scenaEl.innerHTML = '<div class="tav"></div><div class="vas"></div>'; },
   segna: f => { const x = g(); return !x ? '' : soci() ? `<span>Insieme <b>${tot(0)}</b> di ${META}</span>` : punteggio(tot(0), tot(1), f === 'gioco' ? x.di : -1); } });
+self.STANZA_GESTI = { get occ() { return occ; }, set occ(x) { occ = x; } };
 }

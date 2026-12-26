@@ -40,4 +40,5 @@ parti({ ch: 'frittella', titoloPrep: 'Accendete la piastra', via: 'Si cucina', c
   regole: [{ fig: F_('.....mcccx..........'), t: 'Chiudi', p: 'Metti una frittella in modo da chiudere quelle dell\'altro tra la nuova e una delle tue: in riga, in colonna o in diagonale. I posti buoni sono accesi.' }, { fig: F_('.....mmmmm..........'), t: 'Falle saltare', p: 'Tutte quelle rimaste in mezzo si girano e diventano tue. Una mossa sola può girarle in più direzioni.' }, { fig: F_('m....cm...ccm..mccc.'), t: 'Attenti agli angoli', p: 'Una frittella in un angolo non si può più girare. Se non hai mosse, tocca di nuovo all\'altro. Alla fine si contano.' }],
   monta: () => { scenaEl.innerHTML = '<div class="pia"></div>'; },
   segna: f => { const x = g(); return !x ? '' : sol() ? `<span class="${x.tocca === 1 && f === 'gioco' ? 'tocca' : ''}">Voi <b>${conta(1)}</b></span><span class="${x.tocca === 2 && f === 'gioco' ? 'tocca' : ''}">Chef <b>${conta(2)}</b></span>` : punteggio(conta(1), conta(2), f === 'gioco' ? x.di : -1); } });
+self.STANZA_GESTI = { get occ() { return occ; }, set occ(x) { occ = x; } };
 }

@@ -34,4 +34,5 @@ parti({ ch: 'direfare', titoloPrep: 'Si apre la scatola', via: 'Togli il fiocco'
   lib: () => ({ record: 0, modo: 'classica', viste: {} }), nuova, scena, opzioni: () => '',
   regole: [{ fig: F_(im('dire') + im('fare') + im('baciare')), t: 'Dire, fare, baciare…', p: 'Uno chiude gli occhi, l\'altro fa scorrere la scatola. Allo "stop!" esce un cioccolatino, e con lui la prova.' }, { fig: F_(im('lettera') + im('testamento')), t: '…lettera e testamento', p: 'Dire è una cosa da raccontare, fare una piccola prova, lettera si scrive o si detta, testamento è una promessa o un regalo.' }, { fig: F_(im('baciare') + im('carta_oro') + im('fare')), t: 'Fatto o passo?', p: 'Se fai la prova il cioccolatino è tuo. Se passi, va all\'altra persona. Vince chi ne ha di più a scatola vuota.' }],
   monta: () => { scenaEl.innerHTML = '<div class="tt"></div>'; if (S.g) S.g.corre = 0; }, segna: f => { const x = g(); return !x ? '' : ins() ? `<span>Passi <b>${x.no}</b></span>` : [0, 1].map(i => `<span class="${f !== 'fine' && x.di === i ? 'tocca' : ''}">${chi(i)}<b>${x.punti[i]}</b></span>`).join(''); } });
+self.STANZA_GESTI = { get occ() { return occ; }, set occ(x) { occ = x; } };
 }

@@ -30,4 +30,5 @@ parti({ ch: 'dovelho', titoloPrep: 'Su in soffitta', via: 'Accendi la luce', col
   lib: () => ({ record: 0, modo: 'classica' }), nuova, scena, opzioni: () => '',
   regole: [{ fig: F_(pacco(13, 0, 'su') + pacco(0, 1, '', 7)), t: 'Apri due pacchi', p: 'Ogni oggetto c\'è due volte. Tocca un pacco, poi un altro: guardate bene tutti e due, perché si richiudono.' }, { fig: F_(pacco(17, 0, 'su p0 nu') + pacco(17, 1, 'su p0 nu')), t: 'Uguali? Sono tuoi', p: 'Se sono uguali li tieni e apri ancora. Se sono diversi tocca all\'altra persona.' }, { fig: F_(pacco(8, 0, 'su p0 nu') + pacco(21, 1, 'su p1 nu')), t: 'Chi ne ha di più', p: 'Il bordo dice di chi è la coppia. Quando la soffitta è vuota, vince chi ha più coppie.' }],
   monta: () => { scenaEl.innerHTML = '<div class="tt"></div>'; if (S.g) S.g.su = []; }, segna: f => { const x = g(); return !x ? '' : sol() ? `<span>Errori <b>${x.err}/${x.max}</b></span>` : [0, 1].map(i => `<span class="${f === 'gioco' && x.di === i ? 'tocca' : ''}">${chi(i)}<b>${x.punti[i]}</b></span>`).join(''); } });
+self.STANZA_GESTI = { get occ() { return occ; }, set occ(x) { occ = x; } };
 }

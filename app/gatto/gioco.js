@@ -1,4 +1,5 @@
 {
+self.MOTORE_ = { get S() { return S; }, set S(x) { S = x; }, disegna: c => disegna(c) };
 const $ = s => document.querySelector(s), pagina = $('#pagina'), velo = $('#velo');
 const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const cif = t => String(t).split(/(\d+)/).map((x, i) => i % 2 ? `<span class="cif">${x}</span>` : esc(x)).join(''); // le cifre del titolo usano l'altro carattere, più leggibile
@@ -21,6 +22,7 @@ let S = base(), db = null, timerDb = 0, timerDbMax = 0;
 try { const x = JSON.parse(localStorage.getItem(CH)); if (x && x.v === 1) S = { ...base(), ...x, lib: sistema(x.lib) }; } catch {}
 const suHot = window.claude?.hot;
 function salva(lib) {
+  if (self.STANZA_?.salvata(lib)) return;
   if (lib) S.lib.t = Date.now();
   try { localStorage.setItem(CH, JSON.stringify(S)); } catch {}
   if (lib && db) { clearTimeout(timerDb); timerDb = setTimeout(() => db.set(JSON.parse(JSON.stringify(S.lib))).catch(() => {}), 900); }
@@ -192,7 +194,8 @@ const griglia = (chi, voti) => `<div class="griglia${chi.length > 9 ? ' tanti' :
 let sfondo = '';
 // la schermata vecchia svanisce mentre entra la nuova; sta dopo nel documento, così gli id trovano sempre quella nuova
 function congeda(e) { e.classList.add('va'); e.inert = true; pagina.append(e); setTimeout(() => e.remove(), 170); }
-function disegna(fermo) {
+function disegna(fermo) { disegna_(fermo); self.STANZA_?.disegnato(); }
+function disegna_(fermo) {
   clearTimeout(attesa);
   const sc = pagina.querySelector('.scorri')?.scrollTop, stanza = S.f === 'home' ? 'tavolo' : 'muro';
   if (sfondo !== stanza) { sfondo = stanza; D.stanza($('#scena'), stanza === 'tavolo'); }
@@ -207,7 +210,7 @@ function disegna(fermo) {
   if (S.f === 'svela') scoperta();
 }
 let cambio = 0; // un doppio tocco per sbaglio non deve saltare una schermata
-function vai(f) { S.f = f; cambio = Date.now(); salva(); disegna(); tieniSveglio(); }
+function vai(f) { if (self.STANZA_?.ferma()) return; S.f = f; cambio = Date.now(); salva(); disegna(); tieniSveglio(); }
 // lo schermo non si spegne mentre si gioca (dove il telefono lo permette)
 let sveglio = null;
 async function tieniSveglio() { try { if (S.g && !['home', 'prep', 'fine'].includes(S.f)) { if (!sveglio && !document.hidden) { sveglio = await navigator.wakeLock.request('screen'); sveglio.addEventListener('release', () => sveglio = null); } } else { await sveglio?.release(); sveglio = null; } } catch {} }

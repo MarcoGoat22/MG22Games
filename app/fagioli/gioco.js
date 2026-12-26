@@ -46,4 +46,5 @@ parti({ ch: 'fagioli', titoloPrep: 'Tutti a tavola', via: 'Si semina', colori: [
   regole: [{ fig: () => F_(ciot(0, [1, 2, 3, 4], true) + ciot(1, [6, 7, 8, 9, 5])), t: 'Semina', p: 'Tocca una tua ciotola: i suoi fagioli cadono uno per ciotola, girando in tondo, e uno anche nella tua pentola. La pentola dell\'altro si salta.' }, { fig: () => F_(ciot(6, [1, 2, 3, 4, 5, 6, 7])), t: 'Ancora tu', p: 'Se l\'ultimo fagiolo cade nella tua pentola giochi un\'altra volta. Si può fare anche più volte di fila.' }, { fig: () => F_(ciot(2, [3]) + ciot(10, [4, 5, 6, 8, 9])), t: 'Cattura', p: 'Se l\'ultimo cade in una tua ciotola vuota, prendi quello e tutti i fagioli della ciotola di fronte. Quando un lato resta vuoto si contano le pentole.' }].map(r => ({ ...r, fig: r.fig() })),
   monta: () => { scenaEl.innerHTML = '<div class="asse"></div>'; },
   segna: f => { const x = g(); return !x ? '' : [0, 1].map(i => `<span class="${f === 'gioco' && (sol() ? x.tocca : x.di) === i ? 'tocca' : ''}">${sol() ? ['Voi', 'Gallina'][i] : chi(i)}<b>${val(i)}</b></span>`).join(''); } });
+self.STANZA_GESTI = { get occ() { return occ; }, set occ(x) { occ = x; } };
 }
