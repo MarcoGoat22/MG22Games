@@ -962,42 +962,6 @@ const CATALOGO = [
     "url": "app/annodati/"
    },
    {
-    "id": "ultimocioccolatino",
-    "tinta": "#40160f",
-    "nome": "L'ultimo cioccolatino",
-    "come": "Azul",
-    "dice": "Pesca tutti gli uguali e riempi la scatola più bella",
-    "gio": [
-     2,
-     2
-    ],
-    "min": 15,
-    "voglia": [
-     "pensare",
-     "sfida"
-    ],
-    "dal": "2026-12-25",
-    "url": "app/ultimocioccolatino/"
-   },
-   {
-    "id": "tiravento",
-    "tinta": "#d2502e",
-    "nome": "Tira vento",
-    "come": "Tria",
-    "dice": "Tre pedine in fila fanno mulino, e il mulino ne porta via una",
-    "gio": [
-     2,
-     2
-    ],
-    "min": 8,
-    "voglia": [
-     "pensare",
-     "sfida"
-    ],
-    "dal": "2026-12-25",
-    "url": "app/tiravento/"
-   },
-   {
     "id": "puntapiedi",
     "tinta": "#1c2350",
     "nome": "In punta di piedi",
@@ -1034,21 +998,40 @@ const CATALOGO = [
     "url": "app/romanzo/"
    },
    {
-    "id": "capolavoro",
-    "tinta": "#0d5f4e",
-    "nome": "Capolavoro!",
-    "dice": "Guardate un quadro pochi secondi e rifatelo a memoria",
+    "id": "ultimocioccolatino",
+    "tinta": "#40160f",
+    "nome": "L'ultimo cioccolatino",
+    "come": "Azul",
+    "dice": "Pesca tutti gli uguali e riempi la scatola più bella",
     "gio": [
      2,
      2
     ],
-    "min": 10,
+    "min": 15,
     "voglia": [
-     "ridere",
+     "pensare",
      "sfida"
     ],
     "dal": "2026-12-25",
-    "url": "app/capolavoro/"
+    "url": "app/ultimocioccolatino/"
+   },
+   {
+    "id": "tiravento",
+    "tinta": "#d2502e",
+    "nome": "Tira vento",
+    "come": "Tria",
+    "dice": "Tre pedine in fila fanno mulino, e il mulino ne porta via una",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 8,
+    "voglia": [
+     "pensare",
+     "sfida"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/tiravento/"
    },
    {
     "id": "infronte",
@@ -1067,6 +1050,23 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/infronte/"
+   },
+   {
+    "id": "capolavoro",
+    "tinta": "#0d5f4e",
+    "nome": "Capolavoro!",
+    "dice": "Guardate un quadro pochi secondi e rifatelo a memoria",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 10,
+    "voglia": [
+     "ridere",
+     "sfida"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/capolavoro/"
    },
    {
     "id": "sichef",
@@ -3304,22 +3304,6 @@ const CATALOGO = [
     "url": "app/ultimavolta/"
    },
    {
-    "id": "nientepanico",
-    "tinta": "#6b4310",
-    "nome": "Niente panico",
-    "dice": "Salta la luce o perde un tubo? Che cosa fare, a passi",
-    "gio": [
-     1,
-     1
-    ],
-    "min": 3,
-    "voglia": [
-     "calma"
-    ],
-    "dal": "2026-12-25",
-    "url": "app/nientepanico/"
-   },
-   {
     "id": "cista",
     "tinta": "#234a3f",
     "nome": "Ci sta?",
@@ -3333,7 +3317,8 @@ const CATALOGO = [
      "calma"
     ],
     "dal": "2026-12-25",
-    "url": "app/cista/"
+    "url": "app/cista/",
+    "tema": "casa"
    },
    {
     "id": "tegliagiusta",
@@ -3349,7 +3334,8 @@ const CATALOGO = [
      "calma"
     ],
     "dal": "2026-12-25",
-    "url": "app/tegliagiusta/"
+    "url": "app/tegliagiusta/",
+    "tema": "casa"
    },
    {
     "id": "cheoresonola",
@@ -3520,6 +3506,23 @@ const CATALOGO = [
     "dal": "2026-12-25",
     "url": "app/quanteorehofatto/",
     "tema": "tempo"
+   },
+   {
+    "id": "nientepanico",
+    "tinta": "#6b4310",
+    "nome": "Niente panico",
+    "dice": "Salta la luce o perde un tubo? Che cosa fare, a passi",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 3,
+    "voglia": [
+     "calma"
+    ],
+    "dal": "2026-12-25",
+    "url": "app/nientepanico/",
+    "tema": "casa"
    }
   ]
  }

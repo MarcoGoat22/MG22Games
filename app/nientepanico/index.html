@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Niente panico</title>
+<meta name="format-detection" content="telephone=no">
 <link rel="stylesheet" href="../../font/0fdf2e26e8ac.css">
 <style>
 /* Base comune delle app: antracite, Playfair Display per i titoli, DM Sans per il resto.
@@ -119,9 +120,9 @@ dialog::backdrop{background:rgba(8,8,9,.62)}
 .indietro:hover{color:var(--ink)}
 .titolo{font-family:var(--serif);font-size:clamp(32px,8vw,48px);line-height:1.08;letter-spacing:-.02em;overflow-wrap:anywhere;text-wrap:balance}
 :root{--acc:#ffc46b;--sos:#cf3527}
-.sos{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:62px;border-radius:16px;background:var(--sos);color:#fff;font-size:20px;font-weight:600;text-decoration:none;transition:transform .12s}
-.sos:active{transform:scale(.98)}
-.sos small{font-weight:400;font-size:15px;opacity:.95}
+.sos{border-left:5px solid var(--sos);background:#cf352722;color:var(--ink);border-radius:4px 14px 14px 4px;padding:13px 16px;font-size:18px;line-height:1.35;margin:14px 0 0}
+.sos b{font-weight:600;font-size:21px}
+.tel.fermo{color:var(--ink);cursor:text}
 .urg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 14px;margin-top:22px}
 .urg button{border:0;background:none;padding:0;text-align:left;display:flex;flex-direction:column}
 .dis{display:block;width:100%;height:auto;border-radius:16px;background:#22272a}
@@ -459,16 +460,17 @@ const TROVA={
 /* ===== Niente panico =====
    casa/main: le voci di CASA, testo libero */
 let g=null,q='',tr=null,scia=[];App.extra=()=>({g});
-const TEL='M6.500 3.500h3l1.500 4-2 1.500a11 11 0 006 6l1.500-2 4 1.500v3a2 2 0 01-2.200 2A17 17 0 014.500 5.700a2 2 0 012-2.200z';
 const CASA=[['acquav','Rubinetto generale dell\'acqua','Sotto il lavello, a destra'],['gasv','Rubinetto del gas','Sul balcone, vicino al contatore'],['quadro','Quadro elettrico','All\'ingresso, dietro la porta'],['cont','Contatore della luce','Nel sottoscala, il terzo'],['pod','Codice POD, dalla bolletta','IT001E...'],['copia','Chi ha una copia delle chiavi','Vicini del secondo piano'],['gast','Pronto intervento gas, dalla bolletta','','tel'],['lucet','Guasti luce, dalla bolletta','','tel'],['idra','Idraulico','','tel'],['elet','Elettricista','','tel'],['cald','Tecnico della caldaia','','tel'],['amm','Amministratore','','tel'],['asc','Assistenza ascensore','','tel'],['assi','Assicurazione della casa','','tel']];
 const voceC=k=>CASA.find(x=>x[0]===k),mia=()=>D.c.casa?.main||{},tel=t=>'tel:'+t.replace(/[^\d+]/g,'');
-const sos=t=>el('a',{class:'sos',href:'tel:112'},ic(TEL),t||'Chiama il 112');
+/* 26/12: nessun tasto o link deve far partire una chiamata di emergenza. Il numero si legge e basta */
+const nume=(n,t)=>/^(00|\+)?(39)?(11[2-8]|1522|1530|116117|116000|19696)$/.test(t.replace(/[^\d+]/g,''))?el('span',{class:'tel fermo'},t):el('a',{class:'tel',href:tel(t),'aria-label':'Chiama '+n+', '+t},t);
+const sos=esci=>el('p',{class:'sos'},esci?'Esci, poi chiama il ':'Emergenza: chiama il ',el('b',{},'112'),' dal telefono');
 const voce=()=>self.speechSynthesis;let parla=false;
 function leggi(G){const s=voce();if(!s)return;if(parla){s.cancel();parla=false;App.disegna();return}s.cancel();parla=true;const t=[...G.p.map((p,i)=>(i+1)+'. '+p[0]+' '+p[1]),...(G.no||[]),G.ch||''].filter(Boolean);t.forEach((x,i)=>{const u=new SpeechSynthesisUtterance(x);u.lang='it-IT';u.rate=.95;const v=s.getVoices().find(v=>v.lang.startsWith('it'));if(v)u.voice=v;if(i===t.length-1)u.onend=()=>{parla=false;if(g)App.disegna()};s.speak(u)});App.disegna()}
 const zitto=()=>{if(parla){voce()?.cancel();parla=false}};
 const apriG=k=>{zitto();tr=null;g=k;App.disegna();scrollTo(0,0)};
 /* una voce di casa: se c'è il numero si chiama, se manca si può scrivere */
-const rigaCasa=k=>{const[,n,,t]=voceC(k),v=mia()[k];return el('div',{class:'li'},el('span',{class:'t'},n.replace(', dalla bolletta',''),v&&!t?el('small',{style:'color:var(--ink);font-size:17px'},v):null),v?(t?el('a',{class:'tel',href:tel(v),'aria-label':'Chiama '+n+', '+v},v):null):el('button',{class:'link',onclick:()=>apri('casa',{solo:k,...mia()})},t?'Scrivi il numero':'Scrivi dov\'è'))};
+const rigaCasa=k=>{const[,n,,t]=voceC(k),v=mia()[k];return el('div',{class:'li'},el('span',{class:'t'},n.replace(', dalla bolletta',''),v&&!t?el('small',{style:'color:var(--ink);font-size:17px'},v):null),v?(t?nume(n,v):null):el('button',{class:'link',onclick:()=>apri('casa',{solo:k,...mia()})},t?'Scrivi il numero':'Scrivi dov\'è'))};
 function vistaGuai(){if(tr)return vistaTrova();if(g&&GUIDE[g])return vistaGuida(GUIDE[g]);
   const box=el('div'),f=()=>{const w=norma(q).split(/\s+/).filter(x=>x.length>1),l=Object.entries(GUIDE).filter(([,G])=>w.every(p=>norma([G.n,G.s,G.w].join(' ')).includes(p)));
     const t=([k,G])=>el('button',{onclick:()=>apriG(k)},quadro(G.d),el('b',{},G.n),el('small',{},G.s));
@@ -482,8 +484,8 @@ function vistaGuida(G){const due=innerWidth>820,prima=G.d;
   const tv=G.t?el('button',{class:'btn wide',style:'min-height:58px;font-size:18px;margin-top:16px',onclick:()=>{zitto();tr='via';scia=[];App.disegna();scrollTo(0,0)}},'Guidami con le domande'):null;
   const leg=voce()?el('button',{class:'ghost',style:'margin-top:16px','aria-pressed':String(parla),onclick:()=>leggi(G)},ic('M5 9.500v5h3.500L13 18.500v-13L8.500 9.500zM16 9.500a4 4 0 010 5M18.500 7a8 8 0 010 10'),parla?'Basta così':'Leggi a voce alta'):null;
   const ind=el('button',{class:'indietro',onclick:()=>apriG(null)},ic('indietro'),'Tutti i guai'),tit=el('h2',{class:'titolo'},G.n),ur=G.ora||/112/.test(G.ch||'');
-  return due?[ind,el('div',{class:'cols',style:'margin-top:6px'},el('div',{},tit,tv,passi,ch),el('div',{},quadro(prima),ur?el('div',{style:'margin-top:16px'},sos(G.f&&'Esci, poi chiama il 112')):null,cs,leg,no))]
-    :[ind,tit,tv,leg,cs,passi,no,ch,ur?el('div',{class:'giu'},sos(G.f&&'Esci, poi chiama il 112')):null]}
+  return due?[ind,el('div',{class:'cols',style:'margin-top:6px'},el('div',{},tit,tv,passi,ch),el('div',{},quadro(prima),ur?el('div',{style:'margin-top:16px'},sos(G.f)):null,cs,leg,no))]
+    :[ind,tit,ur?sos(G.f):null,tv,leg,cs,passi,no,ch]}
 function vistaTrova(){const S=TROVA[tr],va=k=>{scia.push(tr);tr=k;App.disegna();scrollTo(0,0)},esci=()=>{tr=null;App.disegna();scrollTo(0,0)};
   const s=sv('svg',{viewBox:'0 0 360 220',class:'dis',role:'img','aria-label':'Il quadro elettrico: salvavita '+(S.q[0]?'su':'giù')},quadroEl(...S.q));
   return el('div',{class:'trova'},el('button',{class:'indietro',onclick:()=>{if(scia.length){tr=scia.pop();App.disegna()}else esci()}},ic('indietro'),scia.length?'Domanda prima':'Torna alla guida'),s,el('h2',{'aria-live':'polite'},S.t),el('p',{},S.d),

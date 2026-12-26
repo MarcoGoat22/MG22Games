@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sangue freddo</title>
+<meta name="format-detection" content="telephone=no">
 <link rel="stylesheet" href="../../font/0fdf2e26e8ac.css">
 <style>
 /* Base comune delle app: antracite, Playfair Display per i titoli, DM Sans per il resto.
@@ -119,9 +120,9 @@ dialog::backdrop{background:rgba(8,8,9,.62)}
 .indietro:hover{color:var(--ink)}
 .titolo{font-family:var(--serif);font-size:clamp(32px,8vw,48px);line-height:1.08;letter-spacing:-.02em;overflow-wrap:anywhere;text-wrap:balance}
 :root{--acc:#ff9b85;--sos:#cf3527}
-.sos{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:62px;border-radius:16px;background:var(--sos);color:#fff;font-size:20px;font-weight:600;text-decoration:none;transition:transform .12s}
-.sos:active{transform:scale(.98)}
-.sos small{font-weight:400;font-size:15px;opacity:.95}
+.sos{border-left:5px solid var(--sos);background:#cf352722;color:var(--ink);border-radius:4px 14px 14px 4px;padding:13px 16px;font-size:18px;line-height:1.35;margin:14px 0 0}
+.sos b{font-weight:600;font-size:21px}
+.tel.fermo{color:var(--ink);cursor:text}
 .urg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 14px;margin-top:22px}
 .urg button{border:0;background:none;padding:0;text-align:left;display:flex;flex-direction:column}
 .dis{display:block;width:100%;height:auto;border-radius:16px;background:#22272a}
@@ -336,6 +337,14 @@ async function salvaFile(nome,testo){
   const f=new File([testo],nome,{type:nome.endsWith('.ics')?'text/calendar':'application/json'});
   if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch(e){if(e?.name!=='AbortError')toast('Non riesco a salvare il file')}return}
   const a=el('a',{href:URL.createObjectURL(f),download:nome});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
+/* un file che non è testo (pdf, immagine). ritorna true se è stato consegnato */
+async function salvaBlob(nome,b){
+  let dl=null;try{dl=await self.claude?.use?.('downloads')}catch(e){}
+  if(dl){try{await dl.save({filename:nome,data:b});return true}catch(e){const c=e?.code||'';if(c==='declined')return false;toast(c==='host_unavailable'?'Qui non si possono salvare file: apri l\'app dal browser':c==='rate_limited'?'Aspetta un momento e riprova':'Non riesco a salvare il file');return false}}
+  if(self.claude?.use){toast('Qui non si possono salvare file: apri l\'app dal browser');return false}
+  const f=new File([b],nome,{type:b.type});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return true}catch(e){if(e?.name==='AbortError')return false}}
+  const a=el('a',{href:URL.createObjectURL(b),download:nome});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),20000);return true}
 /* giorni nel calendario del telefono: [{id, k 'AAAA-MM-GG', t titolo, anno: torna ogni anno, sett: avviso anche una settimana prima}]. Avvisi alle 9 */
 function calendario(nome,ev){const g=k=>k.replace(/-/g,''),q=t=>t.replace(/([\\;,])/g,'\\$1').replace(/\s+/g,' '),av=(t,x)=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+q(x),'TRIGGER:'+t,'END:VALARM'];
   const r=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//'+D.app+'//IT',...ev.flatMap(e=>['BEGIN:VEVENT','UID:'+e.id+'@'+D.app,'DTSTAMP:'+g(dk())+'T000000Z','DTSTART;VALUE=DATE:'+g(e.k),'DTEND;VALUE=DATE:'+g(piuG(e.k,1)),'SUMMARY:'+q(e.t),...(e.anno?['RRULE:FREQ=YEARLY'+(e.fine2?';BYMONTH=2;BYMONTHDAY=-1':'')]:[]),...(e.sett?av('-P6DT15H','Tra una settimana: '+e.t):av('-PT15H','Domani: '+e.t)),...av('PT9H',e.t),'END:VEVENT']),'END:VCALENDAR'];
@@ -478,8 +487,9 @@ const CASSETTA=['Guanti usa e getta','Garze sterili','Cerotti di varie misure','
    imp/main {nome, nato, all, mal, far, sang}  la scheda da mostrare */
 let g=null,q='',rit=null;App.extra=()=>({g});
 const I=()=>D.imp(),tel=t=>'tel:'+t.replace(/[^\d+]/g,'');
-const sos=()=>el('a',{class:'sos',href:'tel:112'},ic(TEL),'Chiama il 112');
-const TEL='M6.500 3.500h3l1.500 4-2 1.500a11 11 0 006 6l1.500-2 4 1.500v3a2 2 0 01-2.200 2A17 17 0 014.500 5.700a2 2 0 012-2.200z';
+/* 26/12: nessun tasto o link deve far partire una chiamata di emergenza. Il numero si legge e basta */
+const E112=t=>/^(00|\+)?(39)?(11[2-8]|1522|1530|116117|116000|19696)$/.test(t.replace(/[^\d+]/g,''));
+const sos=()=>el('p',{class:'sos'},'Emergenza: chiama il ',el('b',{},'112'),' dal telefono');
 /* leggere ad alta voce, così le mani restano libere */
 const voce=()=>self.speechSynthesis;let parla=false;
 function leggi(G){const s=voce();if(!s)return;if(parla){s.cancel();parla=false;App.disegna();return}s.cancel();parla=true;const t=[G.ora?'Chiama il 112.':'',...G.p.map((p,i)=>(i+1)+'. '+p[0]+' '+p[1]),...(G.no||[]),G.ch||''].filter(Boolean);t.forEach((x,i)=>{const u=new SpeechSynthesisUtterance(x);u.lang='it-IT';u.rate=.95;const v=s.getVoices().find(v=>v.lang.startsWith('it'));if(v)u.voice=v;if(i===t.length-1)u.onend=()=>{parla=false;if(g&&!rit)App.disegna()};s.speak(u)});App.disegna()}
@@ -489,9 +499,9 @@ function vistaAiuto(){if(rit)return vistaRitmo();if(g&&GUIDE[g])return vistaGuid
   const box=el('div'),f=()=>{const w=norma(q).split(/\s+/).filter(x=>x.length>1),l=Object.entries(GUIDE).filter(([,G])=>w.every(p=>norma([G.n,G.s,G.w].join(' ')).includes(p)));
     const t=([k,G])=>el('button',{onclick:()=>apriG(k)},quadro(G.d),el('b',{},G.n),el('small',{},G.s)),r=([k,G])=>el('button',{class:'li',onclick:()=>apriG(k)},el('span',{class:'t'},G.n,el('small',{},G.s)),ic('dx'));
     box.replaceChildren(...(w.length?l.length?[el('div',{class:'urg'},l.map(t))]:[el('p',{class:'nil'},'Non trovo questa parola. Se hai un dubbio serio chiama il 112: rispondono anche solo per un consiglio su che cosa fare.')]:[el('div',{class:'urg'},l.filter(x=>x[1].su).map(t)),el('section',{class:'sec'},el('h2',{},'E poi'),el('div',{class:'alt'},l.filter(x=>!x[1].su).map(r)))]))};f();
-  return[sos(),el('p',{class:'avv'},'In emergenza chiama subito il 112, poi leggi. Questi testi non sono stati rivisti da un medico e non sostituiscono un corso di primo soccorso. ',el('button',{onclick:()=>apri('fonti',{})},'Da dove vengono')),el('input',{class:'in',type:'search',style:'margin-top:16px',placeholder:'Che cosa succede? Per esempio: ape','aria-label':'Cerca che cosa succede','data-k':'q',value:q,oninput:e=>{q=e.target.value;f()}}),box,el('p',{class:'mut sm',style:'margin-top:34px;max-width:60ch'},'Se il tasto rosso non fa partire la chiamata, componi il 112 dal telefono: funziona anche senza credito. Nelle zone dove il 112 non è ancora il numero unico risponde il 118: va bene lo stesso.')]}
+  return[sos(),el('p',{class:'avv'},'In emergenza chiama subito il 112, poi leggi. Questi testi non sono stati rivisti da un medico e non sostituiscono un corso di primo soccorso. ',el('button',{onclick:()=>apri('fonti',{})},'Da dove vengono')),el('input',{class:'in',type:'search',style:'margin-top:16px',placeholder:'Che cosa succede? Per esempio: ape','aria-label':'Cerca che cosa succede','data-k':'q',value:q,oninput:e=>{q=e.target.value;f()}}),box,el('p',{class:'mut sm',style:'margin-top:34px;max-width:60ch'},'Da qui non parte nessuna chiamata: componi il 112 dal telefono, funziona anche senza credito. Nelle zone dove il 112 non è ancora il numero unico risponde il 118: va bene lo stesso.')]}
 const notaMed=()=>el('p',{class:'avv',style:'margin-top:26px'},'Non rivisto da un medico, non sostituisce un corso. Se il 112 ti dice altro, segui quello che ti dicono. ',el('button',{onclick:()=>apri('fonti',{})},'Fonti'));
-const numeriCav=()=>CAV.map(([n,t])=>el('div',{class:'li'},el('span',{class:'t'},n),el('a',{class:'tel',href:tel(t),'aria-label':'Chiama '+n+', '+t},t)));
+const numeriCav=()=>CAV.map(([n,t])=>el('div',{class:'li'},el('span',{class:'t'},n),el('span',{class:'tel fermo'},t)));
 function vistaGuida(G){const due=innerWidth>820,prima=G.p.find(p=>p[2])?.[2];
   const passi=el('ol',{class:'passi'},G.p.map(([t,d,i])=>el('li',{},el('div',{},t,d?el('small',{},d):null,i&&!(due&&i===G.d)?quadro(i):null))));
   const no=G.no?.length?el('section',{class:'mai'},el('h2',{},'Da non fare'),G.no.map(t=>el('p',{},t))):null,ch=[G.ch?el('p',{class:'quando'},G.ch):null,g==='veleno'?el('section',{class:'sec'},el('h2',{},'Centri antiveleni'),el('p',{class:'mut sm',style:'margin:6px 0 4px'},'Giorno e notte, da tutta Italia. Se uno è occupato prova il successivo.'),numeriCav()):null];
@@ -499,7 +509,7 @@ function vistaGuida(G){const due=innerWidth>820,prima=G.p.find(p=>p[2])?.[2];
   const leg=voce()?el('button',{class:'ghost',style:'margin-top:16px','aria-pressed':String(parla),onclick:()=>leggi(G)},ic('M5 9.500v5h3.500L13 18.500v-13L8.500 9.500zM16 9.500a4 4 0 010 5M18.500 7a8 8 0 010 10'),parla?'Basta così':'Leggi a voce alta'):null;
   const ind=el('button',{class:'indietro',onclick:()=>apriG(null)},ic('indietro'),'Tutto il resto'),tit=el('h2',{class:'titolo'},G.n);
   return due?[ind,el('div',{class:'cols',style:'margin-top:6px'},el('div',{},tit,ritmo?el('div',{style:'max-width:320px'},ritmo):null,passi,ch,notaMed()),el('div',{},quadro(G.d),el('div',{style:'margin-top:16px'},sos()),leg,no))]
-    :[ind,tit,ritmo,leg,passi,no,ch,notaMed(),el('div',{class:'giu'},sos())]}
+    :[ind,tit,sos(),ritmo,leg,passi,no,ch,notaMed()]}
 
 /* ---- il ritmo: 110 al minuto. I suoni si preparano un po' prima, così non perdono colpi ---- */
 let ax=null,tm=null,wl=null;
@@ -519,14 +529,14 @@ const CHI={a:['Adulto','rcp','Al centro del petto, 5 centimetri. Lascia risalire
 function vistaRitmo(){const C=CHI[rit.chi],bim=rit.chi!=='a',ri=()=>{const on=rit.on;basta();if(on)via()};
   const fig=el('div',{id:'fig'},quadro(C[1])),b=el('button',{class:'btn',onclick:()=>{rit.on?basta():via();App.disegna()}},rit.on?'Fermati':'Comincia');
   return el('div',{class:'ritmo'},el('div',{style:'text-align:left'},el('button',{class:'indietro',onclick:()=>{basta();rit=null;App.disegna();scrollTo(0,0)}},ic('indietro'),'Le istruzioni')),segm(Object.entries(CHI).map(([k,v])=>[k,v[0]]),rit.chi,k=>{rit.chi=k;rit.sof=k!=='a'||rit.sof;rit.fatti5=false;ri();App.disegna()},'A chi'),el('div',{style:'margin-top:10px'},segm([[false,'Solo compressioni'],[true,'30 e 2 soffi']],rit.sof,v=>{rit.sof=v;rit.k=0;App.disegna()},'Con o senza soffi')),el('div',{style:'margin:12px auto 0;max-width:'+(innerWidth>820?440:310)+'px'},fig),el('div',{id:'conta',class:'conta','aria-hidden':'true'},rit.on?'':'110'),el('p',{id:'tempo',class:'mut',style:'min-height:24px'},rit.on?'':'compressioni al minuto'),el('p',{style:'margin-top:6px;font-size:18px'},C[2]),bim?el('p',{class:'mut sm',style:'margin-top:10px'},'Con un bambino si comincia con 5 soffi, se te la senti.'):null,
-    el('div',{class:'giu',style:'display:grid;gap:10px'},b,sos()))}
+    sos(),el('div',{class:'giu'},b))}
 
 /* ---- la scheda per i soccorritori ---- */
 const VOCI=[['all','Allergie',1],['mal','Malattie'],['far','Medicine che prendo'],['sang','Gruppo sanguigno']];
 function vistaScheda(){const i=I(),ch=D.lista('chi'),piena=i.nome||VOCI.some(v=>i[v[0]]);
   if(!piena&&!ch.length)return el('div',{style:'max-width:560px'},el('h2',{class:'titolo'},'Se tocca a te'),el('p',{class:'mut',style:'margin:12px 0 20px'},'Scrivi allergie, malattie, medicine e chi avvisare. Chi ti aiuta le legge in un attimo. Va bene anche per un genitore o un figlio.'),el('button',{class:'btn',onclick:()=>apri('scheda',{...i})},'Scrivi la scheda'),el('p',{class:'mut sm',style:'margin-top:22px'},'Riempi anche la cartella clinica del telefono: su iPhone è in Salute, e i soccorritori la vedono senza sbloccarlo.'));
   const anni=i.nato?Math.floor(diffG(i.nato,dk())/365.25):null;
-  return el('div',{class:'cols'},el('div',{class:'sch-s'},el('h2',{},i.nome||'La mia scheda'),anni!=null&&anni>=0?el('span',{style:'font-size:16px'},pl(anni,'anno','anni')+', '+fdata(i.nato,{day:'numeric',month:'long',year:'numeric'})):null,VOCI.map(([k,n,al])=>i[k]?el('div',{class:al?'al':null},el('span',{},n),el('b',{},i[k])):null),ch.length?el('div',{},el('span',{},'Da avvisare'),ch.map(c=>el('b',{style:'display:block;margin-top:4px'},c.n+(c.r?' ('+c.r+')':'')+' ',c.t?el('a',{href:tel(c.t)},c.t):null))):null),
+  return el('div',{class:'cols'},el('div',{class:'sch-s'},el('h2',{},i.nome||'La mia scheda'),anni!=null&&anni>=0?el('span',{style:'font-size:16px'},pl(anni,'anno','anni')+', '+fdata(i.nato,{day:'numeric',month:'long',year:'numeric'})):null,VOCI.map(([k,n,al])=>i[k]?el('div',{class:al?'al':null},el('span',{},n),el('b',{},i[k])):null),ch.length?el('div',{},el('span',{},'Da avvisare'),ch.map(c=>el('b',{style:'display:block;margin-top:4px'},c.n+(c.r?' ('+c.r+')':'')+' ',c.t?(E112(c.t)?c.t:el('a',{href:tel(c.t)},c.t)):null))):null),
     el('div',{class:innerWidth>820?'':'sec'},el('button',{class:'btn',onclick:()=>apri('scheda',{...i})},'Modifica la scheda'),el('div',{class:'sech',style:'margin-top:30px'},el('h2',{},'Da avvisare'),el('button',{class:'ghost',onclick:()=>apri('chi',{n:'',t:'',r:''})},ic('piu'),'Aggiungi')),ch.map(c=>el('button',{class:'li',onclick:()=>apri('chi',{...c})},el('span',{class:'t'},c.n,el('small',{},[c.r,c.t].filter(Boolean).join(', '))),ic('matita'))),ch.length?null:el('p',{class:'nil'},'Aggiungi almeno una persona.'),el('p',{class:'mut sm',style:'margin-top:20px'},'La scheda resta su questo dispositivo o nel tuo account. Riempi anche la cartella clinica del telefono: si vede senza sbloccarlo.')))}
 
 /* ---- la cassetta di casa e i numeri ---- */
@@ -535,7 +545,7 @@ const scad=x=>!x.scade?'':x.scade<dk().slice(0,7)?'scaduto':x.scade<=dk(new Date
 function vistaCassetta(){const l=roba(),n=l.filter(x=>x.si).length,sc=l.filter(x=>x.si&&['scaduto','presto'].includes(scad(x)));
   const riga=x=>{const s=x.si?scad(x):'';return el('div',{class:'li'},el('input',{type:'checkbox',id:'r'+x.id,'data-k':'r'+x.id,checked:!!x.si,style:'width:26px;height:26px;accent-color:var(--acc);flex:none',onchange:e=>D.set('roba',x.id,{n:x.n,si:e.target.checked,scade:x.scade||''})}),el('label',{class:'t',for:'r'+x.id,style:'padding:8px 0'},x.n,x.si&&x.scade?el('small',{style:s==='scaduto'?'color:var(--bad)':s==='presto'?'color:var(--acc)':null},(s==='scaduto'?'Scaduto a ':'Scade a ')+fdata(x.scade+'-15',{month:'long',year:'numeric'})):null),el('button',{class:'ico','aria-label':'Scadenza di '+x.n,onclick:()=>apri('roba',{id:x.id,n:x.n,scade:x.scade||'',mia:!/^v\d+$/.test(x.id),si:!!x.si})},ic('cal')))};
   return el('div',{class:'cols'},el('section',{},el('h2',{class:'titolo'},n===l.length?'La cassetta è pronta':'La cassetta di casa'),el('p',{class:'mut',style:'margin:8px 0 14px'},n+' di '+l.length+' cose'+(sc.length?', '+(sc.length===1?'una da cambiare':sc.length+' da cambiare'):'')+'.'),l.map(riga),el('button',{class:'ghost',style:'margin-top:16px',onclick:()=>apri('roba',{id:'',n:'',scade:'',mia:true,si:true})},ic('piu'),'Un\'altra cosa')),
-    el('section',{class:innerWidth>820?'':'sec'},el('h2',{},'Centri antiveleni'),el('p',{class:'mut sm',style:'margin:6px 0 4px'},'Rispondono giorno e notte, a chiunque e da tutta Italia. Se uno è occupato prova il successivo.'),numeriCav(),el('h2',{style:'margin-top:34px'},'Altri numeri'),[['Emergenze, in tutta Europa','112'],['Guardia medica, dove attivo','116117'],['Incendi','115'],['Violenza e stalking','1522']].map(([n,t])=>el('div',{class:'li'},el('span',{class:'t'},n),el('a',{class:'tel',href:tel(t),'aria-label':'Chiama '+n+', '+t},t)))))}
+    el('section',{class:innerWidth>820?'':'sec'},el('h2',{},'Centri antiveleni'),el('p',{class:'mut sm',style:'margin:6px 0 4px'},'Rispondono giorno e notte, a chiunque e da tutta Italia. Se uno è occupato prova il successivo.'),numeriCav(),el('h2',{style:'margin-top:34px'},'Altri numeri'),[['Emergenze, in tutta Europa','112'],['Guardia medica, dove attivo','116117'],['Incendi','115'],['Violenza e stalking','1522']].map(([n,t])=>el('div',{class:'li'},el('span',{class:'t'},n),el('span',{class:'tel fermo'},t)))))}
 finestre.scheda=b=>({titolo:'La mia scheda',corpo:[campo('Nome',b,'nome',{maxlength:60}),campo('Data di nascita',b,'nato',{type:'date',max:dk()}),campo('Allergie',b,'all',{righe:true,rows:2,maxlength:300,placeholder:'Penicillina, arachidi. Oppure: nessuna'}),campo('Malattie',b,'mal',{righe:true,rows:2,maxlength:300,placeholder:'Diabete, asma'}),campo('Medicine che prendi, con la dose',b,'far',{righe:true,rows:2,maxlength:400,placeholder:'facoltativo'}),campo('Gruppo sanguigno',b,'sang',{maxlength:12,placeholder:'facoltativo'}),piede('Salva')],salva(){D.setImp(Object.fromEntries(['nome','nato','all','mal','far','sang'].map(k=>[k,(b[k]||'').trim()])));chiudi()}});
 finestre.chi=b=>({titolo:b.id?b.n:'Da avvisare',corpo:[campo('Nome',b,'n',{maxlength:40,'data-primo':!b.id}),campo('Telefono',b,'t',{type:'tel',maxlength:24}),campo('Chi è',b,'r',{maxlength:30,placeholder:'Sorella, vicino, medico'}),err(b),piede('Salva',b.id?()=>{chiudi();elimina('chi',b.id,'Tolto')}:null)],salva(){if(!b.n.trim()||!b.t.trim())return errore(b,'Servono nome e telefono.');D.set('chi',b.id||uid(),{n:b.n.trim(),t:b.t.trim(),r:b.r.trim()});chiudi()}});
 finestre.roba=b=>({titolo:b.id?b.n:'Un\'altra cosa',corpo:[b.mia?campo('Che cosa',b,'n',{maxlength:50,'data-primo':!b.id,placeholder:'Spray per le punture'}):null,campo('Scade a',b,'scade',{type:'month',placeholder:'2027-06'}),err(b),piede('Salva',b.id&&b.mia?()=>{chiudi();elimina('roba',b.id,'Tolto')}:null)],salva(){if(!b.n.trim())return errore(b,'Scrivi che cos\'è.');if(b.scade&&!/^\d{4}-(0[1-9]|1[0-2])$/.test(b.scade))return errore(b,'Scrivi anno e mese, per esempio 2027-06.');D.set('roba',b.id||uid(),{n:b.n.trim(),si:b.si||!!b.scade,scade:b.scade});chiudi()}});
