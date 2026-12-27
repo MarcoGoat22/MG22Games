@@ -2809,6 +2809,24 @@ const CATALOGO = [
     ],
     "dal": "2026-12-27",
     "url": "app/allasbarra/"
+   },
+   {
+    "id": "serenissimo",
+    "tinta": "#33172b",
+    "nome": "Serenissimo",
+    "come": "Reigns",
+    "dice": "Sei il doge: ogni scelta sposta la città, che si ricorda",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 10,
+    "voglia": [
+     "pensare",
+     "ridere"
+    ],
+    "dal": "2026-12-27",
+    "url": "app/serenissimo/"
    }
   ]
  },

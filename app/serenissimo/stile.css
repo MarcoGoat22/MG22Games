@@ -1,0 +1,60 @@
+/* Mosaico: vetro di laguna, porfido e oro. La parte ricca sono le tessere, il resto sta zitto */
+:root{--fondo:#a9d5c8;--ink:#3d1027;--chiaro:#f7f1e0;--tasto:#4d1530;--tastoi:#f7f1e0;--testo:"Alegreya",Georgia,serif;--tit:"Metamorphous","Alegreya",serif;--foglio:#f7f1e0;--foglioi:#3d1027;--velo:#1f0815b8;--rc:5px;--fuoco:#b8282f;--bolla:#3d1027;--bollai:#f7f1e0;--tondo:#ffffff59}
+@property --fondo{syntax:"<color>";inherits:true;initial-value:#a9d5c8}
+body{transition:--fondo .5s ease-out;font-size:18px}
+body[data-luce=notte]{--fondo:#1c2b63;--ink:#eef3ea;--tasto:#a9d5c8;--tastoi:#17204a;--tondo:#ffffff2b;--fuoco:#ffd76a}
+body[data-luce=festa]{--fondo:#c8505a;--ink:#2b0a1b;--tondo:#ffffff4d;--fuoco:#2b0a1b}
+body[data-luce=morbo]{--fondo:#b9bf7c}
+h1,h2{font-family:var(--tit);font-weight:400;line-height:1.12;letter-spacing:-.01em}h2{font-size:26px}h3{font-size:20px;font-weight:800;line-height:1.2}
+.b{background:var(--tasto);color:var(--tastoi);border-radius:5px;font-weight:700;font-size:19px}.b small{display:block;font-weight:500;font-size:16px;opacity:.88}
+.b.sec{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.foglio .b:not(.sec){background:#4d1530;color:#f7f1e0}
+canvas{display:block}
+.orlo{padding:6px;background:repeating-conic-gradient(#f7f1e0 0 25%,#5c1a36 0 50%) 0 0/12px 12px;border-radius:4px}
+/* prima schermata */
+.home{padding:0;background:#33172b;color:var(--chiaro);overflow:hidden}
+.home .citta{flex:1;min-height:0;position:relative;display:grid;place-items:start center;overflow:hidden}
+.home canvas{height:100%;width:auto;max-width:none}
+.home .luci{position:absolute;inset:0 auto auto 50%;transform:translateX(-50%);animation:luccica 5s ease-in-out infinite alternate}
+@keyframes luccica{from{opacity:.1}to{opacity:.85}}
+.home .menu{padding:12px 16px max(14px,env(safe-area-inset-bottom));display:grid;gap:10px}
+.home .menu>.b{background:#dba42c;color:#33172b;min-height:58px}
+.tre{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.tre button{min-height:48px;border-radius:5px;font-weight:700;font-size:17px;background:#ffffff1c}
+body[data-f=home] #testa{color:#33172b;--tondo:#f7f1e0c7}
+/* partita */
+.gioco{overflow:hidden;padding:calc(max(10px,env(safe-area-inset-top)) + 64px) 16px max(12px,env(safe-area-inset-bottom))}
+.assi{position:absolute;top:max(8px,env(safe-area-inset-top));left:62px;right:62px;display:grid;grid-template-columns:repeat(4,1fr);z-index:2}
+.assi div{position:relative;display:grid;justify-items:center;padding-top:11px;font-size:15px;font-weight:700;line-height:1.15}
+.assi canvas{width:38px;height:38px}
+.assi u{position:absolute;top:0;width:9px;height:9px;background:var(--ink);transform:scale(0) rotate(45deg);transition:transform .16s cubic-bezier(.2,0,0,1);text-decoration:none}
+.assi u.p{transform:scale(.72) rotate(45deg)}.assi u.g{transform:scale(1.15) rotate(45deg)}
+.assi u.su,.assi u.giu{width:13px;height:10px;clip-path:polygon(50% 0,100% 100%,0 100%);transform:scale(.85)}.assi u.giu{clip-path:polygon(0 0,100% 0,50% 100%)}.assi u.g.su,.assi u.g.giu{transform:scale(1.3)}
+.assi .sale canvas{animation:sale .45s}.assi .scende canvas{animation:scende .45s}@keyframes sale{40%{transform:translateY(-6px)}}@keyframes scende{40%{transform:translateY(6px)}}
+.dom{flex:none;min-height:118px;display:grid;align-content:center;text-align:center;font-size:20px;line-height:1.3;font-weight:500;padding:6px 0 10px;text-wrap:pretty}.dom.lunga{font-size:18.500px;line-height:1.27}
+.dom .n{animation:legge .3s ease-out}@keyframes legge{from{opacity:0}}
+.mazzo{position:relative;flex:1;min-height:0;display:grid;place-items:center}
+.carta,.retro{position:absolute;height:min(100%,420px);aspect-ratio:100/118;max-width:88%}
+.retro{background:#5c1a36;border-radius:4px;box-shadow:inset 0 0 0 6px #5c1a36,inset 0 0 0 8px #dba42c}
+.carta{touch-action:none;cursor:grab;will-change:transform;transform-origin:50% 130%;box-shadow:0 6px 18px #0003}
+.carta .dentro{position:relative;width:100%;height:100%;overflow:hidden}.carta canvas{width:100%;height:100%;object-fit:cover}.carta .luci{position:absolute;inset:0;opacity:.18}
+.carta.arriva{animation:arriva .36s cubic-bezier(.05,.7,.1,1)}@keyframes arriva{from{transform:perspective(900px) rotateY(95deg)}to{transform:perspective(900px)}}
+.carta.torna{transition:transform .28s cubic-bezier(.2,.8,.2,1.15)}.carta.via{transition:transform .3s cubic-bezier(.4,0,.9,.5)}
+.sc{position:absolute;inset:0 0 auto;padding:13px 16px 15px;background:#33172bf0;color:#f7f1e0;font-weight:800;font-size:21px;line-height:1.15;opacity:0;text-align:right}.sc.d{text-align:left}
+.chi{text-align:center;font-weight:700;padding:9px 0 8px}
+.scel{display:grid;grid-template-columns:1fr 1fr;gap:9px}.scel .b{min-height:60px;font-size:17.500px;padding:7px 9px}
+.piede{display:flex;align-items:center;gap:10px;padding-top:10px;min-height:54px}.piede button{text-align:left}
+.piede .io{display:flex;align-items:center;gap:9px;flex:1;min-height:44px;line-height:1.15;font-size:16px}.piede .io canvas{width:34px;height:41px;flex:none;border-radius:2px}.piede b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.piede .tondo{background:var(--tasto);color:var(--tastoi)}
+.stati{display:flex;gap:5px;flex-wrap:wrap}.stati i{font-style:normal;font-weight:700;font-size:15px;padding:0 7px;background:#b8282f;color:#fff;border-radius:3px;line-height:1.5}
+/* fine del regno, finali */
+.fine{align-items:center;text-align:center;gap:10px}.fine .orlo{width:min(62%,250px)}.fine .orlo canvas{width:100%}.fine h2{font-size:28px}.fine .sop{font-size:22px;font-weight:700}.fine p{max-width:34em}.fine .giu{width:100%;display:grid;gap:9px;padding-top:12px}
+.fatti{font-size:17px;font-weight:700}
+.secolo{background:#33172b;color:#f7f1e0}body[data-f=secolo]{--fondo:#33172b;--ink:#f7f1e0;--tasto:#dba42c;--tastoi:#33172b;--tondo:#ffffff2b}
+/* raccolte */
+.parete{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 9px;margin-top:14px}.parete>*{text-align:center;font-size:15px;line-height:1.18;align-content:start;display:grid;gap:5px;justify-items:stretch}.parete canvas{width:100%;aspect-ratio:100/120;background:#33172b;border-radius:2px}.parete b{font-weight:800;font-size:16px;display:block}.parete .no0{aspect-ratio:100/120;border-radius:2px;background:#3d10271f;display:grid;place-items:center;font:400 30px var(--tit);opacity:.6}
+.lista{display:grid;gap:0;margin-top:10px}.lista li{padding:11px 0;border-top:2px solid #3d102726}.lista li:first-child{border:0}.lista p{font-size:17px;line-height:1.32}.lista .es{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}.lista .es span{background:#4d1530;color:#f7f1e0;border-radius:3px;padding:2px 9px;font-size:16px;font-weight:500}.lista .es i{width:44px;height:28px;border-radius:3px;box-shadow:inset 0 0 0 2px #3d102740}.lista .manca{opacity:.62}
+.seg{margin-top:12px}.seg button{background:#ffffff66;border-radius:4px;font-size:17px}.seg button[aria-pressed=true]{background:#4d1530;color:#f7f1e0}
+.foglio{border-radius:12px 12px 0 0}.foglio .grande{width:min(70%,240px);justify-self:center}.foglio .grande canvas{width:100%}.foglio ul{display:grid;gap:9px}.foglio li{line-height:1.3}.foglio li b{display:block}.foglio .fat{opacity:.55;text-decoration:line-through}
+.fig{height:190px;display:flex;align-items:center;justify-content:center;gap:14px}.fig .orlo{width:138px;transform:rotate(-6deg)}.fig .orlo.dx{transform:rotate(6deg)}.fig canvas{width:100%}.fig .assi{position:static;width:100%;color:#3d1027}.fig .assi canvas{width:52px;height:52px}
+@media (max-height:700px){.dom{min-height:96px;font-size:18.500px;padding:2px 0 7px}.dom.lunga{font-size:17px}.scel .b{min-height:52px;font-size:16.500px}.chi{padding:6px 0}.piede{padding-top:6px;min-height:48px}.home .menu{gap:8px;padding-top:9px}.home .menu>.b{min-height:52px}.fine .orlo{width:min(46%,190px)}}
+body[data-f=home]{--fondo:#33172b}
+.bolla{width:max-content;max-width:min(88%,460px);bottom:206px;font-size:17px;line-height:1.25}
