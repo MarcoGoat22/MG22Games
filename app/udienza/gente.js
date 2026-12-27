@@ -1,0 +1,26 @@
+// La gente di Roccamarina. a = aspetto (vedi volti.js), chi = due parole, bio = la riga che si scopre incontrandola
+const GENTE = {
+  amedeo: { n: 'Amedeo Quinto', chi: 'il cancelliere', bio: 'In tribunale da trentun anni. Scrive le etichette a mano e conosce ogni fascicolo per nome.', a: { p: 1, c: 'riporto', k: '#8b8a86', v: '#5b5750', ve: 'giacca', oc: 1, ba: 'baffi', et: 2, f: 'lungo' } },
+  ida: { n: 'Ida Ferrante', chi: 'la fornaia', bio: 'Accende il forno alle tre da quando aveva quindici anni. Conta tutto, anche le briciole.', a: { p: 1, c: 'crocchia', k: '#7a4a33', v: '#d9d2c3', ve: 'grembiule', et: 1, f: 'tondo' } },
+  viola: { n: 'Viola Ferrante', chi: 'la figlia della fornaia', bio: 'Diciannove anni. Vorrebbe partire e non sa come dirlo a sua madre.', a: { p: 1, c: 'lungo', k: '#5b2f22', v: '#6f4d7c', ve: 'maglia', f: 'ovale' } },
+  nino: { n: 'Nino Sgrò', chi: 'il pescatore', bio: 'Settant\'anni, di cui sessanta in barca. Parla poco perché il mare parla già tanto.', a: { p: 2, c: 'corto', k: '#c9c6bf', v: '#2f5266', ve: 'maglione', h: 'berretto', ba: 'barba', et: 2, f: 'quadro' } },
+  rosa: { n: 'Rosa Sgrò', chi: 'la sarta', bio: 'Sorella di Nino. Ha cucito gli abiti di metà dei matrimoni e sa quali erano larghi in vita.', a: { p: 1, c: 'crocchia', k: '#dcd9d3', v: '#7c2f3a', ve: 'scialle', oc: 1, et: 2, f: 'ovale' } },
+  lisi: { n: 'Ottavio Lisi', chi: 'il notaio', bio: 'Compra case che nessuno vuole. Dice che è affetto per il paese.', a: { p: 0, c: 'indietro', k: '#4a4a4f', v: '#23262e', ve: 'cravatta', ba: 'pizzetto', et: 1, f: 'lungo' } },
+  clara: { n: 'Clara Bonomi', chi: 'la sindaca', bio: 'Eletta per undici voti. Li ricorda uno per uno.', a: { p: 1, c: 'caschetto', k: '#a9552f', v: '#2c6a6a', ve: 'giacca', et: 1, f: 'quadro' } },
+  teo: { n: 'Teo Marchetti', chi: 'il postino', bio: 'Consegna anche le lettere senza indirizzo. Quasi sempre alla persona giusta.', a: { p: 1, c: 'corto', k: '#6b4527', v: '#c48a2c', ve: 'divisa', f: 'lungo' } },
+  celso: { n: 'Don Celso', chi: 'il parroco', bio: 'Predica corto e gioca a carte lungo. Perde sempre, dice lui.', a: { p: 1, c: 'calvo', k: '#8d8780', v: '#26262a', ve: 'colletto', et: 2, f: 'tondo' } },
+  bruno: { n: 'Bruno Taddei', chi: 'il meccanico', bio: 'Aggiusta tutto tranne le conversazioni con sua figlia.', a: { p: 2, c: 'rasato', k: '#3b2c25', v: '#3d566e', ve: 'tuta', ba: 'ispida', et: 1, f: 'quadro' } },
+  zoe: { n: 'Zoe Taddei', chi: 'la figlia del meccanico', bio: 'Sedici anni, mani da officina e voti da liceo. Li tiene nascosti entrambi.', a: { p: 2, c: 'coda', k: '#2b211d', v: '#b1452f', ve: 'felpa', f: 'ovale' } },
+  greta: { n: 'Greta Vol', chi: 'la giornalista', bio: 'Scrive «La Lampara» da sola: articoli, oroscopo e necrologi.', a: { p: 0, c: 'caschetto', k: '#d2a85a', v: '#a93f33', ve: 'giacca', oc: 1, f: 'lungo' } },
+  elio: { n: 'Elio Neri', chi: 'il farmacista', bio: 'Sa di cosa soffrono tutti e non lo dice a nessuno. Gli pesa.', a: { p: 1, c: 'riporto', k: '#554a43', v: '#e6e3da', ve: 'camice', oc: 1, et: 1, f: 'ovale' } },
+  samir: { n: 'Samir Haddad', chi: 'il cuoco', bio: 'La sua zuppa ha convertito tre famiglie di pescatori. Loro non lo ammettono.', a: { p: 3, c: 'ricci', k: '#1f1a1a', v: '#e6e3da', ve: 'cuoco', ba: 'barba', f: 'ovale' } },
+  nora: { n: 'Nora Haddad', chi: 'l\'infermiera', bio: 'Sorella di Samir. Fa i turni di notte e di giorno fa finta di dormire.', a: { p: 3, c: 'lungo', k: '#241c1c', v: '#3f7f86', ve: 'camice', f: 'tondo' } },
+  livia: { n: 'Livia Corsi', chi: 'la maestra', bio: 'Corregge i cartelli per strada con un pennarello. Rosso, che si veda.', a: { p: 0, c: 'ricci', k: '#93431f', v: '#4f6b3c', ve: 'maglia', f: 'tondo' } },
+  dora: { n: 'Dora Pace', chi: 'la marescialla', bio: 'Una sola multa in vent\'anni: a se stessa, per divieto di sosta.', a: { p: 2, c: 'corto', k: '#33302f', v: '#22304a', ve: 'divisa', et: 1, f: 'quadro' } },
+  guido: { n: 'Guido Lamberti', chi: 'l\'imprenditore', bio: 'Vuole costruire un albergo di sette piani. Il paese ne ha tre, di piani.', a: { p: 2, c: 'indietro', k: '#5e4a36', v: '#8f7a52', ve: 'cravatta', et: 1, f: 'quadro' } },
+  pasquale: { n: 'Pasquale Onofri', chi: 'il custode del faro', bio: 'Il faro è automatico da dieci anni. Lui sale lo stesso, ogni sera.', a: { p: 1, c: 'calvo', k: '#cfccc6', v: '#3a4c5c', ve: 'maglione', ba: 'barba', et: 2, f: 'lungo' } },
+  irma: { n: 'Irma Valli', chi: 'la signora alla finestra', bio: 'Ottant\'anni e un cannocchiale. Lo chiama «il televisore».', a: { p: 0, c: 'ricci', k: '#d9d6e0', v: '#8c6a94', ve: 'scialle', oc: 1, et: 2, f: 'tondo' } },
+  dario: { n: 'Dario Lupi', chi: 'il musicista di strada', bio: 'È arrivato con una fisarmonica e doveva restare due giorni. Era marzo.', a: { p: 1, c: 'arruffato', k: '#4b3323', v: '#6d6a3a', ve: 'giacca', ba: 'ispida', f: 'lungo' } },
+  ettore: { n: 'Ettore Galli', chi: 'il macellaio', bio: 'Pesa la carne a occhio e le persone a orecchio.', a: { p: 0, c: 'corto', k: '#a33d22', v: '#d9d2c3', ve: 'grembiule', ba: 'baffi', et: 1, f: 'tondo' } },
+  mirella: { n: 'Mirella Galli', chi: 'la moglie del macellaio', bio: 'Tiene la cassa della macelleria e i segreti della macelleria. In due registri.', a: { p: 1, c: 'caschetto', k: '#2c2523', v: '#b5803a', ve: 'maglia', et: 1, f: 'lungo' } }
+};

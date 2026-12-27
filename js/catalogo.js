@@ -2335,6 +2335,22 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/lettere/"
+   },
+   {
+    "id": "udienza",
+    "tinta": "#c79a62",
+    "nome": "Udienza alle nove",
+    "dice": "Il giudice sei tu: 18 processi, prove e bugie da smontare",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 10,
+    "voglia": [
+     "pensare"
+    ],
+    "dal": "2026-12-27",
+    "url": "app/udienza/"
    }
   ]
  },
