@@ -1,0 +1,7 @@
+/* Solo nella versione per il telefono: funziona senza internet, avvisa quando c'è una versione nuova, spiega come metterla sulla Home. */
+{const dentro=navigator.standalone||matchMedia('(display-mode:standalone)').matches;
+const barra=(testo,tasto,fa)=>{const d=document.createElement('div');d.className='installa';const p=document.createElement('p');p.textContent=testo;d.append(p);const b=document.createElement('button');b.className='btn';b.textContent=tasto;b.onclick=()=>fa(d);d.append(b);document.body.append(d)};
+if('serviceWorker'in navigator){let c=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(c)location.reload();c=true});
+  navigator.serviceWorker.register('sw.js').then(r=>{const nuova=w=>w&&barra('C’è una versione nuova. Le tue carte restano dove sono.','Aggiorna',()=>w.postMessage('aggiorna'));
+    if(r.waiting&&navigator.serviceWorker.controller)nuova(r.waiting);r.addEventListener('updatefound',()=>{const w=r.installing;w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)nuova(w)})})}).catch(()=>{})}
+if(!dentro&&/iPhone|iPad|Android/.test(navigator.userAgent)&&!sessionStorage.getItem('carte-visto'))barra(/Android/.test(navigator.userAgent)?'Mettila sulla Home prima di aggiungere le carte: menu del browser, poi «Aggiungi a schermata Home».':'Mettila sulla Home prima di aggiungere le carte: tasto Condividi di Safari, poi «Aggiungi alla schermata Home».','Ho capito',d=>{sessionStorage.setItem('carte-visto','1');d.remove()})}

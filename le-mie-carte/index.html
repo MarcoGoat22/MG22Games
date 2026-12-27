@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Le mie carte</title>
+<meta name="claude:search" content="Un portacarte per le carte fedeltà dei negozi. Le carte colorate sporgono una sopra l'altra come in un portafoglio, con il logo del negozio; se ne tocca una e si apre subito il codice a barre grande da mostrare alla cassa. Si aggiungono carte con foto, numero, titolare e account collegato. Stile pulito, chiaro, blu inchiostro. Loyalty card wallet, tipo Stocard.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="lib/caratteri.css"><link rel="stylesheet" href="stile.css">
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icona-180.png"><link rel="icon" href="icona-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Carte"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="robots" content="noindex"><meta name="theme-color" content="#f1f3f6" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#101218" media="(prefers-color-scheme:dark)">
+<style>.installa{position:fixed;inset:auto 0 0;z-index:9;background:var(--carta);padding:18px 20px calc(18px + var(--giu));display:grid;gap:12px;border-radius:26px 26px 0 0;box-shadow:0 -6px 24px #0a0f2433}</style>
+</head><body>
+<main id="casa"></main>
+<dialog id="cassa" aria-label="Carta"></dialog>
+<dialog id="foglio" aria-label="Scheda"></dialog>
+<dialog id="grande" aria-label="Codice a tutto schermo"></dialog>
+<div id="avviso" role="status"></div>
+<script src="lib/barre.js"></script><script src="lib/qr.js"></script>
+<script src="loghi.js"></script><script src="negozi.js"></script><script src="codici.js"></script><script src="dati.js"></script><script src="app.js"></script>
+<script src="installa.js"></script>
+</body></html>
