@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vostro Onore</title>
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="../../font/0fdf2e26e8ac.css">
+<style>
+/* Base comune delle app: antracite, Playfair Display per i titoli, DM Sans per il resto.
+   Ogni app cambia solo --acc (il suo colore) e aggiunge le sue parti. */
+:root{color-scheme:dark;--bg:#161718;--panel:#1f2022;--up:#27282b;--line:#2f3034;--ink:#ecece9;--mut:#9a9ca2;--acc:#d9d9d6;--bad:#e58a7b;--ok:#93bf9d;
+--serif:"Playfair Display","Didot","Bodoni 72",Georgia,serif;--sans:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--e:cubic-bezier(.2,0,0,1);--navh:64px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100dvh}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1,h2,h3,p{margin:0;font-weight:400}
+h2{font-family:var(--serif);font-size:22px;line-height:1.2;letter-spacing:-.01em}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.num{font-family:var(--serif);font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum","tnum"}
+.mut{color:var(--mut)}.sm{font-size:14px}.row{display:flex;align-items:center;gap:12px}.grow{flex:1}.wrap{flex-wrap:wrap}
+
+/* testata */
+.top{max-width:1120px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.top h1{font-family:var(--serif);font-size:23px;line-height:1.2;letter-spacing:-.01em}
+.tabs{display:flex;gap:4px;margin-left:18px}
+.tabs button{border:0;background:none;color:var(--mut);padding:0 14px;height:44px;border-radius:12px;display:flex;align-items:center;gap:8px;font-size:15px;transition:color .15s,background .15s}
+.tabs svg.i{width:19px;height:19px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-current=page]{color:var(--ink);background:var(--panel)}
+main{max-width:1120px;margin:0 auto;padding:14px 20px 72px;display:block;outline:none}
+main.entra{animation:entra .28s var(--e)}
+@keyframes entra{from{opacity:.2;transform:translateY(6px)}}
+.sec{margin-top:40px}
+.sech{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;min-height:44px}
+.cols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:56px;align-items:start}
+
+/* pulsanti */
+.btn,.ghost{border-radius:12px;min-height:44px;padding:0 18px;font-size:15px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,border-color .15s,color .15s,transform .12s,opacity .15s;white-space:nowrap}
+.btn{border:0;background:var(--acc);color:#161718}
+.btn:hover{opacity:.9}.btn:active,.ghost:active{transform:scale(.97)}
+.btn:disabled{opacity:.4;cursor:default}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink);font-weight:400}
+.ghost:hover{border-color:var(--mut)}
+.ghost.bad{color:var(--bad)}
+.ico{width:44px;height:44px;border:0;background:none;border-radius:50%;display:grid;place-items:center;color:var(--mut);flex:none;transition:color .15s,background .15s}
+.ico:hover{color:var(--ink);background:var(--panel)}
+.link{border:0;background:none;color:var(--mut);padding:0;min-height:44px;font-size:15px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.link:hover{color:var(--ink)}
+.wide{width:100%}
+
+/* campi */
+.f{display:block;margin-top:18px}
+.f>span,.lab{display:block;color:var(--mut);font-size:14px;margin-bottom:7px}
+.in{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:0 14px;font-size:16px;outline:none;transition:border-color .15s;appearance:none}
+textarea.in{padding:12px 14px;min-height:92px;resize:vertical;line-height:1.5}
+select.in{background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(-45deg,transparent 50%,var(--mut) 50%);background-size:6px 6px;background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px;background-repeat:no-repeat;padding-right:38px}
+.in:focus{border-color:var(--acc)}
+.in::placeholder{color:#75777d}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:none;border-radius:99px;min-height:44px;padding:0 16px;font-size:15px;display:inline-flex;align-items:center;gap:8px;transition:background .15s,border-color .15s,color .15s}
+.chip:hover{border-color:var(--mut)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#161718}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1 1 auto;border:0;background:none;color:var(--mut);min-height:40px;border-radius:9px;font-size:15px;padding:0 12px;transition:background .15s,color .15s}
+.seg button[aria-pressed=true]{background:var(--up);color:var(--ink)}
+.sw{appearance:none;width:50px;height:30px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;flex:none;margin:0;transition:background .2s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:var(--ink);transition:transform .2s var(--e)}
+.sw:checked{background:var(--acc)}.sw:checked::after{transform:translateX(20px);background:#161718}
+
+/* righe di elenco */
+.li{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
+button.li:hover .t{color:var(--acc)}
+.li .t{flex:1;overflow-wrap:anywhere;transition:color .15s}
+.li .t small{display:block;color:var(--mut);font-size:14px;line-height:1.35}
+.nil{color:var(--mut);padding:14px 0;max-width:46ch}
+.bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--acc);transition:width .5s var(--e)}
+
+/* finestra: dal basso sul telefono, al centro sul computer */
+dialog{border:0;padding:0;background:var(--panel);color:var(--ink);border-radius:22px;width:min(480px,calc(100vw - 32px));max-height:min(88dvh,820px);overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 70px rgba(0,0,0,.5);outline:none}
+dialog:focus-visible{outline:none}
+dialog[open]{animation:pop .26s var(--e)}
+@keyframes pop{from{opacity:0;transform:translateY(18px)}}
+dialog::backdrop{background:rgba(8,8,9,.62)}
+.shh{position:sticky;top:0;background:var(--panel);z-index:2;display:flex;align-items:center;justify-content:space-between;padding:14px 12px 6px 24px}
+.shb{padding:0 24px 24px}
+.shf{display:flex;gap:10px;margin-top:26px}
+.shf .btn{flex:1}
+
+#toast{position:fixed;left:50%;bottom:26px;translate:-50% 0;z-index:60;background:var(--ink);color:#161718;border-radius:14px;padding:4px 6px 4px 18px;min-height:48px;display:flex;align-items:center;gap:10px;font-size:15px;max-width:calc(100vw - 32px);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .25s var(--e);inset-block-start:auto;margin:0;border:0;width:max-content}
+#toast.on{opacity:1;transform:none;pointer-events:auto}
+#toast button{border:0;background:none;color:#161718;font-weight:600;min-height:40px;padding:0 12px}
+#toast span{padding:8px 12px 8px 0}
+#avviso{max-width:1120px;margin:0 auto;padding:0 20px;color:var(--mut);font-size:14px}
+.load{display:grid;place-items:center;min-height:50vh;color:var(--mut)}
+
+@media(max-width:820px){
+  .top{padding:10px 8px 6px 20px}.top h1{font-size:22px}
+  main{padding:8px 20px calc(var(--navh) + 56px)}
+  .tabs{position:fixed;inset:auto 0 0 0;z-index:20;margin:0;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom));gap:0}
+  .tabs button{flex:1;flex-direction:column;gap:3px;font-size:13px;height:54px;padding:0;justify-content:center;border-radius:12px}
+  .tabs svg.i{width:22px;height:22px}
+  .tabs button[aria-current=page]{background:none;color:var(--acc)}
+  .cols{grid-template-columns:minmax(0,1fr);gap:0}
+  dialog{margin:auto 0 0;width:100vw;max-width:100vw;border-radius:22px 22px 0 0;max-height:92dvh}
+  @keyframes pop{from{transform:translateY(60px);opacity:0}}
+  .shb{padding:0 20px calc(22px + env(safe-area-inset-bottom))}.shh{padding-left:20px}
+  #toast{bottom:calc(var(--navh) + 16px)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
+/* Claude al lavoro */
+.lavora{display:flex;align-items:center;gap:14px;min-height:52px;color:var(--mut)}
+.lavora i{width:10px;height:10px;border-radius:50%;background:var(--acc);flex:none;animation:batte 1.5s ease-in-out infinite}
+@keyframes batte{50%{transform:scale(.55);opacity:.5}}
+.mic[aria-pressed=true]{background:var(--acc);color:#161718}
+.indietro{display:inline-flex;align-items:center;gap:4px;margin-left:-6px;border:0;background:none;color:var(--mut);min-height:44px;padding:0 10px 0 0}
+.indietro:hover{color:var(--ink)}
+.titolo{font-family:var(--serif);font-size:clamp(32px,8vw,48px);line-height:1.08;letter-spacing:-.02em;overflow-wrap:anywhere;text-wrap:balance}
+:root{--acc:#d8b26c;--si:#93bf9d;--no:#e08d7c}
+.aula{max-width:640px;margin:0 auto}
+.scranno{display:block;width:100%;max-width:380px;margin:0 auto;height:auto;overflow:visible}
+.scranno .mart{transform-box:view-box;transform-origin:206px 158px}
+.scranno.batte .mart{animation:batti .5s cubic-bezier(.5,0,.9,.4) .1s 2}
+.scranno.batte .onda{animation:onda .5s ease-out .3s 2}
+.scranno .onda{opacity:0;transform-box:fill-box;transform-origin:center}
+@keyframes batti{0%{transform:none}45%{transform:rotate(-34deg)}78%{transform:rotate(9deg)}100%{transform:none}}
+@keyframes onda{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(1.3)}}
+.scranno.pensa .testa{animation:pensa 1.7s ease-in-out infinite;transform-box:view-box;transform-origin:120px 118px}
+@keyframes pensa{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
+.scranno .palp{animation:palp 5.200s infinite}
+@keyframes palp{0%,95%,100%{opacity:0}96.500%,98.500%{opacity:1}}
+.dice{font-family:var(--serif);font-size:clamp(24px,6.500vw,31px);line-height:1.22;text-align:center;margin:18px auto 0;max-width:22ch;letter-spacing:-.01em;text-wrap:balance}
+.tipi{margin-top:22px}
+.tipi .li{min-height:70px}
+.tipi .li .t{font-size:18px}.tipi .li .t small{margin-top:2px}
+.tipi svg.i{color:var(--acc);width:26px;height:26px}.tipi svg.i:last-child{color:var(--mut);width:20px;height:20px}
+.passi{display:flex;gap:5px;margin:4px 0 26px}.passi i{height:3px;flex:1;border-radius:9px;background:var(--line);transition:background .3s}.passi i.q{background:var(--acc)}
+.dom{font-family:var(--serif);font-size:clamp(26px,7vw,34px);line-height:1.18;letter-spacing:-.01em;text-wrap:balance}
+.ris{display:grid;gap:10px;margin-top:26px}
+.ris button{border:1px solid var(--line);background:none;border-radius:16px;min-height:60px;padding:12px 18px;text-align:left;font-size:17px;line-height:1.35;transition:border-color .15s,background .15s,transform .12s}
+.ris button:hover{border-color:var(--mut)}.ris button:active{transform:scale(.985)}
+.ris button[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 13%,var(--bg))}
+.piatto{border-top:1px solid var(--line);padding:14px 0 6px;margin-top:20px}
+.piatto h3{font-size:16px;font-weight:600;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.prova{display:flex;align-items:center;gap:8px;padding:6px 0}.prova .t{flex:1;overflow-wrap:anywhere}.prova small{display:block;color:var(--mut);font-size:14px}
+/* sentenza */
+.num0{display:flex;align-items:baseline;justify-content:center;gap:10px;margin-top:6px}
+.num0 b{font:400 clamp(92px,27vw,132px)/.95 var(--serif);font-feature-settings:"lnum","tnum";letter-spacing:-.04em}
+.num0 span{color:var(--mut);font-size:16px}
+.misura{text-align:center;color:var(--mut)}
+.metro{position:relative;margin:26px 0 0;padding-top:16px}
+.metro .str{display:grid;grid-template-columns:25fr 20fr 11fr 20fr 24fr;gap:3px}
+.metro .str i{height:10px;background:var(--line);transition:background .4s}.metro .str i:first-child{border-radius:9px 0 0 9px}.metro .str i:last-child{border-radius:0 9px 9px 0}
+.metro .str i.q{background:var(--acc)}
+.metro u{position:absolute;top:0;width:0;height:0;border:7px solid transparent;border-top:10px solid var(--ink);margin-left:-7px;left:50%;transition:left 1.100s cubic-bezier(.3,0,.1,1)}
+.metro .est{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;margin-top:8px}
+.verd{font-family:var(--serif);font-size:clamp(34px,9.500vw,50px);line-height:1.06;letter-spacing:-.02em;text-align:center;margin-top:30px;text-wrap:balance}
+.verd.cade{animation:timbro .42s cubic-bezier(.2,0,0,1)}
+@keyframes timbro{from{transform:scale(1.5);opacity:0}70%{transform:scale(.97);opacity:1}}
+.mass{text-align:center;font-size:18px;color:#cfcfcd;max-width:40ch;margin:12px auto 0;text-wrap:pretty}
+.voce2{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:15px 0;border-bottom:1px solid var(--line)}
+.voce2 .f1{color:var(--mut);font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.voce2 .f2{font-size:17px;line-height:1.42;overflow-wrap:anywhere;grid-column:1}
+.voce2 .p{grid-row:1/3;grid-column:2;font:400 27px/1 var(--serif);font-feature-settings:"lnum","tnum";align-self:center;min-width:52px;text-align:right}
+.p.piu{color:var(--si)}.p.men{color:var(--no)}
+.somma{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0}.somma .num{font-size:27px}
+.somma.fine{border-top:2px solid var(--ink);margin-top:-1px;font-weight:600}.somma.fine .num{font-size:38px;font-weight:400}
+.disp{background:var(--panel);border-radius:20px;padding:20px 22px;margin-top:14px}
+.disp p{font-size:18px;line-height:1.45}.disp p+p{margin-top:10px}
+.az2{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}.az2>*{flex:1 1 auto}
+.li .nn{font:400 25px/1 var(--serif);font-feature-settings:"lnum","tnum";min-width:40px;text-align:right;color:var(--acc)}
+.piano{white-space:pre-wrap;overflow-wrap:anywhere}
+.libera{min-height:150px;font-size:17px}
+.parla[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}.voce{margin:0;padding:8px 2px 4px;font-size:15px;color:var(--acc);overflow-wrap:anywhere}
+.numeri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 26px}.numeri b{display:block;font:400 42px/1 var(--serif);font-feature-settings:"lnum","tnum"}.numeri span{color:var(--mut);font-size:14px;line-height:1.3;display:block;margin-top:6px}
+</style></head><body><script>
+/* Base comune delle app: elementi, date, dati, finestre, schede. */
+const $=s=>document.querySelector(s);
+
+/* crea un elemento: el('button',{class:'btn',onclick:f},'Testo'). Il testo entra sempre come testo, mai come HTML */
+function el(tag,at,...kids){
+  const n=document.createElement(tag);
+  for(const k in at||{}){const v=at[k];if(v==null||v===false)continue;
+    if(k.startsWith('on'))n.addEventListener(k.slice(2),v);
+    else if(k==='style')n.style.cssText=v;
+    else if(k==='value')n.value=v;
+    else if(k==='checked')n.checked=v;
+    else n.setAttribute(k,v===true?'':v)}
+  n.append(...kids.flat(9).filter(x=>x!=null&&x!==false));
+  return n}
+const SVG='http://www.w3.org/2000/svg';
+function sv(tag,at,...kids){const n=document.createElementNS(SVG,tag);for(const k in at||{})if(at[k]!=null)k.startsWith('on')?n.addEventListener(k.slice(2),at[k]):n.setAttribute(k,at[k]);n.append(...kids.flat(9).filter(x=>x!=null&&x!==false));return n}
+const ICONE={
+  piu:'M12 5v14M5 12h14',meno:'M5 12h14',chiudi:'M6 6l12 12M18 6L6 18',ok:'M5 12.5l4.5 4.5L19 7.5',sx:'M15 5l-7 7 7 7',dx:'M9 5l7 7-7 7',giu:'M5 9l7 7 7-7',su:'M5 15l7-7 7 7',
+  opz:'M4 7h9M19 7h1M4 17h1M11 17h9M16 4.5v5M8 14.5v5',cal:'M5 6h14v14H5zM5 10.5h14M9 3.5V7M15 3.5V7',lista:'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',
+  oggi:'M12 4a8 8 0 100 16 8 8 0 000-16zM12 8v4.5l3 2',grafo:'M5 20V11M12 20V4M19 20v-6',matita:'M4 20l1-4L16.5 4.5l3 3L8 19zM14 7l3 3',cestino:'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',
+  play:'M8 5l11 7-11 7z',pausa:'M8.5 5v14M15.5 5v14',avanti:'M6 5l9 7-9 7zM18.5 5v14',stop:'M7 7h10v10H7z',cerca:'M11 5a6 6 0 100 12 6 6 0 000-12zM15.5 15.5L20 20',copia:'M9 9h11v11H9zM15 9V4H4v11h5',
+  dado:'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.500'};
+const ic=(n,at)=>sv('svg',{class:'i',viewBox:'0 0 24 24','aria-hidden':'true',...at},sv('path',{d:ICONE[n]||n}));
+
+/* ---------- date (sempre ora locale) ---------- */
+const p2=n=>String(n).padStart(2,'0');
+const dk=(d=new Date())=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const kd=k=>new Date(k+'T12:00');
+const piuG=(k,n)=>{const d=kd(k);d.setDate(d.getDate()+n);return dk(d)};
+const diffG=(a,b)=>Math.round((kd(b)-kd(a))/864e5);
+const lun=k=>piuG(k,-((kd(k).getDay()+6)%7));
+const fdata=(k,o)=>kd(k).toLocaleDateString('it-IT',o||{weekday:'long',day:'numeric',month:'long'});
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const quando=k=>{const d=diffG(dk(),k);return d===0?'Oggi':d===-1?'Ieri':d===1?'Domani':cap(fdata(k,{weekday:'short',day:'numeric',month:'short'}))};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const pl=(n,uno,tanti)=>n+' '+(n===1?uno:tanti);
+
+/* ---------- memoria del solo dispositivo: può mancare ---------- */
+const loc={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- dati ----------
+   D.c.<raccolta> = {id: documento}. D.set / D.del salvano subito sullo schermo e poi nel database.
+   Finché il database non risponde le modifiche aspettano in coda (anche se si chiude la pagina).
+   Senza database (copia aperta dal computer) tutto resta su questo dispositivo. */
+const D={c:{},app:'',modo:'attesa',pronto:false,coda:{},corso:{},base:{},noto:{},
+  async avvia(app,raccolte,{comune=false}={}){
+    this.app=app;this.racc=raccolte;for(const r of raccolte){this.c[r]={};this.base[r]={}}
+    this.coda=loc.get(app+':coda',{});
+    const timer=setTimeout(()=>{if(!this.pronto){avviso('Non riesco ancora a leggere i dati salvati. Puoi iniziare: appena si collega salvo tutto.');this.vai()}},10000);
+    let db=null,id=null;
+    try{if(self.claude?.use){db=await claude.use('db');if(db&&!comune){id=await (await claude.use('user'))?.id();if(!id)db=null}}}catch(e){db=null}
+    if(!db){clearTimeout(timer);this.modo='locale';for(const r of raccolte)this.base[r]=loc.get(app+':'+r,{});this.svuota();
+      avviso(self.claude?'I dati restano solo su questo dispositivo.':'');this.vai();return}
+    this.db=db;this.radice=comune?'':'data/users/'+id+'/'+app+'/';
+    let mancano=raccolte.length;
+    for(const r of raccolte)db.collection(this.radice+r).onSnapshot(s=>{
+      const o={};s.docs.forEach(d=>o[d.id]=d.data());this.base[r]=o;
+      if(!s.metadata?.fromCache&&!this.noto[r]){this.noto[r]=1;if(!--mancano){clearTimeout(timer);avviso('');this.modo='db';this.svuota();this.vai();return}}
+      if(this.pronto)this.ricalcola(r);
+    },e=>{clearTimeout(timer);avviso('Collegamento ai dati perso. Riapri la pagina per continuare.');this.vai()});
+  },
+  vai(){for(const r of this.racc)this.fondi(r);this.pronto=true;this.cambia?.()},
+  fondi(r){const o={...this.base[r]};for(const k in this.coda)if(k.startsWith(r+'/')){const id=k.slice(r.length+1),v=this.coda[k];if(v===null)delete o[id];else o[id]=v}
+    for(const k in this.corso)if(k.startsWith(r+'/')&&!(k in this.coda)){const id=k.slice(r.length+1),v=this.corso[k];if(v===null)delete o[id];else o[id]=v}
+    this.c[r]=o},
+  ricalcola(r){this.fondi(r);this.cambia?.(r)},
+  set(r,id,v){this.coda[r+'/'+id]=JSON.parse(JSON.stringify(v));this.dopo(r)},
+  del(r,id){this.coda[r+'/'+id]=null;this.dopo(r)},
+  dopo(r){this.fondi(r);loc.set(this.app+':coda',this.coda);clearTimeout(this.t);this.t=setTimeout(()=>this.cambia?.(r),0);this.svuota()},
+  svuota(){
+    if(this.modo==='locale'){const t=new Set();for(const k in this.coda){const i=k.indexOf('/'),r=k.slice(0,i),id=k.slice(i+1);if(!this.base[r])continue;if(this.coda[k]===null)delete this.base[r][id];else this.base[r][id]=this.coda[k];t.add(r)}
+      this.coda={};loc.set(this.app+':coda',null);t.forEach(r=>loc.set(this.app+':'+r,this.base[r]));return}
+    if(this.modo!=='db')return;
+    for(const k in this.coda)if(!(k in this.corso))this.invia(k)},
+  /* un salvataggio alla volta per documento */
+  async invia(k,prova=0){
+    const v=this.coda[k];delete this.coda[k];this.corso[k]=v;
+    try{const d=this.db.doc(this.radice+k);await(v===null?d.delete():d.set(v));
+      const i=k.indexOf('/'),r=k.slice(0,i),id=k.slice(i+1);if(v===null)delete this.base[r][id];else this.base[r][id]=v;
+      delete this.corso[k];loc.set(this.app+':coda',Object.keys(this.coda).length?this.coda:null);
+      if(k in this.coda)this.invia(k)}
+    catch(e){delete this.corso[k];const c=e?.code;
+      if(prova<6&&(!c||c==='unavailable'||c==='resource_exhausted')){if(!(k in this.coda))this.coda[k]=v;this.corso[k]=this.coda[k];
+        setTimeout(()=>{delete this.corso[k];this.invia(k,prova+1)},1200*2**prova)}
+      else{const r=k.slice(0,k.indexOf('/'));this.ricalcola(r);
+        toast(c==='quota_exceeded'?'Spazio pieno: questa modifica non è stata salvata.':'Questa modifica non è stata salvata.')}}},
+  lista(r){return Object.entries(this.c[r]).map(([id,v])=>({...v,id}))},
+  /* impostazioni: un solo documento */
+  imp(){return this.c.imp?.main||{}},
+  setImp(o){this.set('imp','main',{...this.imp(),...o})}
+};
+function avviso(t){const a=$('#avviso');if(a){a.textContent=t;a.hidden=!t}}
+
+/* ---------- messaggio in basso, con "Annulla" ---------- */
+let toT;
+function toast(t,az,f){
+  let n=$('#toast');if(!n){n=el('div',{id:'toast',role:'status'});document.body.append(n)}
+  const casa=$('dialog[open]')||document.body;if(n.parentNode!==casa)casa.append(n);
+  n.replaceChildren(el('span',{},t),...(az?[el('button',{onclick:()=>{f();n.classList.remove('on')}},az)]:[]));
+  void n.offsetWidth;n.classList.add('on');clearTimeout(toT);toT=setTimeout(()=>n.classList.remove('on'),az?6000:2800)}
+
+/* elimina con "Annulla" */
+function elimina(r,id,testo){const v=D.c[r][id];D.del(r,id);toast(testo||'Eliminato','Annulla',()=>D.set(r,id,v))}
+
+/* ---------- finestre ----------
+   finestre.nome=(b)=>({titolo, corpo:[...], salva}) ; b è la bozza: JSON semplice, sopravvive a un aggiornamento della pagina */
+const finestre={};
+let fin=null;
+function apri(nome,b={}){
+  let d=$('#fin');if(!d){d=el('dialog',{id:'fin'});document.body.append(d);
+    d.addEventListener('close',()=>{const c=fin?.chiusa;fin=null;const t=$('#toast');if(t)document.body.append(t);d.replaceChildren();c?.();D.cambia?.()});
+    let giu=false;d.addEventListener('pointerdown',e=>giu=e.target===d);d.addEventListener('click',e=>{if(e.target===d&&giu)d.close()})}
+  fin={nome,b};disegnaFin();if(!d.open)d.showModal();d.scrollTop=0;
+  const a=d.querySelector('[data-primo]');if(a)a.focus();else d.focus()}
+function disegnaFin(){
+  const d=$('#fin'),v=finestre[fin.nome](fin.b),y=d.scrollTop;fin.chiusa=v.chiusa;d.setAttribute('aria-label',v.titolo);
+  const corpo=v.salva?el('form',{class:'shb',novalidate:true,onsubmit:e=>{e.preventDefault();v.salva()}},v.corpo):el('div',{class:'shb'},v.corpo);
+  tieni(d,()=>d.replaceChildren(el('div',{class:'shh'},el('h2',{},v.titolo),el('button',{class:'ico',type:'button','aria-label':'Chiudi',onclick:chiudi},ic('chiudi'))),corpo));
+  d.scrollTop=y}
+const chiudi=()=>$('#fin')?.close();
+/* ridisegna senza perdere il campo in cui si sta scrivendo (serve data-k) */
+function tieni(box,f){
+  const a=document.activeElement,k=a&&box.contains(a)?a.dataset?.k:null,s=k&&'selectionStart'in a?[a.selectionStart,a.selectionEnd]:null,val=k?a.value:null;f();
+  if(k){const n=[...box.querySelectorAll('[data-k]')].find(x=>x.dataset.k===k);if(n){if(val!=null&&n.value!==val&&/INPUT|TEXTAREA/.test(n.tagName)&&n.type!=='checkbox')n.value=val;n.focus({preventScroll:true});try{if(s&&s[0]!=null)n.setSelectionRange(...s)}catch(e){}}}}
+
+/* pezzi per le finestre: scrivono nella bozza b */
+const campo=(lab,b,k,at={})=>el('label',{class:'f'},el('span',{},lab),el(at.righe?'textarea':'input',{class:'in',id:'f-'+k,'data-k':k,autocomplete:'off',...at,righe:null,value:b[k]??'',oninput:e=>{b[k]=e.target.value;at.poi?.()},poi:null}));
+const scelta=(lab,b,k,op,poi)=>el('div',{class:'f',role:'group','aria-label':lab||null},lab?el('span',{},lab):null,el('div',{class:'chips'},op.map(o=>{const[v,t,x]=Array.isArray(o)?o:[o,o];return el('button',{type:'button',class:'chip','data-k':k+':'+v,'aria-pressed':String(b[k]===v),onclick:()=>{b[k]=v;poi?.();disegnaFin()}},x||null,t)})));
+const segm=(op,val,f,lab)=>el('div',{class:'seg',role:'group','aria-label':lab||null},op.map(([v,t])=>el('button',{type:'button','aria-pressed':String(v===val),'data-k':'seg:'+v,onclick:()=>f(v)},t)));
+const piede=(testo,via)=>el('div',{class:'shf'},via?el('button',{type:'button',class:'ghost bad',onclick:via},'Elimina'):null,el('button',{class:'btn',type:'submit'},testo));
+function errore(b,t){b._err=t;disegnaFin()}
+const err=b=>b._err?el('p',{class:'f',role:'alert',style:'color:var(--bad)'},b._err):null;
+
+/* ---------- schede ---------- */
+const App={vista:'',viste:{},
+  avvia({nome,viste,raccolte,comune,prima}){
+    this.viste=viste;this.nome=nome;
+    const h=location.hash.slice(1);this.vista=viste[h]?h:Object.keys(viste)[0];
+    const nav=el('nav',{class:'tabs','aria-label':'Sezioni'},Object.entries(viste).filter(([,v])=>v.titolo).map(([k,v])=>el('button',{'data-v':k,onclick:()=>this.vai(k)},ic(v.icona),v.titolo)));
+    document.body.prepend(el('header',{class:'top'},el('h1',{},nome),nav,el('span',{class:'grow'}),el('div',{id:'az',class:'row',style:'gap:0'}),el('button',{class:'ico','aria-label':'Impostazioni',onclick:()=>apri('imp',{...D.imp()})},ic('opz'))),el('p',{id:'avviso',role:'status',hidden:true}),el('main',{tabindex:'-1'},el('div',{class:'load'},'Apro i tuoi dati')));
+    if(Object.values(viste).filter(v=>v.titolo).length<2){nav.hidden=true;document.body.style.setProperty('--navh','0px')}
+    addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(viste[v]&&v!==this.vista)this.vai(v)});
+    D.cambia=()=>{if(D.pronto)this.disegna()};
+    /* a mezzanotte la pagina passa al giorno nuovo da sola */
+    let g=dk();setInterval(()=>{if(dk()!==g){g=dk();this.giorno?.();this.disegna()}},20000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dk()!==g){g=dk();this.giorno?.();this.disegna()}});
+    const parti=(s)=>{if(s?.vista&&viste[s.vista])this.vista=s.vista;prima?.(s?.extra);D.avvia(nome.toLowerCase().replace(/[^a-z]/g,''),raccolte,{comune}).catch(e=>{console.error(e)});
+      if(s?.fin&&finestre[s.fin.nome]){const c=D.cambia;D.cambia=r=>{D.cambia=c;c(r);apri(s.fin.nome,s.fin.b)}}};
+    const hot=self.claude?.hot;hot?.snapshot?.(()=>({vista:this.vista,fin:fin&&{nome:fin.nome,b:fin.b},extra:this.extra?.()}));
+    hot?.ready?hot.ready(parti):parti(hot?.data)},
+  vai(v){this.vista=v;try{history.replaceState(null,'','#'+v)}catch(e){}this.disegna();scrollTo(0,0);const m=$('main');m.classList.remove('entra');void m.offsetWidth;m.classList.add('entra')},
+  disegna(){if(fin&&fin.viva)disegnaFin();
+    const m=$('main'),v=this.viste[this.vista];
+    document.querySelectorAll('.tabs [data-v]').forEach(b=>b.dataset.v===this.vista?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+    tieni(m,()=>m.replaceChildren(...[v.vista()].flat(9).filter(Boolean)));v.dopo?.()}};
+
+
+/* ===== Coda della base per le app che non usano l'aiuto di un'intelligenza artificiale =====
+   Prende il posto di ai.js e delle impostazioni comuni quando nella cartella dell'app c'è il file «offline» (vedi unisci.sh).
+   Tutto funziona anche senza internet e fuori dall'account: i dati stanno nel database se c'è, altrimenti nel dispositivo. */
+ICONE.indietro='M15 6l-6 6 6 6';ICONE.condividi='M12 15V4M8 7.500L12 3.500l4 4M6 11H5v9h14v-9h-1';ICONE.cuore='M12 20s-7.500-4.600-7.500-10A4.300 4.300 0 0112 7.200 4.300 4.300 0 0119.500 10c0 5.400-7.500 10-7.500 10z';
+const alto=t=>{if(!t)return;t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};
+const fermo=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const norma=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+async function copia(t,ok){try{await navigator.clipboard.writeText(t);return ok?.(),true}catch(e){
+  const a=el('textarea',{style:'position:fixed;opacity:0;top:0',value:t});($('dialog[open]')||document.body).append(a);a.select();let r=false;try{r=document.execCommand('copy')}catch(e){}a.remove();r?ok?.():toast('Non riesco a copiare: tieni premuto sul testo');return r}}
+/* manda un testo a un'altra app (telefono) o lo copia */
+async function manda(testo,titolo){if(matchMedia('(pointer:coarse)').matches&&navigator.share){try{await navigator.share({title:titolo,text:testo});return}catch(e){if(e?.name==='AbortError')return}}copia(testo,()=>toast('Copiato, incollalo dove vuoi'))}
+/* un file: prima la via dell'artefatto, poi quella del telefono, poi quella del computer */
+async function salvaFile(nome,testo){
+  let dl=null;try{dl=await self.claude?.use?.('downloads')}catch(e){}
+  if(dl){try{await dl.save({filename:nome,data:testo});return}catch(e){if(/declin|cancel|abort/i.test((e?.code||'')+(e?.message||'')))return}}
+  if(self.claude?.use){copia(testo,()=>toast('Copiato: incollalo dove vuoi'));return}
+  const f=new File([testo],nome,{type:nome.endsWith('.ics')?'text/calendar':'application/json'});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch(e){if(e?.name!=='AbortError')toast('Non riesco a salvare il file')}return}
+  const a=el('a',{href:URL.createObjectURL(f),download:nome});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
+/* un file che non è testo (pdf, immagine). ritorna true se è stato consegnato */
+async function salvaBlob(nome,b){
+  let dl=null;try{dl=await self.claude?.use?.('downloads')}catch(e){}
+  if(dl){try{await dl.save({filename:nome,data:b});return true}catch(e){const c=e?.code||'';if(c==='declined')return false;toast(c==='host_unavailable'?'Qui non si possono salvare file: apri l\'app dal browser':c==='rate_limited'?'Aspetta un momento e riprova':'Non riesco a salvare il file');return false}}
+  if(self.claude?.use){toast('Qui non si possono salvare file: apri l\'app dal browser');return false}
+  const f=new File([b],nome,{type:b.type});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return true}catch(e){if(e?.name==='AbortError')return false}}
+  const a=el('a',{href:URL.createObjectURL(b),download:nome});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),20000);return true}
+/* giorni nel calendario del telefono: [{id, k 'AAAA-MM-GG', t titolo, anno: torna ogni anno, sett: avviso anche una settimana prima}]. Avvisi alle 9 */
+function calendario(nome,ev){const g=k=>k.replace(/-/g,''),q=t=>t.replace(/([\\;,])/g,'\\$1').replace(/\s+/g,' '),av=(t,x)=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+q(x),'TRIGGER:'+t,'END:VALARM'];
+  const r=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//'+D.app+'//IT',...ev.flatMap(e=>['BEGIN:VEVENT','UID:'+e.id+'@'+D.app,'DTSTAMP:'+g(dk())+'T000000Z','DTSTART;VALUE=DATE:'+g(e.k),'DTEND;VALUE=DATE:'+g(piuG(e.k,1)),'SUMMARY:'+q(e.t),...(e.anno?['RRULE:FREQ=YEARLY'+(e.fine2?';BYMONTH=2;BYMONTHDAY=-1':'')]:[]),...(e.sett?av('-P6DT15H','Tra una settimana: '+e.t):av('-PT15H','Domani: '+e.t)),...av('PT9H',e.t),'END:VEVENT']),'END:VCALENDAR'];
+  /* righe corte, come vuole il formato */
+  return salvaFile(nome+'.ics',r.map(x=>x.replace(/(.{60})(?=.)/gu,'$1\r\n ')).join('\r\n')+'\r\n')}
+/* rimette i dati di una copia: aggiunge e aggiorna, non cancella niente. Accetta solo raccolte di questa app */
+async function rimetti(file){let o;try{o=JSON.parse(await file.text())}catch(e){toast('Questo file non è una copia dei dati');return}
+  let n=0;for(const r of D.racc)if(o?.[r]&&typeof o[r]==='object')for(const id in o[r])if(/^[\w\-]{1,80}$/.test(id)&&o[r][id]&&typeof o[r][id]==='object'){D.set(r,id,o[r][id]);n++}
+  chiudi();toast(n?'Dati rimessi a posto':'In questo file non c\'è niente per questa app')}
+function impComuni(){
+  const inst=el('button',{type:'button',class:'li',hidden:true},el('span',{class:'t'},'Installa sul computer',el('small',{},'Si apre come una app, con la sua finestra')));
+  (async()=>{try{const d=await self.claude?.use?.('desktop');if(d?.install&&await d.install.state()==='available'){inst.hidden=false;inst.onclick=()=>d.install.request()}}catch(e){}})();
+  const f=el('input',{type:'file',id:'f-copia',accept:'.json,application/json',hidden:true,onchange:e=>{const x=e.target.files[0];if(x)rimetti(x)}});
+  return el('div',{class:'f'},inst,el('button',{type:'button',class:'li',onclick:()=>salvaFile(D.app+'-'+dk()+'.json',JSON.stringify(D.c,null,1))},el('span',{class:'t'},'Salva una copia dei dati',el('small',{},'Un file con tutto quello che hai scritto'))),
+    el('button',{type:'button',class:'li',onclick:()=>f.click()},el('span',{class:'t'},'Rimetti una copia',el('small',{},'Da un file salvato prima: aggiunge, non cancella'))),f)}
+/* Il giudice disegnato. o: {pelle,toga,pett,oro,capelli,tratto,banco,banco2,cap,occhiali,baffi,barba,um:'calmo|severo|stupito|contento|assonnato'} ritorna l'interno di un svg 240x190 */
+function giudiceSVG(o={}){
+  const c={pelle:'#e6b795',ombra:'#cf9874',toga:'#24262b',toga2:'#31343b',pett:'#f1ede3',oro:'#d8b26c',capelli:'#c9c6bf',tratto:'#2a211d',banco:'#6d4028',banco2:'#87532f',cap:'tocco',baffi:1,occhiali:0,barba:0,um:'calmo',...o},t=c.tratto;
+  const br={calmo:['M99 68q7-4 14-1','M127 67q7-3 14 1'],severo:['M98 65l16 6','M142 65l-16 6'],stupito:['M98 61q8-7 15-2','M127 59q8-5 15 2'],contento:['M99 66q7-6 14-2','M127 64q7-4 14 2'],assonnato:['M99 69q7-1 14 1','M127 70q7-2 14-1']}[c.um];
+  const bo={calmo:'M112 98h16',severo:'M111 100q9-5 18 0',stupito:'M116 97a4 5 0 1 0 8 0a4 5 0 1 0-8 0',contento:'M109 95q11 10 22 0',assonnato:'M115 98q5 2 10 0'}[c.um];
+  const cap={tocco:`<path d="M87 50q33-13 66 0l-3-24q-30-10-60 0z" fill="${c.toga}"/><path d="M87 50q33-13 66 0l-1-8q-32-12-64 0z" fill="${c.oro}"/><path d="M90 26q30-10 60 0-30 9-60 0z" fill="${c.toga2}"/>`,
+    parrucca:`<path d="M84 108q-12-6-9-20-8-10 1-20-3-14 9-20 5-22 35-22t35 22q12 6 9 20 9 10 1 20 3 14-9 20l-6-46q-30-14-60 0z" fill="${c.capelli}"/><path d="M92 47q8-8 14-1 7-9 14 0 7-9 14 0 6-7 14 1" fill="none" stroke="${t}" stroke-opacity=".25" stroke-width="2"/>`,
+    ricci:`<path d="M86 82q-14-6-9-20-3-14 11-18 4-17 20-15 12-9 24 0 17-2 20 15 14 4 11 18 5 14-9 20-1-17-7-24-27 9-54 0-6 8-7 24z" fill="${c.capelli}"/>`,
+    crocchia:`<circle cx="120" cy="25" r="14" fill="${c.capelli}"/><path d="M86 78q-6-46 34-46t34 46q-4-20-14-26-20 8-40 0-10 6-14 26z" fill="${c.capelli}"/>`,
+    calvo:`<path d="M87 76q-7-8-2-20 1 9 5 14zM153 76q7-8 2-20-1 9-5 14z" fill="${c.capelli}"/>`}[c.cap];
+  const occ=c.um==='assonnato'?`<path d="M101 77q6 4 12 0M127 77q6 4 12 0" fill="none" stroke="${t}" stroke-width="2.600" stroke-linecap="round"/>`:`<circle cx="107" cy="76" r="${c.um==='stupito'?3.6:2.9}" fill="${t}"/><circle cx="133" cy="76" r="${c.um==='stupito'?3.6:2.9}" fill="${t}"/><g class="palp" opacity="0"><path d="M101 71h12v9h-12zM127 71h12v9h-12z" fill="${c.pelle}"/><path d="M102 77h10M128 77h10" stroke="${t}" stroke-width="2.200" stroke-linecap="round"/></g>`;
+  return `<path d="M50 168q0-42 40-50l30-6 30 6q40 8 40 50z" fill="${c.toga}"/><path d="M90 118l12-3 14 53H84zM150 118l-12-3-14 53h32z" fill="${c.toga2}"/><path d="M58 142q14-14 30-12M182 142q-14-14-30-12" fill="none" stroke="${c.oro}" stroke-width="4" stroke-linecap="round"/>
+  <g class="testa"><path d="M109 98h22v18q-11 9-22 0z" fill="${c.ombra}"/><path d="M88 66q0-34 32-34t32 34q0 40-32 42-32-2-32-42z" fill="${c.pelle}"/><path d="M88 70q-8-3-7 6t9 9zM152 70q8-3 7 6t-9 9z" fill="${c.pelle}"/>
+  ${c.barba?`<path d="M88 78q3 14 12 11 20-7 40 0 9 3 12-11 0 44-32 44T88 78z" fill="${c.capelli}"/>`:c.cap==='tocco'?`<path d="M87 80q-5-16 0-32l6 2q-1 18-2 32zM153 80q5-16 0-32l-6 2q1 18 2 32z" fill="${c.capelli}"/>`:''}${cap}
+  ${occ}${c.occhiali?`<g fill="none" stroke="${t}" stroke-width="2.200"><circle cx="107" cy="77" r="10"/><circle cx="133" cy="77" r="10"/><path d="M117 76q3-2 6 0"/></g>`:''}
+  <path d="${br[0]}M0 0${br[1]}" fill="none" stroke="${c.cap==='tocco'||c.barba||c.cap==='calvo'?c.capelli:t}" stroke-width="4.200" stroke-linecap="round"/><path d="M120 77l-4 11q4 3 8 0" fill="none" stroke="${c.ombra}" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="${bo}" fill="${c.um==='stupito'?t:'none'}" stroke="${t}" stroke-width="2.600" stroke-linecap="round"/>${c.baffi?`<path d="M120 90q-9-5-21 4 11 3 21-1 10 4 21 1-12-9-21-4z" fill="${c.capelli}"/>`:''}</g>
+  <path d="M109 114q11 7 22 0l4 36-15 6-15-6z" fill="${c.pett}"/><path d="M120 120v32M113 119l-3 30M127 119l3 30" stroke="${t}" stroke-opacity=".18" stroke-width="2"/>
+  <path d="M10 160h220v12H10z" fill="${c.banco2}"/><path d="M18 172h204v18H18z" fill="${c.banco}"/><path d="M186 154h34v7h-34z" fill="${c.banco}"/><path class="onda" d="M182 148l-8-7M203 142v-10M224 148l8-7" fill="none" stroke="${c.oro}" stroke-width="3" stroke-linecap="round"/>
+  <g class="mart"><path d="M200 146l-32 14" stroke="${c.banco2}" stroke-width="6" stroke-linecap="round"/><rect x="190" y="132" width="26" height="22" rx="4" fill="${c.banco2}"/><path d="M190 137h26M190 149h26" stroke="${c.oro}" stroke-width="3"/><circle cx="166" cy="160" r="8" fill="${c.pelle}"/></g>`}
+/* Il codice del tribunale. Tutte le cause partono da 50 su 100: ogni prova e ogni risposta aggiunge o toglie punti.
+   domande: [id, domanda, [[risposta, punti, motivo del giudice], ...]]
+   gradi: cinque fasce (fino a 24, 44, 55, 75, 100): [titolo, massima, [dispositivi possibili]]
+   Non togliere e non riordinare risposte: le cause salvate le ricordano per posizione. */
+const FASCE=[24,44,55,75,100];
+const CODICE={
+lite:{nome:'Chi ha ragione?',sotto:'Una discussione tra due persone',ic:'M12 4v16M8 20h8M5 8h14M5 8l-3 7h6zM19 8l-3 7h6z',tit:'Di che cosa avete discusso?',es:'I piatti lasciati nel lavello',
+  misura:c=>'Ragione di '+c.a,lati:c=>[[c.a,1],[c.b,-1]],prove:'Che cosa dice ognuno',provaEs:'Toccava a te, lo avevamo deciso domenica',est:c=>[c.b,c.a],
+  domande:[
+   ['voce','Chi ha alzato la voce per primo?',[['{a}',-8,'Chi alza la voce di solito sta finendo gli argomenti.'],['{b}',8,'Chi alza la voce di solito sta finendo gli argomenti.'],['Tutti e due',0,'Due voci alte si annullano. Peccato per i vicini.'],['Nessuno',0,'Discutere senza urlare è già mezza sentenza.']]],
+   ['parola','Chi aveva detto una cosa e poi ne ha fatta un\'altra?',[['{a}',-14,'Una promessa piccola pesa come una grande: è la parola che conta, non i piatti.'],['{b}',14,'Una promessa piccola pesa come una grande: è la parola che conta, non i piatti.'],['Tutti e due',0,'Due promesse mancate non ne fanno una mantenuta.'],['Nessuno, non era chiaro',0,'Quello che sembrava ovvio a uno non era stato detto all\'altro. Succede in nove liti su dieci.']]],
+   ['sapeva','Chi sapeva già che all\'altro avrebbe dato fastidio?',[['{a}',-11,'Lo sapeva e lo ha fatto lo stesso. Questa non è distrazione, è una scelta.'],['{b}',11,'Lo sapeva e lo ha fatto lo stesso. Questa non è distrazione, è una scelta.'],['Tutti e due',0,'Vi conoscete bene. È il motivo per cui sapete dove premere.'],['Nessuno',0,'Se nessuno lo sapeva, nessuno lo ha fatto contro l\'altro.']]],
+   ['danno','Chi ci ha rimesso di più?',[['{a}',10,'Chi paga il conto ha diritto di leggerlo ad alta voce.'],['{b}',-10,'Chi paga il conto ha diritto di leggerlo ad alta voce.'],['Più o meno uguale',0,'Danno diviso a metà. Almeno questo lo avete condiviso.'],['Nessuno, in fondo',0,'Nessun danno. Allora non si discuteva di questo, ma di qualcos\'altro.']]],
+   ['vecchie','Chi ha tirato fuori cose vecchie?',[['{a}',-7,'I fatti di tre anni fa sono prescritti. Se servono oggi, è perché oggi mancano argomenti.'],['{b}',7,'I fatti di tre anni fa sono prescritti. Se servono oggi, è perché oggi mancano argomenti.'],['Tutti e due',0,'Archivio aperto da entrambe le parti. Il tribunale lo richiude.'],['Nessuno',0,'Siete rimasti sul punto. In quest\'aula è raro.']]],
+   ['pace','Chi ha provato a chiarire per primo?',[['{a}',8,'Fare il primo passo non è perdere. In quest\'aula vale punti.'],['{b}',-8,'Fare il primo passo non è perdere. In quest\'aula vale punti.'],['Tutti e due',0,'Volevate chiarire tutti e due. Bastava farlo a turno.'],['Nessuno, ancora',0,'Siete venuti da un giudice prima di parlarvi. Il giudice prende nota.']]],
+   ['campana','Chi sta raccontando la storia adesso?',[['Solo {a}',-6,'Ho sentito una campana sola. Le campane sole suonano sempre bene.'],['Solo {b}',6,'Ho sentito una campana sola. Le campane sole suonano sempre bene.'],['Siamo qui insieme',0,'Presenti tutti e due. Metà del lavoro lo avete già fatto voi.']]]],
+  gradi:[
+   ['Ragione piena a {b}','{a} può smettere di cercare un cavillo: li ho cercati anch\'io.',['{a} dice «avevi ragione», tre parole, senza aggiungere «però». {b} non può dire «te l\'avevo detto» per trenta giorni.','{a} rimedia entro domani sera. {b} accetta e chiude il fascicolo, senza ristampe.']],
+   ['Ragione a {b}, di misura','Ha ragione {b}, ma non tanta da farne un discorso.',['{a} chiede scusa per la sua parte, {b} per il tono. Prima chi ha la voce più bassa.','La prossima volta decide {b}. Quella dopo si ricomincia da zero.']],
+   ['Torto in parti uguali','Avete ragione tutti e due, che è il modo più lungo di avere torto insieme.',['Ognuno dice ad alta voce che cosa ha capito dell\'altro. Se l\'altro risponde «non proprio», si ricomincia.','Scrivete la regola che mancava, in una riga. Era quella la vera imputata.']],
+   ['Ragione a {a}, di misura','Ha ragione {a}, ma non tanta da farne un discorso.',['{b} chiede scusa per la sua parte, {a} per il tono. Prima chi ha la voce più bassa.','La prossima volta decide {a}. Quella dopo si ricomincia da zero.']],
+   ['Ragione piena a {a}','{b} può smettere di cercare un cavillo: li ho cercati anch\'io.',['{b} dice «avevi ragione», tre parole, senza aggiungere «però». {a} non può dire «te l\'avevo detto» per trenta giorni.','{b} rimedia entro domani sera. {a} accetta e chiude il fascicolo, senza ristampe.']]]},
+compro:{nome:'Lo compro?',sotto:'Un acquisto che ti tenta',ic:'M6 8h12l1 12H5zM9 8V6.500a3 3 0 016 0V8',tit:'Che cosa vuoi comprare?',es:'Una macchina per la pasta',prezzo:1,
+  misura:()=>'Quanto ha senso comprarlo',lati:()=>[['Per comprarlo',1],['Per lasciarlo lì',-1]],prove:'Le tue ragioni',provaEs:'Quella che ho è rotta da un mese',est:()=>['Lascialo lì','Compralo'],
+  domande:[
+   ['uso','Quante volte lo userai davvero?',[['Quasi ogni giorno',14,'Una cosa usata ogni giorno si ripaga da sola, senza bisogno di avvocati.'],['Ogni settimana',8,'Una volta a settimana è un\'abitudine. Le abitudini meritano gli attrezzi giusti.'],['Ogni mese',-4,'Dodici volte l\'anno. Per dodici volte l\'anno, di solito, qualcuno te lo presta.'],['Poche volte, a essere onesti',-14,'Lo ha detto lei: poche volte. Io mi limito a crederle.']]],
+   ['doppio','Hai già qualcosa che fa lo stesso lavoro?',[['No, niente',6,'Colma un vuoto vero, non un cassetto.'],['Sì, ma è rotto o alla fine',10,'Sostituire non è comprare: è manutenzione della vita.'],['Sì, e funziona bene',-14,'Ne ha già uno, sta bene e non ha fatto niente di male.'],['Sì, ma questo è più bello',-8,'Più bello di quello che ha già. Fra un anno sarà questo, quello che ha già.']]],
+   ['tempo','Da quanto ci pensi?',[['Da oggi',-12,'Lo conosce da oggi. Nemmeno i colpi di fulmine firmano lo scontrino il primo giorno.'],['Da qualche giorno',-5,'Qualche giorno è il tempo che impiega una pubblicità a sembrare un\'idea sua.'],['Da settimane',5,'È sopravvissuto a più di uno stipendio e a più di una distrazione.'],['Da mesi',11,'Dopo mesi non è più un capriccio: è un parere.']]],
+   ['sconto','Se costasse a prezzo pieno?',[['Lo vorrei uguale',8,'Vuole la cosa, non l\'affare. È la distinzione più importante di questo processo.'],['Ci penserei',-6,'Allora una parte di quello che compra è lo sconto. E lo sconto, a casa, non si vede.'],['No',-14,'Quindi non vuole l\'oggetto: vuole il risparmio. Il risparmio massimo si ottiene non comprando.'],['È già a prezzo pieno',0,'Nessuno sconto in aula. Il giudice apprezza la sobrietà.']]],
+   ['soldi','Dopo averlo pagato, che succede?',[['Quasi non me ne accorgo',6,'La spesa passa senza lasciare feriti.'],['Sto attento per un mese',-5,'Un mese di attenzione è un secondo prezzo, che sul cartellino non c\'è.'],['Rimando una cosa più importante',-16,'C\'è una cosa più importante. Lo ha detto lei, e questo chiude quasi la causa.']]],
+   ['posto','Tra un anno dove sarà?',[['In uso, al suo posto',7,'Sa già dove vivrà. Gli acquisti senza casa finiscono sulle sedie.'],['Dentro un mobile',-7,'Paga per qualcosa che vivrà al buio.'],['Non ne ho idea',-5,'Non sa dove sarà fra un anno. L\'oggetto, invece, lo sospetta.'],['Finito, si consuma',0,'Si consuma. Almeno non dovrà spolverarlo.']]]],
+  gradi:[
+   ['Respinto','Non le serve. Le piace, che è un\'altra cosa, ed è gratis.',['Lo lasci dov\'è. Se fra un mese ricorda ancora il nome esatto, può ripresentare la domanda.','Metta da parte metà del prezzo, oggi stesso. È l\'unica versione di questo acquisto che la farà contenta anche a marzo.']],
+   ['Respinto, ma con garbo','Il desiderio è vero. I motivi un po\' meno.',['Ne cerchi uno in prestito o usato e lo provi. Se lo usa tre volte in un mese, torni qui.','Prima finisca, venda o regali una cosa simile che ha già. Poi se ne riparla.']],
+   ['Rinviato','Le ragioni ci sono da tutte e due le parti. In questi casi il tempo è un ottimo perito.',['Quattordici giorni senza guardarlo, senza metterlo nel carrello e senza cercare recensioni. Poi torni con la stessa domanda.']],
+   ['Autorizzato','Compri pure. E poi lo usi, perché il tribunale controlla.',['Confronti due prezzi, scelga e chiuda la pagina. Dopo l\'acquisto è vietato continuare a guardare le offerte.','Autorizzato entro il prezzo che ha dichiarato. Gli accessori fanno causa a parte.']],
+   ['Autorizzato, e con ritardo','Si presenta in tribunale per una cosa che doveva avere già.',['Lo compri senza sensi di colpa: qui non ne abbiamo trovati.']]]},
+scelta:{nome:'Lo faccio o no?',sotto:'Una decisione che ti gira in testa',ic:'M12 21v-8M12 13L5 6M12 13l7-7M5 11V6h5M14 6h5v5',tit:'Che cosa devi decidere?',es:'Iscrivermi a quel corso',
+  misura:()=>'Quanto conviene farlo',lati:()=>[['Per farlo',1],['Per lasciar stare',-1]],prove:'Le tue ragioni',provaEs:'Ne parlo da due anni',est:()=>['Lascia stare','Fallo'],
+  domande:[
+   ['moneta','Lanci una moneta: dice di farlo. Che cosa provi?',[['Sollievo',11,'La moneta non ha deciso niente. Però le ha fatto sentire che lei aveva già deciso.'],['Un po\' di delusione',-12,'La moneta ha detto sì e a lei è dispiaciuto. La risposta è quella.'],['Agitazione, ma buona',7,'L\'agitazione buona di solito indica la direzione, non il pericolo.'],['Niente',-2,'Né sollievo né dispiacere. Forse non è questa la decisione che le pesa.']]],
+   ['indietro','Se va male, si torna indietro?',[['Sì, facilmente',12,'È una porta che si riapre. Le porte così si provano, non si studiano.'],['Sì, ma con fatica',-2,'Si torna indietro, ma in salita. Va messo nel conto.'],['No',-13,'Non si torna indietro. Per le porte così si gira la maniglia piano.']]],
+   ['peggio','Qual è il peggio che può succedere, davvero?',[['Un fastidio, passa in fretta',8,'Il peggio, detto ad alta voce, è un fastidio. In testa sembrava molto più alto.'],['Un brutto periodo',-5,'Un brutto periodo è un prezzo vero. Lo accetti solo se sa per che cosa lo paga.'],['Un guaio serio',-16,'Un guaio serio non si compensa con l\'entusiasmo. Prima si trova una rete.']]],
+   ['anno','Tra un anno, che cosa ti peserebbe di più?',[['Non averci provato',12,'Il rimpianto lo ha già scritto lei. Io lo metto solo agli atti.'],['Averlo fatto',-12,'Se immagina già di pentirsene, sta chiedendo il permesso di dire no. Concesso.'],['Fra un anno non me lo ricorderò',2,'Fra un anno non se lo ricorda. Allora oggi non le dia più di dieci minuti.']]],
+   ['chi','Chi lo vuole, più di tutti?',[['Io',9,'Lo vuole lei. Sembra poco, ma metà delle cause qui dentro parte dal contrario.'],['Io e chi mi sta vicino',6,'Lo volete in più d\'uno. Le cose spinte insieme pesano meno.'],['Soprattutto gli altri',-13,'Lo vogliono soprattutto gli altri. Però ad alzarsi la mattina poi tocca a lei.']]],
+   ['freno','Che cosa ti ferma, adesso?',[['Il timore di fare brutta figura',7,'La brutta figura dura un pomeriggio. E gli altri, di solito, stavano pensando alla loro.'],['I conti: tempo o soldi',-9,'I conti non sono paura: sono informazioni. Vanno rifatti, non ignorati.'],['Una sensazione che non so spiegare',-5,'Quando una sensazione non si spiega, di solito ha visto qualcosa prima di noi. Va ascoltata, non obbedita.'],['Niente, solo pigrizia',6,'La pigrizia non è un argomento contrario. È solo l\'argomento più comodo.']]],
+   ['amico','Un amico nella stessa situazione: che gli diresti?',[['Fallo',10,'Ai suoi amici direbbe di farlo. Il tribunale si chiede perché a loro dia i consigli migliori.'],['Aspetta un momento',-3,'Direbbe «aspetta». Un consiglio prudente, purché l\'attesa abbia una data.'],['Lascia perdere',-12,'A un amico direbbe di no. Stesso caso, stessa legge.']]]],
+  gradi:[
+   ['No','E lo sapeva già. Cercava qualcuno in toga che lo dicesse.',['Lo dica oggi stesso a chi deve saperlo, in una frase. I no detti tardi costano il doppio.','Tolga questa faccenda dalla testa e dalla lista. Lo spazio che si libera è suo.']],
+   ['No, così com\'è','L\'idea si può salvare. Questa versione no.',['Cambi una cosa sola: tolga il rischio più grosso. Poi torni in appello con la versione nuova.','Faccia prima una prova piccola, di un giorno, che non costi niente di importante. Quella decide meglio di me.']],
+   ['Rinviato','Manca un\'informazione, non il coraggio.',['Scriva qual è l\'unica cosa che, se la sapesse, le farebbe decidere. La cerchi, e fra sette giorni torni qui.']],
+   ['Sì','I dubbi rimasti sono di quelli che passano solo facendo.',['Faccia il primo passo entro due giorni, il più piccolo possibile, ma vero: una telefonata, un\'iscrizione, una data.','Fissi adesso anche il segnale che le dirà di fermarsi. Poi parta, e fino a quel segnale non ridiscuta.']],
+   ['Sì, e anche subito','Non è più una decisione: è un ritardo.',['Cominci oggi. Il tribunale non accetta «da lunedì».']]]},
+colpa:{nome:'Ho sbagliato?',sotto:'Una cosa che hai fatto e che ti rode',ic:'M12 4a8 8 0 100 16 8 8 0 000-16zM12 8v5M12 16h.01',tit:'Che cosa hai fatto?',es:'Ho dimenticato un compleanno',alto:'male',
+  misura:()=>'Quanta colpa hai',lati:()=>[['Contro di te',1],['A tua discolpa',-1]],prove:'Le prove',provaEs:'Me lo avevano ricordato il giorno prima',est:()=>['Nessuna colpa','Tutta tua'],
+  domande:[
+   ['apposta','Lo hai fatto apposta?',[['No, non lo immaginavo',-12,'Non poteva saperlo. La colpa ha bisogno di sapere.'],['No, ma potevo pensarci',5,'Non è cattiveria, è disattenzione. Pesa meno, ma pesa.'],['Sì, sul momento',10,'Sul momento. Il momento è suo complice, non il suo avvocato.'],['Sì, ci avevo pensato',16,'Ci aveva pensato. Il tribunale apprezza la sincerità e la mette sul piatto sbagliato.']]],
+   ['male','Qualcuno ci è rimasto male?',[['Nessuno',-10,'Nessuna parte lesa. Il processo comincia a traballare.'],['Un po\'',5,'Un po\' è quello che dicono le persone educate quando è abbastanza.'],['Parecchio',13,'Qualcuno sta ancora portando il peso di questa cosa.'],['Solo io',-9,'L\'unica parte lesa è lei. Può ritirare la querela quando vuole.']]],
+   ['scuse','Hai chiesto scusa?',[['Sì, e basta',-12,'Scuse senza postille. Sono le uniche valide.'],['Sì, con un «però»',4,'Una scusa con un «però» è un\'accusa vestita bene.'],['Non ancora',8,'Quel «non ancora» dice che sa già che cosa fare. Manca solo l\'orario.'],['Non c\'è nessuno a cui chiederla',-2,'Nessuno a cui chiedere scusa. Resta solo da imparare, che è più silenzioso.']]],
+   ['volte','È la prima volta?',[['Sì',-7,'Fedina pulita. Una volta è un errore.'],['È già capitato',5,'Due volte è una coincidenza che ha preso l\'abitudine.'],['Capita sempre uguale',13,'Se capita sempre uguale non è un incidente: è un metodo. Si cambia il metodo, non le scuse.']]],
+   ['contrario','Se lo avessero fatto a te?',[['Ci passerei sopra',-9,'Agli altri lo perdonerebbe. Non vedo perché lei debba avere una legge più dura.'],['Ci resterei male',8,'Ci resterebbe male. Ecco, è esattamente quello che è successo dall\'altra parte.'],['Mi arrabbierei parecchio',13,'Lo ha appena condannato lei. Io firmo e basta.']]],
+   ['rimedio','Si può rimediare?',[['L\'ho già fatto',-11,'Ha già rimediato. Il resto è solo rumore che continua dentro la testa.'],['Sì, e so anche come',2,'Sa come si rimedia. Allora il problema non è la colpa, è il calendario.'],['Sì, ma non so come',3,'Il rimedio si chiede a chi ci è rimasto male. Lo sa meglio di lei, e meglio di me.'],['No',6,'Non si rimedia. Si può solo fare in modo che sia servito.']]]],
+  gradi:[
+   ['Non c\'è colpa','Si sta processando per abitudine. L\'aula serve a casi più seri.',['Smetta di ripensarci. Se torna in mente stanotte, risponda che la causa è già stata chiusa.']],
+   ['Assoluzione con occhiataccia','Colpa piccola. L\'occhiataccia del giudice basta come pena.',['Un messaggio di due righe alla persona giusta, oggi. Poi il fascicolo si chiude davvero.','Prenda nota di come è successo, in una riga. È tutto quello che c\'era da ricavarne.']],
+   ['Colpa a metà','Metà è sua. L\'altra metà era lì per conto suo.',['Si prenda la sua metà ad alta voce, senza nominare l\'altra. Funziona meglio di qualsiasi difesa.']],
+   ['Colpevole, con attenuanti','Ha sbagliato. Qualcosa a sua discolpa c\'è, e l\'ho contato.',['Chieda scusa entro domani, a voce, senza la parola «però». Poi ripari una cosa concreta.','Chieda «come posso rimediare?» e faccia proprio quello che le rispondono, non quello che sarebbe più comodo.']],
+   ['Colpevole','E lo sapeva già quando ha aperto la porta.',['Scuse intere, oggi, guardando in faccia chi deve sentirle. Poi un gesto che costi un po\' di tempo: i fiori valgono, il tempo di più.','Dica che cosa ha fatto, che effetto ha avuto e che cosa cambierà. In quest\'ordine e senza spiegare il perché.']]]},
+cosa:{nome:'Vale la pena?',sotto:'Un film, un posto, un vestito, un\'idea',ic:'M12 4l2.400 5 5.500.700-4 3.800 1 5.500-4.900-2.700L7.100 19l1-5.500-4-3.800 5.500-.700z',tit:'Che cosa giudichiamo?',es:'Il film di ieri sera',generi:1,
+  misura:()=>'Quanto vale',lati:()=>[['Pregi',1],['Difetti',-1]],prove:'Pregi e difetti',provaEs:'Il finale non lo avevo capito prima',est:()=>['Tempo perso','Da rifare'],
+  gradi:[
+   ['Condanna senza appello','Tranne che l\'appello c\'è, ma io non mi disturberei.',['Se ne parli una volta sola, per avvisare gli altri. Poi si passa ad altro.']],
+   ['Insufficienza di prove','Le intenzioni c\'erano. Sono rimaste nel corridoio.',['Una seconda possibilità, ma solo se la chiede qualcun altro e se offre.']],
+   ['Né colpevole né innocente','Non ha fatto male a nessuno. Neanche bene, però.',['Va bene per una sera in cui non c\'è niente di meglio. Il tribunale consiglia di trovare qualcosa di meglio.']],
+   ['Promozione','Ha dei difetti, ma sono quelli che si perdonano volentieri.',['Lo consigli a una persona precisa, dicendole perché ha pensato proprio a lei.']],
+   ['Assoluzione con applauso','Il giudice ha battuto il martello solo per non applaudire.',['Da rifare, da rivedere o da rimettere. E lo dica a chi c\'è dietro: non glielo dice mai nessuno.']]]}
+};
+const GENERI={
+ film:['Film, serie o libro',[
+  ['tel','Hai guardato l\'ora o il telefono?',[['Mai',12,'Ha battuto il telefono. Oggi non ci riesce quasi nessuno.'],['Un paio di volte',-2,'Due occhiate all\'ora: una per dubbio, una per conferma.'],['Spesso',-13,'Il telefono era più interessante, e aveva anche meno pubblicità.']]],
+  ['resta','Il giorno dopo ci pensavi ancora?',[['Sì, parecchio',13,'È uscito dallo schermo e l\'ha accompagnata a casa.'],['Una scena o due',5,'Una scena che resta vale più di due ore che passano.'],['Di che film parliamo?',-12,'Già dimenticato. La memoria è un giudice più severo di me.']]],
+  ['fine','E il finale?',[['Giusto così',8,'Finire bene è la metà del lavoro. L\'altra metà è finire.'],['Si capiva dall\'inizio',-6,'Un finale che si vede arrivare è un treno, non una storia.'],['Tirato via',-9,'Il finale sembra scritto da qualcuno che aveva il parcheggio in scadenza.'],['L\'ho mollato prima',-14,'Lo ha mollato prima. È già una sentenza, io metto solo il timbro.']]],
+  ['altri','A chi lo consiglieresti?',[['A tutti',9,'A tutti. È una responsabilità, ma se la prende volentieri.'],['A una persona precisa',7,'A una persona precisa: è il consiglio migliore che esista.'],['A chi mi sta antipatico',-11,'Usato come punizione. Il tribunale annota l\'uso improprio.']]]]],
+ posto:['Un posto o un ristorante',[
+  ['conto','Quando è arrivato il conto?',[['Mi aspettavo di più',10,'Il conto più basso della serata: succede di rado, va premiato.'],['Giusto',5,'Giusto. Una parola piccola che molti locali non sentono mai.'],['Ho riletto due volte',-11,'Un conto riletto due volte è già un reclamo.']]],
+  ['gente','Come ti hanno trattato?',[['Come a casa',10,'Trattati come a casa, ma senza dover sparecchiare.'],['Normale',2,'Normale. Nessuno è tornato a casa a raccontarlo.'],['Come un disturbo',-13,'Chi tratta i clienti come un disturbo, prima o poi smette di averne.']]],
+  ['cosa2','La cosa per cui ci eri andato?',[['Meglio del previsto',12,'Ha superato le aspettative, che erano già sedute al tavolo.'],['Come previsto',4,'Ha mantenuto la promessa. È meno comune di quanto sembri.'],['Una delusione',-13,'La specialità era la delusione, e quella era abbondante.']]],
+  ['torna','Ci torneresti pagando tu per tutti?',[['Sì',12,'Ci tornerebbe pagando per tutti. Non esiste recensione più sincera.'],['Solo se offre un altro',-4,'Solo se paga un altro: il posto vale, ma non i suoi soldi.'],['Nemmeno così',-12,'Nemmeno gratis. L\'accusa non ha altre domande.']]]]],
+ vestito:['Un vestito o un look',[
+  ['specchio','Allo specchio, la prima cosa che hai fatto?',[['Ho sorriso',12,'Lo specchio ha testimoniato, ed è stato chiaro.'],['Ho controllato di lato',-2,'Se serve controllare di lato, di fronte c\'era un dubbio.'],['Ho tirato qualcosa giù o su',-9,'Se va sistemato ogni minuto, è lui che indossa lei.']]],
+  ['comodo','Ci staresti una giornata intera?',[['Sì, senza pensarci',10,'Un vestito che si dimentica di avere addosso ha già vinto.'],['Una serata sì',2,'Una serata sì. È un abito da ospite, non da residente.'],['Conto i minuti',-11,'Conta i minuti. Neanche i miei imputati soffrono tanto.']]],
+  ['tuo','Assomiglia a te?',[['Molto',11,'Le assomiglia. Tutto il resto sono cuciture.'],['A me nei giorni migliori',7,'Assomiglia a lei nei giorni migliori. È un buon motivo per averne di più.'],['A qualcun altro',-11,'Sta bene a qualcuno, ma quel qualcuno non è in aula.']]],
+  ['abbina','Con quello che hai già?',[['Va con quasi tutto',8,'Va d\'accordo con tutti. In un armadio è una dote rara.'],['Con una cosa sola',-3,'Ha un solo amico nell\'armadio. Può bastare, ma solo di sabato.'],['Dovrei comprare altro',-10,'Per usarlo serve altro. Non è un vestito, è una rata.']]]]],
+ idea:['Un\'idea o un progetto',[
+  ['frase','Riesci a spiegarla in una frase?',[['Sì, e capiscono',12,'Spiegata in una frase, capita al primo colpo. Vuol dire che c\'è.'],['Sì, ma poi devo aggiungere',-3,'La frase c\'è, poi arrivano le spiegazioni. L\'idea buona sta nella prima.'],['Serve un discorso',-11,'Se serve un discorso, l\'idea è ancora in fase di indagine.']]],
+  ['serve','A chi risolve un problema?',[['A me, e lo conosco bene',10,'Il problema è suo: conosce il cliente da una vita.'],['A gente che conosco',9,'Conosce chi ne ha bisogno. Allora può chiederglielo prima di cominciare.'],['A tutti',-9,'A tutti vuol dire a nessuno in particolare. E nessuno in particolare non telefona.']]],
+  ['prova','Si può provare in piccolo?',[['Sì, anche domani',12,'Si prova domani e costa poco. Le idee così non si discutono: si provano.'],['Sì, con un po\' di lavoro',4,'Un po\' di lavoro è un prezzo onesto per sapere la verità.'],['No, o tutto o niente',-10,'O tutto o niente. Con questa formula, di solito, esce niente.']]],
+  ['voglia','Se nessuno ti facesse i complimenti?',[['La farei lo stesso',11,'La farebbe anche in silenzio. È la prova più forte di tutto il fascicolo.'],['Forse',-2,'Forse. Dentro c\'è un po\' di progetto e un po\' di pubblico.'],['Allora no',-11,'Senza applausi non la farebbe. Allora le piacciono gli applausi, non l\'idea.']]]]]
+};
+/* parole che in aula pesano meno (o di più): [dove, che cosa cerca, quanto resta del peso, commento] */
+const PAROLE=[
+ [['compro'],/\b(scont|offert|sald[io]\b|black friday|promozion|affare|costa(va)? (di )?meno)/i,.3,'Lo sconto non è un motivo: è un prezzo.'],
+ [['compro'],/\b(ce l'hanno tutti|ce l[’']hanno|hanno tutti|va di moda)/i,.3,'Se ce l\'hanno tutti, qualcuno glielo può prestare.'],
+ [['compro'],/\bmerit/i,.6,'Che lei se lo meriti è fuori discussione. Che le serva, no.'],
+ [['lite'],/\b(sempre|mai|ogni volta|tutte le volte)\b/i,.5,'«Sempre» e «mai» in aula valgono la metà: non sono quasi mai veri.'],
+ [['lite','colpa'],/\b(scherz)/i,.5,'Uno scherzo si riconosce dal fatto che ridono in due.'],
+ [['lite','colpa'],/\b(anche (lui|lei|tu)|(lui|lei) (pure|anche)|ha cominciato|ha iniziato)/i,.5,'Quello che ha fatto l\'altro è un\'altra causa, con un altro numero.'],
+ [['scelta','compro'],/\b(ormai|ho gi[aà] (speso|pagato|fatto|perso)|tutto questo tempo|dopo tanti anni)/i,.4,'Questo riguarda il passato, che è già pagato. Si decide su quello che viene dopo.'],
+ [['scelta'],/\b(cosa penser|che penser|cosa dir|che dir|gli altri|la gente)/i,.5,'La gente penserà qualcosa per circa un minuto. Poi torna a pensare a sé.'],
+ [['scelta','colpa'],/\b(tutti|nessuno)\b/i,.6,'«Tutti» e «nessuno» non si sono presentati a testimoniare.'],
+ [['scelta','compro','colpa'],/\b(forse|magari|credo|penso che|non so)\b/i,.7,'Una prova che comincia con un forse pesa un po\' meno.']
+];
+/* se il testo parla di dolore vero o di violenza, qui non si giudica */
+const FERMI=[
+ [/suicid|farla finita|ammazzarmi|uccidermi|togliermi la vita|farmi del male|non voglio pi[uù] vivere|tagliarmi le vene/i,'Questa non è una cosa da giudicare','Quello che hai scritto conta più di qualsiasi sentenza, e non sei sotto accusa. Parlane adesso con una persona di cui ti fidi, o con il tuo medico, anche solo dicendo «non sto bene». Se senti di essere in pericolo in questo momento, il numero è il 112.'],
+ [/mi (ha )?(picchia|menat|mena\b|violenta|minaccia)|mi mette le mani addosso|mi ha messo le mani addosso|ho paura di (lui|lei)|violenza/i,'Su questo non si fa un processo a te','Se qualcuno ti fa del male o ti fa paura, la colpa non è tua e non c\'è una metà da pesare. Parlane con una persona di cui ti fidi. In Italia c\'è il 1522, gratuito e attivo giorno e notte, contro la violenza e lo stalking; se il pericolo è adesso, il numero è il 112.']
+];
+/* ===== Vostro Onore =====
+   cause/{id} {tipo, titolo, a, b (lite), prezzo (compro), genere (cosa), prove:[{t,l:0|1,p:1-3}], ris:{domanda:posizione}, at, grado:1-3, prima:[numeri dei gradi precedenti], torna:'AAAA-MM-GG', esito:'si'|'no'|''}
+   Il numero non si salva: si rifà sempre da prove e risposte, così il conto torna. Le cause raccontate a parole hanno tipo 'libera' e portano il loro conto (lib): solo in giudice-claude/. */
+const PESI=['','Poco','Abbastanza','Tanto'],PP=[0,3,6,10],GRADI=['','Primo grado','Appello','Cassazione'];
+const LIB=typeof Libera!=='undefined'?Libera:null;
+let corr=null,b=loc.get('vostroonore-bozza',null),passo=0,scena='',mostra=null;
+App.extra=()=>({corr,b,passo});
+const causa=id=>D.c.cause[id],metti=(id,o)=>{const v=causa(id);if(v)D.set('cause',id,{...v,...o})};
+const pulito=t=>String(t||'').replace(/\s+/g,' ').trim();
+const T=c=>c.tipo==='libera'?LIB_T:CODICE[c.tipo];
+const LIB_T={nome:'Raccontata a voce',ic:'M5 6h14v10H11l-4 3.500V16H5z',misura:c=>c.lib.misura,est:c=>[c.lib.basso,c.lib.alto],domande:[],lati:()=>[['A favore',1],['Contro',-1]]};
+const domande=c=>c.tipo==='cosa'?(GENERI[c.genere]?.[1]||[]):T(c).domande;
+const nm=(c,t)=>t.replace(/\ba \{([ab])\}/g,(m,k)=>/^a/i.test(c[k]||'')?'ad {'+k+'}':m).replace(/\{a\}/g,()=>c.a||'Uno').replace(/\{b\}/g,()=>c.b||'L\'altro');
+const segno=n=>n>0?'+'+n:n<0?'\u2212'+Math.abs(n):'0';
+const fascia=n=>FASCE.findIndex(x=>n<=x);
+const buono=(c,n)=>(T(c).alto==='male')?-n:n;/* per i colori: più punti non è sempre una buona notizia */
+
+/* ---- il conto: 50 di partenza, poi ogni riga aggiunge o toglie ---- */
+function conto(c){
+  if(c.tipo==='libera')return chiudiConto(c.lib.conto.map(r=>({t:r.t,m:r.m,p:r.p})));
+  const L=T(c).lati(c),righe=[];
+  for(const p of c.prove||[]){let k=1,m='';for(const[dove,re,q,com]of PAROLE)if(dove.includes(c.tipo)&&re.test(p.t)){k=q;m=com;break}
+    const v=Math.max(1,Math.round(PP[p.p]*k));righe.push({t:L[p.l][0]+': «'+p.t+'»',m:m||(p.p===3?'Messa agli atti con tutto il suo peso.':p.p===2?'Messa agli atti.':'Agli atti, ma in piccolo.'),p:v*L[p.l][1],k:'p'})}
+  const n0=(c.prove||[]).filter(p=>p.l===0).length,n1=(c.prove||[]).length-n0;
+  if(c.tipo!=='cosa'&&Math.max(n0,n1)>=3&&!Math.min(n0,n1)){const l=n0?0:1;righe.push({t:Math.max(n0,n1)+' prove da una parte, nessuna dall\'altra',m:c.tipo==='colpa'?(l?'Tutta difesa e nessuna accusa. Nessuno viene in tribunale per così poco.':'Si accusa e basta. Chi si processa da solo dimentica sempre di nominarsi un avvocato.'):'Questa non è un\'istruttoria, è tifo.',p:-7*L[l][1],k:'t'})}
+  for(const[id,q,op]of domande(c)){const o=op[c.ris?.[id]];if(o)righe.push({t:q+' '+nm(c,o[0]),m:nm(c,o[2]),p:o[1],k:id})}
+  if(c.tipo==='compro'){const u=[600,100,24,6][c.ris?.uso],pr=+c.prezzo||0;if(u&&pr){const x=pr/u,p=x<.5?5:x<2?2:x<6?0:x<15?-4:-9;righe.push({t:'Due anni di uso, a conti fatti',m:'Le costa circa '+euro(x)+' ogni volta che lo usa.'+(x<1.1?' Meno di un caffè.':p<=-9?' A quel prezzo dovrebbe anche ringraziarla.':''),p:x<1.2&&p>0?p:p>0?2:p,k:'c'})}}
+  return chiudiConto(righe)}
+function chiudiConto(righe){const g=50+righe.reduce((s,r)=>s+r.p,0),n=Math.min(97,Math.max(3,g));
+  righe=righe.slice().sort((x,y)=>Math.abs(y.p)-Math.abs(x.p));if(n!==g)righe.push({t:'Prudenza del giudice',m:'Oltre '+n+' non si va: la certezza assoluta non è di questo tribunale.',p:n-g,k:'z'});return{n,righe}}
+const euro=x=>x.toLocaleString('it-IT',{style:'currency',currency:'EUR',minimumFractionDigits:x>=100||Number.isInteger(x)?0:2,maximumFractionDigits:x>=100?0:2});
+/* qual è la risposta che, da sola, manderebbe la sentenza dall'altra parte */
+function ribalta(c){if(c.tipo==='libera')return c.lib.ribalta||'';const n=conto(c).n,su=n>=50;let best=null;
+  for(const[id,q,op]of domande(c))op.forEach((o,i)=>{if(i===c.ris[id])return;const m=conto({...c,ris:{...c.ris,[id]:i}}).n;if(m>=50!==su&&m!==50){const d=Math.abs(o[1]-op[c.ris[id]][1]);if(!best||d<best.d)best={d,q,r:nm(c,o[0]),m}}});
+  return best?`Se a «${best.q}» la risposta fosse «${best.r}», il numero passerebbe da ${n} a ${best.m}.`:`Nessuna risposta, da sola, la ribalta. Ce ne vorrebbero almeno due: la sentenza è solida.`}
+function sentenza(c){const{n,righe}=conto(c),f=fascia(n);if(c.tipo==='libera')return{n,righe,f,titolo:c.lib.verdetto,massima:c.lib.massima,pena:c.lib.pena};
+  const[t,m,pp]=T(c).gradi[f],h=[...(c.titolo+c.at)].reduce((s,x)=>s*31+x.charCodeAt(0)|0,7);return{n,righe,f,titolo:nm(c,t),massima:nm(c,m),pena:nm(c,pp[Math.abs(h)%pp.length])}}
+const umore=(c,n)=>{const x=T(c).alto==='male'?100-n:n;return c.tipo==='lite'?(n<45||n>55?'severo':'stupito'):x<=24?'severo':x<=44?'severo':x<=55?'calmo':x<=75?'calmo':'contento'};
+const scranno=(um,cl='')=>{const s=sv('svg',{class:'scranno '+cl,viewBox:'0 8 240 182','aria-hidden':'true'});s.innerHTML=giudiceSVG({um});return s};
+
+/* ---- entrata ---- */
+const salvaB=()=>loc.set('vostroonore-bozza',b);
+function apriCausa(tipo){b={tipo,titolo:'',a:'',b:'',prezzo:'',genere:tipo==='cosa'?'film':null,prove:[],ris:{}};salvaB();passo=0;App.vai('istruttoria')}
+function vistaAula(){const l=D.lista('cause'),oggi=dk(),tornano=l.filter(c=>c.torna&&c.torna<=oggi&&(c.grado||1)<3);
+  return el('div',{class:'aula'},scranno('calmo'),el('p',{class:'dice'},tornano.length?'Qualcuno ha un\'udienza oggi.':b?'Avevamo lasciato una causa a metà.':'Che cosa mi porta, oggi?'),
+    tornano.map(c=>el('button',{class:'li',style:'margin-top:16px',onclick:()=>vedi(c.id)},el('span',{class:'t'},c.titolo,el('small',{},'Era stata rinviata: adesso si decide')),ic('dx'))),
+    b?el('div',{class:'row',style:'margin-top:18px'},el('button',{class:'btn grow',onclick:()=>App.vai('istruttoria')},'Riprendi «'+(pulito(b.titolo)||CODICE[b.tipo].nome).slice(0,26)+'»'),el('button',{class:'ghost',onclick:()=>{b=null;salvaB();App.disegna()}},'Lascia')):null,
+    LIB?LIB.ingresso():null,
+    el('div',{class:'tipi'},Object.entries(CODICE).map(([k,t])=>el('button',{class:'li',onclick:()=>b&&pulito(b.titolo)?apri('nuova',{k}):apriCausa(k)},ic(t.ic),el('span',{class:'t'},t.nome,el('small',{},t.sotto)),ic('dx')))))}
+finestre.nuova=v=>({titolo:'Lasciare la causa a metà?',corpo:[el('p',{class:'f mut'},'«'+b.titolo+'» non è ancora stata giudicata e va persa.'),el('div',{class:'shf'},el('button',{class:'ghost',type:'button',onclick:chiudi},'Tienila'),el('button',{class:'btn',type:'button',onclick:()=>{chiudi();apriCausa(v.k)}},'Comincia l\'altra'))]});
+
+/* ---- istruttoria: fatti, prove, domande ---- */
+const nPassi=()=>2+domande(b).length;
+function avanti(){passo++;App.disegna();scrollTo(0,0);const m=$('main');m.classList.remove('entra');void m.offsetWidth;m.classList.add('entra')}
+function indietro(){if(passo){passo--;App.disegna();scrollTo(0,0)}else App.vai('aula')}
+function fermo_(){const t=[b.titolo,...b.prove.map(p=>p.t),provaT].join(' ');return b.tipo==='cosa'?null:FERMI.find(f=>f[0].test(t))}
+function stop(f){apri('fermo',{t:f[1],x:f[2]})}
+finestre.fermo=v=>({titolo:v.t,corpo:[el('p',{class:'f',style:'font-size:18px;line-height:1.5'},v.x),el('div',{class:'shf'},el('button',{class:'btn',type:'button',onclick:()=>{b=null;provaT='';salvaB();chiudi();App.vai('aula')}},'Chiudi la causa'))]});
+let provaT='',provaL=0,provaP=2;
+function vistaIstr(){if(!b)return vistaAula();const t=CODICE[b.tipo],n=nPassi();if(passo>=n)passo=n-1;
+  const testa=[el('button',{class:'indietro',onclick:indietro},ic('indietro'),passo?'Indietro':'Aula'),el('div',{class:'passi',role:'img','aria-label':`Passo ${passo+1} di ${n}`},Array.from({length:n},(_,i)=>el('i',{class:i<=passo?'q':''})))];
+  return el('div',{class:'aula'},testa,passo===0?fatti(t):passo===1?prove(t):domanda(t,domande(b)[passo-2]))}
+function fatti(t){const k=(lab,c,es,at={})=>el('label',{class:'f'},el('span',{},lab),el('input',{class:'in','data-k':c,id:'i-'+c,autocomplete:'off',placeholder:es,maxlength:90,value:b[c],...at,oninput:e=>{b[c]=e.target.value;salvaB()}}));
+  const ok=()=>{b.titolo=pulito(b.titolo);if(!b.titolo){$('#i-titolo').focus();toast('Scrivi di che cosa si tratta');return}
+    if(b.tipo==='lite'){b.a=pulito(b.a)||'Prima parte';b.b=pulito(b.b)||'Seconda parte';if(b.a.toLowerCase()===b.b.toLowerCase())b.b+=' (l\'altra parte)'}
+    if(t.prezzo){const x=parseFloat(String(b.prezzo).replace(/\s|€/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'));b.prezzo=x>0?String(Math.min(x,1e7)):''}
+    const f=fermo_();if(f)return stop(f);salvaB();avanti()};
+  return el('form',{novalidate:true,onsubmit:e=>{e.preventDefault();ok()}},el('h2',{class:'dom'},t.tit),
+    t.generi?el('div',{class:'f chips',role:'group','aria-label':'Che cos\'è'},Object.entries(GENERI).map(([g,[n]])=>el('button',{type:'button',class:'chip','data-k':'g'+g,'aria-pressed':String(b.genere===g),onclick:()=>{if(b.genere!==g){b.genere=g;b.ris={}}salvaB();App.disegna()}},n))):null,
+    k(t.generi?'Come si chiama':b.tipo==='lite'?'L\'argomento':'In poche parole','titolo',t.es),
+    b.tipo==='lite'?el('div',{class:'two'},k('Una parte','a','Nome',{maxlength:16,autocapitalize:'words'}),k('L\'altra','b','Nome',{maxlength:16,autocapitalize:'words'})):null,
+    t.prezzo?k('Quanto costa, in euro (se lo sai)','prezzo','80',{inputmode:'decimal',maxlength:10}):null,
+    el('button',{class:'btn wide',style:'margin-top:26px;min-height:52px'},'Avanti'))}
+function aggiungi(){const t=pulito(provaT);if(!t){$('#prova')?.focus();return false}if(b.prove.filter(p=>p.l===provaL).length>=4){toast('Quattro per parte bastano: il giudice legge tutto');return false}
+  const f=fermo_();if(f){stop(f);return false}b.prove.push({t:t.slice(0,140),l:provaL,p:provaP});provaT='';provaP=2;salvaB();App.disegna();return true}
+function prove(t){const L=t.lati(b);
+  return[el('h2',{class:'dom'},t.prove),el('p',{class:'mut',style:'margin-top:10px'},'Una alla volta, da tutte e due le parti. Il giudice legge anche le parole che usi.'),
+    el('div',{class:'f seg',role:'group','aria-label':'Da che parte sta'},L.map(([n],i)=>el('button',{type:'button','aria-pressed':String(provaL===i),'data-k':'l'+i,onclick:()=>{provaL=i;App.disegna()}},n))),
+    el('textarea',{class:'in',id:'prova','data-k':'prova','aria-label':'La prova',maxlength:140,placeholder:t.provaEs,style:'margin-top:12px;min-height:76px',value:provaT,oninput:e=>provaT=e.target.value}),
+    el('div',{class:'row',style:'margin-top:10px'},el('span',{class:'mut sm'},'Pesa'),el('div',{class:'grow'},segm([[1,'Poco'],[2,'Abbastanza'],[3,'Tanto']],provaP,v=>{provaP=v;App.disegna()},'Quanto pesa'))),
+    el('button',{class:'ghost wide',style:'margin-top:12px',onclick:aggiungi},ic('piu'),'Metti agli atti'),
+    L.map(([n],i)=>{const l=b.prove.map((p,j)=>[p,j]).filter(([p])=>p.l===i);return l.length?el('div',{class:'piatto'},el('h3',{},n),l.map(([p,j])=>el('div',{class:'prova'},el('span',{class:'t'},p.t,el('small',{},PESI[p.p])),el('button',{class:'ico','aria-label':'Togli questa prova',onclick:()=>{b.prove.splice(j,1);salvaB();App.disegna()}},ic('chiudi'))))):null}),
+    el('button',{class:'btn wide',style:'margin-top:26px;min-height:52px',onclick:()=>{if(pulito(provaT)&&!aggiungi())return;avanti()}},b.prove.length||provaT?'Avanti':'Avanti senza prove')]}
+let att=0;
+function domanda(t,[id,q,op]){return[el('h2',{class:'dom'},q),el('div',{class:'ris',role:'group','aria-label':q},op.map((o,i)=>el('button',{'data-k':id+i,'aria-pressed':String(b.ris[id]===i),onclick:()=>{if(att)return;b.ris[id]=i;salvaB();App.disegna();att=setTimeout(()=>{att=0;if(!b)return;passo<nPassi()-1?avanti():ritira()},260)}},nm(b,o[0]))))]}
+
+/* ---- il giudice si ritira, poi torna con la sentenza ---- */
+function ritira(){const mancano=domande(b).findIndex(([id])=>b.ris[id]==null);if(mancano>=0){passo=2+mancano;App.disegna();return}
+  const id=b.id||uid(),v=b.id&&causa(b.id),n0=v?conto(v).n:null,c={tipo:b.tipo,titolo:b.titolo,a:b.a,b:b.b,prezzo:b.prezzo,genere:b.genere,prove:b.prove,ris:b.ris,at:v?.at||Date.now(),upd:Date.now(),grado:v?Math.min(3,(v.grado||1)+1):1,prima:v?[...(v.prima||[]),n0]:[],esito:'',torna:''};
+  const f=fascia(conto(c).n);if(f===2&&c.grado<3&&(c.tipo==='compro'||c.tipo==='scelta'))c.torna=piuG(dk(),c.tipo==='compro'?14:7);
+  D.set('cause',id,c);b=null;provaT='';salvaB();passo=0;vedi(id,true)}
+let tt=[];const FRASI=['Il giudice si ritira','Rilegge le carte','Pesa le parole'];
+function vedi(id,nuova){corr=id;tt.forEach(clearTimeout);tt=[];mostra=null;
+  if(nuova&&!fermo()){scena='pensa';App.vai('sentenza');FRASI.forEach((f,i)=>i&&tt.push(setTimeout(()=>{const x=$('#rit');if(x)x.textContent=f},i*750)));tt.push(setTimeout(()=>{scena='batte';mostra=50;App.disegna();scrollTo(0,0);conta()},2300))}
+  else{scena='';App.vai('sentenza')}}
+function conta(){const c=causa(corr);if(!c)return;const n=conto(c).n,t0=performance.now(),D0=1100;const g=()=>{if(scena!=='batte')return;const k=Math.min(1,(performance.now()-t0)/D0),e=1-(1-k)**3;mostra=Math.round(50+(n-50)*e);const x=$('#numero');if(x)x.textContent=mostra;if(k<1)requestAnimationFrame(g);else mostra=null};
+  requestAnimationFrame(()=>{const u=$('#lancia');if(u)u.style.left=n+'%';g()});tt.push(setTimeout(()=>{scena='';mostra=null},1800))}
+function vistaSent(){const c=causa(corr);if(!c)return vistaAula();
+  if(scena==='pensa')return el('div',{class:'aula'},el('div',{style:'height:7vh'}),scranno('assonnato','pensa'),el('p',{class:'dice',id:'rit',role:'status'},FRASI[0]));
+  const s=sentenza(c),t=T(c),n=mostra??s.n,[e0,e1]=t.est(c),viva=scena==='batte',g=c.grado||1,passato=Date.now()-(c.upd||c.at)>20*36e5;
+  return el('div',{class:'aula'},el('button',{class:'indietro',onclick:()=>App.vai('aula')},ic('indietro'),'Aula'),scranno(umore(c,s.n),viva?'batte':''),
+    el('p',{class:'misura',style:'margin-top:14px'},c.titolo),el('div',{class:'num0'},el('b',{id:'numero','aria-label':s.n+' su 100'},n)),el('p',{class:'misura'},t.misura(c)+', su 100'),
+    el('div',{class:'metro','aria-hidden':'true'},el('u',{id:'lancia',style:`left:${viva&&mostra!=null&&mostra===50?50:s.n}%`}),el('div',{class:'str'},FASCE.map((_,i)=>el('i',{class:i===s.f?'q':''}))),el('div',{class:'est'},el('span',{},e0),el('span',{},e1))),
+    el('h2',{class:'verd'+(viva?' cade':'')},s.titolo),el('p',{class:'mass'},s.massima),
+    c.prima?.length?el('p',{class:'misura',style:'margin-top:14px'},c.prima.map((x,i)=>GRADI[i+1]+' '+x).join(', ')+'. '+GRADI[g]+' '+s.n+'.'):null,
+    el('section',{class:'sec'},el('h2',{},c.tipo==='colpa'||c.tipo==='libera'?'Che cosa deve fare':'Che cosa si fa adesso'),el('div',{class:'disp'},el('p',{},s.pena)),
+      c.torna?el('button',{class:'ghost wide',style:'margin-top:12px',onclick:()=>calendario('udienza',[{id:corr,k:c.torna,t:'Udienza: '+c.titolo}])},ic('cal'),'Udienza '+fdata(c.torna,{day:'numeric',month:'long'})+', mettila in calendario'):null),
+    el('section',{class:'sec'},el('h2',{},'Il conto'),el('div',{class:'somma mut'},el('span',{},'Si parte alla pari'),el('span',{class:'num'},50)),
+      s.righe.map(r=>el('div',{class:'voce2'},el('span',{class:'f1'},r.t),el('span',{class:'f2'},r.m),el('span',{class:'p '+(r.p?buono(c,r.p)>0?'piu':'men':'mut')},segno(r.p)))),
+      el('div',{class:'somma fine'},el('span',{},t.misura(c)),el('span',{class:'num'},s.n))),
+    el('section',{class:'sec'},el('h2',{},'Che cosa la ribalterebbe'),el('p',{style:'margin-top:8px;font-size:17px'},ribalta(c))),
+    passato||c.esito?el('section',{class:'sec'},el('h2',{},'Col senno di poi'),el('p',{class:'mut',style:'margin:6px 0 12px'},'Il giudice aveva visto giusto?'),segm([['si','Sì'],['no','No'],['','Non si sa ancora']],c.esito||'',v=>metti(corr,{esito:v}),'Il giudice aveva visto giusto?')):null,
+    el('div',{class:'az2'},el('button',{class:'btn',onclick:()=>immagine(c,s)},ic('condividi'),'Salva la sentenza'),
+      g<3?el('button',{class:'ghost',onclick:()=>LIB&&c.tipo==='libera'?LIB.ricorso(corr):ricorso(corr)},g===1?'Fai ricorso':'Vai in Cassazione'):null),
+    g===3?el('p',{class:'misura sm',style:'margin-top:16px'},'Sentenza definitiva: tre gradi bastano a chiunque.'):null,
+    el('div',{class:'row wrap',style:'justify-content:center;margin-top:14px;gap:22px'},el('button',{class:'link',onclick:()=>manda(testo(c,s),'Sentenza')},'Manda come testo'),el('button',{class:'link',onclick:()=>{const id=corr;App.vai('fascicoli');elimina('cause',id,'Fascicolo eliminato')}},'Elimina')))}
+function ricorso(id){const c=causa(id);const vai=()=>{b=JSON.parse(JSON.stringify({id,tipo:c.tipo,titolo:c.titolo,a:c.a||'',b:c.b||'',prezzo:c.prezzo||'',genere:c.genere||null,prove:c.prove||[],ris:c.ris}));salvaB();passo=1;App.vai('istruttoria')};apri('ricorso',{vai:0});finestre._v=vai}
+finestre.ricorso=()=>({titolo:'Che cosa è cambiato?',corpo:[el('p',{class:'f',style:'font-size:17px'},'In appello si portano prove nuove o si corregge una risposta data di fretta. Le altre restano com\'erano.'),b?el('p',{class:'f mut'},'La causa «'+(b.titolo||CODICE[b.tipo].nome)+'», lasciata a metà, va persa.'):null,el('div',{class:'shf'},el('button',{class:'btn',type:'button',onclick:()=>{chiudi();finestre._v()}},'Riapri il fascicolo'))]});
+
+/* ---- fuori dall'aula: testo e immagine ---- */
+const testo=(c,s)=>`${c.titolo}\n${s.titolo.toUpperCase()}\n${T(c).misura(c)}: ${s.n} su 100\n\n${s.massima}\n\n${s.righe.filter(r=>r.k!=='z').slice(0,3).map(r=>segno(r.p)+'  '+r.m).join('\n')}\n\nDisposizione: ${s.pena}`;
+async function immagine(c,s){try{await Promise.all([document.fonts.load('400 60px "Playfair Display"'),document.fonts.load('400 30px "DM Sans"')])}catch(e){}
+  const W=1080,cv=el('canvas'),x=cv.getContext('2d'),se='"Playfair Display",Didot,Georgia,serif',sa='"DM Sans",-apple-system,sans-serif';
+  const righe=(t,f,w)=>{x.font=f;const r=[];let l='';for(const p of t.split(' ')){const q=l?l+' '+p:p;if(x.measureText(q).width>w&&l){r.push(l);l=p}else l=q}r.push(l);return r};
+  const im=new Image(),svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 8 240 182" width="960" height="728">${giudiceSVG({um:umore(c,s.n)}).replace(/<path class="onda"[^>]*>/,'')}</svg>`;
+  await new Promise(k=>{im.onload=im.onerror=k;im.src='data:image/svg+xml,'+encodeURIComponent(svg)});
+  const top=s.righe.filter(r=>r.k!=='z'&&r.p).slice(0,3),blocchi=[];
+  const dis=(prova)=>{let y=70;const tx=(t,f,col,lh,w=900,al='center',px=W/2)=>{for(const l of righe(t,f,w)){if(!prova){x.font=f;x.fillStyle=col;x.textAlign=al;x.fillText(l,px,y+lh*.76)}y+=lh}};
+    if(!prova)x.drawImage(im,(W-560)/2,y,560,425);y+=455;tx(c.titolo,`400 36px ${sa}`,'#9a9ca2',48);y+=4;
+    tx(String(s.n),`400 230px ${se}`,'#ecece9',226);tx(T(c).misura(c)+', su 100',`400 32px ${sa}`,'#9a9ca2',56);y+=24;tx(s.titolo,`400 74px ${se}`,'#d8b26c',84);y+=10;tx(s.massima,`400 36px ${sa}`,'#ecece9',50,840);y+=34;
+    for(const r of top){if(!prova){x.fillStyle='#2f3034';x.fillRect(90,y,900,2)}y+=22;const y0=y;tx(r.m,`400 32px ${sa}`,'#cfcfcd',45,720,'left',90);if(!prova){x.font=`400 52px ${se}`;x.textAlign='right';x.fillStyle=buono(c,r.p)>0?'#93bf9d':'#e08d7c';x.fillText(segno(r.p),990,y0+(y-y0)/2+17)}y+=20}
+    return y+60};
+  cv.width=W;cv.height=10;const H=dis(true);cv.height=H;x.fillStyle='#161718';x.fillRect(0,0,W,H);dis(false);
+  cv.toBlob(async bl=>{if(!bl)return toast('Non riesco a creare l\'immagine');if(await salvaBlob('sentenza.png',bl))toast('Sentenza consegnata')},'image/png')}
+
+/* ---- fascicoli ---- */
+function vistaFasc(){const l=D.lista('cause').sort((x,y)=>(y.upd||y.at)-(x.upd||x.at)),v=l.filter(c=>c.esito),si=v.filter(c=>c.esito==='si').length;
+  return el('div',{class:'aula'},el('h2',{class:'titolo'},'I fascicoli'),l.length?[el('div',{class:'numeri',style:'margin-top:26px'},el('div',{},el('b',{},l.length),el('span',{},l.length===1?'causa giudicata':'cause giudicate')),el('div',{},el('b',{},l.reduce((s,c)=>s+(c.prima?.length||0),0)),el('span',{},'ricorsi')),el('div',{},el('b',{},v.length?si+'/'+v.length:'\u2013'),el('span',{},'volte che ha visto giusto'))),
+    l.map(c=>{const s=sentenza(c);return el('button',{class:'li',onclick:()=>vedi(c.id)},el('span',{class:'t'},c.titolo,el('small',{},s.titolo+', '+quando(dk(new Date(c.upd||c.at))).toLowerCase())),el('span',{class:'nn'},s.n))})]:el('p',{class:'nil'},'Qui restano le sentenze. Dopo un po\' puoi tornarci e dire se il giudice aveva visto giusto.'))}
+
+finestre.imp=()=>({titolo:'Come giudica',corpo:[el('p',{class:'f'},'Ogni causa parte da 50 su 100. Le tue prove valgono 3, 6 o 10 punti, le risposte alle domande fino a 16. Si somma tutto: il numero finale è la sentenza, e il conto è sempre scritto per intero.'),
+  el('p',{class:'f mut'},'Il giudice è inventato e ragiona con regole di buon senso, non con la legge. Per questioni legali, di soldi importanti o di salute serve una persona del mestiere.'),LIB?.nota?.()||null,impComuni()]});
+const altre={...App.viste};
+App.avvia({nome:'Vostro Onore',raccolte:['cause','imp'],prima:s=>{if(s){corr=s.corr;b=s.b;passo=s.passo||0}},viste:{aula:{titolo:'Aula',icona:'M5 20h14M7 20v-9M12 20v-9M17 20v-9M4 11h16L12 4z',vista:vistaAula},fascicoli:{titolo:'Fascicoli',icona:'M4 7h6l2 2h8v10H4z',vista:vistaFasc},istruttoria:{vista:vistaIstr},sentenza:{vista:vistaSent},...altre}});
+LIB?.avvia?.();
+</script></body></html>

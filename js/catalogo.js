@@ -2776,6 +2776,23 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/trasloco/"
+   },
+   {
+    "id": "allasbarra",
+    "tinta": "#cf4436",
+    "nome": "Alla sbarra",
+    "dice": "Sei tu l'imputato: convinci il giudice e scendi sotto 50",
+    "gio": [
+     1,
+     10
+    ],
+    "min": 5,
+    "voglia": [
+     "ridere",
+     "pensare"
+    ],
+    "dal": "2026-12-27",
+    "url": "app/allasbarra/"
    }
   ]
  },
@@ -3523,6 +3540,23 @@ const CATALOGO = [
     "dal": "2026-12-25",
     "url": "app/nientepanico/",
     "tema": "casa"
+   },
+   {
+    "id": "vostroonore",
+    "tinta": "#161718",
+    "nome": "Vostro Onore",
+    "dice": "Porti una causa, il giudice dà la sentenza e il conto",
+    "gio": [
+     1,
+     2
+    ],
+    "min": 3,
+    "voglia": [
+     "pensare"
+    ],
+    "dal": "2026-12-27",
+    "url": "app/vostroonore/",
+    "tema": "me"
    }
   ]
  }
