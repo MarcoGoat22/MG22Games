@@ -2351,6 +2351,23 @@ const CATALOGO = [
     ],
     "dal": "2026-12-27",
     "url": "app/udienza/"
+   },
+   {
+    "id": "altrariva",
+    "tinta": "#145356",
+    "nome": "L'altra riva",
+    "come": "Papers, Please",
+    "dice": "Sportello del traghetto di Caronte: chi sale e chi resta?",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 8,
+    "voglia": [
+     "pensare"
+    ],
+    "dal": "2026-12-27",
+    "url": "app/altrariva/"
    }
   ]
  },
