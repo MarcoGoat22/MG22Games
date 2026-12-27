@@ -2368,6 +2368,24 @@ const CATALOGO = [
     ],
     "dal": "2026-12-27",
     "url": "app/altrariva/"
+   },
+   {
+    "id": "sonoio",
+    "tinta": "#7a2320",
+    "nome": "Sono io",
+    "come": "That's Not My Neighbor",
+    "dice": "Bussano al rifugio: chi è vero e chi è una copia?",
+    "gio": [
+     1,
+     1
+    ],
+    "min": 8,
+    "voglia": [
+     "pensare",
+     "bluff"
+    ],
+    "dal": "2026-12-27",
+    "url": "app/sonoio/"
    }
   ]
  },
