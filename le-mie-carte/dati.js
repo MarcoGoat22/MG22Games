@@ -29,10 +29,11 @@ const Dati={carte:{},pronto:false,cambia:()=>{},errore:()=>{},db:null,files:null
   async togliFoto(id){delete this._url[id];this.q('foto','readwrite',s=>s.delete(id)).catch(()=>{});if(this.files)await this.files.delete(id).catch(()=>{})},
   async blobFoto(id){const b=await this.tenuta(id);if(b)return b;try{const r=await fetch('/_blob/'+id);return r.ok?await r.blob():null}catch(e){return null}},
   /* copia: un file solo con carte e foto */
-  async copia(){const foto={};for(const c of Object.values(this.carte))for(const k of['fronte','retro'])if(c[k]){const b=await this.blobFoto(c[k]);if(b)foto[c[k]]=await new Promise(si=>{const r=new FileReader();r.onload=()=>si(r.result);r.readAsDataURL(b)})}
+  async copia(){const foto={};for(const c of Object.values(this.carte))for(const k of FOTO)if(c[k]){const b=await this.blobFoto(c[k]);if(b)foto[c[k]]=await new Promise(si=>{const r=new FileReader();r.onload=()=>si(r.result);r.readAsDataURL(b)})}
     return JSON.stringify({app:'le-mie-carte',carte:Object.values(this.carte),foto})},
   async rimetti(testo){const o=JSON.parse(testo);if(o?.app!=='le-mie-carte'||!Array.isArray(o.carte))throw Error('file');let n=0;
     for(const g of o.carte){if(!g||!/^[\w-]{1,60}$/.test(g.id||''))continue;const c={id:g.id};for(const k of CAMPI)if(['string','number','boolean'].includes(typeof g[k]))c[k]=g[k];
-      for(const k of['fronte','retro']){delete c[k];const d=o.foto?.[g[k]];if(typeof d==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(d)){const b=atob(d.split(',')[1]),u=Uint8Array.from(b,x=>x.charCodeAt(0));c[k]=await this.salvaFoto(new Blob([u],{type:d.slice(5,d.indexOf(';'))}))}}
+      for(const k of FOTO){delete c[k];const d=o.foto?.[g[k]];if(typeof d==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(d)){const b=atob(d.split(',')[1]),u=Uint8Array.from(b,x=>x.charCodeAt(0));c[k]=await this.salvaFoto(new Blob([u],{type:d.slice(5,d.indexOf(';'))}))}}
       await this.salva(c);n++}return n}};
-const CAMPI=['negozio','nome','col','numero','tipo','chi','account','link','note','fronte','retro','copertina','stella','nata'];
+const FOTO=['fronte','retro','logo'];
+const CAMPI=['negozio','nome','logo','col','numero','tipo','chi','account','link','note','fronte','retro','copertina','stella','nata'];

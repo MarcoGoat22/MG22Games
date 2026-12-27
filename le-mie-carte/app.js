@@ -20,9 +20,11 @@ const apriD=d=>{d.tabIndex=-1;d.open||d.showModal();d.focus();d.scrollTop=0};
 function chiudiD(d){if(AVV.parentNode===d)document.body.append(AVV);if(d.open)d.close()}
 
 /* ---- faccia della carta: logo, foto o nome ---- */
-const conFoto=c=>!!c.fronte&&(!!c.copertina||!NEG[c.negozio]);
+/* chi crea un negozio può metterci un'immagine sua: prende il posto del nome */
+const suoLogo=c=>!NEG[c.negozio]&&c.logo||'';
+const conFoto=c=>!!c.fronte&&(!!c.copertina||!NEG[c.negozio]&&!c.logo);
 function faccia(c){const n=NEG[c.negozio];
-  return `<span class="faccia" style="${stile(c)}">${conFoto(c)?`<img class="foto" data-foto="${esc(c.fronte)}" alt="">`:n?`<img class="logo" src="${n.logo}" alt="">`:`<b>${esc(nomeDi(c))}</b>`}</span>`}
+  return `<span class="faccia" style="${stile(c)}">${conFoto(c)?`<img class="foto" data-foto="${esc(c.fronte)}" alt="">`:n?`<img class="logo" src="${n.logo}" alt="">`:suoLogo(c)?`<img class="logo" data-foto="${esc(c.logo)}" alt="">`:`<b>${esc(nomeDi(c))}</b>`}</span>`}
 const metti=r=>r.querySelectorAll('img[data-foto]').forEach(async i=>{const u=await Dati.foto(i.dataset.foto);if(u)i.src=u});
 
 /* ---- portafoglio ---- */
@@ -35,7 +37,8 @@ function mostra(){
   /* poche carte: sporgono di più */
   const s=[176,176,148,128,112,98][L.length]||84;
   /* il nome scritto nella carta non si ripete accanto; sullo schermo grande sta sotto */
-  const posti=L.map(c=>`<button class="posto${conFoto(c)?' confoto':''}" style="${stile(c)}" data-apri="${esc(c.id)}" aria-label="${esc(nomeDi(c))}${c.chi?', di '+esc(c.chi):''}">${faccia(c)}<span class="etic">${conFoto(c)||NEG[c.negozio]||c.stella?`<b>${c.stella?ic('stella'):''}${conFoto(c)||NEG[c.negozio]?`<i>${esc(nomeDi(c))}</i>`:''}</b>`:''}${c.chi?`<span>${esc(c.chi)}</span>`:''}</span></button>`);
+  const conNome=c=>conFoto(c)||!!NEG[c.negozio]||!!suoLogo(c);
+  const posti=L.map(c=>`<button class="posto${conFoto(c)?' confoto':''}" style="${stile(c)}" data-apri="${esc(c.id)}" aria-label="${esc(nomeDi(c))}${c.chi?', di '+esc(c.chi):''}">${faccia(c)}<span class="etic">${conNome(c)||c.stella?`<b>${c.stella?ic('stella'):''}${conNome(c)?`<i>${esc(nomeDi(c))}</i>`:''}</b>`:''}${c.chi?`<span>${esc(c.chi)}</span>`:''}</span></button>`);
   if(!T.length&&Dati.pronto)posti.push(`<button class="posto vuota" data-nuova><span class="faccia"></span><span class="etic"><b>Il portafoglio è vuoto</b><span>Aggiungi la prima carta: scegli il negozio, inquadra il codice ed è pronta per la cassa.</span></span></button>`);
   const h=`<header class="testa"><h1>Le mie carte</h1></header>
 ${T.length>6?`<label class="cerca"><input id="cerca" type="search" placeholder="Cerca un negozio" aria-label="Cerca un negozio" autocomplete="off" value="${esc(q)}"></label>`:''}
@@ -59,7 +62,7 @@ async function codiceCassa(){const c=Dati.carte[aperta];if(!c)return;const ok=aw
   cassa.querySelector('.num')?.classList.toggle('solo',!ok);cassa.querySelector('[data-grande]').hidden=!ok&&!c.numero}
 function apriCarta(id){const c=Dati.carte[id];if(!c)return;aperta=id;cassa.style.cssText=stile(c);cassa.className=colDi(c)==='#ffffff'?'bianca':'';const n=NEG[c.negozio],num=pulito(c.numero||'');
   const link=/^https?:\/\/[^\s]+$/i.test(c.link||'')?c.link:c.link&&/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(c.link)?'https://'+c.link:'';
-  cassa.innerHTML=`<header class="fascia"><button class="tondo chiudi" data-chiudi aria-label="Chiudi">${ic('x')}</button>${n?`<img class="logo" src="${n.logo}" alt="${esc(nomeDi(c))}">`:`<b>${esc(nomeDi(c))}</b>`}<button class="tondo stella" data-stella aria-pressed="${!!c.stella}" aria-label="Tieni in cima">${ic('stella')}</button></header>
+  cassa.innerHTML=`<header class="fascia"><button class="tondo chiudi" data-chiudi aria-label="Chiudi">${ic('x')}</button>${n?`<img class="logo" src="${n.logo}" alt="${esc(nomeDi(c))}">`:suoLogo(c)?`<img class="logo" data-foto="${esc(c.logo)}" alt="${esc(nomeDi(c))}">`:`<b>${esc(nomeDi(c))}</b>`}<button class="tondo stella" data-stella aria-pressed="${!!c.stella}" aria-label="Tieni in cima">${ic('stella')}</button></header>
 <div class="dati">${num?`<button class="codice" data-grande aria-label="Ingrandisci il codice"><span class="tela"></span></button><p class="num">${esc(aGruppi(num))}</p>`:`<span class="tela" hidden></span><span data-grande hidden></span><p class="num solo" style="font-size:20px">Manca il numero della carta</p>`}
 <p class="chi">${esc([n&&c.nome&&c.nome!==n.nome?c.nome:'',c.chi].filter(Boolean).join(', '))}</p>
 <div class="azioni">${num?`<button data-grande>${ic('gira')}Ingrandisci</button><button data-copia>${ic('copia')}Copia numero</button>`:''}<button data-modifica>${ic('penna')}Modifica</button></div>
@@ -86,7 +89,7 @@ async function salva(c){try{await Dati.salva(c);return true}catch(e){avviso('Non
 function negoziHTML(t){t=norma(t).trim();const F=NEGOZI.filter(n=>!t||norma(n.nome+' '+n.cerca+' '+TIPI[n.tipo]).includes(t));
   const el=n=>`<button type="button" data-neg="${n.id}"><span class="faccia" style="--c:${n.col}"><img class="logo" src="${n.logo}" loading="lazy" alt=""></span>${esc(n.nome)}</button>`;
   const nuovo=`<button type="button" class="btn alt" data-neg="" style="margin-top:18px">${ic('piu')}<span>${t?`Crea “${esc($('cneg').value.trim())}”`:'Un altro negozio'}</span></button>`;
-  return t?(F.length?`<div class="negozi" style="margin-top:20px">${F.map(el).join('')}</div>`:'<p class="soft" style="margin-top:20px">Non è tra quelli pronti, ma puoi crearlo con un colore o con la foto della carta.</p>')+nuovo
+  return t?(F.length?`<div class="negozi" style="margin-top:20px">${F.map(el).join('')}</div>`:'<p class="soft" style="margin-top:20px">Non è tra quelli pronti, ma puoi crearlo tu, con la sua immagine.</p>')+nuovo
     :nuovo+Object.entries(TIPI).map(([k,v])=>`<h3 class="gruppo">${v}</h3><div class="negozi">${F.filter(n=>n.tipo===k).map(el).join('')}</div>`).join('')}
 let cambiaNeg=false;
 function scegliNegozio(cambia){cambiaNeg=!!cambia;fermaVideo();
@@ -95,11 +98,19 @@ function scegliNegozio(cambia){cambiaNeg=!!cambia;fermaVideo();
 function nuova(neg,nome){return{id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),negozio:neg,nome:nome||'',numero:'',tipo:'',chi:chi||(persone().length===1?persone()[0]:''),nata:new Date().toISOString()}}
 function scheda(c){b=c;partenza=JSON.stringify(c);conferma=false;buttate=[];foto={};disegnaScheda();apriD(foglio)}
 let foto={};/* foto nuove non ancora salvate */
+/* l'immagine scelta come logo: via i bordi vuoti; se il fondo è di un colore solo, la carta prende quel colore e lo stacco non si vede */
+async function ritaglia(file){const u=URL.createObjectURL(file);try{const i=new Image();i.src=u;await i.decode();const w0=i.naturalWidth||600,h0=i.naturalHeight||300,k=Math.min(file.type==='image/svg+xml'?9:1,900/Math.max(w0,h0)),w=Math.max(1,Math.round(w0*k)),h=Math.max(1,Math.round(h0*k)),c=document.createElement('canvas');c.width=w;c.height=h;
+    const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0,w,h);const d=x.getImageData(0,0,w,h).data,px=(a,b)=>{const j=(b*w+a)*4;return[d[j],d[j+1],d[j+2],d[j+3]]};
+    const lon=(p,q)=>p[3]<20&&q[3]<20?0:Math.abs(p[0]-q[0])+Math.abs(p[1]-q[1])+Math.abs(p[2]-q[2])+Math.abs(p[3]-q[3]);
+    const m=Math.min(3,w>>3,h>>3),A=[[m,m],[w-1-m,m],[m,h-1-m],[w-1-m,h-1-m]].map(p=>px(...p)),f=A[0],unito=A.every(a=>lon(a,f)<36);let X=0,Y=0,W=w,H=h,col='';
+    if(unito){let x0=w,y0=h,x1=-1,y1=-1;for(let b=m;b<h-m;b++)for(let a=m;a<w-m;a++)if(lon(px(a,b),f)>60){if(a<x0)x0=a;if(a>x1)x1=a;if(b<y0)y0=b;if(b>y1)y1=b}
+      if(x1>x0&&y1>y0){X=x0;Y=y0;W=x1-x0+1;H=y1-y0+1}if(f[3]>235)col='#'+f.slice(0,3).map(v=>(v>=250?255:v).toString(16).padStart(2,'0')).join('')}
+    const t=document.createElement('canvas');t.width=W;t.height=H;t.getContext('2d').drawImage(c,X,Y,W,H,0,0,W,H);const blob=await new Promise(r=>t.toBlob(r,'image/png'));if(!blob)throw Error('vuota');return{blob,col}}finally{URL.revokeObjectURL(u)}}
 const esiste=()=>!!Dati.carte[b.id];
 function disegnaScheda(){const n=NEG[b.negozio],P=persone();
   foglio.innerHTML=`<form novalidate><div class="barra"><button type="button" class="tondo" data-esci aria-label="Chiudi">${ic('x')}</button><h2>${esiste()?'Modifica la carta':'Nuova carta'}</h2></div>
 <div class="scelto"><span id="fac"></span><div><b>${esc(n?n.nome:'Altro negozio')}</b><br><button type="button" data-cambia>Cambia negozio</button></div></div>
-${n?'':`<div class="f"><label for="nome">Nome del negozio</label><input id="nome" maxlength="40" autocomplete="off" value="${esc(b.nome)}"></div><div class="f"><p class="et">Colore</p><div class="colori">${COLORI.map(x=>`<button type="button" data-col="${x}" style="background:${x}" aria-label="Colore ${x}" aria-pressed="${colore(b.col)===x}"></button>`).join('')}</div></div>`}
+${n?'':`<div class="f"><label for="nome">Nome del negozio</label><input id="nome" maxlength="40" autocomplete="off" value="${esc(b.nome)}"></div><div class="f"><p class="et">Logo o immagine</p><div class="suologo" id="suologo"></div><small>Prende il posto del nome sulla carta. Va bene anche uno screenshot del logo.</small></div><div class="f"><p class="et">Colore</p><div class="colori">${COLORI.map(x=>`<button type="button" data-col="${x}" style="background:${x}" aria-label="Colore ${x}" aria-pressed="${colore(b.col)===x}"></button>`).join('')}</div></div>`}
 <div class="f"><p class="et">Codice della carta</p><div class="due"><button type="button" class="btn" data-inquadra>${ic('barre')}Inquadra</button><label class="btn alt" style="margin:0;cursor:pointer">${ic('immagine')}Da una foto<input type="file" id="leggi" accept="image/*"></label></div><div id="scan"></div></div>
 <div class="f"><label for="numero">Numero</label><input id="numero" maxlength="300" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(b.numero)}"><small id="nota"></small><div class="prova" id="prova" hidden><div class="tela"></div><p class="num"></p></div></div>
 <div class="f" id="ftipo" ${b.numero?'':'hidden'}><label for="tipo">Tipo di codice</label><select id="tipo">${Object.entries(FORMATI).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div>
@@ -113,8 +124,9 @@ ${n?'':`<div class="f"><label for="nome">Nome del negozio</label><input id="nome
 function scatti(){for(const k of['fronte','retro']){const d=$('s-'+k);if(!d)return;const c=b[k]||foto[k];
     d.innerHTML=`<label>${ic('foto')}${k==='fronte'?'Fronte':'Retro'}<input type="file" id="f-${k}" data-scatto="${k}" accept="image/*"></label>${c?`<img alt="${k==='fronte'?'Fronte':'Retro'} della carta"><button type="button" class="tondo" data-levafoto="${k}" aria-label="Togli la foto">${ic('x')}</button>`:''}`;
     if(c){const i=d.querySelector('img');if(foto[k])i.src=foto[k].url;else Dati.foto(b[k]).then(u=>u&&(i.src=u))}}
-  $('cop').hidden=!(NEG[b.negozio]&&(b.fronte||foto.fronte));facciaScheda()}
-function facciaScheda(){const f=$('fac');if(!f)return;const c={...b,stella:false};if(foto.fronte)c.fronte='x';f.innerHTML=faccia(c);const i=f.querySelector('[data-foto]');if(i){if(foto.fronte)i.src=foto.fronte.url;else metti(f)}}
+  const l=$('suologo');if(l){const c=b.logo||foto.logo;l.innerHTML=`<label class="btn alt">${ic('immagine')}${c?'Cambia immagine':'Scegli un’immagine'}<input type="file" id="f-logo" accept="image/*"></label>${c?`<button type="button" class="tondo" data-levafoto="logo" aria-label="Togli l’immagine">${ic('x')}</button>`:''}`}
+  $('cop').hidden=!((NEG[b.negozio]||b.logo||foto.logo)&&(b.fronte||foto.fronte));facciaScheda()}
+function facciaScheda(){const f=$('fac');if(!f)return;const c={...b,stella:false};for(const k of['fronte','logo'])if(foto[k])c[k]='x';f.innerHTML=faccia(c);const i=f.querySelector('[data-foto]');if(i){const n=foto[i.className==='foto'?'fronte':'logo'];if(n)i.src=n.url;else metti(f)}}
 async function anteprima(){const num=pulito(b.numero),p=$('prova');if(!p)return;$('ftipo').hidden=!num;$('nota').textContent=num?'':'Lo trovi sotto le barre, sulla carta o nell’app del negozio.';
   if(!num){p.hidden=true;return}const t=$('tipo').value;p.hidden=false;const ok=await disegna(p.querySelector('.tela'),num,t,Math.min(p.clientWidth-24,500),92);if(!$('prova'))return;
   p.hidden=!ok;p.querySelector('.num').textContent=aGruppi(num);
@@ -127,6 +139,7 @@ foglio.addEventListener('input',e=>{const t=e.target;if(t.id==='cneg'){$('elenco
 foglio.addEventListener('change',async e=>{const t=e.target;
   if(t.id==='tipo'){manuale=true;b.tipo=t.value;anteprima()}else if(t.id==='copertina'){b.copertina=t.checked;facciaScheda()}
   else if(t.id==='leggi'&&t.files[0]){const f=t.files[0];t.value='';const s=$('scan');s.innerHTML='<p class="soft" style="margin-top:10px">Leggo il codice…</p>';try{const r=await leggiFoto(f);if(!$('scan'))return;s.innerHTML='';if(r)letto(r);else s.innerHTML='<p class="err" style="margin-top:10px">Nella foto non trovo un codice. Riprova da vicino, dritto e con più luce, oppure scrivi il numero.</p>'}catch(x){if($('scan'))$('scan').innerHTML='<p class="err" style="margin-top:10px">Non riesco ad aprire questa foto. Prova con un’altra o scrivi il numero.</p>'}}
+  else if(t.id==='f-logo'&&t.files[0]){try{const r=await ritaglia(t.files[0]);if(!b)return;foto.logo={blob:r.blob,url:URL.createObjectURL(r.blob)};if(r.col)b.col=r.col;foglio.querySelectorAll('[data-col]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.col===colore(b.col)));scatti()}catch(x){avviso('Non riesco ad aprire questa immagine')}}
   else if(t.dataset.scatto&&t.files[0]){const k=t.dataset.scatto,f=t.files[0];try{const c=await fotoTela(f,1400),bl=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));foto[k]={blob:bl,url:URL.createObjectURL(bl)};if(!b)return;scatti();
       if(!pulito(b.numero))leggiFoto(f).then(r=>{if(r&&b&&$('numero')&&!pulito(b.numero))letto(r)}).catch(()=>{})}catch(x){avviso('Non riesco ad aprire questa foto')}}
   else if(t.id==='rimetti'&&t.files[0]){const f=t.files[0];t.value='';try{const n=await Dati.rimetti(await f.text());chiudiD(foglio);avviso(n===1?'Una carta rimessa a posto':n+' carte rimesse a posto')}catch(x){avviso('Questo file non è una copia delle carte')}}});
@@ -134,8 +147,8 @@ foglio.addEventListener('submit',async e=>{e.preventDefault();const n=NEG[b.nego
   if(!n&&!b.nome.trim()){$('err').textContent='Scrivi il nome del negozio.';$('nome').focus();return}
   if(!num&&!b.fronte&&!foto.fronte){$('err').textContent='Manca il numero: inquadra il codice, scrivilo, oppure aggiungi una foto della carta.';return}
   const ok=$('ok');ok.disabled=true;ok.textContent='Salvo…';const c={};
-  try{for(const k of Object.keys(foto))b[k]=await Dati.salvaFoto(foto[k].blob),delete foto[k]}catch(x){ok.disabled=false;ok.textContent='Salva la carta';$('err').textContent='Non riesco a salvare la foto. Togli la foto oppure riprova più tardi.';return}
-  for(const k of CAMPI){const v=typeof b[k]==='string'?b[k].trim():b[k];if(v)c[k]=v}c.id=b.id;c.numero=num;c.tipo=num?$('tipo').value:'NIENTE';if(n)delete c.col;
+  try{for(const k of Object.keys(foto)){const f=await Dati.salvaFoto(foto[k].blob);if(b[k])buttate.push(b[k]);b[k]=f;delete foto[k]}}catch(x){ok.disabled=false;ok.textContent='Salva la carta';$('err').textContent='Non riesco a salvare la foto. Togli la foto oppure riprova più tardi.';return}
+  for(const k of CAMPI){const v=typeof b[k]==='string'?b[k].trim():b[k];if(v)c[k]=v}c.id=b.id;c.numero=num;c.tipo=num?$('tipo').value:'NIENTE';if(n){delete c.col;if(c.logo){buttate.push(c.logo);delete c.logo}}
   if(await salva(c)){buttate.forEach(f=>Dati.togliFoto(f));b=null;chiudiD(foglio);if(cassa.open)apriCarta(c.id);avviso('Carta salvata')}else if($('ok')){ok.disabled=false;ok.textContent='Salva la carta'}});
 foglio.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t){if(e.target===foglio)esci();return}const d=t.dataset;
   if('esci'in d){if(cambiaNeg&&b){cambiaNeg=false;disegnaScheda()}else esci()}

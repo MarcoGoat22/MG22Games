@@ -76,6 +76,8 @@ const NEGOZI=[
 ['prenatal','Prénatal','#e72c74','bimbi','bambini'],
 ['toys-center','Toys Center','#ffffff','bimbi','giochi giocattoli'],
 ['lego','Lego','#ffffff','bimbi','giochi'],
+['action','Action','#ffffff','bellezza','discount'],
+['maurys','Maury\'s','#ffffff','bellezza','mauris maury detersivi casalinghi'],
 ['ikea','IKEA Family','#0051ba','casa','mobili'],
 ['leroy-merlin','Leroy Merlin','#ffffff','casa','fai da te'],
 ['maisons-du-monde','Maisons du Monde','#ffffff','casa','mobili'],

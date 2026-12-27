@@ -100,6 +100,7 @@ textarea{resize:none;min-height:84px}::placeholder{color:var(--soft);opacity:1}
 input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
 label:has(input[type=file]:focus-visible){outline:3px solid var(--deep);outline-offset:3px}
 .spunta{display:flex!important;align-items:center;gap:12px;min-height:44px;font-weight:500!important}.spunta input{width:24px;height:24px;accent-color:var(--deep)}
+.suologo{display:flex;align-items:center;gap:8px}.suologo .btn{margin:0;cursor:pointer}
 .colori{display:flex;flex-wrap:wrap;gap:10px}.colori button{width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1px #0003}.colori button[aria-pressed=true]{outline:3px solid var(--deep);outline-offset:3px}
 .persone.dentro{padding:0 0 8px;flex-wrap:wrap}
 video{display:block;width:100%;height:min(62dvh,560px);object-fit:cover;border-radius:18px;background:#000}
