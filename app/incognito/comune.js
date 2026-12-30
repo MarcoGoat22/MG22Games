@@ -3,7 +3,7 @@
 const K = (() => {
   const $ = s => document.querySelector(s);
   const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-  const caso = n => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; };
+  const caso = n => { if (self.CASO_) return Math.floor(self.CASO_() * n); const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; };
   const mischia = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = caso(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const righe = t => t.trim().split('\n').map(r => r.trim()).filter(Boolean);
   const lungo = t => Math.max(...String(t).split(/[\s-]+/).map(x => x.length)); // la parola più lunga: serve a scegliere il corpo del carattere

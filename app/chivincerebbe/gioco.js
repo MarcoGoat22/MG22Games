@@ -1,0 +1,34 @@
+{
+/* Chi vincerebbe? S.g come in due(): l:[{a, b (indici in LO), d (arena)}], v: 0 | 1 | -1; in 'arringa' anche: parla (chi difende), conv:[..] */
+Object.assign(DUE, { voti: ['Hai puntato male', 'Puntata giusta!'], si: 'Stessa puntata!', no: 'Ognuno il suo', parlate: 'Discutetene, poi avanti.', quota: .6, v0: () => -1,
+  mazzo: n => { const l = L(), ar = nuovi(AR, n, 'are'); return nuovi(LO.map(o => o.n), n).map((nm, i) => { const a = LO.findIndex(o => o.n === nm), f = LO[a].f, o = LO.map((q, j) => j).filter(j => j !== a && Math.abs(LO[j].f - f) <= (f > 4 ? 1 : f === 3 ? .5 : 1) && LO[j].e !== LO[a].e); const c = o[caso(o.length)], g2 = caso(2); return { a: g2 ? a : c, b: g2 ? c : a, d: l.arena ? ar[i] : '' }; }); } });
+const lot = (d, k) => LO[k ? d.b : d.a];
+const ring = (d, vite, corpo) => `<div class="ring"></div><div class="vite">${[0, 1].map(k => `<div class="vita"><i style="transform:scaleX(${vite[k]})"></i></div>`).join('')}</div>${d.d ? `<div class="arena">${d.d}</div>` : ''}${corpo}<div class="vs">VS</div>`;
+V.scelta = () => { const x = g(), d = x.l[x.i], ind = x.fase === 'indovina'; return `<p class="tenue">Incontro ${x.i + 1} di ${x.n}</p><h2>${ind ? `Su chi ha puntato ${chi(x.a)}?` : 'Chi vince?'}</h2>${b('conf', x.v < 0 ? 'Tocca un lottatore' : 'Punto qui', '', '', x.v < 0)}`; };
+Q.scelta = x => { const d = x.l[x.i]; return ring(d, [1, 1], `<div class="duo">${[0, 1].map(k => `<button class="ent ${x.v === k ? 'on' : ''}" data-a="punta" data-v="${k}"><span class="em">${lot(d, k).e}</span><b>${lot(d, k).n}</b></button>`).join('')}</div>`); };
+A.punta = v => { g().v = +v; nota(v === '1' ? 392 : 330, 0, .1, .1); disegna(true); };
+const et = (x, k) => { const ind = x.modo === 'indovina', o = []; if (ind) { if (x.r[x.a][x.i] === k) o.push(`<small>${chi(x.a)} punta qui</small>`); if (x.ind[x.i] === k) o.push(`<small class="r">${chi(altro(x.a))} dice qui</small>`); } else [0, 1].forEach(i => x.r[i][x.i] === k && o.push(`<small ${i ? 'class="r"' : ''}>${chi(i)}</small>`)); return o.join(''); };
+Q.ecco = x => { const d = x.l[x.i], ind = x.modo === 'indovina', uguali = x.r[0][x.i] === x.r[1][x.i], w = ind ? x.r[x.a][x.i] : uguali ? x.r[0][x.i] : -1; return ring(d, [0, 1].map(k => w < 0 ? .5 : k === w ? .8 : 0), `<div class="duo">${[0, 1].map(k => `<div class="lt ent ${w === 1 - k ? 'ko' : ''} ${w === k ? 'on' : ''}"><span class="em">${lot(d, k).e}</span><b>${lot(d, k).n}</b>${et(x, k)}</div>`).join('')}</div>`); };
+DOPO.ecco = (x, n, calmo) => { if (calmo) return; $$('.vita i').forEach(e => muovi(e, [{ transform: 'scaleX(1)' }, { transform: e.style.transform }], 700)); };
+/* arringa: puntate diverse, venti secondi a testa per convincere */
+const vEcco = V.ecco, aDopo = A.dopo;
+V.ecco = () => { const x = g(); if (x.modo !== 'arringa' || x.r[0][x.i] === x.r[1][x.i]) return x.modo !== 'arringa' ? vEcco() : `<h2>Siete d'accordo</h2><p>Nessuno da convincere, un punto a testa.</p>${b('dopo', x.i + 1 < x.n ? 'Prossimo incontro' : 'Com\'è andata')}`;
+  return `<h2>Tocca alle parole</h2><p>${L().sec} secondi a testa. Comincia ${chi(x.parla)}.</p>${b('arr', 'Via al tempo')}`; };
+A.arr = () => { g().giro2 = 0; vai('arringa'); };
+V.arringa = () => { const x = g(); return `<h2>Parla ${chi(x.parla)}</h2><p>Perché vince: ${lot(x.l[x.i], x.r[x.parla][x.i]).n}. ${chi(altro(x.parla))} ascolta e basta.</p>${b('finito', 'Ho finito', 'sec')}`; };
+Q.arringa = x => `<div class="ring"></div><div class="arr"><span class="em">${lot(x.l[x.i], x.r[x.parla][x.i]).e}</span><span class="cro">${L().sec}</span></div>`;
+DOPO.arringa = () => tempo(L().sec, () => A.finito(), r => { const c = $('.cro'); if (c) c.textContent = Math.ceil(r); });
+A.finito = () => { const x = g(); if (S.f !== 'arringa') return; if (!x.giro2) { x.giro2 = 1; x.parla = altro(x.parla); return vai('arringa'); } vai('verdetto'); };
+V.verdetto = () => { const x = g(); return `<h2>Chi ha convinto l'altro?</h2><p>Decidetelo insieme, da persone sportive. Vale 2 punti.</p><div class="due">${b('conv', chi(0), '', 0)}${b('conv', chi(1), '', 1)}</div>${b('conv', 'Nessuno dei due', 'sec', 2)}`; };
+Q.verdetto = x => { const d = x.l[x.i]; return ring(d, [.5, .5], `<div class="duo">${[0, 1].map(k => `<div class="lt"><span class="em">${lot(d, k).e}</span><b>${lot(d, k).n}</b>${et(x, k)}</div>`).join('')}</div>`); };
+const avantiA = () => { const x = g(); if (++x.i < x.n) { x.parla = (x.primo + x.i) % 2; return vai('ecco'); } const [p, q] = x.p; finisci(p === q ? -1 : p > q ? 0 : 1, p === q ? 'Doppio K.O.' : '', `${chi(0)} ${p}, ${chi(1)} ${q}.`); };
+A.conv = v => { v = +v; if (v < 2) { g().p[v] += 2; S_.bene(); } avantiA(); };
+A.dopo = () => { const x = g(); if (x.modo !== 'arringa') return aDopo(); x.p[0]++; x.p[1]++; avantiA(); };
+const scenetta = (k, on) => ring({ d: '' }, k, `<div class="duo">${[['🐔', 'Cento galline'], ['🦁', 'Un leone']].map(([e, n], i) => `<div class="lt ${on === i ? 'on' : on === 1 - i ? 'ko' : ''}"><span class="em">${e}</span><b>${n}</b></div>`).join('')}</div>`);
+gioco({ ch: 'chivincerebbe', nome: 'Chi vincerebbe?', sotto: 'Cento galline contro un leone. Fuori le scommesse.', colori: ['#ffd400', '#e6007e', '#2be36b', '#fff'], turno: () => -1, segna: f => { const x = g(); return x.modo !== 'insieme' && f !== 'fine' ? punteggio(x.p[0], x.p[1], -1) : ''; },
+  eroe: () => `<div class="ring"></div><div class="duo" style="inset:70px 6px 10px">${[['🐔', 'Cento galline'], ['🦁', 'Un leone']].map(([e, n]) => `<div class="lt"><span class="em">${e}</span><b>${n}</b></div>`).join('')}</div><div class="vs" style="top:44%">VS</div>`,
+  modi: [['arringa', 'Convincimi', 'In sfida: puntate di nascosto. Se le puntate sono diverse, chi difende meglio il suo lottatore fa punti.'], ['indovina', 'Su chi hai puntato?', 'In sfida: uno punta di nascosto, l\'altro indovina la puntata.'], ['insieme', 'Stessa scommessa', 'In squadra: vincete se puntate quasi sempre sullo stesso lottatore.']],
+  lib: () => ({ n: 5, sec: 20, arena: 1, visti: [], are: [] }), opzioni: l => seg2('n', l.modo === 'indovina' ? 'Incontri a testa' : 'Quanti incontri', [[3, 'Tre'], [5, 'Cinque'], [8, 'Otto']]) + (l.modo === 'arringa' ? seg2('sec', 'Tempo per convincere', [[10, '10 s'], [20, '20 s'], [40, '40 s']]) : '') + seg2('arena', 'Dove si combatte', [[1, 'Posti assurdi'], [0, 'Dove capita']]),
+  regole: [{ fig: scenetta([1, 1]), t: 'L\'incontro', p: 'Escono due lottatori e il posto dove si sfidano. I lottatori sono quasi duecento, gli incontri migliaia.' }, { fig: scenetta([.8, 0], 0), t: 'La puntata', p: 'Uno alla volta, senza farsi vedere, si sceglie chi vince. Non c\'è una risposta giusta: conta che cosa pensate voi.' }, { fig: scenetta([.5, .5]), t: 'La difesa', p: 'Se avete puntato su lottatori diversi, pochi secondi a testa per spiegare perché vince il vostro.' }],
+  nuova: modo => { due(modo, L().n); g().parla = g().primo; }, copri: { scelta: 'passa' } });
+}

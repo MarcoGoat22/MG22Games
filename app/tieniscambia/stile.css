@@ -1,0 +1,17 @@
+:root{color-scheme:light;--titoli:"Saira Stencil One",Impact,sans-serif;--peso:400;--testo:"Barlow Condensed","Arial Narrow",sans-serif;--fondo:#b98a55;--ink:#22160b;--tenue:#4b321a;--campo:#d2a670;--carta:#fdfdfb;--carta-ink:#22160b;--fuoco:#d7261e;--tondo:#fdfdfb;--tondo-ink:#22160b;--tasto:#d7261e;--tasto-ink:#ffffff;--tasto-sotto:#921914;--tasto2:#22160b;--tasto2-ink:#fff;--tasto2-sotto:#191008;--fig:#b98a55;--premio:#22160b;--premio-ink:#fff;}
+#carta .tenue{color:#6d5a45}
+body{font-size:19px}h1{font-size:clamp(46px,14vw,66px);line-height:.9;text-transform:uppercase}h2{font-size:clamp(26px,7.600vw,34px)}
+#scena{background:#b98a55}
+.pacchi{position:absolute;inset:62px 14px 14px;display:grid;grid-template-rows:repeat(3,1fr);gap:12px}
+.pacco{position:relative;display:grid;place-items:center;text-align:center;background:#d2a670;border:0;border-radius:3px;box-shadow:0 5px 0 #8a6236;overflow:hidden;color:#22160b;padding:10px 16px}
+.pacco::before{content:"";position:absolute;inset:0 auto 0 50%;width:46px;translate:-50% 0;background:#e9d3a6;opacity:.75}
+.pacco b{position:relative;background:#fdfdfb;padding:8px 14px;font:700 clamp(23px,7vw,31px)/1.05 var(--testo);max-width:92%;text-wrap:balance}
+.pacco.via{background:#7d5c38;box-shadow:0 5px 0 #573d22}
+.tim{position:absolute;right:10px;bottom:8px;rotate:-8deg;border:5px solid;border-radius:6px;font:400 24px/1 var(--titoli);padding:6px 10px 5px;background:#fdfdfbe8;text-transform:uppercase}
+.tim.t0{color:#0b7a3b}.tim.t1{color:#1b4fc4}.tim.t2{color:#d7261e}
+.tim.sx{right:auto;left:10px;rotate:6deg}
+.tim small{display:block;font:700 14px/1.1 var(--testo);text-transform:none}
+.giusto{outline:6px solid #0b7a3b;outline-offset:-6px}
+.ecc .pacco b{translate:0 -16px;font-size:23px}
+.fig .pacchi{inset:12px}
+.fig .pacco b{font-size:20px;padding:4px 10px}.fig .tim{font-size:17px;border-width:4px}

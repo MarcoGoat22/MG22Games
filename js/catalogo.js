@@ -1278,6 +1278,98 @@ const CATALOGO = [
     ],
     "dal": "2026-12-30",
     "url": "app/quantisoldi/"
+   },
+   {
+    "id": "tieniscambia",
+    "tinta": "#b98a55",
+    "nome": "Tieni, scambia, butta",
+    "come": "Keep, Trade, Cut",
+    "dice": "Tre cose: una la tieni, una la scambi, una la butti",
+    "testo": "Arrivano tre cose e devi essere spietato: una la tieni, una la scambi, una finisce nel bidone. Decidi di nascosto, poi l'altra persona prova a indovinare i tre timbri.",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 6,
+    "voglia": [
+     "parlare",
+     "ridere"
+    ],
+    "dal": "2026-12-30",
+    "url": "app/tieniscambia/"
+   },
+   {
+    "id": "chivincerebbe",
+    "tinta": "#1b1464",
+    "nome": "Chi vincerebbe?",
+    "dice": "Cento galline contro un leone: scommetti e difendi",
+    "testo": "Cento galline contro un leone, un gladiatore contro venti zombi lenti. Scommettete di nascosto su chi vince, poi avete pochi secondi per convincere l'altra persona.",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 8,
+    "voglia": [
+     "ridere",
+     "parlare"
+    ],
+    "dal": "2026-12-30",
+    "url": "app/chivincerebbe/"
+   },
+   {
+    "id": "iltorneo",
+    "tinta": "#e30613",
+    "nome": "Il torneo",
+    "dice": "Sedici cose, due alla volta, un solo campione",
+    "testo": "Sedici cose entrano, una sola esce: due alla volta, scegli chi passa il turno fino alla finale. L'altra persona deve indovinare i tuoi semifinalisti e il campione.",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 8,
+    "voglia": [
+     "parlare",
+     "ridere"
+    ],
+    "dal": "2026-12-30",
+    "url": "app/iltorneo/"
+   },
+   {
+    "id": "infasce",
+    "tinta": "#008080",
+    "nome": "In fasce",
+    "come": "Tier list",
+    "dice": "Da leggenda a bocciato: indovina dove le ho messe",
+    "testo": "Otto cose da sistemare in cinque fasce, da leggenda a bocciato, su un vecchio computer. Fatelo di nascosto: l'altra persona deve indovinare dove hai messo ognuna.",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 6,
+    "voglia": [
+     "parlare",
+     "ridere"
+    ],
+    "dal": "2026-12-30",
+    "url": "app/infasce/"
+   },
+   {
+    "id": "finchenoncedi",
+    "tinta": "#0d2b26",
+    "nome": "Finché non cedi",
+    "dice": "L'offerta sale: a che punto dirà di sì?",
+    "testo": "Un anno senza pizza in cambio di un caffè? No. Di un viaggio? Forse. L'offerta sale a ogni giro, e l'altra persona deve capire a che punto dirai di sì.",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 8,
+    "voglia": [
+     "parlare",
+     "ridere"
+    ],
+    "dal": "2026-12-30",
+    "url": "app/finchenoncedi/"
    }
   ]
  },
