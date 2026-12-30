@@ -303,3 +303,447 @@ In un film dell'orrore io|Esco di scena subito|Mi salvo|Faccio il mostro|Non ent
 La mossa per farmi perdonare|Un dolce|Un biglietto|Una battuta|Aspetto che passi
 Che cosa metto in valigia per prima|Caricabatterie|Vestiti|Medicine|Un libro
 Il posto in cui mi perdo più volentieri|Libreria|Supermercato|Negozio di vestiti|Bosco`.split('\n').map(r=>r.split('|'));
+/* aggiunte del 31/12 */
+CHI.push(...`risponde al telefono con una voce diversa
+sa a memoria il numero della pizzeria
+si perde dentro un centro commerciale
+fa la fila sbagliata al supermercato
+sceglie sempre la cassa più lenta
+torna a casa a controllare il gas
+chiude la porta e poi controlla di averla chiusa
+parla ad alta voce mentre pensa
+canta la parola sbagliata di una canzone, sicurissimo
+fa finta di aver capito
+annuisce senza ascoltare
+interrompe le storie a metà
+rovina i finali
+dice «te l'avevo detto»
+si ricorda le cose dette tre anni fa
+tiene lo scontrino di tutto
+compra il regalo la sera prima
+nasconde i dolci
+mangia il cioccolato e lascia la carta vuota
+lascia un sorso di latte nella bottiglia
+beve dalla bottiglia
+finisce la carta igienica e non la cambia
+mette il rotolo dalla parte sbagliata
+usa più asciugamani
+allaga il bagno
+canta quando è nervoso
+ride quando lo sgridano
+diventa rosso più facilmente
+balbetta quando dice una bugia
+direbbe tutto dopo due bicchieri
+si addormenta in treno sulla spalla di uno sconosciuto
+dormirebbe durante un temporale
+si sveglia al primo rumore
+si sveglia con i capelli peggiori
+parla di lavoro anche a cena
+controllerebbe la posta in viaggio di nozze
+lascerebbe il lavoro per aprire un chiosco
+aprirebbe un ristorante senza saper cucinare
+sarebbe il capo più severo
+sarebbe il capo più amato
+verrebbe eletto sindaco
+farebbe una rivoluzione per il parcheggio
+litigherebbe con l'arbitro
+tifa più forte
+piange per una partita
+si taglia i capelli da solo
+cambierebbe colore di capelli domani
+metterebbe una parrucca per scommessa
+porta il pigiama fino a mezzogiorno
+esce in ciabatte
+si veste sempre di nero
+indossa due calzini diversi senza accorgersene
+ha più cose nelle tasche
+ha la borsa più pesante
+porta sempre un ombrello
+non porta mai l'ombrello e poi si lamenta
+guarda il meteo dieci volte
+ha sempre caldo
+ha sempre freddo
+suda freddo in aereo
+applaude all'atterraggio
+si siede sul sedile assegnato a un altro
+fa il biglietto all'ultimo
+corre in stazione con la valigia aperta
+si dimentica il caricabatterie
+arriva in albergo e si butta sul letto
+smonta la camera d'albergo per cercare gli spiccioli
+porta via le saponette dell'albergo
+ruba i posti migliori in spiaggia
+seppellirebbe l'altra persona nella sabbia
+gonfia il materassino fino a svenire
+ha paura delle meduse
+griderebbe «squalo» per scherzo
+raccoglie conchiglie e sassi
+fa amicizia con i gatti randagi
+porterebbe a casa un piccione ferito
+parla ai cani come ai bambini
+parla ai bambini come agli adulti
+sarebbe un genitore severo
+sarebbe il nonno più divertente
+farebbe i compiti dei nipoti
+costruirebbe una casa sull'albero
+vincerebbe a una gara di torte in faccia
+mangerebbe un insetto per cento euro
+mangerebbe un peperoncino per orgoglio
+finisce sempre il piatto degli altri
+ordina e poi vuole quello dell'altra persona
+manda indietro un piatto al ristorante
+lascia la mancia più alta
+divide il conto al centesimo
+paga di nascosto
+dimentica il portafoglio più spesso
+trova monete per terra
+vince ai gratta e vinci
+giocherebbe a carte fino all'alba
+nasconde le carte
+cambia le regole mentre gioca
+legge le regole ad alta voce, tutte
+rovescia il tavolo quando perde
+fa vincere i bambini
+non fa vincere neanche i bambini
+sarebbe più bravo in una stanza chiusa a chiave da cui uscire
+risolverebbe un delitto prima della polizia
+verrebbe arrestato per sbaglio
+farebbe amicizia in prigione
+scapperebbe con un cucchiaio
+sopravvivrebbe con uno zainetto e basta
+morirebbe di fame davanti a un frigo pieno
+brucia l'acqua
+sa piegare un lenzuolo con gli angoli
+infila il copripiumone e ci resta dentro
+monta un mobile e gli avanzano le viti
+pianta il chiodo storto e dice che è dritto
+appende un quadro dopo un anno
+compra piante e le chiama per nome
+ha più candele
+compra cuscini di nascosto
+vorrebbe più cuscini sul letto
+fa il letto anche se nessuno lo vedrà
+lascia i bicchieri in giro
+trova i suoi stessi bicchieri e si stupisce
+lascia le chiavi nella porta
+sbatte il mignolo contro il comodino
+dice più parolacce
+si inventa le parole
+sbaglia i proverbi
+parla un'altra lingua dopo un bicchiere
+imita meglio l'altra persona
+fa le facce nelle foto serie
+chiude gli occhi in tutte le foto
+ha la foto della patente peggiore
+rifà la foto venti volte
+mette un filtro a tutto
+guarda le proprie foto vecchie e si commuove
+scrive messaggi lunghi come temi
+risponde solo «ok»
+usa più faccine
+manda la foto del piatto prima di mangiare
+guarda video fino alle due di notte
+sa tutto dei vicini
+spierebbe dalla tapparella
+conosce per nome il barista
+chiede lo sconto
+si vergogna quando l'altra persona chiede lo sconto
+compra online di notte
+restituirebbe tutto il giorno dopo
+prova un vestito e lo compra senza guardare il prezzo
+esce per comprare una cosa e ne compra sette
+dimentica l'unica cosa che doveva comprare
+finge di non vedere un conoscente
+saluta tutti, anche chi non conosce
+non ricorda i nomi e improvvisa
+presenta male le persone tra loro
+fa il discorso ai matrimoni
+prende il bouquet al volo
+si butta in pista appena parte la musica
+conosce i balli di gruppo
+balla da fermo
+canterebbe al karaoke senza farsi pregare
+piange al saggio di uno sconosciuto
+si emoziona con le pubblicità
+crede a tutto quello che legge
+smonta tutte le teorie
+fa domande a cui nessuno sa rispondere
+risponde a domande che nessuno ha fatto
+direbbe di sì a un viaggio nello spazio
+comprerebbe un castello diroccato
+sposerebbe l'altra persona a Las Vegas
+rifarebbe tutto da capo, uguale
+ha pensato per primo «con questa persona ci resto»
+scrive la lettera d'amore più bella
+nasconderebbe un biglietto nella tasca dell'altra persona
+si ricorda com'era vestita l'altra persona al primo incontro
+dà il bacio della buonanotte anche quando è arrabbiato
+non riesce a restare arrabbiato più di un'ora
+fa ridere l'altra persona per fare pace
+vuole l'ultima parola e se la prende
+tiene l'altra persona per mano quando attraversa
+si preoccupa se l'altra persona non risponde
+manda «sei arrivato?» prima
+aspetta alzato
+prepara la borsa dell'acqua calda
+ruba il cuscino migliore
+occupa tutto il divano
+tiene il telecomando in ostaggio
+sceglie la musica in macchina
+abbassa la radio per vedere meglio la strada
+parla con il navigatore
+suona il clacson più spesso
+fa retromarcia con l'aiuto di tutto il quartiere
+lava la macchina
+tiene la macchina come una cantina
+si ferma a ogni autogrill
+deve andare in bagno appena si parte
+dice «siamo quasi arrivati» quando non è vero`.split('\n'));
+PRE.push(...`Sapere sempre che ore sono|Sapere sempre dov'è il nord
+Avere il mare sotto casa|Avere una pasticceria sotto casa
+Vivere cent'anni fa|Vivere tra cent'anni
+Poter fermare il tempo|Poterlo riavvolgere di dieci secondi
+Non dover più dormire|Non dover più mangiare
+Una memoria perfetta|Dimenticare quello che vuoi
+Trovare sempre parcheggio|Non fare mai la fila
+Una valigia che si fa da sola|Una casa che si pulisce da sola
+Volo in ritardo di sei ore|Valigia persa per sei giorni
+Una notte in un castello infestato|Una notte in un supermercato chiuso
+Cenare con un re|Cenare con un pirata
+Una torta alta come te|Una pizza larga come il letto
+Solo dolce per una settimana|Solo salato per un anno
+Rinunciare al pane|Rinunciare alla pasta
+Rinunciare al caffè|Rinunciare al telefono prima di mezzogiorno
+Rinunciare ai social|Rinunciare alle serie
+Leggere un libro al giorno|Vedere un film al giorno
+Un anno senza dolci|Un anno senza sale
+Bere solo acqua|Mangiare solo freddo
+Un gelato sotto la neve|Una zuppa bollente in spiaggia
+Vestirsi eleganti ogni giorno|Stare in tuta per sempre
+Le scarpe sempre bagnate|I pantaloni sempre stretti
+Un cappello che canta|Delle scarpe che parlano
+Capelli blu|Sopracciglia bionde
+Avere una coda|Avere le antenne
+Avere le ali ma piccole|Avere le branchie
+Essere alto tre metri|Essere alto trenta centimetri
+Starnutire coriandoli|Piangere spumante
+Singhiozzo per un mese|Prurito al naso per un mese
+Parlare solo in rima|Parlare solo cantando
+Sussurrare sempre|Gridare sempre
+Dire tutto quello che sogni|Sognare tutto quello che dici
+Conoscere il tuo futuro|Conoscere il futuro degli altri
+Scoprire un pianeta|Scoprire un'isola
+Dare il nome a una stella|Dare il nome a un dolce
+Essere famoso per una canzone|Essere famoso per una ricetta
+Vincere un Oscar|Vincere una medaglia d'oro
+Vincere a tennis|Vincere a scacchi
+Correre come un ghepardo|Nuotare come un delfino
+Saltare sopra una casa|Passare attraverso i muri
+Un drago come animale domestico|Un unicorno come vicino di casa
+Tre cani|Trenta pesci
+Un pappagallo che ripete tutto|Un gatto che giudica tutto
+Vivere su un albero|Vivere su una nave
+Vivere in un faro|Vivere in una biblioteca
+Una casa piena di piante|Una casa piena di musica
+Una cucina enorme|Un bagno enorme
+Un maggiordomo|Un autista
+Una settimana in montagna senza riscaldamento|Una settimana in città senza ventilatore
+Un viaggio con la tua famiglia|Un viaggio con la mia famiglia
+Un viaggio senza valigia|Un viaggio senza meta
+Partire stasera|Partire fra un mese, ma per il doppio dei giorni
+Campeggio di lusso|Ostello pieno di gente simpatica
+Nord Europa|Sud del mondo
+Terme|Parco acquatico
+Safari|Crociera
+Aurora boreale|Mare tropicale
+Un musical ogni sera|Una partita ogni sera
+Un concerto in prima fila|Una cena con il cantante
+Cucinare per venti persone|Lavare i piatti di venti persone
+Montare un armadio|Imbiancare una stanza
+Stirare per tre ore|Pulire il forno
+Fare la spesa di sabato|Andare alle poste di lunedì
+Un capo gentile e distratto|Un capo severo e giusto
+Lavorare di notte|Lavorare la domenica
+Lavorare quattro giorni lunghi|Lavorare sei giorni corti
+Vincere una discussione|Finire la discussione prima
+Dire ti amo ogni mattina|Dirlo solo una volta all'anno, ma in piazza
+Un bacio ogni ora|Un abbraccio che dura un'ora
+Un massaggio ogni sera|La colazione pronta ogni mattina
+Una lettera d'amore di dieci pagine|Dieci bigliettini nascosti in casa
+Un anello semplice|Un viaggio indimenticabile
+Sposarsi domani|Sposarsi fra dieci anni con una festa enorme
+Rivedere il nostro primo incontro da fuori|Vedere la nostra casa fra vent'anni
+Che io sappia leggerti nel pensiero|Saper leggere il mio
+Scambiarci i corpi per un giorno|Scambiarci i lavori per una settimana
+Stesso guardaroba|Stesso telefono
+Addormentarsi per primi|Svegliarsi per primi
+Coperta in due|Una coperta a testa
+Finestra aperta|Finestra chiusa
+Il lato vicino al muro|Il lato vicino alla porta
+Sapere quando qualcuno mente|Saper mentire benissimo
+Fare una figuraccia davanti a mille persone|Farla davanti ai tuoi suoceri
+Cadere in una fontana|Restare chiuso in ascensore
+Dimenticare il compleanno di tua madre|Dimenticare il nostro anniversario
+Perdere le chiavi di casa|Perdere il portafoglio
+Mandare un messaggio al capo per sbaglio|Mandarlo al gruppo della famiglia
+Avere sempre un sassolino nella scarpa|Avere sempre un capello in bocca
+Una zanzara nella stanza|Un rubinetto che gocciola
+Un vicino che suona la batteria|Un vicino che frigge a mezzanotte
+Un film dell'orrore da soli|Un film noioso di cinque ore
+Solo film in bianco e nero|Solo film muti
+Conoscere il protagonista della tua serie preferita|Scriverne il finale
+Vivere in un cartone animato|Vivere in un film romantico
+Vivere in un videogioco|Vivere in un libro giallo
+Essere il cattivo del film|Essere quello che muore per primo
+Una macchina del tempo che va solo indietro|Una che va solo avanti
+Incontrare te stesso da bambino|Incontrare te stesso a ottant'anni
+Tornare a vent'anni sapendo tutto|Avere vent'anni in più di soldi
+Una bacchetta magica che funziona a volte|Un cavallo che funziona sempre
+Un tappeto volante lento|Una scopa volante scomoda
+Un genio con un solo desiderio|Una fata con tre desideri piccoli
+Una mappa del tesoro in cinese|Un tesoro senza mappa, da qualche parte in giardino
+Un'isola tutta tua senza internet|Un attico in centro senza finestre
+Pioggia di cioccolatini|Neve di zucchero filato
+Un fiume di limonata|Una montagna di gelato
+Combattere un granchio gigante|Combattere un'oca molto arrabbiata
+Salvare il mondo senza che nessuno lo sappia|Prenderti il merito senza averlo fatto
+Uscire tutte le sere|Non uscire mai la sera
+Amici numerosi e chiassosi|Due amici per la vita
+Una festa a tema|Una cena tranquilla
+Ballare il tango|Ballare il rock and roll
+Suonare il pianoforte|Suonare la batteria
+Disegnare benissimo|Scrivere benissimo
+Aggiustare tutto|Cucinare tutto
+Essere molto simpatico|Essere molto affascinante
+Arrivare primi e soli|Arrivare secondi e insieme
+Una bugia dolce|Una verità scomoda
+Una sorpresa brutta con una bella festa|Una bella notizia al momento sbagliato
+Il lunedì senza lavoro|Il venerdì senza lavoro
+Primavera eterna|Autunno eterno
+Il Natale due volte all'anno|Il compleanno due volte all'anno
+Tornare al mare dell'infanzia|Vedere un mare mai visto
+Dormire sotto le stelle|Dormire sotto un acquario
+Un treno di notte|Una nave di notte
+Un picnic in cima a una montagna|Un picnic su una barca
+Un temporale visto dal letto|Un tramonto visto dal tetto
+Fare la foto perfetta|Vivere il momento senza foto
+Conservare tutto|Buttare tutto
+Cambiare casa ogni anno|Non cambiare casa mai più
+Un robot che ti fa i complimenti|Un robot che ti dice la verità
+Un anno con la stessa canzone in testa|Un anno con la stessa maglietta
+Parlare con i morti famosi|Parlare con i neonati
+Mangiare con le bacchette la minestra|Tagliare la bistecca col cucchiaio
+Camminare sempre all'indietro|Saltellare sempre
+Un letto a castello|Un'amaca
+Sapere tutti i segreti del vicinato|Che nessuno sappia i tuoi
+Un caffè perfetto al giorno|Caffè cattivo senza limiti
+Mai più traffico|Mai più zanzare
+Mai più sveglia|Mai più bollette
+Ridere per un'ora di fila|Dormire dodici ore di fila
+Un ballo in cucina|Una passeggiata di notte
+Rifare la nostra prima vacanza|Fare quella dei nostri sogni
+Tu cucini e io lavo|Io cucino e tu lavi
+Una settimana di complimenti|Una settimana di coccole
+Dire sempre la prima parola|Dire sempre l'ultima`.split('\n'));
+CON.push(...`Al supermercato io|Seguo la lista|Mi perdo tra i dolci|Cerco le offerte|Aspetto in macchina
+La mia temperatura ideale|Caldo d'estate|Fresco di montagna|Tiepido sempre|Neve e camino
+Il mio spuntino al bar|Cornetto|Tramezzino|Patatine|Solo un caffè
+Quando sono nervoso o nervosa|Mangio|Pulisco|Sto in silenzio|Parlo troppo
+La mia parte preferita del viaggio|Prepararlo|La partenza|Stare lì|Tornare e raccontarlo
+Se trovo un portafoglio|Lo riporto subito|Cerco il nome sui social|Lo do ai vigili|Prima conto i soldi
+Il mio rapporto con la palestra|Costante|Mi iscrivo e sparisco|Solo a gennaio|Che cos'è?
+Il mio dolce preferito|Tiramisù|Torta al cioccolato|Crostata|Qualcosa con la frutta
+La serie che scelgo|Gialla|Che fa ridere|Drammatica|Di fantasia
+Quando qualcuno mi fa una foto|Mi metto in posa|Faccio una smorfia|Scappo|Non me ne accorgo
+La mia reazione a un complimento|Ringrazio|Arrossisco|Dico che non è vero|Ne chiedo un altro
+Il lavoretto di casa che faccio volentieri|Cucinare|Aspirapolvere|Annaffiare|Nessuno
+La mia idea di lusso|Una spa|Un ristorante stellato|Dormire fino a tardi|Un posto isolato
+Al ristorante ordino|Il solito|Il piatto del giorno|Quello che prendi tu|Il più strano
+Quando vedo un ragno|Lo porto fuori|Chiamo te|Urlo|Lo lascio vivere lì
+Il mio film da pioggia|Romantico|Di avventura|Un cartone|Un classico
+L'ora in cui divento insopportabile|Appena sveglio|Prima di pranzo|Alle sei di sera|Dopo mezzanotte
+La mia grafia|Bella|Illeggibile|Tutta in stampatello|Scrivo solo al telefono
+Il mio ricordo preferito d'infanzia|Le vacanze|I nonni|I giochi in strada|La scuola
+Il gioco da tavolo che scelgo|Di strategia|Di parole|Di carte|Di bluff
+Alla guida sono|Prudente|Veloce|Distratto|Meglio come passeggero
+Il mio cibo da malato|Minestrina|Tè e biscotti|Riso in bianco|Quello che capita
+Quando devo prendere una decisione|Ci penso giorni|Vado d'istinto|Chiedo a tutti|Lancio una moneta
+La prima cosa che faccio in albergo|Provo il letto|Guardo il panorama|Controllo il bagno|Disfo la valigia
+Il mio modo di festeggiare|Cena|Ballo|In pochi, a casa|Non festeggio
+La cosa che rompo più spesso|Bicchieri|Telefoni|Ombrelli|Le regole
+Il mio tipo di vacanza|Tutto organizzato|Zaino e via|Stesso posto ogni anno|Dove costa meno
+La mia posizione per dormire|Di lato|A pancia in giù|A stella marina|Sul tuo cuscino
+Se fossi una bevanda sarei|Caffè|Vino|Aranciata|Camomilla
+Se fossi un mezzo sarei|Una bici|Un treno|Un aereo|Un trattore
+Se fossi una stanza sarei|Cucina|Salotto|Camera|Terrazza
+Se fossi un colore sarei|Rosso|Blu|Verde|Giallo
+Se fossi un giorno sarei|Lunedì|Venerdì|Sabato|Domenica
+Se fossi un formaggio sarei|Mozzarella|Gorgonzola|Parmigiano|Ricotta
+Se fossi un tempo sarei|Sole pieno|Temporale|Nebbia|Vento leggero
+Se fossi un film sarei|Una commedia|Un giallo|Un dramma|Un cartone
+Il mio primo pensiero quando suona il citofono|Un pacco!|Chi sarà?|Non rispondo|È per te
+La mia scusa preferita|Il traffico|Il telefono scarico|Mal di testa|Non ho visto l'ora
+Il mio talento nascosto|Imito le voci|Trovo le cose|Ricordo le date|Dormo ovunque
+La cosa più bella di una festa|Il cibo|La musica|La gente|Andare via
+L'animale che vorrei|Un gatto|Un cane|Un pappagallo|Un maialino
+Che cosa mi fa ridere di più|Le cadute|Le battute pessime|Le imitazioni|Tu
+Il mio rapporto coi soldi|Risparmio|Spendo|Presto|Che fine hanno fatto?
+Quando ricevo un messaggio vocale lungo|Lo ascolto tutto|Lo ascolto veloce|Rispondo a caso|Lo rimando
+Il profumo che mi sta meglio|Fresco|Dolce|Di legno|Di sapone
+La cosa che dimentico più spesso|Le chiavi|I nomi|Gli appuntamenti|Perché sono entrato qui
+La mia merenda da piccolo o da piccola|Pane e cioccolata|Pizza|Frutta|Merendine
+Il gioco che facevo di più da piccolo o da piccola|Nascondino|Costruzioni|Pallone|Videogiochi
+La cosa che mi rilassa subito|Una doccia|Una passeggiata|La musica|Un abbraccio
+Se potessi imparare una cosa in un minuto|Una lingua|Uno strumento|Un ballo|A cucinare bene
+Quando arrivo a una festa dove non conosco nessuno|Mi presento a tutti|Cerco il cibo|Ti resto vicino|Me ne vado presto
+La cosa che guardo prima di comprare|Il prezzo|Il colore|Le recensioni|Se mi piace, basta
+In un gruppo di amici sono|Chi organizza|Chi fa ridere|Chi ascolta|Chi arriva tardi
+Il mio rapporto col piccante|Lo amo|Un pizzico|Mai|Fingo che non bruci
+La cosa più difficile da perdonare|Una bugia|Un ritardo|Una dimenticanza|L'ultima fetta mangiata
+La mia fine serata ideale|Una serie|Due chiacchiere|Un dolce|A letto presto
+Il mio posto a tavola|Vicino alla finestra|Vicino al frigo|A capotavola|Dove capita
+La mia reazione alla prima neve|Esco subito|Guardo dalla finestra|Penso al freddo|Faccio una foto
+Quando sento la mia canzone preferita|Canto|Ballo|Alzo il volume|Mi emoziono
+Il mio modo di svegliarmi|Di scatto|Un pezzo alla volta|Di malumore|Cantando
+La torta di compleanno perfetta|Panna e fragole|Cioccolato|Crema|Una pizza con le candeline
+La prima cosa che faccio tornando a casa|Tolgo le scarpe|Apro il frigo|Mi butto sul divano|Ti saluto
+Una cosa che porterei su un'isola deserta|Un coltello|Un libro|Una coperta|Te
+Se vincessi un viaggio andrei|A nord|A sud|A est|A ovest
+Il mestiere che non farei mai|Il dentista|Il politico|L'insegnante|Il becchino
+Il film che ho visto più volte|Un cartone|Una commedia|Un film romantico|Un'avventura
+Il mio rapporto col disordine|Non lo sopporto|È il mio ordine|Lo nascondo|Non lo vedo
+Il messaggio che vorrei ricevere adesso|Hai vinto|Ti penso|È pronto|Domani è festa
+Che cosa penso degli oroscopi|Ci credo|Solo se sono belli|Mai|Li leggo e nego
+In una gara di cucina preparerei|Un primo|Un dolce|Una pizza|Una scusa
+Il mio momento più romantico|La sera|All'alba|In viaggio|Quando meno te lo aspetti
+La cosa più bella da fare in due|Cucinare|Viaggiare|Ridere|Stare in silenzio
+Il mio regalo peggiore|Calzini|Una candela|Un libro già letto|Non lo confesso
+Come ti saluto al telefono|Con un soprannome|Con «dimmi»|Con «amore»|Ogni volta diverso
+Quanto resisto senza mangiare dolci|Un'ora|Un giorno|Una settimana|Per sempre
+Quando mi annoio|Mangio|Disturbo te|Metto in ordine|Guardo il telefono
+La mia temperatura della doccia|Bollente|Tiepida|Fredda|Cambia di continuo
+La mia paura in aereo|Il decollo|Le turbolenze|Il vicino chiacchierone|Nessuna
+Il mio numero di sveglie|Una|Tre|Dieci|Mi svegli tu
+La cosa che mi emoziona sempre|I matrimoni|Gli animali|La musica|I tramonti
+La parola che dico troppo|Allora|Praticamente|Boh|Scusa
+La mia materia odiata|Matematica|Storia|Scienze|Educazione fisica
+Il mio sport da divano|Calcio|Tennis|Motori|Nessuno
+Il mio difetto a tavola|Mangio troppo in fretta|Parlo a bocca piena|Mi macchio|Rubo dal tuo piatto
+Quando sbaglio strada|Lo ammetto|Dico che è una scorciatoia|Do la colpa al navigatore|Mi fermo a mangiare
+La sorpresa che vorrei|Un viaggio|Una cena|Una festa|Una serata senza telefoni
+Il mio rapporto con le foto|Ne faccio troppe|Le stampo|Mai abbastanza|Le perdo tutte
+La mia idea di sabato pomeriggio|Giro in centro|Sport|Pisolino|Una cosa nuova
+La lezione che seguirei|Ceramica|Ballo|Fotografia|Cucina giapponese
+Come tengo i libri|In ordine|A pile|Con le orecchie alle pagine|Li presto e li perdo
+Se fossi invisibile per un giorno|Ascolterei i discorsi|Entrerei al cinema gratis|Ti farei degli scherzi|Dormirei in pace
+Che cosa mi calma in una lite|Un abbraccio|Il silenzio|Una battuta|Avere ragione
+Il mio gelato si mangia|Nel cono|Nella coppetta|Dalla vaschetta|Prima il tuo
+La mia parte preferita della pizza|La punta|Il bordo|Il condimento|La tua fetta
+Il mio umore il lunedì|Buono|Pessimo|Dipende dal caffè|Non parlatemi
+Quello che faccio in coda|Guardo il telefono|Parlo con tutti|Sbuffo|Cambio fila
+Il mio cappotto perfetto|Elegante|Caldissimo|Con tante tasche|Quello di sempre
+Quanto mi piace guidare di notte|Moltissimo|Poco|Solo con la musica|Preferisco dormire
+Che cosa farei con un giorno in più alla settimana|Dormirei|Viaggerei|Starei con te|Finirei le cose lasciate a metà
+Il mio superpotere quotidiano|Trovare parcheggio|Far ridere|Ricordare tutto|Addormentarmi subito
+Con che cosa mi compri|Cibo|Complimenti|Un massaggio|Un viaggio
+La mia parola d'ordine sarebbe|Pizza|Vacanza|Pisolino|Il tuo nome`.split('\n').map(r => r.split('|')));

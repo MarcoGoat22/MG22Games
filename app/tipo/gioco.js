@@ -3,7 +3,7 @@
 const g = () => S.g, I = (n, cl = '') => `<img class="${cl}" src="img/${n}.webp" alt="">`, TOGLI = [1, 2, 3, 4, 1], GIRI = 8, SOGLIA = 4, COL = ['#7fd6c6', '#ff9f8c', '#8fbaf7', '#fff0c4', '#cba8f2', '#bfe06f'];
 const T = i => TIPI[i], tinta = i => COL[(i * 5 + (i / 6 | 0)) % 6], mod = m => g()?.modo === m, dom = p => T(g().tav[p]);
 const faccia = (i, cl = '', altro = '') => `<span class="faccia ${cl}" style="--c:${tinta(i)}">${I(T(i)[0])}<b>${T(i)[1]}</b>${altro}</span>`;
-let sacco = []; const pescaDomanda = (x, lista) => { if (!x.coda?.length) x.coda = mescola(lista.map((_, i) => i)); return x.coda.pop(); };
+let sacco = []; const pescaDomanda = (x, lista) => { const k = lista === DOMANDE ? 'visteD' : 'visteC', u = L()[k] || []; if (!x.coda?.length) x.coda = mescola(lista.map((_, i) => i)).sort((a, b) => u.includes(b) - u.includes(a)); const n = x.coda.pop(); L()[k] = [...u, n].slice(-120); return n; };
 
 function nuova(modo) {
   const t = mescola(TIPI.map((_, i) => i));

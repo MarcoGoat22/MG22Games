@@ -1,0 +1,14 @@
+:root{color-scheme:light;--titoli:"Hanken Grotesk",Helvetica,Arial,sans-serif;--peso:900;--testo:"Hanken Grotesk",Helvetica,Arial,sans-serif;--fondo:#ffffff;--ink:#000000;--tenue:#585858;--campo:#ececec;--carta:#000000;--carta-ink:#ffffff;--fuoco:#0039a6;--tondo:#000000;--tondo-ink:#ffffff;--tasto:#ffffff;--tasto-ink:#000000;--tasto-sotto:#adadad;--tasto2:#3a3a3a;--tasto2-ink:#fff;--tasto2-sotto:#2b2b2b;--fig:#ffffff;--premio:#3a3a3a;--premio-ink:#fff;}
+#carta .tenue{color:#b8b8b8}
+body{font-size:18px}h1{font-size:clamp(46px,13.500vw,62px);line-height:.88;letter-spacing:-.045em}h2{font-size:clamp(24px,7vw,31px);line-height:1.04;letter-spacing:-.03em}
+.modi button[aria-pressed=true],.seg button[aria-pressed=true]{background:#000!important;color:#fff!important}.pag .b:not(.sec){background:#000;color:#fff}
+#carta{border-radius:0;border-top:5px solid #fff;box-shadow:0 -12px 0 #000}.b,#carta .b{box-shadow:none;border-radius:6px}.modi button,.seg,.seg button,input[type=text],.fig{border-radius:6px!important}
+#carta input.scrivo{background:#fff;color:#000}.fig{color:#000}
+.met{position:absolute;inset:0;width:100%;height:100%}.met text{font:800 21px var(--testo);letter-spacing:-.02em}
+.lin{display:grid;gap:6px}.lin button{display:flex;align-items:center;gap:11px;text-align:left;background:#262626;color:#fff;padding:9px 12px;border-radius:6px;font-weight:700;font-size:17px;line-height:1.1;min-height:46px}.lin i{flex:none;width:27px;height:27px;border-radius:50%;box-shadow:inset 0 0 0 3px #fff}.lin button[aria-pressed=true]{background:#fff;color:#000}.lin button[aria-pressed=true] i{box-shadow:inset 0 0 0 3px #000}
+.reg{font-weight:900;font-size:21px;line-height:1.1;letter-spacing:-.02em;margin:0}
+.barra{background:#ddd;border-radius:0}.barra i{background:#000}
+.link2{display:flex;justify-content:center;gap:22px}
+#av:empty{display:none}
+.b:not(.sec){background:#000;color:#fff}#carta .b:not(.sec),#velo .b:not(.sec){background:#fff;color:#000}
+#segna .tocca{background:#0039a6;color:#fff}#segna span:not(.tocca){background:#e6e6e6;color:#000}

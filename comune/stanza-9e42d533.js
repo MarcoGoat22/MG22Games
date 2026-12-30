@@ -99,6 +99,7 @@ if (typeof module !== 'undefined') module.exports = qr;
 //  gara: le prove del gioco a gara (tutti la stessa partita, ognuno sul suo telefono), vedi in fondo
 //  min, max: persone  ·  gruppo: gioco di compagnia
 const GIOCHI = (() => {
+  const GIRI_ = [['mare', 'Il mare', 'Nove buche: vince chi fa meno colpi.'], ['monte', 'La montagna', 'Altre nove buche, più difficili.'], ['tutte', 'Tutte e diciotto', 'Il giro completo.']];
   // le funzioni si chiamano solo durante la partita: possono usare quelle del gioco (primo, dà, autore…)
   const nu = q => x => (x.primo + x.n + q) % 2, nk = q => x => (x.primo + x.k + q) % 2; // chi comincia, a turno
   const io2 = k => (g, posto) => { g[k] = posto; if ('sel' in g) g.sel = Array.isArray(g.sel) ? [] : null; }, k = { di: 'k' }, altri = (x, ...via) => x.nomi.map((_, i) => i).filter(i => !via.includes(i));
@@ -227,6 +228,18 @@ const GIOCHI = (() => {
       chepaese: [['Un po\' di tutto', 'Sagome, bandiere e capitali. Tre errori e si è fuori.', { modo: 'misto' }], ['Bandiere', 'Di chi è questa bandiera? Tre errori e si è fuori.', { modo: 'bandiere' }], ['Capitali', 'Di quale Paese? Tre errori e si è fuori.', { modo: 'capitali' }], ['Sagome', 'Si riconosce dalla forma. Tre errori e si è fuori.', { modo: 'sagome' }]],
       piugrande: [['Tutti e due', 'Superficie e abitanti. Tre errori e si è fuori.', { modo: 'misto' }], ['Superficie', 'Chi occupa più terra? Tre errori e si è fuori.', { modo: 'area' }], ['Abitanti', 'Dove vivono più persone? Tre errori e si è fuori.', { modo: 'gente' }]]
     }).map(([a, l]) => [a, { gara: l.map(([nome, dice, lib]) => ({ nome, dice, lib: { ...lib, come: 'solo', livello: 'crescente' }, via: ['via'], p: x => x.p[0], fine: () => K.S.f === 'fine', max: 600, u: /anno|dovesta/.test(a) ? 'punti' : 'risposte giuste' })) }])),
+    /* sport: G, S, menu() e il resto sono quelli del gioco. Chi gioca è uno solo per telefono, e tutti partono alla pari */
+    ...(() => {
+      const uno = () => { let n = ''; try { n = JSON.parse(localStorage.getItem('stanza-nome')) || ''; } catch {} S.lib.gioc = [{ ...(S.lib.gioc?.[0] || { c: 0 }), nome: String(n).slice(0, 12) }]; }, base = { stato: () => G, casa: () => menu() }, velo = () => !document.querySelector('#velo').hidden, chiusa = () => G?.fase === 'fine', som = l => l.reduce((a, x) => a + x, 0);
+      return {
+        goat: { ...base, gara: [{ nome: 'Punizioni', dice: 'Aggira la barriera. Tre errori e si è fuori.', via: () => { S.lib.diff = 1; inizia('punizioni'); }, p: g => g.punti, fine: g => g.vite <= 0 && velo(), u: 'punti' }, { nome: 'Bersagli', dice: 'Quarantacinque secondi di mira.', via: () => inizia('bersagli'), p: g => g.punti, fine: g => g.chiuso && velo(), u: 'punti' }, { nome: 'Saracinesca', dice: 'Solo parate, sempre più difficili. Tre gol e si è fuori.', via: () => { S.lib.diff = 1; inizia('muro'); }, p: g => g.parate, fine: g => g.vite <= 0 && velo(), u: 'parate' }] },
+        rete: { ...base, gara: [{ nome: 'Gara da tre', dice: 'Cinque carrelli, quarantacinque secondi.', via: () => { S.lib.liv = {}; parti('gara'); }, p: () => M_.punti, fine: () => M_.esiti?.length > 0, u: 'punti' }, { nome: 'Passo indietro', dice: 'Ogni canestro ti allontana. Tre errori e si è fuori.', via: () => { S.lib.liv = {}; parti('fila'); }, p: () => M_.punti, fine: () => M_.vite <= 0, u: 'punti' }] },
+        palleggi: { ...base, gara: [{ nome: 'Un minuto', dice: 'Sessanta secondi: chi fa più punti?', via: () => { MOD.minuto.sa = () => true; parti('minuto'); }, p: () => M_.pt.p, fine: () => M_.t <= 0 && velo(), u: 'punti' }, { nome: 'Senza fine', dice: 'Un pallone solo, finché non cade.', via: () => parti('infinito'), p: () => M_.pt.p, fine: velo, u: 'punti' }] },
+        minigolf: { ...base, gara: GIRI_.map(([id, nome, dice]) => ({ nome, dice, via: () => { uno(); Gioco.inizia('classico', id); }, meno: 1, p: g => som(g.colpi[0]) + (g.P?.[0]?.fine === false ? g.P[0].colpi : 0), fine: g => g.colpi[0].length >= g.buche.length && velo(), u: 'colpi' })) },
+        bowling: { ...base, gara: [['partita', 'Partita', 'Strike e spare, come al bowling vero.'], ['matti', 'Turni matti', 'Ghiaccio, vento, bocce giganti: uguali per tutti.'], ['valanga', 'Valanga', 'Ventotto birilli, tre bocce.']].map(([id, nome, dice]) => ({ nome, dice, via: () => { uno(); Pista.avvia(id); }, p: g => g.punti[0], fine: chiusa, u: 'punti' })) },
+        freccette: { ...base, gara: [{ nome: '301', dice: 'Si scende a zero preciso: vince chi usa meno freccette.', via: () => { uno(); S.lib.da = 301; Gara.avvia('trecento'); }, meno: 1, p: g => g.tiri[0], fine: chiusa, u: 'freccette' }, { nome: 'Giro d\'orologio', dice: 'Dall\'uno al venti, in fila: vince chi usa meno freccette.', via: () => { uno(); Gara.avvia('orologio'); }, meno: 1, p: g => g.tiri[0], fine: chiusa, u: 'freccette' }, { nome: 'Dimezza', dice: 'Sbagli il bersaglio, perdi metà dei punti.', via: () => { uno(); Gara.avvia('dimezza'); }, p: g => g.punti[0], fine: chiusa, u: 'punti' }] }
+      };
+    })(),
   };
 })();
 if (typeof module !== 'undefined') module.exports = GIOCHI;
@@ -236,7 +249,7 @@ if (typeof module !== 'undefined') module.exports = GIOCHI;
 // una schermata che è sua) e fa andare avanti la partita, gli altri la ridisegnano. Di chi è ogni schermata lo dice GIOCHI (giochi.js).
 const STANZA = self.STANZA_ = (() => {
   const APP = location.pathname.match(/\/app\/([^/]+)\//)?.[1] || self.APP_PROVA, G = GIOCHI[APP]; if (!G) return null; const GARA = G.gara;
-  const inK = !GARA && typeof K !== 'undefined' && !!K.avvia, palco = !inK && !G.proprio && !document.querySelector('#carta') || G.proprio === 'palco', aPagina = inK || G.proprio === 'pagina', $1 = s => document.querySelector(s), copia = o => o == null ? null : JSON.parse(JSON.stringify(o)), pulito = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+  const inK = !GARA && typeof K !== 'undefined' && !!K?.avvia, palco = !inK && !G.proprio && !document.querySelector('#carta') || G.proprio === 'palco', aPagina = inK || G.proprio === 'pagina', $1 = s => document.querySelector(s), copia = o => o == null ? null : JSON.parse(JSON.stringify(o)), pulito = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const mem = { leggi: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, scrivi: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
   const LETTERE = 'ACDEFGHJKLMNPRTUVXYZ', LUNGO = 8, VIVO = 9500, COPPIA = !inK && !G.gruppo && !GARA, MAX = COPPIA ? 2 : G.max || 12;
   // il motore del gioco: parti.js e nucleo.js hanno S, disegna, salva e vai in vista; comune.js passa da K
@@ -363,13 +376,13 @@ const STANZA = self.STANZA_ = (() => {
     if ($1('#st-invito')) return; const h = document.createElement('div'); h.id = 'st-invito'; const v = ritrovata(); h.innerHTML = `<button class="b sec" data-st="apri">${DUE}<span>${v ? `Torna nella stanza ${mostrato(v.codice)}` : COPPIA ? 'Da due telefoni' : 'Da più telefoni'}</span></button>`;
     if (aPagina) $1('#pagina .home .giu')?.append(h); else if (GARA) return postoInvito(h); else if (palco) $1('#base')?.append(h); else { const l = $1('#carta .links'); l ? l.before(h) : $1('#carta>div')?.append(h); }
   }
-  function tasto() { let t = $1('#st-tasto'); if (!dentro()) { t?.remove(); return; } if (!t) { t = document.createElement('button'); t.id = 'st-tasto'; t.className = 'tondo'; t.dataset.st = 'menu'; t.setAttribute('aria-label', 'La stanza'); t.innerHTML = DUE + '<i></i>'; $1('#audio')?.before(t); } const male = !filo?.vive || R.posti.some(p => !acceso(p.t)); t.classList.toggle('male', male); if (GARA) t.hidden = !!fase; }
+  function tasto() { if ($1('.st-qui')) return pillola(); let t = $1('#st-tasto'); if (!dentro()) { t?.remove(); return; } if (!t) { t = document.createElement('button'); t.id = 'st-tasto'; t.className = 'tondo'; t.dataset.st = 'menu'; t.setAttribute('aria-label', 'La stanza'); t.innerHTML = DUE + '<i></i>'; $1('#audio')?.before(t); } const male = !filo?.vive || R.posti.some(p => !acceso(p.t)); t.classList.toggle('male', male); if (GARA) t.hidden = !!fase; }
 
   /* la gara: tutti la stessa partita, ognuno sul suo telefono. Le prove di ogni gioco sono in GIOCHI[app].gara:
      { nome, dice, via: [azione, valore] o funzione, p: punti (S.g), t: 1 = vince chi fa prima, meno: 1 = vince chi ne ha meno, ok: riuscita, fine: finita, max: secondi, u: unità, lib: impostazioni,
        s: nome con cui il gioco segna la partita finita (B.segna): da lì si leggono i punti finali e se è riuscita, pen: secondi in più per errori e aiuti } */
   let sporco = false, giro = 0, da = 0, orologio = 0, CG = null, detto = 0, contoAl = 0, chiusaAl = 0, finitaA = 0, scaduto = false; const caso0 = Math.random;
-  const MB = () => typeof B !== 'undefined' && B.avvia ? B : typeof K !== 'undefined' && K.avvia ? K : null;
+  const MB = () => typeof B !== 'undefined' && B?.avvia ? B : typeof K !== 'undefined' && K?.avvia ? K : null;
   const prova = () => GARA[R?.gara?.m || 0], stato = () => { const m = MB(); try { return m ? m.S.g : G.stato?.(); } catch { return null; } };
   const semeDa = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const minuti = ms => { const s = Math.floor(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
@@ -381,14 +394,14 @@ const STANZA = self.STANZA_ = (() => {
   const aCasa = () => { const m = MB(); return m ? m.S?.f === 'home' : document.body.dataset.f === 'casa'; };
   function dopoGara() { if (!R) { if (aCasa()) invito(); } else $1('#st-invito')?.remove(); tasto(); pillola(); }
   function postoInvito(h) {
-    const z = $1('#pagina') || $1('#casa'), v = z.querySelector('.v.casa,.casa') || z, r = z.querySelector('[data-a=regole]'), g = v !== z && z.querySelector('[data-a=giorno],[data-v=giorno]'); h.classList.add('st-gara');
+    const z = $1('#pagina') || $1('#casa'), v = z.querySelector('.v.casa,.casa') || z, r = z.querySelector('[data-a=regole]'), g = v !== z && z.querySelector('[data-a=giorno],[data-v=giorno]'); h.classList.add('st-gara'); setTimeout(() => { const b = h.firstElementChild, k = getComputedStyle(b); if (k.backgroundImage === 'none' && tinta(k.backgroundColor)[3] < 40 && k.borderTopWidth === '0px' && k.boxShadow === 'none') b.classList.remove('sec'); }, 0);
     if (G.invito) return G.invito(h, z); if (g) return g.offsetWidth < g.parentElement.clientWidth * .7 ? g.before(h) : g.after(h); // sotto la partita del giorno, dove la lista è lunga
     if (!r) return (z.querySelector('.giu,.menu,.modi') || z.firstElementChild)?.append(h); (r.parentElement.matches('.due') ? r.parentElement : r).before(h);
   }
   function parti() { // un giro nuovo: tre, due, uno
     const g = R.gara.g; if (!R.via || giro === g) { if (!fase && mio?.f && mio.g === g) { fase = 'gara'; } return pannello(true); }
     fermaGara(); giro = g; if (mio?.g === g && mio.f) { fase = 'gara'; return pannello(); } // aveva già finito e ha ricaricato la pagina
-    mio = { g, p: 0, t: 0, f: 0 }; da = 0; fase = ''; pannello(); const c = document.createElement('div'); c.id = 'st-conta'; document.body.append(c); let n = 3; const P = prova();
+    mio = { g, p: 0, t: 0, f: 0 }; da = 0; fase = ''; pannello(); const c = document.createElement('div'); c.id = 'st-conta'; document.body.append(c); leggibili(c); let n = 3; const P = prova();
     const passo = () => { if (giro !== g) return c.remove(); if (n) { c.innerHTML = `<div><p>${P.nome}</p><b>${n--}</b><p>${P.dice}</p></div>`; contoAl = setTimeout(passo, 800); } else { avvia(g); c.classList.add('via'); setTimeout(() => c.remove(), 260); } }; passo(); batti();
   }
   function avvia(g) {
@@ -409,30 +422,32 @@ const STANZA = self.STANZA_ = (() => {
     p = Math.round(p * 100) / 100; if (!f && P.max && t > P.max * 1000) { f = P.t ? 2 : 1; scaduto = true; } const cambiato = p !== mio.p; mio = { ...mio, p, t: tt, f }; if (f) return finito(); pillola(); if (cambiato && Date.now() - detto > 700) { detto = Date.now(); batti(); }
   }
   function finito() { clearInterval(orologio); Math.random = caso0; self.CASO_ = null; const g = giro; ricorda(); batti(); pillola(); clearTimeout(chiusaAl); if (scaduto) { avviso('Tempo scaduto!'); try { CG?.ferma?.(); } catch {} } chiusaAl = setTimeout(() => { if (giro === g && !fase) { fase = 'gara'; pannello(); } }, 1900); }
-  function fermaGara() { if (!giro) return; clearInterval(orologio); clearTimeout(contoAl); clearTimeout(chiusaAl); $1('#st-conta')?.remove(); Math.random = caso0; self.CASO_ = null; giro = 0; const m = MB(); try { CG?.ferma?.(); if (m) { m.chiudi?.(); m.S.g = null; m.vai('home'); } else G.casa?.(); } catch (e) { console.error(e); } }
+  function fermaGara() { if (!giro) return; clearInterval(orologio); clearTimeout(contoAl); clearTimeout(chiusaAl); $1('#st-conta')?.remove(); Math.random = caso0; self.CASO_ = null; giro = 0; rimetti(); const m = MB(); try { CG?.ferma?.(); if (m) { m.chiudi?.(); m.S.g = null; m.vai('home'); } else G.casa?.(); } catch (e) { console.error(e); } }
   const datiDi = t => { const g = t === io ? mio : gente.get(t)?.g; return g && g.g === R.gara.g ? g : null; };
   function ordine() { // chi è davanti: prima chi ce l'ha fatta, poi chi sta giocando, poi chi si è fermato
     const P = prova(), v = R.posti.map(p => ({ ...p, d: datiDi(p.t) })), c = (a, b) => { const x = a.d, y = b.d; if (!x || !y) return (y ? 1 : 0) - (x ? 1 : 0); if (P.t) { const q = d => d.f === 1 ? 0 : d.f ? 2 : 1; return q(x) - q(y) || (x.f === 1 ? x.t - y.t : y.p - x.p); } return (P.meno ? (x.f ? 0 : 1) - (y.f ? 0 : 1) || (x.f > 1) - (y.f > 1) || x.p - y.p : y.p - x.p) || (P.pari || !x.f || !y.f ? 0 : x.t - y.t); };
     v.sort(c); v.forEach((p, i) => { p.i = i && !c(v[i - 1], p) ? v[i - 1].i : i + 1; }); return v;
   }
+  const vince = p => p.i === 1 && p.d?.f === 1 && (prova().t || prova().meno || p.d.p > 0);
   const tuttiFiniti = () => R.posti.every(p => datiDi(p.t)?.f || !acceso(p.t));
   const valore = d => { const P = prova(); if (!d) return '…'; if (P.t) return d.f === 1 ? minuti(d.t) : d.f ? 'non ce l\'ha fatta' : P.p ? `${d.p}${P.u ? ' ' + P.u : ''}` : 'sta giocando'; if (d.f === 2) return P.meno ? 'non ce l\'ha fatta' : String(d.p); return `${P.scrivi ? P.scrivi(d.p) : String(d.p).replace('.', ',')}`; };
   function schermoGara() {
-    const P = prova(), o = ordine(), fine = tuttiFiniti(), c = sonoCapo(), primi = o.filter(p => p.i === 1 && p.d?.f === 1), io_ = mio?.f, capo = pulito(R.posti.find(p => p.t === R.capo)?.n || ''), v = R.gara.v;
+    const P = prova(), o = ordine(), fine = tuttiFiniti(), c = sonoCapo(), primi = o.filter(vince), io_ = mio?.f, capo = pulito(R.posti.find(p => p.t === R.capo)?.n || ''), v = R.gara.v;
     return `<div class="st-sala"><h2>${fine ? primi.length ? primi.length > 1 ? 'Primi a pari merito' : primi[0].t === io ? 'Hai vinto tu!' : `Vince ${pulito(primi[0].n)}` : 'Questa volta nessuno' : io_ ? 'Hai finito' : 'La classifica'}</h2><p>${fine ? P.nome : io_ ? 'Gli altri stanno ancora giocando.' : P.dice}</p><ol class="st-clas">${o.map(p => `<li class="${p.t === io ? 'io' : ''} ${fine && p.i === 1 ? 'oro' : ''}"><b>${p.i}</b><span>${pulito(p.n)}${v[p.t] ? `<small>${v[p.t]} ${v[p.t] === 1 ? 'vittoria' : 'vittorie'}</small>` : ''}</span><em class="${p.d && !p.d.f ? 'gioca' : ''}">${valore(p.d)}</em></li>`).join('')}</ol>${P.u && !P.t ? `<p class="st-nota">${P.u}</p>` : ''}</div><div class="st-giu">${io_ ? c ? `<button class="b ${fine ? '' : 'sec'}" data-st="ancora">${fine ? 'Un altro giro' : 'Un altro giro, senza aspettare'}</button><button class="${fine ? 'b sec' : 'link'}" data-st="risala">Torna alla sala</button>` : `<p>${fine ? `Il prossimo giro lo fa partire ${capo}.` : 'Tra poco si vede chi vince.'}</p>` : '<button class="b" data-st="chiudi">Torna alla partita</button><button class="b sec" data-st="basta">Mi fermo qui</button>'}${io_ ? '<button class="link" data-st="rivedi">Rivedi la tua partita</button>' : ''}<button class="link" data-st="esce">Esci dalla stanza</button></div>`;
   }
   const sceltaGara = c => { const m = R.gara.m; return GARA.length < 2 ? `<p class="st-prova"><b>${GARA[0].nome}</b><br>${GARA[0].dice}</p>` : c ? `<div class="st-prove" role="group" aria-label="La gara">${GARA.map((p, i) => `<button data-st="prova" data-v="${i}" aria-pressed="${i === m}"><b>${p.nome}</b><span>${p.dice}</span></button>`).join('')}</div>` : `<p class="st-prova"><b>${GARA[m].nome}</b><br>${GARA[m].dice}</p>`; };
-  function nuovoGiro() { const a = R.gara; if (a.g && tuttiFiniti()) for (const p of ordine()) if (p.i === 1 && p.d?.f === 1) a.v[p.t] = (a.v[p.t] || 0) + 1; R.posti = R.posti.filter(p => acceso(p.t)); R.gara = { ...a, g: a.g + 1, s: a.s ? a.s + 1 : 1 + crypto.getRandomValues(new Uint32Array(1))[0] % 9000 }; R.via = true; manda(); fase = ''; parti(); }
-  const tastiGara = { prova: b => { R.gara = { ...R.gara, m: +b.dataset.v }; manda(); pannello(true); }, ancora: () => nuovoGiro(), basta: () => { if (mio && !mio.f) { mio = { ...mio, f: 2 }; finito(); clearTimeout(chiusaAl); fase = 'gara'; pannello(); } }, rivedi: () => { fase = ''; pannello(); pillola(); }, gara: () => { fase = 'gara'; pannello(); } };
+  function nuovoGiro() { const a = R.gara; if (a.g && tuttiFiniti()) for (const p of ordine()) if (vince(p)) a.v[p.t] = (a.v[p.t] || 0) + 1; R.posti = R.posti.filter(p => acceso(p.t)); R.gara = { ...a, g: a.g + 1, s: a.s ? a.s + 1 : 1 + crypto.getRandomValues(new Uint32Array(1))[0] % 9000 }; R.via = true; manda(); fase = ''; parti(); }
+  const tastiGara = { prova: b => { R.gara = { ...R.gara, m: +b.dataset.v }; manda(); pannello(true); }, ancora: () => nuovoGiro(), basta: () => { if (mio && !mio.f) { mio = { ...mio, f: prova().t || prova().meno ? 2 : 1 }; finito(); clearTimeout(chiusaAl); fase = 'gara'; pannello(); } }, rivedi: () => { fase = ''; pannello(); pillola(); }, gara: () => { fase = 'gara'; pannello(); } };
   const giaFinita = new Set(['audio', 'chiudi', 'regole', '_regole', '_visto']);
   function filtroGara(e) {
-    const t = e.target; if (!dentro() || !giro || !(t instanceof Element) || t.closest('#st,#st-tasto')) return; const a = t.closest('[data-a],#esci'), k = a?.dataset.a, esce = a && (k === 'esci' || k === '_casa' || k === 'menu' || k === 'casa' || a.id === 'esci');
+    const t = e.target; if (!dentro() || !giro || !(t instanceof Element) || t.closest('#st,#st-tasto')) return; const a = t.closest('[data-a],#esci,#pausa'), k = a?.dataset.a, esce = a && (k === 'esci' || k === '_casa' || k === 'menu' || k === 'casa' || a.id === 'esci' || a.id === 'pausa');
     if (!esce && !mio?.f) return; if (!esce && (!t.closest('button,input,a') || giaFinita.has(k))) return; e.stopImmediatePropagation(); if (e.type !== 'pointerup') e.preventDefault(); if (e.type === 'click') { fase = 'gara'; pannello(); }
   }
-  let avvisi = 0;
+  let avvisi = 0, esci0 = null; const rimetti = () => { const e = $1('.st-qui'); if (e) { e.classList.remove('st-qui', 'male'); e.innerHTML = esci0; delete e.dataset.h; e.setAttribute('aria-label', 'Torna indietro'); } };
   function pillola() { // il tasto della stanza, in alto, fa anche da classifica: dice in che posizione sono
-    const t = $1('#st-tasto'); if (!t) return; const va = giro && mio && da && !mio.f, P = va && prova(), c = va && (P.p && !(P.t && !P.u)) && R.posti.length > 1, o = c && ordine(), h = c ? `${o.find(q => q.t === io)?.i || 1}°` : DUE; t.dataset.st = giro ? 'gara' : 'menu';
-    if (t.dataset.h !== h) { t.dataset.h = h; t.innerHTML = (c ? `<b>${h}</b>` : h) + '<i></i>'; t.setAttribute('aria-label', c ? `Sei ${h}: apri la classifica` : 'La stanza'); }
+    const e = giro && !MB()?.S?.f?.match(/^(home)$/) && $1('#esci,#pausa'), t = e || $1('#st-tasto'); if (e) { $1('#st-tasto')?.remove(); esci0 ??= e.innerHTML; e.classList.add('st-qui'); if (getComputedStyle(e).position === 'static') e.style.position = 'relative'; } if (!t) return; // prende il posto della freccia, così non copre niente
+    const va = giro && mio && da && !mio.f, P = va && prova(), c = va && (P.p && !(P.t && !P.u)) && R.posti.length > 1, o = c && ordine(), h = c ? `${o.find(q => q.t === io)?.i || 1}°` : DUE, male = !filo?.vive || R?.posti.some(p => !acceso(p.t)); if (!e) t.dataset.st = giro ? 'gara' : 'menu'; t.classList.toggle('male', !!male);
+    if (t.dataset.h !== h) { t.dataset.h = h; t.innerHTML = (c ? `<b>${h}</b>` : h) + '<i></i>'; t.setAttribute('aria-label', c ? `Sei ${h}: apri la classifica` : 'La stanza e la classifica'); }
     if (va && P.max) { const m = P.max * 1000 - mio.t, k = m < 11e3 ? 2 : m < 61e3 ? 1 : 0; if (k > avvisi) { avvisi = k; avviso(k > 1 ? 'Dieci secondi!' : 'Ancora un minuto'); } }
   }
 
@@ -461,7 +476,7 @@ const STANZA = self.STANZA_ = (() => {
   let tela; const tinta = c => { tela ??= Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true }); tela.clearRect(0, 0, 1, 1); tela.fillStyle = c; tela.fillRect(0, 0, 1, 1); return [...tela.getImageData(0, 0, 1, 1).data]; };
   const luce = c => { const [r, g, b] = c.map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; }, stacco = (a, b) => { const [x, y] = [luce(a), luce(b)]; return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
   function fondo() { const r = document.documentElement; if (getComputedStyle(r).getPropertyValue('--fondo').trim()) return; const c = [document.body, r].map(e => getComputedStyle(e).backgroundColor).find(c => tinta(c)[3] > 250); r.style.setProperty('--st-f', c || '#fff'); }
-  function leggibili(p) { const f = getComputedStyle(p), bg = tinta(f.backgroundColor); for (const b of p.querySelectorAll('.b')) { const k = getComputedStyle(b); if (k.backgroundImage !== 'none') continue; let c = tinta(k.backgroundColor); if (c[3] < 250) c = bg; const sec = b.matches('.sec'); if (stacco(c, bg) >= 1.15 && stacco(tinta(k.color), c) >= 3) continue; Object.assign(b.style, sec ? { background: 'transparent', color: f.color, boxShadow: `inset 0 0 0 2px ${f.color}` } : { background: f.color, color: f.backgroundColor }); }
+  function leggibili(p) { const f = getComputedStyle(p), bg = tinta(f.backgroundColor); if (stacco(tinta(f.color), bg) < 3) p.style.color = luce(bg) > .3 ? '#1d1a18' : '#fff'; for (const b of p.querySelectorAll('.b')) { const k = getComputedStyle(b); if (k.backgroundImage !== 'none') continue; let c = tinta(k.backgroundColor); if (c[3] < 250) c = bg; const sec = b.matches('.sec'); if (stacco(c, bg) >= 1.15 && stacco(tinta(k.color), c) >= 3) continue; Object.assign(b.style, sec ? { background: 'transparent', color: f.color, boxShadow: `inset 0 0 0 2px ${f.color}` } : { background: f.color, color: f.backgroundColor }); }
     for (const b of p.querySelectorAll('li,input')) { const k = getComputedStyle(b), c = tinta(k.backgroundColor); if (stacco(tinta(k.color), c[3] < 250 ? bg : c) < 3) b.style.background = 'rgba(127,127,127,.2)'; } }
   const leggiNome = () => { const n = $1('#st-nome').value.trim(); if (!n) { $1('#st-nome').focus(); $1('#st-nome').classList.add('manca'); } return n; };
   let volta = 0;
@@ -488,7 +503,7 @@ const STANZA = self.STANZA_ = (() => {
 
   document.head.insertAdjacentHTML('beforeend', `<style>
 #st-invito{width:100%}#st-invito .b{display:flex;align-items:center;justify-content:center;gap:9px}#st-invito svg,#st-tasto svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.800}
-#st-tasto{position:relative;margin-left:auto;margin-right:8px}#st-tasto~#audio{margin-left:0}#st-tasto i{position:absolute;right:3px;bottom:3px;width:12px;height:12px;border-radius:50%;background:#3fa35b;border:2px solid #fff}#st-tasto.male i{background:#e0562f}
+.st-qui b{font-size:17px;font-variant-numeric:tabular-nums}.st-qui svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.800}#st-tasto{position:relative;margin-left:auto;margin-right:8px}#st-tasto~#audio{margin-left:0}#st-tasto i,.st-qui i{position:absolute;right:3px;bottom:3px;width:12px;height:12px;border-radius:50%;background:#3fa35b;border:2px solid #fff}#st-tasto.male i,.st-qui.male i{background:#e0562f}
 .st-guarda :is(#carta,#pagina,#palco) :is(.b,.link):not(.st-si){display:none!important}.st-guarda #carta button:not(.st-si),.st-guarda #pagina button:not(.st-si),.st-guarda #palco button:not(.st-si),.st-guarda #carta input,.st-guarda #pagina input,.st-guarda #carta textarea,.st-guarda #pagina textarea{pointer-events:none}
 .st-vista #carta :is(h2,.grossa,p:not(#st-riga)){display:none!important}.st-dentro [data-a=_togli],.st-dentro [data-a=_aggiungi],.st-dentro .ospite .x,.st-dentro .persona .x${G.proprio ? ',.st-dentro .piu' : ''}{display:none!important}.st-dentro .telef,.st-dentro .tele{display:none}
 .st-dentro [data-l=nomi],.st-dentro input[data-n]{pointer-events:none;opacity:.75}
@@ -505,7 +520,7 @@ const STANZA = self.STANZA_ = (() => {
 #st-tasto b{font-size:17px;font-variant-numeric:tabular-nums}
 #st .st-clas{list-style:none;margin:4px 0 0;padding:0;width:100%;display:grid;gap:8px}#st .st-clas li{text-align:left}#st .st-clas li>b{min-width:1.1em;font-size:20px}#st .st-clas li span{overflow:hidden;text-overflow:ellipsis}#st .st-clas li small{display:block;margin:0}#st .st-clas em{font-style:normal;margin-left:auto;text-align:right;font-variant-numeric:tabular-nums}#st .st-clas em.gioca{opacity:.7;font-weight:400}#st .st-clas li.oro{box-shadow:inset 0 0 0 3px #e2a72e}#st .st-nota{font-size:15px;opacity:.8}
 .st-prove{display:grid;gap:8px;width:100%}.st-prove button{all:unset;box-sizing:border-box;cursor:pointer;text-align:left;padding:10px 14px;border-radius:13px;background:rgba(127,127,127,.16);color:inherit;display:grid;gap:2px}.st-prove button span{font-size:15px;opacity:.85}.st-prove button[aria-pressed=true]{box-shadow:inset 0 0 0 3px currentColor}.st-prove button:focus-visible{outline:3px solid currentColor;outline-offset:2px}.st-prova{max-width:30ch}
-#st-invito.st-gara{grid-column:1/-1}#st-invito.st-gara .b{width:100%}#st-tasto[hidden]{display:none}
+#st-invito.st-gara{grid-column:1/-1}#st-invito.st-gara .b{width:100%;flex-direction:row}#st-tasto[hidden]{display:none}
 </style>`);
   function parte() { // il gioco è appena partito: si entra da un collegamento, o si torna dov'eravamo
     const c = new URLSearchParams(location.search).get('stanza')?.toUpperCase().replace(/[^A-Z]/g, ''); let s = null; try { s = JSON.parse(sessionStorage.getItem('stanza')); } catch {}

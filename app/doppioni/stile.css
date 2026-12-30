@@ -1,0 +1,19 @@
+:root{color-scheme:light;--titoli:"Rubik Mono One",Impact,sans-serif;--peso:400;--testo:"Familjen Grotesk",system-ui,sans-serif;--fondo:#f7f7f5;--ink:#3b1f8f;--tenue:#6a5a9e;--campo:#e6e3f0;--carta:#ffffff;--carta-ink:#3b1f8f;--fuoco:#3b1f8f;--tondo:#ffffff;--tondo-ink:#3b1f8f;--tasto:#ff48b0;--tasto-ink:#ffffff;--tasto-sotto:#ad3077;--tasto2:#0078bf;--tasto2-ink:#fff;--tasto2-sotto:#005a8f;--fig:#f7f7f5;--premio:#0078bf;--premio-ink:#fff;}
+#carta .tenue{color:#6a5a9e}
+body{font-size:19px}h1{font-size:clamp(31px,10.200vw,46px);line-height:1;letter-spacing:-.05em}h2{font-size:clamp(20px,5.800vw,25px);line-height:1.12;letter-spacing:-.04em}.modi b,.premio b{font-size:16px;letter-spacing:-.03em}#segna b{font-size:16px}
+#scena{background:#f7f7f5}
+.riso{position:absolute;inset:0}.riso::before,.riso::after{content:"";position:absolute;border-radius:50%;mix-blend-mode:multiply;width:92%;aspect-ratio:1}
+.riso::before{background:#ff48b0;left:-34%;top:-18%;background-image:radial-gradient(#fff7 22%,transparent 24%);background-size:9px 9px}
+.riso::after{background:#0078bf;right:-40%;bottom:-20%;background-image:radial-gradient(#fff7 22%,transparent 24%);background-size:9px 9px}
+.tem{position:absolute;left:18px;right:18px;top:92px;text-align:center;font:400 clamp(20px,6.200vw,26px)/1.12 var(--titoli);letter-spacing:-.04em;color:#3b1f8f;text-wrap:balance}
+.nuv{position:absolute;inset:180px 14px 10px;display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;gap:8px;overflow:auto}
+.par{border-radius:8px;padding:8px 12px;font:700 18px/1.1 var(--testo);color:#fff;mix-blend-mode:multiply;background:#ff48b0}.par.lu{background:#0078bf}
+.barra{background:#e6e3f0}.barra i{background:#3b1f8f}
+.conf2{position:absolute;inset:62px 0 0;display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+.conf2 .tt{padding:0 14px 8px;text-align:center;font-weight:700;font-size:19px;line-height:1.15}
+.col2{display:grid;grid-template-columns:1fr 1fr;overflow:auto;align-items:start;min-height:0;padding:0 8px 12px;gap:0}
+.col2>div{display:grid;gap:7px;padding:8px 6px}
+.col2 h4{margin:0;font:700 17px/1.1 var(--testo);color:#3b1f8f;text-align:center}
+.col2 button{min-height:44px;border-radius:8px;padding:6px 10px;font:700 17px/1.1 var(--testo);color:#fff;background:#ff48b0;width:100%;display:flex;justify-content:space-between;align-items:center;gap:6px;text-align:left;overflow-wrap:anywhere}
+.col2 .lu button{background:#0078bf}.col2 button.d{background:#3b1f8f!important}.col2 button.no{background:#e6e3f0!important;color:#8a80a8;text-decoration:line-through}
+.fig .tem{top:20px;font-size:17px}.fig .nuv{inset:70px 12px 8px}

@@ -1,0 +1,12 @@
+:root{color-scheme:dark;--titoli:Unbounded,"Arial Black",sans-serif;--peso:800;--testo:Figtree,system-ui,sans-serif;--fondo:#12052e;--ink:#ffffff;--tenue:#b9a7e0;--campo:#2a1259;--carta:#1f0b47;--carta-ink:#ffffff;--fuoco:#ffe14d;--tondo:#1f0b47;--tondo-ink:#ffffff;--tasto:#ff9a1f;--tasto-ink:#1a0536;--tasto-sotto:#ad6815;--tasto2:#5a2aa8;--tasto2-ink:#fff;--tasto2-sotto:#431f7e;--fig:#12052e;--premio:#5a2aa8;--premio-ink:#fff;}
+#carta .tenue{color:#bcaae4}
+body{font-size:18px}h1{font-size:clamp(33px,9.700vw,44px);line-height:1;letter-spacing:-.03em}h2{font-size:clamp(20px,5.700vw,25px);line-height:1.15;letter-spacing:-.02em}.modi b,.premio b{font-size:16px}
+#scena{background:linear-gradient(180deg,#12052e,#2c0a63 70%,#4a0d7a)}
+.lst{position:absolute;inset:64px 12px 0;overflow:auto;padding-bottom:16px;display:grid;gap:5px;align-content:start}
+.lst div{position:relative;height:46px;border-radius:12px;background:#ffffff14;overflow:hidden;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-weight:800;font-size:19px}
+.lst div i{position:absolute;inset:0 auto 0 0;border-radius:12px}.lst span{position:relative;text-shadow:0 1px 5px #0008}.lst small{position:relative;font-size:16px;font-weight:800;text-shadow:0 1px 5px #0009}
+.lst .ora{box-shadow:0 0 0 3px #fff;height:56px;font-size:22px}.lst .chi_{font-weight:600;font-size:14px;opacity:.9;margin-left:8px}
+.vuo{position:absolute;inset:70px 24px 20px;display:grid;place-content:center;text-align:center;gap:14px;font:800 clamp(26px,8vw,36px)/1.1 var(--titoli)}.vuo small{font:600 18px/1.4 var(--testo);color:#cdbdf0}
+.scop{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,#fff 0 6%,#ffe14d 24%,#ff9a1f 40%,#e8265b 58%,#7a1aa8 78%,#12052e)}.scop b{font:800 clamp(30px,10vw,46px)/1 var(--titoli);color:#1a0536;letter-spacing:-.03em;overflow-wrap:anywhere;text-align:center;padding:0 16px}
+.fig .lst{inset:10px 12px}.fig .lst div{height:40px}
+.link2{display:flex;justify-content:center;gap:22px}

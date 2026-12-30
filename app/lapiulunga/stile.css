@@ -1,0 +1,19 @@
+:root{color-scheme:light;--titoli:Ribeye,Georgia,serif;--peso:400;--testo:Sniglet,system-ui,sans-serif;--fondo:#d9d6cf;--ink:#1a1a1a;--tenue:#55524c;--campo:#c2beb4;--carta:#1a1a1a;--carta-ink:#f5f3ee;--fuoco:#1a1a1a;--tondo:#1a1a1a;--tondo-ink:#f5f3ee;--tasto:#f5f3ee;--tasto-ink:#1a1a1a;--tasto-sotto:#a6a5a1;--tasto2:#4a4843;--tasto2-ink:#fff;--tasto2-sotto:#373632;--fig:#d9d6cf;--premio:#4a4843;--premio-ink:#fff;}
+#carta .tenue{color:#b5b1a8}
+body{font-size:18px}h1{font-size:clamp(42px,12.500vw,58px);line-height:.95}h2{font-size:clamp(25px,7.200vw,31px);line-height:1.08}
+#scena{background:radial-gradient(circle at 50% 45%,#f3f1ec 0 38%,#d9d6cf 62%,#8f8b83 100%)}
+.b{border:3px solid #1a1a1a}#carta .b{border-color:#f5f3ee}#carta input.scrivo{background:#f5f3ee;color:#1a1a1a}
+#carta .b.sec{color:#f5f3ee}
+.pel{position:absolute;inset:0;pointer-events:none;opacity:.5;background:linear-gradient(90deg,transparent 12%,#1a1a1a55 12.200%,transparent 12.500%,transparent 71%,#fff 71.100%,transparent 71.400%)}
+@media(prefers-reduced-motion:no-preference){.pel{animation:pel 1.700s steps(5) infinite}}@keyframes pel{to{transform:translateX(6%)}}
+.tema{position:absolute;inset:62px 14px 10px;display:grid;align-content:center;justify-items:center;text-align:center;gap:20px}
+.tema b{font:400 clamp(30px,9.400vw,42px)/1.08 var(--titoli);text-wrap:balance}
+.dog{display:block;width:100%;overflow:visible}
+.gara{position:absolute;inset:60px 10px 8px;display:grid;align-content:center;gap:16px}
+.gara p{margin:0;text-align:center;font:400 clamp(20px,6vw,26px)/1.1 var(--titoli)}
+.cor{display:grid;gap:4px}.cor>span{display:flex;justify-content:space-between;font-size:17px;font-weight:800;padding:0 6px}.cor.via{opacity:.45}.cor.via .dog{filter:blur(1px)}
+.el{position:absolute;inset:64px 14px 8px;overflow:auto;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;justify-content:center}.el span{background:#1a1a1a;color:#f5f3ee;border-radius:99px;padding:5px 13px;font-weight:800;font-size:17px}
+.fig .gara,.fig .tema{inset:6px 10px}.fig .tema b{font-size:24px}.fig .gara p{font-size:17px}
+.sc{display:flex;gap:10px}.sc .b{flex:1}
+.fig{color:#1a1a1a}.fig .gara{gap:4px}.fig .dog{max-height:58px}.fig .cor{gap:0}.fig .cor>span{font-size:14px}
+.fig .gara{inset:0 10px}.fig .gara p{display:none}.fig .cor>span{line-height:1.1}.fig .dog{max-height:62px}

@@ -1,0 +1,15 @@
+:root{color-scheme:light;--titoli:"Bowlby One",Impact,sans-serif;--peso:400;--testo:Karla,system-ui,sans-serif;--fondo:#a9e4ff;--ink:#2a0f3d;--tenue:#3f4f7a;--campo:#d6f2ff;--carta:#2a0f3d;--carta-ink:#ffffff;--fuoco:#2a0f3d;--tondo:#2a0f3d;--tondo-ink:#ffffff;--tasto:#ff5a4d;--tasto-ink:#2a0f3d;--tasto-sotto:#ad3d34;--tasto2:#ffffff;--tasto2-ink:#2a0f3d;--tasto2-sotto:#bfbfbf;--fig:#a9e4ff;--premio:#ffffff;--premio-ink:#2a0f3d;}
+#carta .tenue{color:#cbb6dd}
+body{font-size:18px}h1{font-size:clamp(42px,12.500vw,58px);line-height:.95}h2{font-size:clamp(21px,6vw,27px);line-height:1.08}.modi b,.premio b{font-size:18px}#segna b{font-size:17px}
+#carta input.scrivo{background:#ffffff1f}
+.roc{position:absolute;inset:0;display:grid;grid-template-rows:62px auto repeat(10,1fr) 24px;background:#a9e4ff}
+.roc .tt{padding:0 100px 12px 16px;color:#2a0f3d;font:800 19px/1.12 var(--testo);text-wrap:balance}.roc .tt small{display:block;font:500 15px/1.2 var(--testo);margin-top:2px}
+.st{display:flex;align-items:center;gap:10px;color:#fff;padding:0 12px 0 0;min-height:0;position:relative;font:700 16px/1.05 var(--testo)}
+.st i{font:400 19px/1 var(--titoli);width:44px;text-align:center;flex:none;opacity:.85}.st b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;font-size:18px}
+.st em{font:800 14px/1 var(--testo);background:#fff;color:#2a0f3d;padding:5px 9px;border-radius:99px}
+.st.vuo{color:#ffffffb0}.st.vuo b{font-weight:500;font-size:16px}
+.fon{background:#12061c}
+.capra{position:absolute;width:74px;height:62px;z-index:5;pointer-events:none}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:44px}.sugg button{background:#ffffff26;color:#fff;border-radius:99px;min-height:44px;padding:6px 14px;font-weight:700;font-size:16px}
+.par{display:flex;justify-content:center;gap:8px}.par span{background:#ffffff1f;border-radius:99px;padding:5px 12px;font-size:16px}.par .k{background:#ff5a4d;color:#2a0f3d;font-weight:700}.par .z{opacity:.55;text-decoration:line-through}
+.fig .roc{grid-template-rows:0 auto repeat(10,1fr) 0}.fig .st{font-size:12px}.fig .st b{font-size:13px}.fig .st i{font-size:13px}.fig .roc .tt{padding:8px 12px;font-size:15px}.fig .capra{width:52px;height:44px}

@@ -10,11 +10,11 @@ function valico() {
   x.vieta = x.modo === 'complici' ? [] : [...nuovi, ...tipi.filter(t => x.prima.includes(t))].slice(0, 2); x.prima = x.vieta;
   const di = t => Object.keys(OGG).filter(o => OGG[o][1] === t);
   if (squadra()) { x.scelta = mescola(Object.keys(OGG)).slice(0, 8); x.dentro = mescola(x.scelta).slice(0, x.n < 3 ? 2 : 3); x.presi = []; x.sbagli = []; }
-  else { x.scelta = mescola([...mescola(x.vieta.flatMap(di)).slice(0, 4), ...mescola(tipi.filter(t => !x.vieta.includes(t)).flatMap(di)).slice(0, 4)]); x.dentro = []; x.mancia = 0; x.mossa = ''; x.esito = null; x.motivo = PERCHE[x.vieta[0]][caso(3)]; x.dom = -1; x.primaVolta = 1; }
+  else { x.scelta = mescola([...mescola(x.vieta.flatMap(di)).slice(0, 4), ...mescola(tipi.filter(t => !x.vieta.includes(t)).flatMap(di)).slice(0, 4)]); x.dentro = []; x.mancia = 0; x.mossa = ''; x.esito = null; x.motivo = (l => l[caso(l.length)])(PERCHE[x.vieta[0]]); x.dom = -1; x.primaVolta = 1; }
   vai(squadra() ? 'cpassa' : 'passa');
 }
 function nuova(modo) {
-  S.g = { modo, tot: modo === 'complici' ? 6 : L().tot, n: 0, primo: caso(2), parte: caso(8), pt: [0, 0], prima: [], arnesi: [0, 1].map(() => ({ spia: 2, scossa: 2, cane: 2 })), colpi: [0, 0], errori: 0, giuste: 0 };
+  S.g = { modo, tot: modo === 'complici' ? 6 : L().tot, n: 0, primo: caso(2), parte: caso(LUOGHI.length), pt: [0, 0], prima: [], arnesi: [0, 1].map(() => ({ spia: 2, scossa: 2, cane: 2 })), colpi: [0, 0], errori: 0, giuste: 0 };
   valico();
 }
 

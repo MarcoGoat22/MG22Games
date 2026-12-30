@@ -21,8 +21,8 @@ V.fine = () => { const x = g(), w = x.vinto; return gara() ? `<h2>Vince ${chi(w)
 const segno = (f, d) => `<svg viewBox="-1 -1 42 41" class="sg">${FUORI[f]}${DENTRO[d]}</svg>`;
 function pannelli(n) {
   if (segreta()) { const f = mescola(Object.keys(FUORI)).slice(0, 4), d = mescola(Object.keys(DENTRO)).slice(0, 4), t = mescola(f.flatMap(a => d.map(c => [a, c]))).slice(0, n * 2); return [0, 1].map(l => t.slice(l * n, l * n + n).map(([a, c], i) => ({ id: l * 10 + i, tipo: 't', nome: a + ' ' + c, dis: segno(a, c), v: 0 }))); }
-  const m = { 4: 'ttln', 5: 'tttln', 6: 'tttlns' }[n], p = {}; for (const k of 'tlns') p[k] = mescola(COM[k]);
-  return [0, 1].map(l => mescola([...(l && n < 6 ? m.replace('n', 's') : m)]).map((k, i) => { const d = p[k].pop(); return { id: l * 10 + i, tipo: k, nome: d[0], def: d, v: k === 't' ? 0 : k === 'l' ? caso(2) : k === 'n' ? caso(4) : caso(3) }; }));
+  const m = { 4: 'ttln', 5: 'tttln', 6: 'tttlns' }[n], p = {}; for (const k of 'tlns') { const u = L().visti || []; p[k] = mescola(COM[k]).sort((a, b) => u.includes(b[1]) - u.includes(a[1])); }
+  return [0, 1].map(l => mescola([...(l && n < 6 ? m.replace('n', 's') : m)]).map((k, i) => { const d = p[k].pop(); L().visti = [...(L().visti || []), d[1]].slice(-60); return { id: l * 10 + i, tipo: k, nome: d[0], def: d, v: k === 't' ? 0 : k === 'l' ? caso(2) : k === 'n' ? caso(4) : caso(3) }; }));
 }
 const com = id => R.p[id / 10 | 0][id % 10];
 function ordina(i) { // un ordine nuovo per il lato i

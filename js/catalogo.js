@@ -566,7 +566,7 @@ const CATALOGO = [
     "id": "chideidue",
     "tinta": "#1f6b4f",
     "nome": "Chi dei due?",
-    "dice": "Telefono in mezzo e trecento domande su voi due",
+    "dice": "Telefono in mezzo e centinaia di domande su voi due",
     "testo": "Domande su di voi. Leggete la stessa domanda, toccate chi dei due è, e scoprite insieme se la pensate allo stesso modo.",
     "gio": [
      2,
@@ -1370,6 +1370,173 @@ const CATALOGO = [
     ],
     "dal": "2026-12-30",
     "url": "app/finchenoncedi/"
+   },
+   {
+    "id": "sullorlo",
+    "tinta": "#ff5a4d",
+    "nome": "Sull'orlo",
+    "come": "Cliffle",
+    "dice": "Decimo in classifica: dieci punti. Undicesimo: cadi",
+    "testo": "C'è una classifica vera e solo i primi dieci posti contano. Più la tua risposta è in basso, più punti prendi, ma se finisce undicesima cadi e perdi tutto.",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 8,
+    "voglia": [
+     "pensare"
+    ],
+    "dal": "2026-12-30",
+    "url": "app/sullorlo/"
+   },
+   {
+    "id": "doppioni",
+    "tinta": "#ff48b0",
+    "nome": "Doppioni",
+    "come": "Jinxed",
+    "dice": "Trenta secondi, un tema: le risposte uguali valgono metà",
+    "testo": "Un tema e trenta secondi per scrivere tutto quello che vi viene in mente, prima uno e poi l'altro. Le risposte che avete dato tutti e due valgono la metà.",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 6,
+    "voglia": [
+     "pensare",
+     "ridere"
+    ],
+    "dal": "2026-12-30",
+    "url": "app/doppioni/"
+   },
+   {
+    "id": "stessaparola",
+    "tinta": "#0b3d91",
+    "nome": "Stessa parola",
+    "come": "Say the Same Thing",
+    "dice": "Da due parole lontane fino alla stessa, insieme",
+    "testo": "Due parole lontanissime, tipo neve e chitarra. Ognuno ne scrive di nascosto una che le unisce, e si riparte dalle due nuove finché non pensate alla stessa.",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 5,
+    "voglia": [
+     "parlare",
+     "pensare"
+    ],
+    "dal": "2026-12-30",
+    "url": "app/stessaparola/"
+   },
+   {
+    "id": "triscategorie",
+    "tinta": "#f4c300",
+    "nome": "Tris di categorie",
+    "come": "Anything Grid",
+    "dice": "Una parola per riga e colonna, e la casella è tua",
+    "testo": "Un tris dove le caselle si conquistano con le parole: ne serve una che va bene sia per la riga sia per la colonna, tipo un animale di mare che inizia con la P.",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 8,
+    "voglia": [
+     "pensare"
+    ],
+    "dal": "2026-12-30",
+    "url": "app/triscategorie/"
+   },
+   {
+    "id": "lapiulunga",
+    "tinta": "#1a1a1a",
+    "nome": "La più lunga",
+    "come": "Deep Dish",
+    "dice": "Vince la risposta giusta con più lettere",
+    "testo": "Un animale? Una cosa che vola? Ognuno scrive di nascosto una risposta: se è giusta, conta quanto è lunga. Il bassotto con più lettere arriva prima al traguardo.",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 5,
+    "voglia": [
+     "pensare",
+     "ridere"
+    ],
+    "dal": "2026-12-30",
+    "url": "app/lapiulunga/"
+   },
+   {
+    "id": "acquafuochino",
+    "tinta": "#c2185b",
+    "nome": "Acqua, fuochino",
+    "come": "Contexto",
+    "dice": "Cerca la parola segreta: più scotta, più ci sei",
+    "testo": "C'è una parola segreta. Scrivi quello che ti viene in mente e il termometro ti dice quanto sei vicino di significato: acqua, fuochino, fuoco. In sfida o in squadra.",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 8,
+    "voglia": [
+     "pensare",
+     "parlare"
+    ],
+    "dal": "2026-12-30",
+    "url": "app/acquafuochino/"
+   },
+   {
+    "id": "ventidomande",
+    "tinta": "#0e6e78",
+    "nome": "Venti domande",
+    "dice": "Indovina a cosa pensa l'altro, solo con sì e no",
+    "testo": "Uno pensa a una cosa, l'altro ha venti domande da sì o no per scoprirla. Se manca l'ispirazione le cose da pensare le dà la Sfinge, e chi osa può puntare su meno domande.",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 6,
+    "voglia": [
+     "parlare",
+     "pensare"
+    ],
+    "dal": "2026-12-30",
+    "url": "app/ventidomande/"
+   },
+   {
+    "id": "regolasegreta",
+    "tinta": "#5c0f20",
+    "nome": "Regola segreta",
+    "dice": "Capisci la regola di chi sta alla porta",
+    "testo": "Stasera si entra solo con la parola giusta. Uno fa il buttafuori e conosce la regola, per esempio solo cose tonde. L'altro propone, ascolta sì e no, e prova a capirla.",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 6,
+    "voglia": [
+     "parlare",
+     "bluff"
+    ],
+    "dal": "2026-12-30",
+    "url": "app/regolasegreta/"
+   },
+   {
+    "id": "catenaregole",
+    "tinta": "#0039a6",
+    "nome": "Catena di regole",
+    "come": "Random Relay",
+    "dice": "Due regole per ogni parola, e il tempo stringe",
+    "testo": "Una cosa che si mangia, ma più corta di «castello»? Ogni parola deve rispettare due regole, e la prossima la decide la tua risposta. Tre linee tra cui scegliere, poco tempo.",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 5,
+    "voglia": [
+     "pensare",
+     "sfida"
+    ],
+    "dal": "2026-12-30",
+    "url": "app/catenaregole/"
    }
   ]
  },

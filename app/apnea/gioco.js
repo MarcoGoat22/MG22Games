@@ -9,7 +9,7 @@ function profondi(n) { for (;;) { const v = Array.from({ length: n }, () => 1 + 
 
 function nuova(modo) { S.g = { modo, n: 0, primo: caso(2), bolle: BOLLE, aiuto: 1, banca: [0, 0] }; giroNuovo(); }
 function giroNuovo() { const x = g(); x.aperto = 0;
-  if (x.modo === 'parole') { const u = L().temi || [], v = TEMI.map((_, i) => i).filter(i => !u.includes(i)); x.tema = v[caso(v.length)]; L().temi = [...u, x.tema].slice(-28); const p = profondi(GIRI[x.n]), c = mescola(CH); x.cre = p.map((q, i) => ({ c: c[i], p: q, t: '' })); x.k = 0; x.fila = []; x.mano = null; x.errori = []; salva(true); return vai('tema'); }
+  if (x.modo === 'parole') { const u = L().temi || [], v = TEMI.map((_, i) => i).filter(i => !u.includes(i)); x.tema = v[caso(v.length)]; L().temi = [...u, x.tema].slice(-150); const p = profondi(GIRI[x.n]), c = mescola(CH); x.cre = p.map((q, i) => ({ c: c[i], p: q, t: '' })); x.k = 0; x.fila = []; x.mano = null; x.errori = []; salva(true); return vai('tema'); }
   if (x.modo === 'muti') { const n = LIV[x.n], p = profondi(n * 2), c = mescola(CH); x.carte = [0, 1].map(i => p.slice(i * n, i * n + n).sort((a, b) => a - b).map((q, j) => ({ c: c[i * n + j], p: q, ok: 0 }))); x.giu = 0; x.ult = null; x.persa = 0; x.visti = 0; return vai('livello'); }
   let m; do m = mescola([...PERLE, ...PER, ...PER]); while (typeof m[0] !== 'number'); const q = mescola([2, 3, 4, 5, 6, 7]); x.mazzo = [...m.slice(0, FONDO - 1), 'forziere']; x.passo = -1; x.giu = [1, 1]; x.sacca = [0, 0]; x.resto = 0; x.visti = []; x.scelte = [null, null]; x.sonar = [q.slice(0, 2).sort((a, b) => a - b), q.slice(2, 4).sort((a, b) => a - b)]; x.fatto = ''; vai('sonar'); }
 

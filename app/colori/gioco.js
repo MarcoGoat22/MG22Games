@@ -4,8 +4,8 @@ const g = () => S.g, mod = m => g()?.modo === m, GIRI = 8, TRAGUARDO = 5, SOGLIA
 const secchio = (c, cl = '') => `<div class="secchio ${cl}" style="--c:${c}"><img src="img/barattolo.webp" alt=""><i></i><img src="img/luce.webp" alt=""></div>`;
 const PUNTI = { sfumatura: d => Math.max(0, 5 - d), cose: d => d < 2 ? 3 : d < 4 ? 2 : d < 6 ? 1 : 0 };
 const secondi = () => [3, 3, 2.5, 2.5, 2, 2, 1.5][g().giro - 1] || 1;
-function nuova(modo) { S.g = { modo, giro: 0, primo: caso(2), punti: 0, pt: [0, 0], coda: mescola(COSE.map((_, i) => i)), viste: [] }; giroNuovo(); }
-function giroNuovo() { const x = g(); x.giro++; x.primo = 1 - x.primo; x.sc = [null, null]; x.mira = null; x.seconda = 0; x.aperto = 0; do x.meta = caso(TX * TY); while (x.viste.some(v => passi(v, x.meta) < 3)); x.viste = [...x.viste, x.meta].slice(-6); x.cosa = x.coda[x.giro % x.coda.length]; x.ora = mod('sfumatura') ? 1 - x.primo : x.primo; vai(mod('sfumatura') ? 'guarda' : mod('cose') ? 'scegli' : 'memo'); }
+function nuova(modo) { const u = L().cose || []; S.g = { modo, giro: 0, primo: caso(2), punti: 0, pt: [0, 0], coda: mescola(COSE.map((_, i) => i)).sort((a, b) => u.includes(a) - u.includes(b)), viste: [] }; giroNuovo(); }
+function giroNuovo() { const x = g(); x.giro++; x.primo = 1 - x.primo; x.sc = [null, null]; x.mira = null; x.seconda = 0; x.aperto = 0; do x.meta = caso(TX * TY); while (x.viste.some(v => passi(v, x.meta) < 3)); x.viste = [...x.viste, x.meta].slice(-6); x.cosa = x.coda[x.giro % x.coda.length]; if (mod('cose')) L().cose = [...(L().cose || []), x.cosa].slice(-200); x.ora = mod('sfumatura') ? 1 - x.primo : x.primo; vai(mod('sfumatura') ? 'guarda' : mod('cose') ? 'scegli' : 'memo'); }
 
 /* ---------- schermate ---------- */
 V.home = () => `<h1>Di tutti i colori</h1><p>Duecentotrentotto sfumature. Sapete dire proprio quella?</p>${tastiHome()}`;

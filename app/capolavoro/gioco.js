@@ -21,7 +21,7 @@ const critica = (v, k) => CRI.find(c => v >= c[0])[1][k % 2];
 /* ---------- partita ---------- */
 function nuova(modo) {
   const l = L(), x = S.g = { modo, n: 0, k: caso(2), fatti: 0, tr: [], op: [], voti: [], pt: [], festa: 0 };
-  if (modo === 'poco') { x.ord = mescola(COSE.map((_, i) => i)).slice(0, GIRI.poco); prepara(); }
+  if (modo === 'poco') { const u = l.poco || []; x.ord = mescola(COSE.map((_, i) => i)).sort((a, b) => u.includes(a) - u.includes(b)).slice(0, GIRI.poco); l.poco = [...u, ...x.ord].slice(-40); prepara(); }
   else { let lib = mescola(QUADRI.map((_, i) => i).filter(i => !l.usati.includes(i))); if (lib.length < GIRI[modo]) { l.usati = []; lib = mescola(QUADRI.map((_, i) => i)); } x.ord = lib.slice(0, GIRI[modo]); l.usati.push(...x.ord); }
   vai('pronti');
 }
