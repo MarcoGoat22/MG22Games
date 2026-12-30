@@ -8,6 +8,7 @@ const CATALOGO = [
     "tinta": "#453f5e",
     "nome": "Lucine",
     "dice": "Per voi due: ogni intesa accende una luce",
+    "testo": "Gioco tenero sull'intesa. Rispondete e scegliete insieme: ogni volta che vi trovate d'accordo, sulla terrazza si accende una luce.",
     "gio": [
      2,
      2
@@ -25,6 +26,7 @@ const CATALOGO = [
     "nome": "Siepi",
     "come": "Quoridor",
     "dice": "Due gatti, un giardino, chi attraversa per primo",
+    "testo": "Gioco di strategia. Il tuo gatto deve attraversare il giardino: a ogni turno fai un passo, oppure pianti una siepe per allungare la strada all'altro.",
     "gio": [
      2,
      2
@@ -41,6 +43,7 @@ const CATALOGO = [
     "tinta": "#7c2233",
     "nome": "La bugia",
     "dice": "Verità o bugia? Il naso dirà com'era",
+    "testo": "Gioco di bluff. Racconti una storia vera o inventata, l'altro ti fa domande e decide se crederti. Se era una bugia, al burattino cresce il naso.",
     "gio": [
      2,
      2
@@ -57,6 +60,7 @@ const CATALOGO = [
     "tinta": "#a9bac2",
     "nome": "La parola infilata",
     "dice": "Nascondi nel discorso una parola che non c'entra",
+    "testo": "Gioco di chiacchiere e furbizia. Mentre parli di un argomento devi infilare una parola che non c'entra niente, senza farla scoprire.",
     "gio": [
      2,
      2
@@ -74,6 +78,7 @@ const CATALOGO = [
     "nome": "La dogana",
     "come": "Sheriff of Nottingham",
     "dice": "Nascondi, menti, fatti aprire la valigia",
+    "testo": "Gioco di bluff. Riempi la valigia, magari con qualcosa di vietato, e reggi lo sguardo di chi fa la dogana. Poi vi scambiate i ruoli.",
     "gio": [
      2,
      2
@@ -90,6 +95,7 @@ const CATALOGO = [
     "nome": "Idem",
     "come": "JinxO",
     "dice": "Pensate la stessa cosa?",
+    "testo": "Gioco sull'intesa. Esce una domanda e scrivete tre risposte di nascosto: più sono uguali a quelle dell'altro, più punti fate.",
     "gio": [
      2,
      2
@@ -107,6 +113,7 @@ const CATALOGO = [
     "nome": "Dadi bugiardi",
     "come": "Perudo",
     "dice": "Dadi nascosti e grandi bugie",
+    "testo": "Gioco di dadi e bugie. Vedi solo i tuoi dadi e dichiari quanti ce ne sono uguali in tutto. L'altro rilancia, oppure grida «Bugiardo!».",
     "gio": [
      2,
      2
@@ -123,6 +130,7 @@ const CATALOGO = [
     "nome": "Un caso per due",
     "come": "Cluedo",
     "dice": "Metà degli indizi a testa, un ladro da trovare",
+    "testo": "Un giallo da risolvere insieme. Ognuno legge metà degli indizi e li racconta: spostate persone e oggetti nelle stanze finché trovate il ladro.",
     "gio": [
      2,
      2
@@ -139,6 +147,7 @@ const CATALOGO = [
     "nome": "Atterraggio",
     "come": "Sky Team",
     "dice": "Due piloti, un aereo, dadi segreti",
+    "testo": "Gioco di squadra coi dadi. Siete ai comandi di un aereo: parlate prima del lancio, poi mettete i dadi in silenzio e provate ad atterrare.",
     "gio": [
      2,
      2
@@ -154,6 +163,7 @@ const CATALOGO = [
     "tinta": "#eab0a3",
     "nome": "L'asta dei falsi",
     "dice": "Quadri veri, quadri falsi, facce di bronzo",
+    "testo": "Gioco di bluff e soldi finti. Presenti un quadro raccontando quello che vuoi, e l'altro decide se comprarlo. Attenti: tre sono falsi.",
     "gio": [
      2,
      2
@@ -169,6 +179,7 @@ const CATALOGO = [
     "tinta": "#6fd3d6",
     "nome": "Apnea",
     "dice": "Un batiscafo per due",
+    "testo": "Gioco di squadra e di intesa. Con un esempio fai capire quanto è profonda una creatura del mare, poi le mettete in ordine senza parlare.",
     "gio": [
      2,
      2
@@ -186,6 +197,7 @@ const CATALOGO = [
     "nome": "Sotto la maschera",
     "come": "Coup",
     "dice": "Chi siete davvero? Mentite pure",
+    "testo": "Gioco di carte e bluff. Ogni maschera ha un potere: usi quello che hai, o quello che dici di avere. Perde chi resta senza maschere.",
     "gio": [
      2,
      2
@@ -202,6 +214,7 @@ const CATALOGO = [
     "nome": "Ciak, ti amo",
     "come": "Fog of Love",
     "dice": "Una commedia romantica con voi due",
+    "testo": "Una commedia romantica da recitare. Avete un carattere segreto a testa, leggete le scene e fate scelte: alla fine indovinate com'era l'altro.",
     "gio": [
      2,
      2
@@ -219,6 +232,7 @@ const CATALOGO = [
     "nome": "Gatti sui tetti",
     "come": "Mr. Jack",
     "dice": "Uno degli otto gatti è il ladro",
+    "testo": "Gioco di deduzione. Uno degli otto gatti è il ladro e solo uno di voi lo sa. La guardia elimina gli innocenti notte dopo notte.",
     "gio": [
      2,
      2
@@ -235,6 +249,7 @@ const CATALOGO = [
     "nome": "Che tipo!",
     "come": "Indovina chi?",
     "dice": "Indovinate i personaggi dal carattere",
+    "testo": "Gioco di domande. Trovate il personaggio segreto chiedendo com'è di carattere, mai com'è fatto: «Piange ai matrimoni?».",
     "gio": [
      2,
      2
@@ -252,6 +267,7 @@ const CATALOGO = [
     "nome": "Di tutti i colori",
     "come": "Hues and Cues",
     "dice": "Un colore da dire con una parola sola",
+    "testo": "Gioco sull'intesa. Dici una parola che ricordi un colore, senza nominarlo, e l'altro cerca la sfumatura giusta fra tante.",
     "gio": [
      2,
      2
@@ -269,6 +285,7 @@ const CATALOGO = [
     "nome": "Giù le mani!",
     "come": "Dobble",
     "dice": "Telefono in mezzo, vince chi è più svelto",
+    "testo": "Gioco di riflessi. Fra il tuo piatto e quello dell'altro c'è un solo cibo uguale: trovalo e toccalo per primo.",
     "gio": [
      2,
      2
@@ -285,6 +302,7 @@ const CATALOGO = [
     "tinta": "#0d2338",
     "nome": "Dimostralo!",
     "dice": "Quante ne sai dire? Rilancia, bluffa e poi dimostralo",
+    "testo": "Gioco di parole e coraggio. Dite quante cose sapete nominare di una categoria, sempre di più, finché uno dice «Dimostralo!».",
     "gio": [
      2,
      2
@@ -303,6 +321,7 @@ const CATALOGO = [
     "nome": "Attenti al cactus!",
     "come": "Skull",
     "dice": "Fiori e un cactus sotto i coperchi: scommetti e bluffa",
+    "testo": "Gioco di bluff. Metti in fila i tuoi vasi coperti: quasi tutti hanno un fiore, uno ha il cactus. Poi scommetti quanti fiori riesci a scoprire.",
     "gio": [
      2,
      2
@@ -321,6 +340,7 @@ const CATALOGO = [
     "nome": "Trulli",
     "come": "Santorini",
     "dice": "Costruisci il paese e arriva in cima per primo",
+    "testo": "Gioco di strategia. Muovi una persona, poi costruisci un piano accanto. Vince chi sale per primo su un terzo piano.",
     "gio": [
      2,
      2
@@ -339,6 +359,7 @@ const CATALOGO = [
     "nome": "Quadrifoglio",
     "come": "So Clover!",
     "dice": "Un indizio che lega due parole, quattro volte, in squadra",
+    "testo": "Gioco di parole, in squadra. Uno scrive un indizio che unisce due parole vicine, quattro volte; l'altro rimette a posto le foglie.",
     "gio": [
      2,
      2
@@ -357,6 +378,7 @@ const CATALOGO = [
     "nome": "Una pallina di troppo",
     "come": "Flip 7",
     "dice": "Ancora un gusto o ti fermi? Se si ripete, crolla tutto",
+    "testo": "Gioco di fortuna e coraggio. Aggiungi palline al gelato o ti fermi e incassi: se un gusto si ripete, cade tutto.",
     "gio": [
      2,
      2
@@ -375,6 +397,7 @@ const CATALOGO = [
     "nome": "Matrioske",
     "come": "Gobblet",
     "dice": "Tris con le bambole: la grande nasconde la piccola",
+    "testo": "Un tris con le bambole. Ne metti tre in fila, ma le grandi possono coprire le piccole: ricordati che cosa c'è sotto.",
     "gio": [
      2,
      2
@@ -393,6 +416,7 @@ const CATALOGO = [
     "nome": "Col naso all'insù",
     "come": "Hanabi",
     "dice": "Tu vedi i suoi fuochi, l'altra persona i tuoi",
+    "testo": "Gioco di squadra con le carte. Vedi le carte dell'altro e non le tue: con pochi indizi dovete accendere i fuochi nell'ordine giusto.",
     "gio": [
      2,
      2
@@ -411,6 +435,7 @@ const CATALOGO = [
     "nome": "Guerra in vasca",
     "come": "Battaglia navale",
     "dice": "Battaglia navale con le paperelle sotto la schiuma",
+    "testo": "Colpisci e affonda. Nascondi i tuoi giocattoli nella vasca, poi spruzza una casella alla volta per trovare quelli dell'altro.",
     "gio": [
      2,
      2
@@ -429,6 +454,7 @@ const CATALOGO = [
     "nome": "Spie innamorate",
     "come": "Codenames Duet",
     "dice": "Una parola sola per indicare più agenti segreti",
+    "testo": "Gioco di parole, in squadra. Con una parola sola fai capire quali agenti salvare fra quelli sul tavolo. Attenti alla spia nemica.",
     "gio": [
      2,
      2
@@ -447,6 +473,7 @@ const CATALOGO = [
     "nome": "Bigliettini",
     "come": "Love Letter",
     "dice": "Una carta segreta in mano: capisci la sua, nascondi la tua",
+    "testo": "Gioco di carte veloce. Hai una carta segreta, ne peschi una e ne giochi una: ogni personaggio fa qualcosa per eliminare l'altro.",
     "gio": [
      2,
      2
@@ -465,6 +492,7 @@ const CATALOGO = [
     "nome": "Seguire i cartelli",
     "come": "Concept",
     "dice": "Fai indovinare una parola solo coi cartelli",
+    "testo": "Gioco di indovinelli senza parlare. Fai capire una parola solo coi disegni sui cartelli, e l'altro dice tutto quello che gli viene in mente.",
     "gio": [
      2,
      2
@@ -483,6 +511,7 @@ const CATALOGO = [
     "nome": "Il bazar",
     "come": "Jaipur",
     "dice": "Prendi, baratta e vendi le merci al momento giusto",
+    "testo": "Gioco di carte e commercio. Prendi le merci dal banco, le scambi coi cammelli e le vendi al momento buono per guadagnare di più.",
     "gio": [
      2,
      2
@@ -501,6 +530,7 @@ const CATALOGO = [
     "nome": "Quattro gomme",
     "come": "Forza 4",
     "dice": "Falle cadere e mettine quattro in fila, anche a testa in giù",
+    "testo": "Gioco di logica. Fai cadere le gomme nelle colonne: vince chi ne mette quattro in fila. In certe modalità la macchina si capovolge.",
     "gio": [
      2,
      2
@@ -519,6 +549,7 @@ const CATALOGO = [
     "nome": "Gira la frittella",
     "come": "Othello",
     "dice": "Chiudi le frittelle dell'altro e falle saltare",
+    "testo": "Gioco di strategia. Chiudi le frittelle dell'altro fra due delle tue e diventano tue. Alla fine vince chi ne ha di più.",
     "gio": [
      2,
      2
@@ -536,6 +567,7 @@ const CATALOGO = [
     "tinta": "#1f6b4f",
     "nome": "Chi dei due?",
     "dice": "Telefono in mezzo e trecento domande su voi due",
+    "testo": "Domande su di voi. Leggete la stessa domanda, toccate chi dei due è, e scoprite insieme se la pensate allo stesso modo.",
     "gio": [
      2,
      2
@@ -554,6 +586,7 @@ const CATALOGO = [
     "nome": "Cinquina!",
     "come": "Yahtzee",
     "dice": "Cinque dadi, tre lanci e la casella giusta da segnare",
+    "testo": "Gioco di dadi. Hai tre lanci per fare tris, scale e altre combinazioni, poi scegli la casella dove segnare i punti.",
     "gio": [
      2,
      2
@@ -572,6 +605,7 @@ const CATALOGO = [
     "nome": "Coperta di toppe",
     "come": "Patchwork",
     "dice": "Compra le toppe coi bottoni e non lasciare buchi",
+    "testo": "Gioco di incastri. Compri le toppe coi bottoni e le cuci sulla tua coperta, cercando di lasciare meno buchi possibile.",
     "gio": [
      2,
      2
@@ -590,6 +624,7 @@ const CATALOGO = [
     "nome": "Apriti, cassaforte!",
     "come": "Mastermind",
     "dice": "Inventa la combinazione e falla scoprire: gemme, numeri o parole",
+    "testo": "Gioco di logica. Uno inventa la combinazione, l'altro prova ad aprire: dopo ogni tentativo le spie dicono quanto ci è andato vicino.",
     "gio": [
      2,
      2
@@ -608,6 +643,7 @@ const CATALOGO = [
     "nome": "Calzini spaiati",
     "come": "Quarto",
     "dice": "Il calzino da stendere te lo sceglie l'altro: attento alla fila",
+    "testo": "Gioco di logica. Fai una fila di quattro calzini che si somigliano in qualcosa. Il bello è che il calzino da stendere lo sceglie l'altro.",
     "gio": [
      2,
      2
@@ -625,6 +661,7 @@ const CATALOGO = [
     "tinta": "#24124f",
     "nome": "A quattro mani",
     "dice": "Otto prove da pochi secondi, un dito a testa",
+    "testo": "Prove di riflessi da pochi secondi, col telefono in mezzo e un dito a testa. In sfida o in squadra.",
     "gio": [
      2,
      2
@@ -643,6 +680,7 @@ const CATALOGO = [
     "nome": "Fagioli contati",
     "come": "Mancala",
     "dice": "Semina, cattura e riempi la pentola",
+    "testo": "Gioco di strategia antichissimo. Semini i fagioli nelle ciotole, uno per una, e provi a riempire la tua pentola più dell'altro.",
     "gio": [
      2,
      2
@@ -661,6 +699,7 @@ const CATALOGO = [
     "nome": "Mosse di tè",
     "come": "Onitama",
     "dice": "Cinque carte che girano: porta la teiera dall'altra parte",
+    "testo": "Una specie di piccoli scacchi. Le mosse sono scritte sulle carte, e la carta che usi passa poi all'altro. Vince chi prende la teiera.",
     "gio": [
      2,
      2
@@ -679,6 +718,7 @@ const CATALOGO = [
     "nome": "Prima che si sciolga",
     "come": "L'impiccato",
     "dice": "Indovina la parola finché c'è il pupazzo",
+    "testo": "Indovina la parola una lettera alla volta. A ogni errore il pupazzo di neve si scioglie un po'.",
     "gio": [
      2,
      2
@@ -697,6 +737,7 @@ const CATALOGO = [
     "nome": "Zitti zitti",
     "come": "The Mind",
     "dice": "Numeri segreti da posare in ordine, senza una parola",
+    "testo": "Gioco di intesa, in squadra. Avete dei numeri segreti e dovete posarli dal più basso al più alto senza parlare e senza fare gesti.",
     "gio": [
      2,
      2
@@ -715,6 +756,7 @@ const CATALOGO = [
     "nome": "Dove l'ho visto?",
     "come": "Memory",
     "dice": "Coppie di carte da ritrovare, con quattro modi di giocare",
+    "testo": "Gioco di memoria. Apri due pacchi alla volta in una vecchia soffitta e ritrova gli oggetti uguali.",
     "gio": [
      2,
      2
@@ -733,6 +775,7 @@ const CATALOGO = [
     "nome": "Conta le pecore",
     "come": "Punti e quadretti",
     "dice": "Chi chiude il recinto si prende la pecora",
+    "testo": "Gioco di strategia. A turno mettete un pezzo di staccionata: chi chiude un recinto si prende la pecora e gioca ancora.",
     "gio": [
      2,
      2
@@ -751,6 +794,7 @@ const CATALOGO = [
     "nome": "Dire, fare, baciare",
     "come": "Obbligo o verità",
     "dice": "Cioccolatini, prove tenere e promesse da mantenere",
+    "testo": "Gioco di prove tenere e buffe. Dalla scatola esce un cioccolatino con una cosa da dire, da fare o da promettere: se la fai, è tuo.",
     "gio": [
      2,
      2
@@ -769,6 +813,7 @@ const CATALOGO = [
     "nome": "Tutti a nanna",
     "come": "Shut the Box",
     "dice": "Dadi e finestre: spegni tutte le luci del palazzo",
+    "testo": "Gioco di dadi. Tiri, sommi e spegni le finestre che fanno quel numero. Vince chi lascia meno luci accese.",
     "gio": [
      2,
      2
@@ -787,6 +832,7 @@ const CATALOGO = [
     "nome": "Tavola reale",
     "come": "Backgammon",
     "dice": "Due dadi e quindici pedine da portare a casa",
+    "testo": "Un classico con dadi e pedine. Fai il giro del tavolo, mangi le pedine rimaste sole e porti a casa tutte le tue per primo.",
     "gio": [
      2,
      2
@@ -805,6 +851,7 @@ const CATALOGO = [
     "nome": "Nomi, cose, città",
     "come": "Fiori, frutta, città",
     "dice": "Una lettera, cinque caselle e poi si discute",
+    "testo": "Il gioco di scuola. Esce una lettera e si riempiono le caselle prima che finisca il tempo: le risposte diverse valgono di più.",
     "gio": [
      2,
      2
@@ -823,6 +870,7 @@ const CATALOGO = [
     "nome": "Domino all'Avana",
     "come": "Domino",
     "dice": "In sfida, o insieme contro la nonna",
+    "testo": "Il domino classico: accosta i numeri uguali e finisci le tessere per primo. Si può anche giocare insieme contro la nonna.",
     "gio": [
      2,
      2
@@ -841,6 +889,7 @@ const CATALOGO = [
     "nome": "Tris nel tris",
     "come": "Ultimate Tic-Tac-Toe",
     "dice": "La tua mossa decide in quale tris gioca l'altro",
+    "testo": "Un tris dentro il tris. La casella che scegli decide in quale riquadro giocherà l'altro: conta pensare una mossa avanti.",
     "gio": [
      2,
      2
@@ -859,6 +908,7 @@ const CATALOGO = [
     "nome": "Cinque vette",
     "come": "Lost Cities",
     "dice": "Scegli che cosa scalare e fin dove rischiare",
+    "testo": "Gioco di carte e di rischio. Su ogni montagna i numeri devono sempre salire: se parti e ti fermi presto, perdi punti.",
     "gio": [
      2,
      2
@@ -877,6 +927,7 @@ const CATALOGO = [
     "nome": "Salto nello stagno",
     "come": "Dama",
     "dice": "La dama con le rane e le ninfee",
+    "testo": "La dama, con le rane. Muovi in diagonale, salta le rane dell'altro e arriva in fondo per prendere la corona.",
     "gio": [
      2,
      2
@@ -895,6 +946,7 @@ const CATALOGO = [
     "nome": "A che piano?",
     "come": "Ito",
     "dice": "Un ascensore pieno di idee da mettere in fila",
+    "testo": "Gioco di intesa. Hai un numero segreto e lo fai capire con un esempio sul tema; poi mettete tutte le idee in fila, dalla più bassa alla più alta.",
     "gio": [
      2,
      2
@@ -913,6 +965,7 @@ const CATALOGO = [
     "nome": "Fazzoletto di terra",
     "come": "Kingdomino",
     "dice": "Campi e casette da incastrare con furbizia",
+    "testo": "Gioco di tessere. Costruisci il tuo campo cinque per cinque unendo terreni uguali: chi prende la tessera migliore, poi sceglie dopo.",
     "gio": [
      2,
      2
@@ -931,6 +984,7 @@ const CATALOGO = [
     "nome": "Grande così!",
     "come": "Dubito",
     "dice": "Frottole al banco del pesce, senza farsi scoprire",
+    "testo": "Gioco di carte e bugie. Metti le carte coperte e dici che pesce sono. L'altro ti crede, oppure grida «Frottola!».",
     "gio": [
      2,
      2
@@ -949,6 +1003,7 @@ const CATALOGO = [
     "nome": "Annodati",
     "come": "Twister",
     "dice": "Dita sui colori e mani che si intrecciano: chi molla perde",
+    "testo": "Gioco di equilibrio con le dita. Il telefono chiama un colore, ci metti il dito e non lo alzi più: le mani si intrecciano da sole.",
     "gio": [
      2,
      2
@@ -967,6 +1022,7 @@ const CATALOGO = [
     "nome": "In punta di piedi",
     "come": "Mosca cieca",
     "dice": "Uno cammina a occhi chiusi, l'altro lo guida a voce",
+    "testo": "Gioco di fiducia. Chi cammina ha gli occhi chiusi e segue la voce dell'altro, senza urtare niente fino al letto.",
     "gio": [
      2,
      2
@@ -985,6 +1041,7 @@ const CATALOGO = [
     "nome": "Romanzo a quattro mani",
     "come": "Mad Libs",
     "dice": "Parole a caso dentro una storia da leggere ad alta voce",
+    "testo": "Gioco per ridere. Scrivete parole a caso senza sapere a che cosa servono, poi leggete la storia assurda che ne esce.",
     "gio": [
      2,
      2
@@ -1003,6 +1060,7 @@ const CATALOGO = [
     "nome": "L'ultimo cioccolatino",
     "come": "Azul",
     "dice": "Pesca tutti gli uguali e riempi la scatola più bella",
+    "testo": "Gioco di strategia. Prendi da un vassoio tutti i cioccolatini uguali e completa le righe della tua scatola, senza farne avanzare.",
     "gio": [
      2,
      2
@@ -1021,6 +1079,7 @@ const CATALOGO = [
     "nome": "Tira vento",
     "come": "Tria",
     "dice": "Tre pedine in fila fanno mulino, e il mulino ne porta via una",
+    "testo": "Gioco antico di pedine. Ogni volta che ne metti tre in fila ne porti via una all'altro.",
     "gio": [
      2,
      2
@@ -1039,6 +1098,7 @@ const CATALOGO = [
     "nome": "Ce l'hai in fronte",
     "come": "Heads Up!",
     "dice": "Telefono in fronte: l'altro racconta, mima o fa i rumori",
+    "testo": "Indovina la parola che hai in fronte. Tu non la vedi: l'altro la racconta, la mima o ne fa i rumori prima che finisca il tempo.",
     "gio": [
      2,
      2
@@ -1056,6 +1116,7 @@ const CATALOGO = [
     "tinta": "#0d5f4e",
     "nome": "Capolavoro!",
     "dice": "Guardate un quadro pochi secondi e rifatelo a memoria",
+    "testo": "Gioco di memoria e disegno. Guardate un quadro per pochi secondi, poi lo rifate col dito. Il gioco dà il voto alla somiglianza.",
     "gio": [
      2,
      2
@@ -1074,6 +1135,7 @@ const CATALOGO = [
     "nome": "Sì, chef!",
     "come": "Spaceteam",
     "dice": "Telefono in mezzo: l'ordine lo leggi tu, il comando ce l'ha l'altro",
+    "testo": "Gioco frenetico, in squadra. Ti arriva un ordine da leggere a voce alta, ma il comando giusto ce l'ha quasi sempre l'altro.",
     "gio": [
      2,
      2
@@ -1092,6 +1154,7 @@ const CATALOGO = [
     "nome": "Borghi e colline",
     "come": "Carcassonne",
     "dice": "Accosta le tessere e prenditi strade, borghi e abbazie",
+    "testo": "Gioco di tessere. Costruite un paesaggio di borghi, strade e campi, e ci mettete i segnalini per fare punti quando un pezzo si chiude.",
     "gio": [
      2,
      2
@@ -1110,6 +1173,7 @@ const CATALOGO = [
     "nome": "In carrozza!",
     "come": "Ticket to Ride",
     "dice": "Prenditi i binari fra le città d'Italia e completa i biglietti",
+    "testo": "Gioco di treni e carte. Raccogli carte dello stesso colore, prendi i binari fra le città d'Italia e unisci quelle scritte sui tuoi biglietti.",
     "gio": [
      2,
      2
@@ -1121,6 +1185,99 @@ const CATALOGO = [
     ],
     "dal": "2026-12-25",
     "url": "app/incarrozza/"
+   },
+   {
+    "id": "classificabuio",
+    "tinta": "#2b0f54",
+    "nome": "Classifica al buio",
+    "dice": "Top 5 e top 10 senza sapere che cosa arriva dopo",
+    "testo": "Gioco di scelte e discussioni. Le cose da mettere in classifica arrivano una alla volta, e ogni posto che dai non si cambia più.",
+    "primo": true,
+    "gio": [
+     2,
+     2
+    ],
+    "min": 8,
+    "voglia": [
+     "parlare",
+     "ridere"
+    ],
+    "dal": "2026-12-30",
+    "url": "app/classificabuio/"
+   },
+   {
+    "id": "bandierine",
+    "tinta": "#5cc9de",
+    "nome": "Bandierine",
+    "come": "Red flag, green flag",
+    "dice": "Bandiera rossa o verde? Voto segreto, poi si scopre",
+    "testo": "Gioco di domande. Leggete come si comporta qualcuno e votate di nascosto: bandiera rossa, che fa scappare, o verde, che piace?",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 6,
+    "voglia": [
+     "parlare",
+     "ridere"
+    ],
+    "dal": "2026-12-30",
+    "url": "app/bandierine/"
+   },
+   {
+    "id": "schiena",
+    "tinta": "#0f5f55",
+    "nome": "Sulla schiena",
+    "dice": "Un dito disegna sulla schiena, l'altro lo rifà qui",
+    "testo": "Gioco tenero di disegno. Uno disegna col dito sulla schiena dell'altro, che prova a rifare sul telefono quello che ha sentito.",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 8,
+    "voglia": [
+     "ridere",
+     "calma"
+    ],
+    "dal": "2026-12-30",
+    "url": "app/schiena/"
+   },
+   {
+    "id": "iltram",
+    "tinta": "#ff9db5",
+    "nome": "Il tram",
+    "come": "Absurd Trolley Problems",
+    "dice": "Tiri la leva o no? E l'altro indovina che cosa hai fatto",
+    "testo": "Un tram senza freni, due binari e due cose assurde che stanno per finire male. Scegli di nascosto se tirare la leva, e l'altra persona deve indovinare che cosa hai fatto.",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 8,
+    "voglia": [
+     "ridere",
+     "parlare"
+    ],
+    "dal": "2026-12-30",
+    "url": "app/iltram/"
+   },
+   {
+    "id": "quantisoldi",
+    "tinta": "#0b6e4f",
+    "nome": "Per quanti soldi?",
+    "dice": "Lo faresti? E per quale cifra? L'altro la indovina",
+    "testo": "Arriva una proposta assurda, tipo niente pizza per un anno. Uno decide di nascosto per quanti soldi la accetterebbe, l'altro prova a indovinare la cifra.",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 8,
+    "voglia": [
+     "parlare",
+     "ridere"
+    ],
+    "dal": "2026-12-30",
+    "url": "app/quantisoldi/"
    }
   ]
  },
@@ -1134,6 +1291,7 @@ const CATALOGO = [
     "nome": "Non si dice!",
     "come": "Tabù",
     "dice": "Una parola da indovinare, cinque vietate",
+    "testo": "Gioco di parole a squadre. Fai indovinare la parola grande senza dire le cinque scritte sotto, prima che finisca il tempo.",
     "gio": [
      3,
      20
@@ -1151,6 +1309,7 @@ const CATALOGO = [
     "nome": "Punta il dito",
     "come": "Most Likely To",
     "dice": "Chi di voi lo farebbe davvero?",
+    "testo": "Gioco per ridere. Si legge una domanda e al tre tutti indicano la persona più adatta. Chi si prende più dita, paga.",
     "gio": [
      4,
      20
@@ -1168,6 +1327,7 @@ const CATALOGO = [
     "nome": "Ancora un passo",
     "come": "Diamant",
     "dice": "Gatti archeologi: avanti o fuori?",
+    "testo": "Gioco di fortuna e coraggio. Entrate in una tomba piena di gemme: a ogni passo decidi se andare avanti o scappare col bottino.",
     "gio": [
      3,
      10
@@ -1185,6 +1345,7 @@ const CATALOGO = [
     "nome": "Frasi fatte",
     "come": "Cards Against Humanity",
     "dice": "Completa la frase nel modo peggiore, da 3 a 10",
+    "testo": "Gioco per ridere. C'è una frase con un buco e tu scegli la carta più assurda per riempirlo. Vince la risposta che piace di più.",
     "gio": [
      3,
      10
@@ -1202,6 +1363,7 @@ const CATALOGO = [
     "corto": "Il palio",
     "come": "Camel Up",
     "dice": "Corsa lentissima e scommesse furibonde, da 2 a 8",
+    "testo": "Gioco di corsa e scommesse. Le lumache avanzano pianissimo e si salgono in groppa: tu punti su chi arriverà davanti.",
     "gio": [
      2,
      8
@@ -1219,6 +1381,7 @@ const CATALOGO = [
     "nome": "Regalo riciclato",
     "come": "Cockroach Poker",
     "dice": "Rifila i regali brutti agli altri, mentendo con dolcezza, da 3 a 8",
+    "testo": "Gioco di bluff. Porti un regalo a qualcuno e dici che cos'è: può crederti, non crederti o rifilarlo a un altro.",
     "gio": [
      3,
      8
@@ -1235,6 +1398,7 @@ const CATALOGO = [
     "nome": "Sogni in tasca",
     "come": "Dixit",
     "dice": "Carte ad acquerello e indizi misteriosi, da 3 a 10",
+    "testo": "Gioco di fantasia. Dai un indizio misterioso su una carta dipinta e gli altri devono riconoscerla, ma non tutti, se no non fai punti.",
     "gio": [
      3,
      10
@@ -1252,6 +1416,7 @@ const CATALOGO = [
     "nome": "Avaria!",
     "come": "The Resistance",
     "dice": "Missioni spaziali e alieni travestiti",
+    "testo": "Gioco di ruoli segreti. Siete su un'astronave e fra voi ci sono alieni travestiti: scegliete le squadre, discutete e scoprite chi sabota.",
     "gio": [
      5,
      10
@@ -1268,6 +1433,7 @@ const CATALOGO = [
     "nome": "A occhio e croce",
     "come": "Wits & Wagers",
     "dice": "Stime, scommesse e pomodori",
+    "testo": "Gioco di stime e scommesse. Nessuno sa il numero esatto: ognuno prova a occhio, poi puntate sulla stima che vi convince di più.",
     "gio": [
      3,
      14
@@ -1285,6 +1451,7 @@ const CATALOGO = [
     "nome": "Il falsario",
     "come": "Fake Artist",
     "dice": "Un quadro a più mani, e un impostore",
+    "testo": "Gioco di disegno e sospetti. Dipingete lo stesso quadro un tratto a testa, ma uno di voi non sa che cosa sia. Trovatelo.",
     "gio": [
      3,
      10
@@ -1303,6 +1470,7 @@ const CATALOGO = [
     "corto": "Da dichiarare",
     "come": "Sheriff of Nottingham",
     "dice": "Cosa c'è davvero nella valigia?",
+    "testo": "Gioco di bluff. Metti gli oggetti in valigia, dichiari solo cose innocenti e speri che chi fa la dogana non ti faccia aprire.",
     "gio": [
      3,
      8
@@ -1318,6 +1486,7 @@ const CATALOGO = [
     "tinta": "#ece2cd",
     "nome": "L'alibi",
     "dice": "Due sospettati, le stesse domande",
+    "testo": "Gioco di interrogatori. I sospettati hanno un minuto per inventarsi un alibi, poi rispondono separati alle stesse domande.",
     "gio": [
      3,
      10
@@ -1335,6 +1504,7 @@ const CATALOGO = [
     "nome": "Al lupo!",
     "come": "Lupus in Fabula",
     "dice": "Di notte i lupi, di giorno i sospetti",
+    "testo": "Gioco di ruoli e sospetti. Di notte i lupi scelgono una vittima, di giorno il paese discute e manda via qualcuno. Il telefono racconta tutto.",
     "gio": [
      4,
      16
@@ -1352,6 +1522,7 @@ const CATALOGO = [
     "nome": "Il gregge",
     "come": "Herd Mentality",
     "dice": "Rispondi come gli altri, o sei la pecora nera",
+    "testo": "Gioco sulla testa degli altri. Non conta la risposta giusta, conta quella che daranno tutti: chi resta da solo prende la pecora nera.",
     "gio": [
      4,
      20
@@ -1368,6 +1539,7 @@ const CATALOGO = [
     "nome": "In bottiglia",
     "come": "Just One",
     "dice": "Un indizio a testa, e guai a chi copia",
+    "testo": "Gioco di parole, tutti insieme. Date un indizio a testa per far indovinare la parola, ma quelli uguali affondano.",
     "gio": [
      3,
      8
@@ -1385,6 +1557,7 @@ const CATALOGO = [
     "nome": "Che tinta!",
     "come": "Hues and Cues",
     "dice": "Una parola per far trovare un colore",
+    "testo": "Gioco di intesa. Uno vede un colore segreto e lo racconta con una parola: gli altri mettono il segnalino dove pensano che sia.",
     "gio": [
      3,
      10
@@ -1401,6 +1574,7 @@ const CATALOGO = [
     "nome": "Chi è il gatto?",
     "come": "L'impostore",
     "dice": "Qualcuno a cena non sa la parola segreta",
+    "testo": "Gioco di parole e sospetti. Tutti sanno la parola segreta tranne il gatto: a turno dite un indizio, poi votate chi secondo voi finge.",
     "gio": [
      3,
      12
@@ -1418,6 +1592,7 @@ const CATALOGO = [
     "nome": "Sintonia",
     "come": "Wavelength",
     "dice": "Un indizio per trovare la stazione giusta",
+    "testo": "Gioco di intesa. Con un esempio fai capire in che punto sta la stazione fra due opposti, come caldo e freddo; il gruppo gira la manopola.",
     "gio": [
      2,
      12
@@ -1435,6 +1610,7 @@ const CATALOGO = [
     "nome": "La moka",
     "come": "Passa la bomba",
     "dice": "Dite una cosa e passate il telefono",
+    "testo": "Gioco di velocità. Dici una cosa sul tema e passi il telefono in fretta: chi ce l'ha in mano quando esce il caffè si macchia.",
     "gio": [
      2,
      12
@@ -1451,6 +1627,7 @@ const CATALOGO = [
     "nome": "Acqua in bocca",
     "come": "Tabù",
     "dice": "Fai indovinare senza dire le parole vietate",
+    "testo": "Gioco di parole a squadre. Fai indovinare più parole che puoi senza dire quelle vietate, mentre l'acqua sale.",
     "gio": [
      4,
      20
@@ -1467,6 +1644,7 @@ const CATALOGO = [
     "nome": "Telefono senza fili",
     "come": "Telestrations",
     "dice": "Si disegna, si indovina, si ridisegna",
+    "testo": "Gioco di disegno per ridere. Uno disegna una frase, il prossimo scrive che cosa vede, quello dopo lo ridisegna. Alla fine si guarda che pasticcio è uscito.",
     "gio": [
      3,
      12
@@ -1483,6 +1661,7 @@ const CATALOGO = [
     "nome": "Il cappello",
     "come": "Time's Up!",
     "dice": "Gli stessi biglietti in tre giri",
+    "testo": "Gioco a squadre in tre giri con gli stessi biglietti: prima si descrive, poi si dice una parola sola, infine si mima.",
     "gio": [
      4,
      20
@@ -1500,6 +1679,7 @@ const CATALOGO = [
     "corto": "Dizionario bugiardo",
     "come": "Balderdash",
     "dice": "Parole rare vere, definizioni inventate",
+    "testo": "Gioco di parole e bluff. Esce una parola rarissima e ognuno inventa una definizione credibile: bisogna trovare quella vera.",
     "gio": [
      3,
      10
@@ -1517,6 +1697,7 @@ const CATALOGO = [
     "nome": "Scarabocchio",
     "come": "Pictionary",
     "dice": "Uno disegna, gli altri indovinano",
+    "testo": "Gioco di disegno. Uno guarda la parola e la disegna col dito, gli altri devono indovinarla prima che finisca il tempo.",
     "gio": [
      3,
      20
@@ -1533,6 +1714,7 @@ const CATALOGO = [
     "nome": "Parole in incognito",
     "come": "Nomi in codice",
     "dice": "Un indizio solo, e attenti al cane",
+    "testo": "Gioco di parole a squadre. Il capo dice una parola sola e la squadra deve capire quali toccare sul tavolo. Se tocca il cane, sono guai.",
     "gio": [
      4,
      20
@@ -1555,6 +1737,7 @@ const CATALOGO = [
     "nome": "Vado a fondo",
     "come": "Krillion",
     "dice": "Più la risposta è rara, più il gatto scende nel mare",
+    "testo": "Quiz sulle risposte rare. Ti chiede, per esempio, un animale: vanno bene tutti, ma quelli a cui non pensa nessuno ti portano più giù nel mare.",
     "gio": [
      1,
      8
@@ -1573,6 +1756,7 @@ const CATALOGO = [
     "nome": "Pastina",
     "come": "Wordle",
     "dice": "La parola nascosta nel brodo, in sei cucchiaiate",
+    "testo": "Gioco di parole. Trova la parola nascosta in sei tentativi: i colori ti dicono quali lettere ci sono e se sono al posto giusto.",
     "gio": [
      1,
      1
@@ -1591,6 +1775,7 @@ const CATALOGO = [
     "nome": "Che c'entra?",
     "come": "Connections",
     "dice": "Sedici calamite sul frigo, quattro gruppi da trovare",
+    "testo": "Gioco di parole e logica. Sul frigo ci sono sedici parole: dividile in quattro gruppi che hanno qualcosa in comune.",
     "gio": [
      1,
      1
@@ -1614,6 +1799,7 @@ const CATALOGO = [
     "nome": "Linea libera",
     "come": "Arrows Puzzle Escape",
     "dice": "Treni incastrati: tocca quelli che possono uscire",
+    "testo": "Rompicapo. I treni sono incastrati e ognuno esce solo dritto: trova l'ordine giusto per liberarli senza tamponare.",
     "gio": [
      1,
      2
@@ -1632,6 +1818,7 @@ const CATALOGO = [
     "nome": "Su misura",
     "come": "Size It Up",
     "dice": "Allarga o stringi la sagoma finché è a grandezza vera",
+    "testo": "Gioco a occhio. Allarga o stringi una sagoma finché ti sembra della misura vera rispetto all'altra. Più ci vai vicino, più punti fai.",
     "gio": [
      1,
      8
@@ -1651,6 +1838,7 @@ const CATALOGO = [
     "corto": "Gatto per cuscino",
     "come": "Queens",
     "dice": "Un gatto per riga, colonna e cuscino, mai vicini",
+    "testo": "Rompicapo di logica. Metti un gatto solo in ogni riga, in ogni colonna e su ogni cuscino colorato, senza farli toccare.",
     "gio": [
      1,
      2
@@ -1669,6 +1857,7 @@ const CATALOGO = [
     "nome": "Maioliche",
     "come": "Block Blast",
     "dice": "Incastra le mattonelle e svuota la parete",
+    "testo": "Gioco di incastri. Metti i pezzi sulla parete e completa righe e colonne per farle sparire, finché c'è posto.",
     "gio": [
      1,
      2
@@ -1687,6 +1876,7 @@ const CATALOGO = [
     "nome": "Punto croce",
     "come": "Nonogram",
     "dice": "I numeri dicono dove ricamare, poi esce il disegno",
+    "testo": "Rompicapo di logica. I numeri dicono quanti punti ricamare in ogni riga e colonna: alla fine viene fuori un disegno.",
     "gio": [
      1,
      2
@@ -1705,6 +1895,7 @@ const CATALOGO = [
     "nome": "Ancora un goccio",
     "come": "Water Sort",
     "dice": "Travasa i colori finché ogni bicchiere ne ha uno solo",
+    "testo": "Rompicapo di colori. Travasa le bevande da un bicchiere all'altro finché ognuno contiene un colore solo.",
     "gio": [
      1,
      2
@@ -1723,6 +1914,7 @@ const CATALOGO = [
     "nome": "Nove in riga",
     "come": "Sudoku",
     "dice": "Sudoku sul quaderno, a gabbie, tascabile o in due",
+    "testo": "Il sudoku. Metti i numeri in modo che non si ripetano nelle righe, nelle colonne e nei riquadri. Ci sono anche versioni più piccole e a gabbie.",
     "gio": [
      1,
      2
@@ -1741,6 +1933,7 @@ const CATALOGO = [
     "nome": "Porta fortuna",
     "come": "Campo minato",
     "dice": "Attraversa il parco senza pestare le sorprese dei cani",
+    "testo": "Gioco di logica. Attraversi il parco casella per casella: i numeri dicono quante sorprese dei cani ci sono intorno. Non pestarle.",
     "gio": [
      1,
      2
@@ -1759,6 +1952,7 @@ const CATALOGO = [
     "nome": "Doppia fila",
     "come": "Rush Hour",
     "dice": "Sposta i mezzi e libera la tua macchina",
+    "testo": "Rompicapo. La tua macchina è bloccata nel parcheggio: sposta gli altri mezzi avanti e indietro finché può uscire.",
     "gio": [
      1,
      2
@@ -1777,6 +1971,7 @@ const CATALOGO = [
     "nome": "Tutti a bordo",
     "come": "Mini Metro",
     "dice": "Traccia le linee dei battelli fra le isole",
+    "testo": "Gioco di organizzazione. Traccia le linee dei battelli fra le isole e porta i passeggeri dove vogliono, prima che i moli si riempiano.",
     "gio": [
      1,
      1
@@ -1795,6 +1990,7 @@ const CATALOGO = [
     "nome": "Martorana",
     "come": "Candy Crush",
     "dice": "Tre frutti in fila su sessanta vassoi",
+    "testo": "Gioco di abbinamenti. Scambia due frutti vicini e mettine tre uguali in fila per farli sparire e completare il vassoio.",
     "gio": [
      1,
      1
@@ -1819,6 +2015,7 @@ const CATALOGO = [
     "nome": "Ronaldo the GOAT",
     "come": "Rigori",
     "dice": "Rigori, punizioni e parate da campioni",
+    "testo": "Gioco di calcio. Tiri rigori e punizioni, e poi vai in porta a parare. C'è anche una coppa da vincere.",
     "gio": [
      1,
      2
@@ -1835,6 +2032,7 @@ const CATALOGO = [
     "nome": "Solo rete",
     "come": "Basket",
     "dice": "Gara da tre, uno contro uno e schiacciate",
+    "testo": "Gioco di basket. Gara da tre, uno contro uno, schiacciate e tiri all'ultimo secondo sul campetto.",
     "gio": [
      1,
      1
@@ -1851,6 +2049,7 @@ const CATALOGO = [
     "nome": "Celo, manca",
     "come": "Palleggi",
     "dice": "Palleggi e trucchi per finire l'album",
+    "testo": "Gioco di ritmo. Tieni su il pallone a tempo, fai i trucchi e guadagna le figurine per finire l'album.",
     "gio": [
      1,
      2
@@ -1867,6 +2066,7 @@ const CATALOGO = [
     "nome": "In buca",
     "come": "Minigolf",
     "dice": "Minigolf in Abruzzo, da uno a sei",
+    "testo": "Minigolf fra mare e montagna. Tira col dito e manda la pallina in buca con meno colpi possibile, fra ostacoli e dispetti.",
     "gio": [
      1,
      6
@@ -1883,6 +2083,7 @@ const CATALOGO = [
     "nome": "Tutti giù",
     "come": "Bowling",
     "dice": "Bowling coi birilli impauriti, da uno a sei",
+    "testo": "Bowling coi birilli impauriti. Lancia la boccia e cerca lo strike, oppure prova i turni matti con ghiaccio, vento e bocce giganti.",
     "gio": [
      1,
      6
@@ -1899,6 +2100,7 @@ const CATALOGO = [
     "nome": "Gesso",
     "come": "Biliardo",
     "dice": "Biliardo del bar, da uno a sei",
+    "testo": "Biliardo in tre dimensioni. Prendi la mira, scegli la forza e manda le palle in buca.",
     "gio": [
      1,
      6
@@ -1915,6 +2117,7 @@ const CATALOGO = [
     "nome": "Centottanta",
     "come": "Freccette",
     "dice": "Freccette di carta, da uno a sei",
+    "testo": "Freccette di carta. Lancia col dito e scegli il gioco: scendere da 301 a zero, il cricket, il giro dell'orologio e altri.",
     "gio": [
      1,
      6
@@ -1931,6 +2134,7 @@ const CATALOGO = [
     "nome": "Vietato rullare",
     "come": "Biliardino",
     "dice": "Biliardino sulla spiaggia, in due o in quattro",
+    "testo": "Il biliardino della spiaggia. Muovi le stecche col dito, tira e para. Come dice il cartello, vietato rullare.",
     "gio": [
      2,
      4
@@ -1947,6 +2151,7 @@ const CATALOGO = [
     "nome": "Ti spiazzo",
     "come": "Ping pong",
     "dice": "Ping pong sul laghetto, telefono in mezzo",
+    "testo": "Ping pong veloce, col telefono in mezzo. Rispondi alla pallina e metti in difficoltà chi hai davanti.",
     "gio": [
      1,
      8
@@ -1963,6 +2168,7 @@ const CATALOGO = [
     "nome": "Disco volante",
     "come": "Air hockey",
     "dice": "Hockey da tavolo in due, telefono in mezzo",
+    "testo": "Hockey da tavolo. Colpisci il disco col dito e mandalo nella porta dall'altra parte. Con le sorprese succede di tutto.",
     "gio": [
      1,
      8
@@ -1979,6 +2185,7 @@ const CATALOGO = [
     "nome": "Fuoriclasse",
     "come": "Calcio coi tappi",
     "dice": "Il calcio coi tappi sul banco di scuola",
+    "testo": "Calcio coi tappi sul banco di scuola. Tira i tappi col dito e segna fra righelli, gomme e quaderni.",
     "gio": [
      1,
      6
@@ -1995,6 +2202,7 @@ const CATALOGO = [
     "nome": "Boccio io!",
     "come": "Bocce",
     "dice": "Bocce in piazza, tutte di plastilina",
+    "testo": "Le bocce in piazza, fatte di plastilina. Tira il più vicino possibile al pallino, o manda via la boccia degli altri.",
     "gio": [
      1,
      6
@@ -2011,6 +2219,7 @@ const CATALOGO = [
     "nome": "Ramazza!",
     "come": "Curling",
     "dice": "Curling di lana: uno tira, uno spazza",
+    "testo": "Curling con le pietre di lana. Fai scivolare la pietra sul ghiaccio e spazza col dito per farla arrivare più lontano.",
     "gio": [
      1,
      6
@@ -2033,6 +2242,7 @@ const CATALOGO = [
     "nome": "Ne mancano undici",
     "come": "Missing 11",
     "dice": "Una partita famosa, undici nomi da ritrovare",
+    "testo": "Quiz di calcio. C'è una partita famosa e devi scrivere i cognomi degli undici in campo, aiutandoti con le lettere colorate.",
     "gio": [
      1,
      2
@@ -2049,6 +2259,7 @@ const CATALOGO = [
     "nome": "Arrivi e partenze",
     "come": "Career Path",
     "dice": "Tutti i trasferimenti di un calciatore: chi è?",
+    "testo": "Quiz di calcio. Vedi le squadre in cui ha giocato un calciatore, con gli anni, e devi capire chi è.",
     "gio": [
      1,
      1
@@ -2065,6 +2276,7 @@ const CATALOGO = [
     "nome": "E questo chi è?",
     "come": "Who Are Ya?",
     "dice": "Ruolo, squadra, nazione: ricostruisci il calciatore",
+    "testo": "Quiz di calcio. Provi un nome e scopri che cosa ha in comune col calciatore misterioso: ruolo, squadra, nazione, età.",
     "gio": [
      1,
      1
@@ -2081,6 +2293,7 @@ const CATALOGO = [
     "nome": "Incrocio dei pali",
     "come": "Tiki Taka Toe",
     "dice": "Un calciatore per ogni incrocio della porta",
+    "testo": "Quiz di calcio. A ogni casella serve un calciatore che vada bene per la squadra a sinistra e per quella in alto.",
     "gio": [
      1,
      2
@@ -2098,6 +2311,7 @@ const CATALOGO = [
     "nome": "Dimmi con chi giochi",
     "corto": "Con chi giochi",
     "dice": "Indovina il calciatore dai suoi compagni",
+    "testo": "Quiz di calcio. Apri gli armadietti: dentro ci sono i compagni di squadra del calciatore misterioso. Chi è?",
     "gio": [
      1,
      1
@@ -2114,6 +2328,7 @@ const CATALOGO = [
     "nome": "Via le ragnatele",
     "come": "Top Binz",
     "dice": "Il calciatore che nessuno ricorda va all'incrocio",
+    "testo": "Quiz di calcio sui nomi dimenticati. Chiede, per esempio, uno che ha giocato nel Milan: più il nome è raro, più il tiro è bello.",
     "gio": [
      1,
      8
@@ -2138,6 +2353,7 @@ const CATALOGO = [
     "nome": "Prima o dopo?",
     "come": "Timeline",
     "dice": "Un anno, un fatto: è successo prima o dopo?",
+    "testo": "Quiz di storia. Vedi un anno e un fatto vero: è successo prima o dopo? Poi il timbro svela la data.",
     "gio": [
      1,
      8
@@ -2153,6 +2369,7 @@ const CATALOGO = [
     "tinta": "#f2b430",
     "nome": "Che anno era?",
     "dice": "Quattro indizi per trovare l'anno",
+    "testo": "Quiz di storia. Quattro fatti dello stesso anno, dal più difficile al più facile: capisci quale anno era.",
     "gio": [
      1,
      8
@@ -2168,6 +2385,7 @@ const CATALOGO = [
     "tinta": "#5a4691",
     "nome": "Si sono incrociati?",
     "dice": "Due personaggi: erano vivi insieme?",
+    "testo": "Quiz di storia. Due personaggi famosi di epoche qualsiasi: sono stati vivi nello stesso momento oppure no?",
     "gio": [
      1,
      8
@@ -2184,6 +2402,7 @@ const CATALOGO = [
     "nome": "Dove sta?",
     "come": "GeoGuessr",
     "dice": "Metti lo spillo sulla carta muta",
+    "testo": "Quiz di geografia. Leggi il nome di un posto e tocca il punto giusto su una carta senza scritte.",
     "gio": [
      1,
      8
@@ -2199,6 +2418,7 @@ const CATALOGO = [
     "tinta": "#1e7a50",
     "nome": "Che Paese è?",
     "dice": "Sagome, bandiere e capitali",
+    "testo": "Quiz di geografia. Riconosci i Paesi dalla sagoma, dalla bandiera o dalla capitale. Più vai avanti, più si fanno rari.",
     "gio": [
      1,
      8
@@ -2214,6 +2434,7 @@ const CATALOGO = [
     "tinta": "#f29bb2",
     "nome": "Chi è più grande?",
     "dice": "Due Paesi, uno solo è il più grande",
+    "testo": "Quiz di geografia. Due Paesi disegnati grandi uguali: quale ha più territorio, o più abitanti?",
     "gio": [
      1,
      8
@@ -2236,6 +2457,7 @@ const CATALOGO = [
     "nome": "Giallo tascabile",
     "come": "Murdle",
     "dice": "Sessanta casi: chi, con che cosa e dove?",
+    "testo": "Un giallo di logica. Con gli indizi e il taccuino capisci chi è stato, con che cosa e dove. Sessanta casi.",
     "gio": [
      1,
      2
@@ -2254,6 +2476,7 @@ const CATALOGO = [
     "corto": "Palazzo sospetto",
     "come": "Clues by Sam",
     "dice": "Venti inquilini alla finestra: chi è stato?",
+    "testo": "Un giallo di logica. Venti inquilini alla finestra: ognuno che scopri ti dice qualcosa sui vicini, finché sai chi è colpevole.",
     "gio": [
      1,
      2
@@ -2272,6 +2495,7 @@ const CATALOGO = [
     "corto": "Porta chiusa",
     "come": "Escape room",
     "dice": "Cinque stanze da cui scappare, codici sempre nuovi",
+    "testo": "Stanze da cui scappare. Tocca gli oggetti, raccogli quello che serve, trova i codici e apri la porta.",
     "gio": [
      1,
      2
@@ -2289,6 +2513,7 @@ const CATALOGO = [
     "nome": "Qui non torna",
     "come": "Ace Attorney",
     "dice": "Trova la bugia, smentiscila con la prova, prendi il colpevole",
+    "testo": "Un giallo di bugie. Leggi i racconti dei testimoni, trova la frase falsa e smontala con la prova giusta.",
     "gio": [
      1,
      8
@@ -2306,6 +2531,7 @@ const CATALOGO = [
     "tinta": "#12908c",
     "nome": "Testimone oculare",
     "dice": "Guarda la scena per pochi secondi, poi ricorda tutto",
+    "testo": "Gioco di memoria. Guardi una scena per pochi secondi, poi rispondi alle domande o trovi che cosa è cambiato.",
     "gio": [
      1,
      8
@@ -2324,6 +2550,7 @@ const CATALOGO = [
     "nome": "Lettere anonime",
     "come": "Cryptogram",
     "dice": "Messaggi in codice e un colpevole da trovare",
+    "testo": "Gioco di codici. A ogni numero corrisponde una lettera: decifra i messaggi e scopri chi li ha scritti.",
     "gio": [
      1,
      2
@@ -2341,6 +2568,7 @@ const CATALOGO = [
     "tinta": "#c79a62",
     "nome": "Udienza alle nove",
     "dice": "Il giudice sei tu: 18 processi, prove e bugie da smontare",
+    "testo": "Gioco di indagine in tribunale. Il giudice sei tu: esamini le prove, fai domande, trovi chi mente e decidi la sentenza.",
     "gio": [
      1,
      1
@@ -2358,6 +2586,7 @@ const CATALOGO = [
     "nome": "L'altra riva",
     "come": "Papers, Please",
     "dice": "Sportello del traghetto di Caronte: chi sale e chi resta?",
+    "testo": "Gioco di controlli e di storie. Lavori allo sportello del traghetto di Caronte: confronti i documenti e decidi chi può salire.",
     "gio": [
      1,
      1
@@ -2375,6 +2604,7 @@ const CATALOGO = [
     "nome": "Sono io",
     "come": "That's Not My Neighbor",
     "dice": "Bussano al rifugio: chi è vero e chi è una copia?",
+    "testo": "Gioco di mistero, un po' da brividi. Bussano al rifugio nella bufera: confronti faccia e racconti col quaderno e decidi a chi aprire.",
     "gio": [
      1,
      1
@@ -2398,6 +2628,7 @@ const CATALOGO = [
     "tinta": "#bca6ff",
     "nome": "Santa pazienza",
     "dice": "Quattro solitari, anche in due sulla stessa mano",
+    "testo": "Solitari con le carte. Ce ne sono quattro, dal più classico alle scale lunghe, da fare con calma.",
     "gio": [
      1,
      2
@@ -2417,6 +2648,7 @@ const CATALOGO = [
     "corto": "Panettone",
     "come": "tombola, sette e mezzo",
     "dice": "Tombola, sette e mezzo e mercante in fiera",
+    "testo": "I giochi delle feste. Il telefono estrae i numeri della tombola, dà le carte del sette e mezzo e tiene il mercante in fiera.",
     "gio": [
      1,
      8
@@ -2435,6 +2667,7 @@ const CATALOGO = [
     "nome": "Sbanca!",
     "come": "Balatro",
     "dice": "Combinazioni, compari strani e una sagra da sbancare",
+    "testo": "Gioco di carte e combinazioni. Fai coppie, tris e scale per arrivare al traguardo, e fra un tavolo e l'altro prendi compari che cambiano le regole.",
     "gio": [
      1,
      1
@@ -2453,6 +2686,7 @@ const CATALOGO = [
     "nome": "Settebello",
     "come": "Scopa e briscola",
     "dice": "Scopa e briscola, da soli, in due o a coppie",
+    "testo": "Scopa e briscola con le carte italiane. Il gioco conta i punti da solo.",
     "gio": [
      1,
      2
@@ -2470,6 +2704,7 @@ const CATALOGO = [
     "nome": "Ultimo gusto",
     "come": "Uno",
     "dice": "Colori, numeri e dispetti: resta senza carte per primo",
+    "testo": "Gioco di carte veloce. Metti lo stesso gusto o lo stesso simbolo, fai dispetti agli altri e resta senza carte per primo.",
     "gio": [
      1,
      6
@@ -2488,6 +2723,7 @@ const CATALOGO = [
     "nome": "Pinella",
     "come": "Burraco",
     "dice": "Il burraco sotto l'ombrellone, da soli, a coppie o in due",
+    "testo": "Gioco di carte classico da ombrellone. Cali scale e gruppi di carte uguali, raccogli gli scarti e provi a farle lunghe.",
     "gio": [
      1,
      2
@@ -2506,6 +2742,7 @@ const CATALOGO = [
     "nome": "Chi ha il cucù?",
     "come": "Cucù",
     "dice": "Una carta a testa: la tieni o la rifili al vicino",
+    "testo": "Gioco di carte semplicissimo. Hai una carta sola: la tieni o la dai al vicino. Chi ha la più bassa perde una vita.",
     "gio": [
      1,
      8
@@ -2524,6 +2761,7 @@ const CATALOGO = [
     "nome": "Scala B",
     "come": "Slay the Spire",
     "dice": "Quindici piani di vicini da zittire a colpi di carte",
+    "testo": "Avventura con le carte. Sali piano per piano e zittisci i vicini a colpi di battute; dopo ogni vittoria il tuo mazzo cresce.",
     "gio": [
      1,
      1
@@ -2548,6 +2786,7 @@ const CATALOGO = [
     "nome": "Gomitoli",
     "come": "Suika Game",
     "dice": "Due uguali si fondono, fino al gatto acciambellato",
+    "testo": "Gioco di incastri. Lascia cadere i gomitoli: due uguali si fondono in uno più grande, fino al gatto acciambellato.",
     "gio": [
      1,
      2
@@ -2565,6 +2804,7 @@ const CATALOGO = [
     "tinta": "#2a0a33",
     "nome": "Flipper Vulcano",
     "dice": "Respingenti, bersagli e un cratere che erutta palle",
+    "testo": "Un flipper. Muovi le palette, colpisci i bersagli e apri il cratere per far eruttare tante palle insieme.",
     "gio": [
      1,
      4
@@ -2583,6 +2823,7 @@ const CATALOGO = [
     "nome": "Gallina in fuga",
     "come": "Crossy Road",
     "dice": "Un salto alla volta tra Vespe, barche e treni",
+    "testo": "Gioco di riflessi. Fai saltare la gallina fra strade, fiumi e binari e cerca di arrivare più lontano possibile.",
     "gio": [
      1,
      8
@@ -2601,6 +2842,7 @@ const CATALOGO = [
     "nome": "Giù le zampe",
     "come": "Vampire Survivors",
     "dice": "Difendi l'orto dagli animali affamati fino all'alba",
+    "testo": "Gioco di sopravvivenza. Ti muovi con un dito e gli attrezzi colpiscono da soli: resisti agli animali affamati fino all'alba.",
     "gio": [
      1,
      6
@@ -2618,6 +2860,7 @@ const CATALOGO = [
     "nome": "Giù dalla tovaglia",
     "come": "Difesa a torri",
     "dice": "Difendi il picnic dalle formiche con pepe, toast e peperoncino",
+    "testo": "Gioco di difesa. Metti pepe, toast e altri attrezzi lungo la strada per fermare le formiche prima che arrivino alla torta.",
     "gio": [
      1,
      1
@@ -2636,6 +2879,7 @@ const CATALOGO = [
     "nome": "Rompighiaccio",
     "come": "Ballz",
     "dice": "Palle di neve a rimbalzi per liberare i pinguini",
+    "testo": "Gioco di mira. Lancia una raffica di palle di neve che rimbalzano, rompi i blocchi e libera i pinguini.",
     "gio": [
      1,
      2
@@ -2654,6 +2898,7 @@ const CATALOGO = [
     "nome": "Tagliato corto",
     "come": "Fruit Ninja",
     "dice": "Affetta al volo la spesa che salta, mai le pentole",
+    "testo": "Gioco di riflessi. La spesa salta in aria e tu la affetti col dito. Le pentole, però, non vanno toccate.",
     "gio": [
      1,
      2
@@ -2672,6 +2917,7 @@ const CATALOGO = [
     "nome": "Torre di pizza",
     "come": "Stack",
     "dice": "Impila i cartoni senza far crollare la torre",
+    "testo": "Gioco di precisione. Lascia cadere i cartoni della pizza al momento giusto e tieni la torre in equilibrio.",
     "gio": [
      1,
      6
@@ -2690,6 +2936,7 @@ const CATALOGO = [
     "nome": "Punta al sette",
     "come": "Calcio virtuale",
     "dice": "Schedine e partite animate, coi gettoni finti",
+    "testo": "Schedine per finta. Scegli i risultati, punti gettoni che non valgono niente e guardi le partite animate.",
     "gio": [
      1,
      8
@@ -2708,6 +2955,7 @@ const CATALOGO = [
     "nome": "Gira e rigira",
     "come": "Crazy Time",
     "dice": "La ruota della sagra coi giochi bonus e i gettoni finti",
+    "testo": "Una ruota della fortuna da sagra. Punti gettoni finti sulle caselle e speri nei giochi bonus.",
     "gio": [
      1,
      8
@@ -2726,6 +2974,7 @@ const CATALOGO = [
     "nome": "Fascia tricolore",
     "come": "Reigns",
     "dice": "Sei sindaco di un paesino: resisti cinque anni",
+    "testo": "Gioco di scelte. Sei sindaco di un paesino: a ogni richiesta rispondi di sì o di no e tieni in equilibrio cassa, gente, decoro e nervi.",
     "gio": [
      1,
      1
@@ -2744,6 +2993,7 @@ const CATALOGO = [
     "nome": "Gatto da lancio",
     "come": "Angry Birds",
     "dice": "Fionda, gatti e castelli pieni di lumache",
+    "testo": "Gioco di mira. Tira i gatti con la fionda e fai crollare i castelli pieni di lumache. Ogni gatto ha la sua specialità.",
     "gio": [
      1,
      1
@@ -2762,6 +3012,7 @@ const CATALOGO = [
     "nome": "Luminarie",
     "come": "Peggle",
     "dice": "Una pallina che rimbalza e accende la festa di paese",
+    "testo": "Gioco di mira e rimbalzi. Lancia la pallina e accendi tutte le lampadine rosse della festa di paese.",
     "gio": [
      1,
      1
@@ -2780,6 +3031,7 @@ const CATALOGO = [
     "nome": "Briciole",
     "come": "Pac-Man",
     "dice": "Un robot aspirapolvere, quaranta case e i gatti alle calcagna",
+    "testo": "Gioco di labirinti. Guidi un robot aspirapolvere: raccogli tutte le briciole senza farti prendere dai gatti.",
     "gio": [
      1,
      1
@@ -2798,6 +3050,7 @@ const CATALOGO = [
     "nome": "Moka infinita",
     "come": "Cookie Clicker",
     "dice": "Tocca la moka: il caffè cresce anche quando chiudi",
+    "testo": "Gioco che va avanti da solo. Tocchi la moka, compri migliorie e il caffè cresce anche quando chiudi.",
     "gio": [
      1,
      1
@@ -2816,6 +3069,7 @@ const CATALOGO = [
     "nome": "Trasloco",
     "come": "Tetris",
     "dice": "Mobili che cadono: incastrali nel furgone",
+    "testo": "Gioco di incastri. I mobili cadono dall'alto: girali e riempi le file del furgone per farle partire.",
     "gio": [
      1,
      1
@@ -2833,6 +3087,7 @@ const CATALOGO = [
     "tinta": "#cf4436",
     "nome": "Alla sbarra",
     "dice": "Sei tu l'imputato: convinci il giudice e scendi sotto 50",
+    "testo": "Gioco di parlantina. Ti accusano di qualcosa di assurdo: scegli le risposte e convinci il giudice a mandarti a casa.",
     "gio": [
      1,
      10
@@ -2851,6 +3106,7 @@ const CATALOGO = [
     "nome": "Serenissimo",
     "come": "Reigns",
     "dice": "Sei il doge: ogni scelta sposta la città, che si ricorda",
+    "testo": "Gioco di scelte e di storie. Sei il doge di una città sul mare: decidi a sinistra o a destra, e la città si ricorda.",
     "gio": [
      1,
      1
@@ -2874,6 +3130,7 @@ const CATALOGO = [
     "tinta": "#5d3a28",
     "nome": "Il Solito",
     "dice": "Il tuo bar sul lungomare di Montesilvano",
+    "testo": "Gestisci il tuo bar sul lungomare. Servi al bancone, conosci i clienti abituali e fai crescere il locale con calma.",
     "gio": [
      1,
      1
@@ -2890,6 +3147,7 @@ const CATALOGO = [
     "nome": "La Forchetta di Claude",
     "corto": "La Forchetta",
     "dice": "Una catena di ristoranti in Abruzzo",
+    "testo": "Gestisci una catena di ristoranti. Cominci da un locale piccolo in Abruzzo, scegli menù e personale, poi ti allarghi.",
     "gio": [
      1,
      1
@@ -2906,6 +3164,7 @@ const CATALOGO = [
     "nome": "Mister Pescara",
     "come": "Football Manager",
     "dice": "Dalla Serie C all'Europa, con te in panchina",
+    "testo": "Gestisci una squadra di calcio. Scegli la formazione, fai mercato e decidi nei momenti importanti, dalla Serie C all'Europa.",
     "gio": [
      1,
      1
@@ -2927,6 +3186,7 @@ const CATALOGO = [
     "tinta": "#5a4336",
     "nome": "Finestre",
     "dice": "Ambienti animati che crescono ogni giorno",
+    "testo": "Schermi rilassanti da lasciare aperti. Scegli un ambiente, senti i suoi suoni e guardalo crescere un po' ogni giorno.",
     "gio": [
      1,
      2
@@ -2942,6 +3202,7 @@ const CATALOGO = [
     "tinta": "#2c3d5c",
     "nome": "Focolare",
     "dice": "Una città che cresce dal paleolitico a oggi",
+    "testo": "Una piccola città che vive da sola, dal paleolitico a oggi. Passi ogni tanto, fai un gesto e vedi che cosa è cambiato.",
     "gio": [
      1,
      1

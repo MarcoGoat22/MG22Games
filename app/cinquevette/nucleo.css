@@ -73,3 +73,4 @@ input::placeholder{color:var(--tenue)}
 @media(max-height:600px){#carta{padding-top:15px}#carta>div{gap:8px}.b{min-height:48px;font-size:17px}body{font-size:16px}h2{font-size:25px}h1{font-size:42px}.reg p{min-height:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 [data-a]{cursor:pointer;touch-action:manipulation}
+.telef{display:inline-block;width:46px;height:46px;margin:0 0 4px;fill:none;stroke:currentColor;stroke-width:2.600;stroke-linecap:round;stroke-linejoin:round}.telef g{transform-origin:24px 24px;animation:telef .7s .25s cubic-bezier(.3,1.5,.5,1) both}@keyframes telef{0%{transform:rotate(-24deg)}45%{transform:rotate(18deg)}100%{transform:none}}.tele{font-weight:700}@media(prefers-reduced-motion:reduce){.telef g{animation:none}}

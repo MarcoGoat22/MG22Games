@@ -1,0 +1,23 @@
+:root{color-scheme:light;--titoli:"Caveat Brush","Marker Felt",cursive;--peso:400;--testo:"Nunito Sans",system-ui,sans-serif;--fondo:#0f5f55;--ink:#fff1dd;--tenue:#b9ded2;--campo:#1c7a6d;--carta:#fff1dd;--carta-ink:#3a1b14;--fuoco:#ffc145;--tondo:#fff1dd;--tondo-ink:#3a1b14;--tasto:#ffc145;--tasto-ink:#3a1b14;--tasto-sotto:#ad832e;--tasto2:#0f5f55;--tasto2-ink:#fff;--tasto2-sotto:#0b473f;--fig:#0f5f55;--premio:#0f5f55;--premio-ink:#fff;}
+#carta .tenue{color:#7a5a4c}
+body{font-size:18px}h2{font-size:clamp(30px,8.600vw,38px)}h1{font-size:clamp(52px,16vw,74px);line-height:.92}.modi b,.premio b{font-size:26px}.b{font-size:19px}
+#scena{background:#0f5f55}
+.foglia{position:absolute;inset:0;margin:auto;top:58px;width:min(calc(100cqw - 32px),calc(100cqh - 74px));aspect-ratio:1;height:fit-content;background:#f3b58d;border-radius:28px;box-shadow:0 7px 0 #08413a}
+#scena{container-type:size}
+.foglia svg{display:block;width:100%;height:100%;overflow:hidden;border-radius:28px}
+.tr path{fill:none;stroke:#3a1b14;stroke-width:4.500;stroke-linecap:round;stroke-linejoin:round}
+.tr .an{stroke-dasharray:1;stroke-dashoffset:1;animation:tra 2.600s .3s linear infinite}@keyframes tra{70%,100%{stroke-dashoffset:0}}
+.parola{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(60px,20cqw,110px)/1 var(--titoli);color:#3a1b14;letter-spacing:.06em}
+.scelte{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:absolute;inset:62px 14px 14px}
+.scelte.nove{grid-template-columns:repeat(3,1fr)}
+.scelte button{background:#f3b58d;border-radius:18px;color:#3a1b14;display:grid;place-items:center;min-height:0;position:relative;padding:4px;transition:scale .1s}
+.scelte button:active{scale:.95}
+.scelte svg{position:absolute;inset:8%;width:84%;height:84%}
+.scelte b{font:400 30px/1 var(--titoli)}
+.due2{position:absolute;inset:62px 14px 14px;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:center}
+.due2 figure{margin:0;display:grid;gap:8px;text-align:center;font-weight:700}
+.due2 .q{position:relative;background:#f3b58d;border-radius:20px;aspect-ratio:1;overflow:hidden}
+.due2 .q .parola{font-size:clamp(28px,11vw,48px)}
+.due2 .q svg{width:100%;height:100%;display:block}
+.fig .foglia{top:0;width:190px}
+.scelte[style] b{font-size:46px}

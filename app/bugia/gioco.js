@@ -17,13 +17,13 @@ function turno() { // prepara la domanda e il segreto
   else { const s = x.serie[x.da], pari = s.length > 1 && s.at(-1) === s.at(-2); x.vero = pari ? 1 - s.at(-1) : caso(2); s.push(x.vero); } // mai tre volte di fila la stessa cosa
   salva(true); vai('passa');
 }
-function inizia() { S.g = { da: caso(2), pt: [0, 0], n: 0, ultimo: 0, prima: '', serie: [[], []], conta: [[0, 0], [0, 0]], meta: L().meta }; turno(); }
+function inizia() { nasce = 1; S.g = { da: caso(2), pt: [0, 0], n: 0, ultimo: 0, prima: '', serie: [[], []], conta: [[0, 0], [0, 0]], meta: L().meta }; turno(); }
 const secondi = () => g().tipo === 'lungo' ? 60 : g().tipo === 'tre' ? 45 : 30;
 
 /* ---------- schermate ---------- */
 const etichetta = () => { const s = SPECIALI[g().tipo]; return s ? `<p class="sopra">${s[0]}</p>` : ''; };
 V.home = () => ({ cl: 'home', t: '<h1>La bugia</h1><p>Uno racconta, l\'altra persona decide se crederci. Il naso dice com\'era.</p>', b: S.g ? b('riprendi', 'Riprendi') + b('prep', 'Nuova partita', 'sec') : b('prep', 'Gioca') + b('regole', 'Come si gioca', 'sec') });
-V.passa = () => { const s = SPECIALI[g().tipo]; return { t: s ? `<p class="sopra">Turno speciale</p><h2>${s[0]}</h2><p>${s[1]}</p><p class="tenue">Telefono a ${da()}. ${altro()} non guarda.</p>` : `<h2>Racconta ${da()}</h2><p class="tenue">Prendi il telefono. ${altro()} non guarda.</p>`, b: b('leggi', 'Leggi di nascosto') }; };
+V.passa = () => { const s = SPECIALI[g().tipo]; return { t: s ? `<p class="sopra">Turno speciale</p><h2>${s[0]}</h2><p>${s[1]}</p>${telA(g().da)}<p class="tenue">${altro()} non deve guardare.</p>` : `${telA(g().da)}<p class="tenue">Racconti tu. ${altro()} non deve guardare.</p>`, b: b('leggi', 'Apri') }; };
 V.segreto = () => { const x = g(); return x.tipo === 'tre' ? { t: `<p class="dom">${esc(x.q)}</p><p>Due vere e una inventata.</p><div class="verdetto b m">Mente la ${['prima', 'seconda', 'terza'][x.falsa]}</div>`, b: b('racconta', 'Ho le mie tre frasi') + b('cambia', 'Un altro tema', 'sec') }
   : { t: `<p class="dom">${esc(x.q)}</p><p>${x.vero ? 'Rispondi con la' : 'Rispondi con una'}</p><div class="verdetto ${x.vero ? '' : 'b'}">${x.vero ? 'Verità' : 'Bugia'}</div>`, b: b('racconta', 'So che cosa dire') + b('cambia', 'Un\'altra domanda', 'sec') }; };
 V.racconto = () => { const x = g(); return { t: `${etichetta()}<p class="dom">${esc(x.q)}</p><p class="tenue">${da()} risponde a voce. Poi ${altro()} prende il telefono e indaga.</p>`, b: b('indaga', `Via alle domande, ${secondi()} secondi`) }; };

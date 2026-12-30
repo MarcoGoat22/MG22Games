@@ -30,7 +30,7 @@ V.fine = () => { const x = g(); if (squadra()) { const p = x.punti; return `<h2>
 const lato = k => [0, .05, -.045, .055, -.05, .04, -.02][k] || 0;
 const gelato = (c, tr) => { const f = c.n.length, a = Math.max(0, f - 1) * .55; return `<div class="gelato ${tr && c.st === 'su' && f > 1 ? 'traballa' : ''} ${c.st === 'giu' ? 'sciolto' : ''}" style="--a:${a}deg;--t:${2.8 - f * .22}s"><img class="cono" src="img/cono.webp" alt="" style="z-index:0">${c.n.map((v, k) => `<img class="g" src="img/g${v}.webp" alt="${GUSTI[v]}, ${v}" style="--k:${k};--s:${lato(k)};z-index:${k + 1}">`).join('')}${c.n.map((v, k) => `<span class="num ${c.dop === v ? 'doppio' : ''}" style="--k:${k};--s:${lato(k)}">${v}</span>`).join('')}</div>`; };
 const extra = c => `<div class="extra">${c.panna ? '<span><img src="img/panna.webp" alt="Panna, ti salva una volta"></span>' : ''}${c.mod.map(m => `<span><img src="img/${m === 'x' ? 'salsa' : 'granella'}.webp" alt="">${m === 'x' ? '' : `<em>+${m}</em>`}</span>`).join('')}</div>`;
-function banco() { const x = g(), f = S.f, q = $('.banco');
+function banco() { const x = g(), f = fScena(), q = $('.banco');
   if (!x || f === 'home') { q.className = 'banco'; q.innerHTML = [[10, 8, 9, 3], [11, 5, 6]].map(n => `<div class="posto">${gelato({ ...vuoto(), n }, 1)}</div>`).join(''); return; }
   q.className = 'banco ' + (squadra() ? 'uno' : ''); const fin = ['conto', 'fine'].includes(f);
   q.innerHTML = x.coni.map((c, i) => `<div class="posto" data-p="${i}"><div class="scontrino ${c.st === 'giu' ? 'giu' : c.st === 'fermo' ? 'fermo' : !fin && (squadra() || i === x.di) ? 'ora' : ''}">${c.st === 'giu' ? 'Splat' : c.st === 'fermo' ? 'In cassa' : squadra() ? 'Il vostro cono' : 'Nel cono'}<b>${c.st === 'giu' ? 0 : somma(c)}</b></div>${gelato(c, !fin)}${extra(c)}</div>`).join(''); }
@@ -75,7 +75,7 @@ const spia = su => { const e = $('#spia'); if (!e || S.f !== 'spia') return; con
 carta.addEventListener('pointerdown', e => { if (e.target.closest('#spia')) spia(true); }); for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { if ($('#spia img')) spia(false); }); carta.addEventListener('contextmenu', e => e.preventDefault());
 
 const fg = (n, o = {}) => gelato({ ...vuoto(), n, ...o }, 1);
-parti({ ch: 'pallina', titoloPrep: 'Due coni, grazie', via: 'Apriamo la gelateria', colori: ['#ff8fa6', '#fbe94f', '#8fe0c0', '#7d6bd6', '#ffffff'], inizio: 'gioco', copri: { spia: 'spia' },
+parti({ ch: 'pallina', titoloPrep: 'Due coni, grazie', via: 'Apriamo la gelateria', colori: ['#ff8fa6', '#fbe94f', '#8fe0c0', '#7d6bd6', '#ffffff'], primo: x => x.di, inizio: 'gioco', copri: { spia: 'spia' },
   modi: [['classica', 'Classica', 'In sfida: palline, salse e sorprese da fare all\'altra persona.'], ['semplice', 'Solo gelato', 'In sfida: niente dispetti, solo coraggio e panna.'], ['assaggio', 'Ti fidi?', 'In sfida: chi non gioca sbircia la pallina e consiglia. Forse mente.'], ['insieme', 'Un cono in due', 'In squadra: un solo cono, si sceglie a turno. Sei coni in tutto.']],
   lib: () => ({ quota: 100, record: 0 }), nuova, scena,
   opzioni: l => l.modo === 'insieme' ? '' : `<section><h3>Si vince a</h3>${seg('quota', [[60, '60 punti'], [100, '100 punti'], [200, '200 punti']], l.quota)}</section>`,

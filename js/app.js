@@ -11,7 +11,7 @@ const CASSETTO = (() => {
   // ---------- che cosa c'è: nuovi arrivi, preferiti, gruppi ----------
   const visti = new Set(leggi('cassetto-visti', [])), OGGI = Date.now();
   const nuovo = a => !!a.dal && !visti.has(a.id) && OGGI - Date.parse(a.dal) < 21 * 864e5;
-  const freschi = new Set([...app.values()].filter(nuovo).map(a => a.id)), prima = l => [...l.filter(a => freschi.has(a.id)), ...l.filter(a => !freschi.has(a.id))]; // i nuovi davanti; l'ordine non cambia finché la pagina è aperta
+  const freschi = new Set([...app.values()].filter(nuovo).map(a => a.id)), prima = l => { const n = a => a.primo ? 0 : freschi.has(a.id) ? 1 : 2; return l.toSorted((a, b) => n(a) - n(b)); }; // i nuovi davanti; l'ordine non cambia finché la pagina è aperta
   let cari = leggi('cassetto-preferiti', []).filter(id => app.has(id));
   const gruppi = () => [...(cari.length ? [{ id: 'preferiti', nome: 'Preferiti', app: cari.map(id => app.get(id)) }] : []), ...CATALOGO.filter(g => g.app.length).map(g => ({ ...g, app: prima(g.app) }))];
   const quanti = g => { const n = g.app.length, s = ['utili', 'relax', 'preferiti'].includes(g.id); return n + (n === 1 ? (s ? ' app' : ' gioco') : s ? ' app' : ' giochi'); };
@@ -31,13 +31,12 @@ const CASSETTO = (() => {
     $('salta').innerHTML = l.map(g => `<button data-g="${g.id}">${g.nome}</button>`).join(''); qui();
   }
   // la striscia con le sezioni resta in alto mentre si scorre e segna dove si è
-  let sezione = '', salto = 0;
   function qui() {
     if (vista === 'mobile' || $('casa').hidden) return; const alto = $('salta').getBoundingClientRect().bottom + 40, v = [...document.querySelectorAll('.vano')], infondo = scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
-    const s = (performance.now() < salto && document.querySelector(`.vano[data-g="${sezione}"]`)) || (infondo ? v.at(-1) : v.findLast(e => e.getBoundingClientRect().top <= alto)) || v[0]; if (!s) return; const b = $('salta').querySelector(`[data-g="${s.dataset.g}"]`); if (b.getAttribute('aria-current')) return;
+    const s = (infondo ? v.at(-1) : v.findLast(e => e.getBoundingClientRect().top <= alto)) || v[0]; if (!s) return; const b = $('salta').querySelector(`[data-g="${s.dataset.g}"]`); if (b.getAttribute('aria-current')) return;
     $('salta').querySelector('[aria-current]')?.removeAttribute('aria-current'); b.setAttribute('aria-current', 'true'); $('salta').scrollTo({ left: b.offsetLeft - ($('salta').clientWidth - b.offsetWidth) / 2, behavior: calmo ? 'auto' : 'smooth' });
   }
-  $('salta').onclick = ev => { const g = ev.target.closest('button')?.dataset.g; if (!g) return; sezione = g; salto = performance.now() + 900; qui(); document.querySelector(`.vano[data-g="${g}"]`).scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block: 'start' }); };
+  $('salta').onclick = ev => { const g = ev.target.closest('button')?.dataset.g; if (g) location.hash = 'c-' + g; }; // ogni sezione ha la sua pagina
   let attesaQui = 0; addEventListener('scroll', () => { attesaQui ||= requestAnimationFrame(() => { attesaQui = 0; qui(); }); }, { passive: true });
   const recenti = () => { $('recenti').innerHTML = leggi('cassetto-recenti', []).filter(id => app.has(id)).slice(0, 4).map(id => icona(app.get(id))).join(''); };
   disegna(); recenti();
@@ -52,6 +51,7 @@ const CASSETTO = (() => {
   // Se la pagina è in secondo piano i movimenti si fermano: non aspettarli mai oltre la loro durata.
   const muovi = (el, passi, o) => { if (calmo || document.hidden || !el?.animate) return Promise.resolve(); const m = el.animate(passi, o); return Promise.race([m.finished.catch(() => {}), new Promise(f => setTimeout(() => { if (m.playState === 'running') m.finish(); f(); }, (o.duration || 0) + (o.delay || 0) + 90))]); };
 
+  // Nella vista con tutto in vista la stessa cosa è una pagina intera: scivola da destra e in alto ha «Indietro».
   // ---------- un cassetto che si apre: il frontale viene avanti e scende, dietro si vede il fondo coi giochi ----------
   const tiretto = $('tiretto'), fodera = tiretto.querySelector('.fodera'), frontale = tiretto.querySelector('.frontale'), velo = tiretto.querySelector('.velo');
   let aperto = null, giro = 0;
@@ -61,7 +61,7 @@ const CASSETTO = (() => {
   function riempi(g) {
     const v = tenute[g.id] || '', u = g.id === 'utili', sta = (a, k) => u ? (TEMI[a.id] || a.tema || '').split(' ').includes(k) : a.voglia.includes(k), l = v ? g.app.filter(a => sta(a, v)) : g.app;
     const ling = g.app.length < 16 || g.id === 'preferiti' ? '' : `<div class="linguette" role="group" aria-label="Mostra solo">${(u ? UTILI : LINGUETTE).filter(([k]) => !k || g.app.some(a => sta(a, k))).map(([k, t]) => `<button data-l="${k}" aria-pressed="${k === v}">${t}</button>`).join('')}</div>`;
-    fodera.innerHTML = `${ling}<div class="icone">${l.map(icona).join('')}</div>`; frontale.innerHTML = `<span class="chiude">Chiudi</span><span class="cartellino">${g.nome}</span><span class="quanti">${quanti({ ...g, app: l })}</span>${POMELLI(g.id)}`; frontale.setAttribute('aria-label', `Chiudi il cassetto ${g.nome}`);
+    fodera.innerHTML = `${ling}<div class="icone">${l.map(icona).join('')}</div>`; frontale.innerHTML = vista === 'aperti' ? `<span class="indietro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>Indietro</span><strong>${g.nome}</strong><span class="quanti">${quanti({ ...g, app: l })}</span>` : `<span class="chiude">Chiudi</span><span class="cartellino">${g.nome}</span><span class="quanti">${quanti({ ...g, app: l })}</span>${POMELLI(g.id)}`; frontale.setAttribute('aria-label', vista === 'aperti' ? `Indietro, a tutti i giochi. Ora: ${g.nome}` : `Chiudi il cassetto ${g.nome}`);
   }
   fodera.addEventListener('click', ev => {
     const b = ev.target.closest('[data-l]'); if (!b || !aperto) return; const g = gruppi().find(x => x.id === aperto), giu = fodera.querySelector('.linguette').scrollLeft;
@@ -76,7 +76,7 @@ const CASSETTO = (() => {
     if (aperto) bottone(aperto)?.classList.remove('fuori'); aperto = id; delete tenute[id]; fodera.style.height = ''; riempi(g); tiretto.hidden = false; fodera.scrollTop = 0; document.body.classList.add('tirato'); sveglia();
     tiretto.getAnimations({ subtree: true }).forEach(a => a.cancel());
     const b = bottone(id), r = b?.getBoundingClientRect(); b?.classList.add('fuori'); frontale.focus({ preventScroll: true });
-    if (!r || calmo) return;
+    if (!r || calmo) { if (!r) [fodera, frontale, velo].forEach(e => muovi(e, [{ transform: 'translateX(100%)' }, { transform: 'none' }], { duration: 320, easing: CURVA })); return; }
     const f = frontale.getBoundingClientRect(), d = fodera.getBoundingClientRect(), t = 480;
     muovi(velo, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' });
     muovi(frontale, [{ ...posa(r), easing: 'cubic-bezier(.4,0,.6,1)' }, { ...posa({ left: r.left - r.width * .025, top: r.top + 7, width: r.width * 1.05, height: r.height * 1.05 }), offset: .2, easing: 'cubic-bezier(.25,.6,.2,1)' }, posa(f)], { duration: t });
@@ -93,9 +93,10 @@ const CASSETTO = (() => {
       fodera.querySelectorAll('.icona').forEach(e => muovi(e, [{ opacity: 1 }, { opacity: 0, transform: 'translateY(16px)' }], { duration: 150, easing: 'ease-in', fill: 'forwards' }));
       muovi(velo, [{ opacity: 1 }, { opacity: 0 }], o); muovi(fodera, [{ transform: 'none' }, { transform: da2({ left: r.left, top: r.top, width: r.width, height: 8 }, d) }], o); frontale.querySelectorAll('.chiude,.quanti').forEach(e => muovi(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 90, fill: 'forwards' })); await muovi(frontale, [posa(f), posa(r)], o);
     }
+    else if (!b && !tiretto.hidden) await Promise.all([fodera, frontale, velo].map(e => muovi(e, [{ transform: 'none' }, { transform: 'translateX(100%)' }], { duration: 240, easing: VIA, fill: 'forwards' })));
     if (mio !== giro) return;
     tiretto.hidden = true; document.body.classList.remove('tirato'); document.querySelectorAll('.cass.fuori').forEach(x => x.classList.remove('fuori'));
-    if (b) { muovi(b, [{ transform: 'scale(1)' }, { transform: 'scale(.975)', offset: .4 }, { transform: 'scale(1)' }], { duration: 170, easing: 'ease-out' }); b.focus({ preventScroll: true }); }
+    if (b) { muovi(b, [{ transform: 'scale(1)' }, { transform: 'scale(.975)', offset: .4 }, { transform: 'scale(1)' }], { duration: 170, easing: 'ease-out' }); b.focus({ preventScroll: true }); } else $('salta').querySelector(`[data-g="${id}"]`)?.focus({ preventScroll: true });
   }
   const casaMia = () => { history.replaceState(null, '', '#casa'); segui(); };
   frontale.onclick = velo.onclick = casaMia;
@@ -124,12 +125,12 @@ const CASSETTO = (() => {
   $('stella').onclick = () => { if (!ora) return; cambiaStella(ora); stellina(ora); muovi($('stella').firstElementChild, [{ transform: 'scale(.6) rotate(-30deg)' }, { transform: 'scale(1.25)', offset: .55 }, { transform: 'none' }], { duration: 300, easing: 'ease-out' }); };
 
   async function apri(id) {
-    const a = app.get(id); if (!a || ora === id) return;
-    if (ora) { stacca(); CASSETTO.esce?.(); } ora = id; clearTimeout(timer); document.querySelectorAll('dialog.foglio[open]').forEach(d => d.close());
+    const a = app.get(id); if (!a || ora === id) return; const r = (da?.getClientRects().length ? da : trova(id)?.querySelector('svg'))?.getBoundingClientRect(); document.querySelectorAll('dialog.foglio[open],dialog.finestrella[open]').forEach(d => d.close()); // misurata prima di chiudere i fogli
+    if (ora) { stacca(); CASSETTO.esce?.(); } ora = id; clearTimeout(timer); 
     attesa.getAnimations?.().forEach(x => x.cancel());
     attesa.style.setProperty('--tinta', a.tinta || '#4a3125'); attesa.className = /^#[b-f]/i.test(a.tinta || '') ? 'chiara' : '';
     $('titolo').textContent = a.nome; $('dove').textContent = aperto ? gruppi().find(g => g.id === aperto)?.nome || 'Cassetto' : 'Cassetto'; $('fuori').href = a.url; $('grande').innerHTML = disegno(id); $('dice').textContent = a.dice; $('vai').hidden = true; stellina(id);
-    const r = (da || trova(id)?.querySelector('svg'))?.getBoundingClientRect(); attesa.hidden = false; CASSETTO.entra?.(id); segna(id);
+    attesa.hidden = false; CASSETTO.entra?.(id); segna(id);
     timer = setTimeout(() => { if (ora === id) ripiego(a); }, 9000); // se tarda, c'è sempre l'altra strada
     await anima(attesa, r, true);
     if (ora !== id) return;
@@ -162,9 +163,9 @@ const CASSETTO = (() => {
   }
   addEventListener('hashchange', segui);
   document.addEventListener('click', ev => {
-    const i = ev.target.closest('.icona'); if (!i || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+    const i = ev.target.closest('.icona,.finestrella .gioca'); if (!i || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
     if (!embed?.render) return segna(i.dataset.id); // niente finestra interna: si apre per conto suo
-    ev.preventDefault(); da = i.querySelector('svg'); location.hash = i.dataset.id;
+    ev.preventDefault(); da = i.querySelector('svg') || i.closest('.finestrella').querySelector('svg'); location.hash = i.dataset.id;
   });
   const torna = () => { history.replaceState(null, '', aperto ? '#c-' + aperto : '#casa'); segui(); };
   $('chiudi').onclick = torna;

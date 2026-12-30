@@ -12,7 +12,7 @@ const colpi = () => { const x = g(); return x.modo === 'raffica' ? Math.min(rest
 
 /* ---------- schermate ---------- */
 V.home = () => `<h1>Guerra in vasca</h1><p>La battaglia navale con le paperelle. Nascondile sotto la schiuma e trova quelle dell'altra persona.</p>${tastiHome()}`;
-V.passa = () => { const p = g().posa; return `<h2>Prepara ${chi(p)}</h2><p>${chi(altro(p))}, girati dall'altra parte: qui si nascondono i giocattoli.</p>${b('posa', `Sono ${chi(p)}`)}`; };
+V.passa = () => { const p = g().posa; return `${telA(p)}<p>${chi(altro(p))}, girati dall'altra parte: qui si nascondono i giocattoli.</p>${b('posa', 'Apri')}`; };
 V.posa = () => `<h2>Nascondi i giocattoli</h2><p>Trascinali dove vuoi. Un tocco li gira.</p><div class="due">${b('mischia', 'Mescola', 'sec')}${b('pronto', 'Copri di schiuma')}</div>`;
 const POT = { spugna: ['Spugna', 'Tocca il centro di un quadrato di tre per tre: saprai quanti pezzi nasconde.'], doccia: ['Doccia', 'Tocca una riga: la schiuma va via tutta.'], onda: ['Onda', 'Tocca una casella: si scopre a croce, cinque in un colpo.'] };
 V.gioco = () => { const x = g(), n = colpi(); if (insieme()) { const e = perm() - x.sbagli; return `<h2>Spruzza ${chi(x.di)}</h2><p>${x.nota || 'I numeri dicono quanti pezzi ci sono nelle otto caselle intorno.'}</p><p class="tenue">${e === 1 ? 'Potete sbagliare ancora una volta' : `Potete sbagliare ancora ${e} volte`}</p>`; }
@@ -70,7 +70,7 @@ Object.assign(A, {
 
 const FI = (g_, ap, num) => `<div class="f"><div class="vasca">${griglia({ g: g_, ap }, { n: 5, cerca: i => g_.find(q => Array.from({ length: TIPI[q.t][1] }, (_, k) => (q.y + (q.v ? k : 0)) * 5 + q.x + (q.v ? 0 : k)).includes(i)), num })}</div></div>`;
 const FT = g_ => `<div class="f"><div class="vasca">${g_.map(q => lib(q, '', 5)).join('')}</div></div>`;
-parti({ ch: 'vasca', titoloPrep: 'Si riempie la vasca', via: 'Tutti a mollo', colori: ['#ffd21f', '#58cdf5', '#ff5fa2', '#6cc644', '#ffffff'], inizio: 'gioco', copri: { posa: 'passa' },
+parti({ ch: 'vasca', titoloPrep: 'Si riempie la vasca', via: 'Tutti a mollo', colori: ['#ffd21f', '#58cdf5', '#ff5fa2', '#6cc644', '#ffffff'], primo: (x, f) => f === 'passa' ? undefined : x.di, inizio: 'gioco', copri: { posa: 'passa' },
   modi: [['classica', 'Classica', 'In sfida: uno spruzzo a testa, e chi trova qualcosa spruzza ancora.'], ['raffica', 'Raffica', 'In sfida: tanti spruzzi insieme quanti sono i tuoi giocattoli salvi.'], ['speciali', 'Rubinetti aperti', 'In sfida: in più spugna, doccia e onda, una volta ciascuna.'], ['insieme', 'Chi li ha persi?', 'In squadra: cinque giocattoli nascosti, numeri come indizi, pochi errori.']],
   lib: () => ({ errori: 9, record: null }), nuova, scena,
   opzioni: l => l.modo === 'insieme' ? `<section><h3>Errori permessi</h3>${seg('errori', [[12, '12, facile'], [9, '9, giusto'], [6, '6, tosto']], l.errori)}</section>` : '',

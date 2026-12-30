@@ -53,3 +53,4 @@ input::placeholder{color:var(--tenue)}
 @media(min-width:700px){#velo{place-items:center}.foglio{border-radius:22px}}
 @media(max-height:620px){#testo{padding-top:54px;gap:3px}#base{padding-top:12px;gap:8px}.b{min-height:48px}h2{font-size:26px}body{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.telef{display:block;width:46px;height:46px;margin:0 auto 4px;fill:none;stroke:currentColor;stroke-width:2.600;stroke-linecap:round;stroke-linejoin:round}.telef g{transform-origin:24px 24px;animation:telef .7s .25s cubic-bezier(.3,1.5,.5,1) both}@keyframes telef{0%{transform:rotate(-24deg)}45%{transform:rotate(18deg)}100%{transform:none}}.tele{font-weight:700}@media(prefers-reduced-motion:reduce){.telef g{animation:none}}

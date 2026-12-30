@@ -73,7 +73,7 @@ const vecchiaEsci = A.aCasa; A.aCasa = () => { clearTimeout(orol); vecchiaEsci()
 
 const quadro = (h, w, extra = '', u = 44, top = 58) => { const s = { h: Array(25).fill(0), t: Array(25).fill(0), w }; h.forEach(([c, l, t]) => { s.h[c] = l; s.t[c] = t || 0; }); return `<div class="f"><div class="piano" style="--u:${u}px;top:${top}%"><img class="paese" src="img/paese.webp" alt=""><div>${pianta(s)}</div>${extra}</div></div>`; };
 const segno = (c, z, cl) => { const [X_, Y_] = pos(c, z); return `<span class="dove ${cl}" style="--x:${X_};--y:${Y_}"><i></i></span>`; };
-parti({ ch: 'trulli', titoloPrep: 'Un paese da costruire', via: 'Prima pietra', colori: ['#c7502e', '#1d5f8a', '#ffc93c', '#fffaf0', '#6f9a4a'], inizio: 'gioco', copri: {},
+parti({ ch: 'trulli', titoloPrep: 'Un paese da costruire', via: 'Prima pietra', colori: ['#c7502e', '#1d5f8a', '#ffc93c', '#fffaf0', '#6f9a4a'], primo: x => squadra() ? x.mano : x.di, inizio: 'gioco', copri: {},
   modi: [['classica', 'Classica', 'In sfida: ti muovi, costruisci, provi a salire. Cinque minuti.'], ['personaggi', 'Gente del paese', 'In sfida: ognuno sceglie un personaggio con un potere speciale.'], ['telefono', 'Voi contro il telefono', 'In squadra: una persona a testa, si decide insieme.'], ['lampo', 'Lampo', 'In sfida: quindici secondi a turno, poi decide il caso.']],
   lib: () => ({ liv: 2 }), nuova, scena,
   opzioni: l => l.modo === 'telefono' ? `<section><h3>Quanto è bravo il telefono</h3>${seg('liv', [[1, 'Alle prime armi'], [2, 'Esperto'], [3, 'Tosto']], l.liv)}</section>` : '',

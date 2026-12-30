@@ -4,7 +4,7 @@ const g = () => S.g, META = 5, TAPPE = 6, QUOTA = 9, lampo = () => g().modo === 
 const altro = i => 1 - i, cat = () => `<div class="cat">${CATEGORIE[g().cat]}</div>`;
 let oro = 0, scad = 0; // orologio: vive solo mentre si gioca
 function pesca() { const l = L(); let v = CATEGORIE.map((_, i) => i).filter(i => !l.usate.includes(i)); if (!v.length) { l.usate = []; v = CATEGORIE.map((_, i) => i); } g().cat = v[caso(v.length)]; l.usate.push(g().cat); }
-function manche() { const x = g(); pesca(); Object.assign(x, { off: [0, 0], di: (x.primo + x.n) % 2, chi: -1, N: 0, fatte: 0, sel: 3, vale: 1, esito: null, cambi: 0 }); salva(true); vai({ asta: 'offri', buio: 'buio1', ping: 'via_', insieme: 'scala' }[x.modo]); }
+function manche() { const x = g(); pesca(); Object.assign(x, { off: [0, 0], di: (x.primo + x.n) % 2, chi: -1, N: 0, fatte: 0, sel: 3, vale: 1, esito: null, cambi: 0 }); salva(true); x.n && x.modo === 'buio' ? passaA({ i: x.di, poi: 'buio1', segreto: 1 }) : vai({ asta: 'offri', buio: 'buio1', ping: 'via_', insieme: 'scala' }[x.modo]); }
 function nuova(modo) { S.g = { modo, n: 0, primo: caso(2), pt: [0, 0], punti: 0 }; manche(); }
 
 /* ---------- schermate ---------- */
@@ -16,7 +16,7 @@ V.offri = () => { const x = g(), o = x.off[altro(x.di)];
     : `${cat()}<p>${chi(x.di)}, quante ne sai dire in ${L().sec} secondi?</p>${passo(1)}${b('dico', `Ne so ${x.sel}`)}${cambia()}`; };
 const buio = i => `${cat()}<p>${chi(i)}, scegli di nascosto: quante ne sai dire in ${L().sec} secondi?</p>${passo(1)}${b('segreto', 'Nascondi il numero', '', i)}${i === g().di ? cambia() : ''}`;
 V.buio1 = () => buio(g().di);
-V.cambio = () => { const i = altro(g().di); return `<h2>Ora ${chi(i)}</h2><p>Il primo numero è coperto. Passa il telefono.</p>${b('tocca', 'Tocca a me')}`; };
+V.cambio = () => { const i = altro(g().di); return `${telA(i)}<p>Il primo numero è coperto. ${chi(altro(i))} non deve guardare.</p>${b('tocca', 'Apri')}`; };
 V.buio2 = () => buio(altro(g().di));
 V.scopri = () => { const x = g(); return `${cat()}<p>${x.pari ? `Stesso numero! Prova ${chi(x.chi)}, e stavolta vale 2 punti.` : `${chi(x.chi)} ha detto di più: ora lo deve dimostrare.`}</p>${b('pronti', 'Avanti')}`; };
 V.pronti = () => { const x = g(); return `${cat()}<p>${chi(x.chi)} deve dirne <b>${x.N}</b> in ${L().sec} secondi. Il telefono lo tiene ${chi(altro(x.chi))}, che conta le risposte giuste.</p>${b('parti', 'Via al tempo!', 'grande')}`; };
@@ -42,7 +42,7 @@ const peso = k => $('.peso').style.bottom = 10 + altezza(k) * .71 + '%';
 const cartello = (i, a, c, d = '', cl = '') => { const e = $$('#scena .cartello')[i]; e.className = `cartello ${i ? 'd' : ''} ${c === '' ? 'muto' : ''} ${cl}`; e.innerHTML = `<span>${a}</span><b>${c}</b>${d ? `<small>${d}</small>` : ''}`; };
 const din = () => { muovi($('.campana'), [0, 16, -13, 9, -6, 3, 0].map(v => ({ rotate: v + 'deg' })), 900, 'ease-out'); [1320, 2640, 3510].forEach((f, i) => nota(f, 0, 1.6 - i * .4, .09 / (i + 1), 'sine')); };
 const martella = () => { muovi($('.martello'), [{ rotate: '0deg' }, { rotate: '26deg', offset: .35 }, { rotate: '-52deg', offset: .6 }, { rotate: '-46deg', offset: .75 }, { rotate: '0deg' }], 620, 'ease-in-out'); setTimeout(() => { S_.colpo(); scuoti($('.gioco'), 4); }, FERMO ? 0 : 370); };
-function cartelli() { const x = g(), f = S.f;
+function cartelli() { const x = g(), f = fScena();
   if (!x || f === 'home') { cartello(0, '', ''); cartello(1, '', ''); return; }
   if (f === 'offri') [0, 1].forEach(i => cartello(i, chi(i), x.off[i] || (i === x.di ? '?' : ''), x.off[i] ? 'ne so dire' : 'tocca a te'));
   else if (['buio1', 'buio2', 'cambio'].includes(f)) [0, 1].forEach(i => { const ora = f !== 'cambio' && i === (f === 'buio1' ? x.di : altro(x.di)), dopo_ = i === altro(x.di) && f !== 'buio2'; cartello(i, chi(i), ora ? '?' : dopo_ ? '' : '✓', ora ? 'sceglie' : 'ha scelto'); });
@@ -87,7 +87,7 @@ const parti_ = () => { vai('prova'); martella(); orologio(L().sec, giro, () => c
 function ritocca() { salva(); const s = carta.scrollTop; disegna(true); carta.scrollTop = s; scala(); if (S.f === 'offri') { const c = $$('#scena .cartello')[g().di]; } }
 
 const I = (n, cl = '') => `<img class="${cl}" src="img/${n}.webp" alt="">`;
-parti({ ch: 'dimostralo', titoloPrep: 'Chi la spara più grossa?', via: 'Al martello!', colori: ['#c9251c', '#f2b134', '#14586a', '#fbe9c6'], inizio: 'offri', copri: { buio1: 'buio1', buio2: 'cambio', prova: 'pronti', ping: 'via_' },
+parti({ ch: 'dimostralo', titoloPrep: 'Chi la spara più grossa?', via: 'Al martello!', colori: ['#c9251c', '#f2b134', '#14586a', '#fbe9c6'], primo: (x, f) => ({ i: x.di, segreto: f === 'buio1' }), inizio: 'offri', copri: { buio1: 'buio1', buio2: 'cambio', prova: 'pronti', ping: 'via_' },
   modi: [['asta', 'Rilancio', 'In sfida: si alza a turno il numero, finché uno dice «Dimostralo!».'], ['buio', 'Al buio', 'In sfida: scegliete il numero di nascosto. Chi ha detto di più lo dimostra.'], ['ping', 'Botta e risposta', 'In sfida: una a testa, pochi secondi. Chi si blocca perde il punto.'], ['insieme', 'Tutti e due al martello', 'In squadra: sei categorie, scegliete quanto rischiare.']],
   lib: () => ({ usate: [], sec: 45, ping: 8, record: 0 }), nuova, scena,
   opzioni: l => l.modo === 'ping' ? `<section><h3>Tempo per ogni risposta</h3>${seg('ping', [[5, '5 secondi'], [8, '8 secondi'], [12, '12 secondi']], l.ping)}</section>` : `<section><h3>Tempo per dimostrarlo</h3>${seg('sec', [[30, '30 secondi'], [45, '45 secondi'], [60, '60 secondi']], l.sec)}</section>`,

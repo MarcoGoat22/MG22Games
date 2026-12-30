@@ -61,20 +61,38 @@ const pr = q => `aria-pressed="${!!q}"`;
 const seg = (a, vv, att) => `<div class="seg">${vv.map(([v, t]) => `<button data-a="${a}" data-v="${v}" ${pr(att === v)}>${t}</button>`).join('')}</div>`;
 const X = '<svg viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></svg>', OK = '<svg viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>';
 
+/* ---------- chi comincia e a chi va il telefono (chiesto il 30/12) ----------
+   telA(i): icona e titolo da mettere in una schermata «passa il telefono»; alla prima della partita dice «Comincia…». Il tasto accanto si chiama sempre «Apri».
+   passaA({ i, poi, nota, segreto }): mostra in qualunque momento la schermata «Prendi il telefono, …», poi col tasto Apri va a «poi». i: null = tutti e due, telefono in mezzo. segreto: l'altra persona non deve guardare.
+   C.primo(S.g, schermata) dice chi comincia (0, 1, null oppure { i, nota, segreto }): la schermata compare da sola prima della prima. Se dà undefined, la prima schermata usa già telA(). */
+const ICOTEL = '<svg class="telef" viewBox="0 0 48 48" aria-hidden="true"><g><rect x="15" y="7" width="18" height="34" rx="4.500"/><path d="M22 36.500h4"/></g><path d="M8 17q-3 7 0 14M40 17q3 7 0 14"/></svg>';
+const telA = i => ICOTEL + (S.g?.ini ? `<h2>Comincia ${chi(i)}</h2><p class="tele">Prendi il telefono, ${chi(i)}.</p>` : `<h2>Prendi il telefono, ${chi(i)}</h2>`);
+const fScena = () => S.f === 'apri' ? 'home' : S.f; // mentre si passa il telefono la scena è quella iniziale: usare questa e non S.f nei disegni
+let nasce = 0; // vero dal tasto che avvia la partita fino alla prima schermata
+const passaA = p => { S.g.apre = p; vai('apri'); };
+V.apri = () => { const p = S.g.apre; return (p.i == null ? `${ICOTEL}<h2>Si comincia insieme</h2><p>${p.nota || 'Mettete il telefono in mezzo a voi.'}</p>` : `${telA(p.i)}${p.nota || p.segreto ? `<p>${p.nota || `${chi(1 - p.i)} non deve guardare.`}</p>` : ''}`) + b('apriTel', 'Apri'); };
+A.apriTel = () => vai(S.g.apre.poi);
+function primaDi(f) { // la schermata da mostrare al posto di f
+  if (!S.g || !V[f] || f === 'home') return f;
+  if (nasce) { nasce = 0; S.g.ini = f; const p = C.primo?.(S.g, f); if (p === undefined) return f; S.g.apre = { poi: f, ...(p === null || typeof p === 'number' ? { i: p } : p) }; return S.g.ini = 'apri'; }
+  if (S.g.ini && (f !== S.g.ini || S.f === f)) S.g.ini = 0;
+  return f;
+}
+
 let giro = 0; // cambia a ogni schermata: le animazioni lunghe controllano se sono ancora attuali
 function disegna(calmo) {
   const f = S.f, piena = !!P[f]; giro++;
-  $('#esci').hidden = f === 'home'; prep.hidden = !piena; $('#app').dataset.f = f; carta.inert = scenaEl.inert = piena; segna();
+  $('#esci').hidden = f === 'home'; prep.hidden = !piena; $('#app').dataset.f = f === 'apri' ? 'home' : f; carta.inert = scenaEl.inert = piena; segna();
   if (piena) return pagina(f);
   const prima = carta.offsetHeight, h = V[f]();
   carta.innerHTML = `<div>${h}</div>`; carta.scrollTop = 0;
   if (!calmo) { const ora = carta.offsetHeight; if (prima && Math.abs(prima - ora) > 4) carta.animate([{ marginTop: (ora - prima) + 'px', transform: `translateY(${Math.max(0, ora - prima)}px)` }, { marginTop: 0, transform: 'none' }], { duration: FERMO ? 1 : 260, easing: SU }); $$(':scope>div>*', carta).forEach((e, i) => muovi(e, [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], 240, SU, 30 + i * 35)); }
-  C.scena(f, calmo, giro);
+  C.scena(f === 'apri' ? 'home' : f, calmo, giro);
 }
-const segna = () => { $('#segna').innerHTML = S.g && V[S.f] && S.f !== 'home' ? C.segna(S.f) : ''; };
+const segna = () => { $('#segna').innerHTML = S.g && V[S.f] && S.f !== 'home' && S.f !== 'apri' ? C.segna(S.f) : ''; };
 const punteggio = (a, b, tocca) => [a, b].map((p, i) => `<span class="${tocca === i ? 'tocca' : ''}">${chi(i)} <b>${p}</b></span>`).join('');
 function pagina(f, fermo) { $('#festa')?.remove(); const y = $('.scorri', prep)?.scrollTop || 0; prep.innerHTML = P[f](); if (fermo) $('.scorri', prep).scrollTop = y; else muovi($('.scorri>div', prep), [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], 260); }
-function vai(f, calmo) { S.f = f; salva(); disegna(calmo); }
+function vai(f, calmo) { S.f = f = primaDi(f); salva(); disegna(calmo); }
 const imposta = f => { f(L()); salva(true); pagina(S.f, true); };
 
 /* ---------- pagine comuni ---------- */
@@ -122,7 +140,7 @@ const finita = () => S.f === 'fine';
 Object.assign(A, {
   chiudi, regole: () => regola(0), regola: v => regola(+v, +v > +velo.dataset.reg ? 1 : -1),
   prep: () => { if (finita()) S.g = null; vai('prep'); }, riprendi: () => vai(S.g.f || C.inizio),
-  via: () => { const go = () => { L().visto = 1; S.g = null; salva(true); C.nuova(L().modo); }; if (L().visto) go(); else { regola(0); dopo = go; } },
+  via: () => { const go = () => { L().visto = 1; S.g = null; salva(true); nasce = 1; C.nuova(L().modo); }; if (L().visto) go(); else { regola(0); dopo = go; } },
   esci: () => { if (S.f === 'premi') return vai(S.da === 'fine' && S.g ? 'fine' : S.da === 'prep' ? 'prep' : 'home'); if (S.f === 'prep') return vai('home'); if (finita()) { S.g = null; return vai('home'); } apri(F.esci()); },
   aCasa: () => { S.g.aperto = 0; S.g.f = C.copri[S.f] || S.f; dopo = null; chiudi(); vai('home'); }
 });

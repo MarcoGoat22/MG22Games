@@ -19,6 +19,7 @@ function pesca(mazzo, k) { // k carte mai uscite, finché ce ne sono
   const c = mescola(lib).slice(0, k); u.push(...c); return c;
 }
 function inizia() {
+  nasce = 1;
   const m = L().modo, x = S.g = { m, acc: [], i: 0, passo: 0, r: [null, null], ten: caso(2), storia: [] };
   if (m === 'conosci') { const ordine = ['indovina', 'chi', 'gesti', 'quanto', 'indovina', 'chi', 'indovina', 'gesti', 'quanto', 'chi', 'indovina', 'gesti'], q = {}; for (const k of ordine) q[k] = (q[k] || 0) + 1;
     const mz = Object.fromEntries(Object.entries(q).map(([k, n]) => [k, pesca(k, n)])); x.carte = ordine.map(k => ({ k, t: mz[k].pop() })); }
@@ -53,7 +54,7 @@ const parti4 = t => t.split(';'), mostra = (c, v) => c.k === 'indovina' ? parti4
 /* ---------- schermate ---------- */
 const avanti = (t = 'Avanti') => b('avanti', t);
 V.home = () => ({ cl: 'home', t: '<h1>Lucine</h1><p>Un gioco per due che si vogliono bene. Ogni volta che vi trovate, sulla terrazza si accende una luce.</p>', b: S.g ? b('riprendi', 'Riprendi') + b('prep', 'Nuova serata', 'sec') : b('prep', 'Gioca') });
-V.passa = () => ({ t: `<h2>Telefono a ${chi(g().chi)}</h2><p class="tenue">${chi(1 - g().chi)}, guarda il mare.</p>`, b: b('pronto', 'Eccomi') });
+V.passa = () => ({ t: `${telA(g().chi)}<p class="tenue">${chi(1 - g().chi)}, guarda il mare.</p>`, b: b('pronto', 'Apri') });
 V.rispondi = () => { const x = g(), c = ora(), indovina = x.passo && c.k !== 'chi', n = 1 - x.chi, T = (s, d) => `<p class="sopra">${s}</p><p class="dom">${d}</p>`;
   if (c.k === 'idea') return { t: T(`${chi(x.chi)}, ti andrebbe?`, esc(c.t)), b: `<div class="due">${b('no', 'No, passo', 'sec')}${b('si', 'Sì')}</div>` };
   if (c.k === 'chi') return { t: T(`${chi(x.chi)}, secondo te chi dei due…`, esc(c.t) + '?'), b: `<div class="due">${[0, 1].map(i => b('voto', chi(i), '', i)).join('')}</div>` };
@@ -145,6 +146,6 @@ Object.assign(A, {
   segna: v => { const [k, i] = v.split(','); L()[k][i].ok = +!L()[k][i].ok; salva(true); apri(F[k]()); }, togli: v => { const [k, i] = v.split(','); L()[k].splice(i, 1); salva(true); apri(F[k]()); if (S.f === 'prep') pagina('prep', true); }
 });
 
-parti({ ch: 'lucine', nomi: ['Giocatore 1', 'Giocatore 2'], lib: () => ({ t: 0, nomi: ['', ''], modo: 'conosci', usate: {}, pegni: [], fare: [], serate: 0, lucine: 0 }), inizio: 'passa', copri: { rispondi: 'passa', gara: 'pronti', conta: 'tele', detto: 'tele' }, scena,
+parti({ ch: 'lucine', nomi: ['Giocatore 1', 'Giocatore 2'], lib: () => ({ t: 0, nomi: ['', ''], modo: 'conosci', usate: {}, pegni: [], fare: [], serate: 0, lucine: 0 }), primo: (x, f) => f === 'passa' ? undefined : ora().k === 'parla' ? x.ten : null, inizio: 'passa', copri: { rispondi: 'passa', gara: 'pronti', conta: 'tele', detto: 'tele' }, scena,
   monta: () => Terrazza.monta($('#scena')), segna: f => { const x = g(); if (f === 'fine' || f === 'pegno') return ''; if (x.pt) return `${nome(0)} ${x.pt[0]}, ${nome(1)} ${x.pt[1]}`; if (x.m === 'idee') return f === 'rispondi' ? `${x.i + 1} di 8` : ''; return `${quanti(x.acc.filter(Boolean).length, 'lucina', 'lucine')} su ${TOT[x.m]}`; } });
 }

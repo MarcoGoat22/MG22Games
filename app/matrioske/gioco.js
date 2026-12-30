@@ -23,7 +23,7 @@ V.fine = () => { const x = g(); if (squadra()) return `<h2>${x.vinto === 2 ? 'Ve
 const bam = (c, s, k = '') => `<div class="bam ${k}" style="--s:${s}"><img src="img/${COL[c]}.webp" alt=""></div>`;
 const cas = (i, p, k = '') => `<button class="cas ${k}" data-i="${i}" aria-label="Casella ${i + 1}${p ? `, bambola ${NOMI[p.c]}` : ''}">${p ? bam(p.c, MIS[g()?.n || 3][p.s]) : ''}</button>`;
 function banco() { const x = g(), q = $('.tav');
-  if (!x || S.f === 'home') { q.className = 'tav uno'; const D = [[0, 2], null, [1, 1], [2, 0], [0, 1], null, [1, 2], [0, 0], [2, 2]]; q.innerHTML = `<div class="piano" style="--n:3">${D.map((d, i) => `<div class="cas">${d ? bam(d[0], MIS[3][d[1]]) : ''}</div>`).join('')}</div>`; return; }
+  if (!x || fScena() === 'home') { q.className = 'tav uno'; const D = [[0, 2], null, [1, 1], [2, 0], [0, 1], null, [1, 2], [0, 0], [2, 2]]; q.innerHTML = `<div class="piano" style="--n:3">${D.map((d, i) => `<div class="cas">${d ? bam(d[0], MIS[3][d[1]]) : ''}</div>`).join('')}</div>`; return; }
   const M = MIS[x.n], og = S.f === 'gioco'; q.className = 'tav ' + (squadra() ? 'uno' : '');
   const p = `<div class="piano" style="--n:${x.n}">${x.t.map((t, i) => cas(i, t.at(-1), `${og && !x.fermo && puo(i) ? 'si' : ''} ${x.linea?.includes(i) ? 'vinta' : ''} ${x.sel?.da === 't' && x.sel.k === i ? 'scelta' : ''}`)).join('')}</div>`;
   const r = i => `<div class="ris ${og && x.di === i ? 'ora' : ''}" data-r="${i}"><span class="et"><i style="background:${['#d2232a', '#2f73dd'][i]}"></i>${chi(i)}</span>${x.ris[i].map((l, k) => l.length ? `<button class="pila ${x.sel?.da === 'r' && x.sel.k === k && x.di === i ? 'scelta' : ''}" data-k="${k}" style="--s:${M[l.at(-1)]}" aria-label="Bambola di riserva, misura ${l.at(-1) + 1}">${bam(i, M[l.at(-1)])}${l.length > 1 ? `<em>${l.length}</em>` : ''}</button>` : '<span class="pila vuota"></span>').join('')}</div>`;
@@ -67,7 +67,7 @@ addEventListener('pointerup', su); addEventListener('pointercancel', su);
 scenaEl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const b = bersaglio(e); if (b) { e.preventDefault(); tocca(b); } } });
 
 const fig = (D, v = []) => `<div class="f"><div class="piano" style="--n:3">${D.map((d, i) => `<div class="cas ${v.includes(i) ? 'vinta' : ''}">${d ? bam(d[0], MIS[3][d[1]]) : ''}</div>`).join('')}</div></div>`;
-parti({ ch: 'matrioske', titoloPrep: 'Aprite la scatola', via: 'Bambole in tavola', copri: {}, colori: ['#f3c04b', '#d8262c', '#fff0d2', '#2f73dd', '#1d6b3c'], inizio: 'gioco',
+parti({ ch: 'matrioske', titoloPrep: 'Aprite la scatola', via: 'Bambole in tavola', copri: {}, colori: ['#f3c04b', '#d8262c', '#fff0d2', '#2f73dd', '#1d6b3c'], primo: x => x.di, inizio: 'gioco',
   modi: [['tris', 'Tris', 'In sfida: tre in fila, sei bambole a testa. Partite da un minuto.'], ['quattro', 'Quattro in fila', 'In sfida: vassoio grande e dodici bambole. Qui serve memoria.'], ['lampo', 'Lampo', `In sfida: come il tris, ma con ${TEMPO} secondi a mossa.`], ['vetrina', 'La vetrina', 'In squadra: le bambole arrivano da sole, vendetele a file di tre.']],
   lib: () => ({ quota: 3, record: 0 }), nuova, scena,
   opzioni: l => l.modo === 'vetrina' ? '' : `<section><h3>Vince chi arriva a</h3>${seg('quota', [[1, '1 vassoio'], [3, '3 vassoi'], [5, '5 vassoi']], l.quota)}</section>`,

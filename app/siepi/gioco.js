@@ -12,7 +12,7 @@ function vecchie(n) { // tre siepi a caso e le tre gemelle dall'altra parte
   return x.w;
 }
 function inizia() {
-  scena.di = ''; const l = L(), n = l.lato, m = (n - 1) / 2; prova = null;
+  nasce = 1;   scena.di = ''; const l = L(), n = l.lato, m = (n - 1) / 2; prova = null;
   S.g = { n, pos: [[n - 1, m], [0, m]], modo: l.modo, w: l.modo === 'antico' ? vecchie(n) : [], id: 10, sp: [SIEPI[n], SIEPI[n]], t: l.primo, storia: [], vince: -1 }; l.primo = 1 - l.primo; salva(true); vai('turno');
 }
 const ricorda = () => { const x = g(); x.storia.push({ pos: x.pos.map(p => [...p]), w: x.w.map(s => ({ ...s })), sp: [...x.sp], t: x.t }); };
@@ -62,6 +62,6 @@ Object.assign(A, {
   annulla: () => { const x = g(), s = x.storia.pop(); if (!s) return; x.pos = s.pos; x.w = s.w; x.sp = s.sp; x.t = s.t; nota(262, 0, .12, .05); vai('turno', true); }
 });
 
-parti({ ch: 'siepi', nomi: ['Giocatore 1', 'Giocatore 2'], lib: () => ({ t: 0, nomi: ['', ''], lato: 7, modo: 'classico', primo: 0, vinte: [0, 0] }), inizio: 'turno', copri: { pianta: 'turno' }, scena,
+parti({ ch: 'siepi', nomi: ['Giocatore 1', 'Giocatore 2'], lib: () => ({ t: 0, nomi: ['', ''], lato: 7, modo: 'classico', primo: 0, vinte: [0, 0] }), primo: x => x.t, inizio: 'turno', copri: { pianta: 'turno' }, scena,
   monta: () => Giardino.monta($('#giardino'), tocco), segna: f => f === 'vince' ? '' : `Tocca a ${nome(g().t)}` });
 }

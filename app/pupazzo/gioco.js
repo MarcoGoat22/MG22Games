@@ -8,7 +8,7 @@ function prossima() { const x = g(); x.n++; x.dette = []; x.vi = 0; x.ev = ''; x
 
 /* ---------- schermate ---------- */
 V.home = () => `<h1>Prima che si sciolga</h1><p>Indovina la parola lettera per lettera. A ogni errore, il pupazzo ci rimette qualcosa.</p>${tastiHome()}`;
-V.passa = () => { const x = g(); return `<h2>${chi(x.au)} scrive la parola</h2><p>Parola ${x.n} di ${x.tot}. ${chi(x.di)}, girati un momento.</p>${b('scrivi_', 'Sono ' + chi(x.au))}`; };
+V.passa = () => { const x = g(); return `${telA(x.au)}<p>Parola ${x.n} di ${x.tot}: la scrivi tu. ${chi(x.di)}, girati un momento.</p>${b('scrivi_', 'Apri')}`; };
 V.segreto = () => `<h2>Parola segreta</h2><input class="camp" id="w" maxlength="14" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="characters" placeholder="La parola" aria-label="La parola"><input class="camp" id="c" maxlength="28" autocomplete="off" placeholder="Un indizio, per esempio: in cucina" aria-label="Un indizio" style="font-size:17px"><p class="rigo" id="no"></p>${b('pronta', 'Pronta')}`;
 const inizia = () => { const x = g(); return M() === 'scrivi' ? `Indizio: <b>${esc_(x.cat || 'nessuno')}</b>` : `${x.cat}${x.vi ? `: <b>${x.ind.slice(0, x.vi).join(', ')}</b>` : ''}`; };
 const esc_ = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -19,7 +19,7 @@ V.fine = () => { const x = g(); return sol() ? `<h2>${x.vinto === 2 ? 'Pupazzo s
 /* ---------- scena ---------- */
 const pup = (i, k, c = '', n = '') => `<figure class="${c}" data-p="${k}"><img src="img/n${i}.webp" alt="pupazzo di neve, ${MAX - i} su ${MAX}">${n ? `<figcaption>${n}</figcaption>` : ''}</figure>`;
 const righe = (w, d, tutta) => { const s = Math.min(29, Math.floor(330 / Math.max(8, w.length))); return `<div class="par" style="--s:${s}px;--g:${w.length > 10 ? 3 : 5}px">${[...w].map(c => /[A-Z]/.test(c) ? `<i class="${tutta && !d.includes(c) ? 'no' : ''}" data-c="${c}">${d.includes(c) || tutta ? c : '&nbsp;'}</i>` : `<i class="sp">${c}</i>`).join('')}</div>`; };
-function tavolo() { const x = g(), f = S.f, casa = !x || ['home', 'passa', 'segreto'].includes(f); scenaEl.classList.toggle('casa', casa); $('.tt').innerHTML = casa ? `<div class="pz">${pup(0, 0)}</div>` : `<div class="pz ${due() ? 'due' : ''}">${due() ? [0, 1].map(i => pup(x.m[i], i, x.di === i ? 'tocca' : '', chi(i))).join('') : pup(x.m[0], 0)}</div>${x.w ? righe(x.w, x.dette, f !== 'gioco') : ''}`; }
+function tavolo() { const x = g(), f = fScena(), casa = !x || ['home', 'passa', 'segreto'].includes(f); scenaEl.classList.toggle('casa', casa); $('.tt').innerHTML = casa ? `<div class="pz">${pup(0, 0)}</div>` : `<div class="pz ${due() ? 'due' : ''}">${due() ? [0, 1].map(i => pup(x.m[i], i, x.di === i ? 'tocca' : '', chi(i))).join('') : pup(x.m[0], 0)}</div>${x.w ? righe(x.w, x.dette, f !== 'gioco') : ''}`; }
 function scena(f, calmo) { const x = g(); tavolo(); if (calmo) return; if (f === 'home') muovi($('.pz img'), [{ transform: 'scale(1.2,.2)' }, { transform: 'scale(.93,1.08)', offset: .6 }, { transform: 'none' }], 460, 'ease-out'); if (f === 'segreto') $('#w')?.focus({ preventScroll: true }); if (f === 'fine' && !x.festa) { x.festa = 1; salva(); if (x.vinto >= 0) { festa(); S_.festa(); } else S_.male(); } }
 
 /* ---------- lettere ---------- */
@@ -35,7 +35,7 @@ function chiudi_() { const x = g(), [a, c] = x.punti; x.vinto = sol() ? fatta(x)
 Object.assign(A, { scrivi_: () => vai('segreto'), pronta: () => { const x = g(), w = pulita($('#w').value); if (w.replace(/[^A-Z]/g, '').length < 3) { $('#no').textContent = 'Servono almeno tre lettere.'; S_.male(); return $('#w').focus(); } x.w = w; x.cat = $('#c').value.trim(); document.activeElement?.blur(); vai('gioco'); }, avanti: () => g().n >= g().tot ? chiudi_() : prossima() });
 
 const F_ = h => `<div class="f">${h}</div>`, im = n => `<img src="img/n${n}.webp" alt="">`;
-parti({ ch: 'sciolga', titoloPrep: 'È arrivato il sole', via: 'Si comincia', colori: ['#d2384a', '#fff', '#2f6f9c', '#ffd98a'], inizio: 'gioco', copri: { segreto: 'passa' },
+parti({ ch: 'sciolga', titoloPrep: 'È arrivato il sole', via: 'Si comincia', colori: ['#d2384a', '#fff', '#2f6f9c', '#ffd98a'], primo: (x, f) => f === 'passa' ? undefined : x.di, inizio: 'gioco', copri: { segreto: 'passa' },
   modi: [['duello', 'Un pupazzo in due', 'In sfida: chi trova una lettera fa punti e continua. Cinque parole.'], ['due', 'Un pupazzo a testa', 'In sfida: gli errori sciolgono il tuo. Vince chi resta in piedi.'], ['scrivi', 'Parole vostre', 'In sfida: a turno uno scrive la parola, l\'altro indovina. Quattro parole.'], ['squadra', 'Salviamolo', 'In squadra: sei parole con lo stesso pupazzo, una lettera a testa.']],
   lib: () => ({ record: 0, modo: 'duello', viste: [] }), nuova, scena, opzioni: () => '',
   regole: [{ fig: F_(righe('CAROTA', ['A', 'O', 'T'])), t: 'Una lettera alla volta', p: 'Scegli una lettera. Se c\'è, appare in tutti i suoi posti. Gli accenti non contano: È vale E.' }, { fig: F_(im(1) + im(4) + im(7)), t: 'Se sbagli, si scioglie', p: 'Ogni lettera sbagliata scioglie un po\' il pupazzo. Dopo otto errori resta una pozzanghera.' }, { fig: F_(im(0) + righe('SOLE', ['S', 'O'])), t: 'Indizi e parole vostre', p: 'Un indizio aiuta ma costa un po\' di neve. Nelle Parole vostre chi scrive prende tre punti se l\'altro non indovina.' }],

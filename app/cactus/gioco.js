@@ -5,14 +5,14 @@ const FIG = { a: 'fiore1', b: 'fiore2', c: 'fiore3', g: 'girasole', x: 'cactus' 
 const inFila = () => g().giu[0] + g().giu[1], quota = () => L().quota, quale = (i, k) => g().aperti.includes(i + '-' + k);
 function manche() { const x = g();
   if (squadra()) { const c = CATTIVI[x.n]; x.vasi = mescola([...Array(c).fill('x'), ...Array(12 - c).fill(0).map((_, i) => 'abc'[i % 3])]); const q = mescola(x.vasi.map((t, i) => t === 'x' ? i : -1).filter(i => i >= 0)), m = Math.ceil(c / 2), z = caso(2); x.visti = z ? [q.slice(0, m), q.slice(m)] : [q.slice(m), q.slice(0, m)]; Object.assign(x, { aperti: [], fiori: 0, esito: null, di: (x.primo + x.n) % 2, guarda: 0, visto: 0 }); salva(); return vai('memo1'); }
-  x.file = x.mazzi.map(m => mescola(m)); Object.assign(x, { giu: [1, 1], off: [0, 0], sel: 1, chi: -1, N: 0, aperti: [], fiori: 0, esito: null, visto: 0, scelto: -1, di: (x.primo + x.n) % 2 }); salva(); vai('prep1'); }
+  x.file = x.mazzi.map(m => mescola(m)); Object.assign(x, { giu: [1, 1], off: [0, 0], sel: 1, chi: -1, N: 0, aperti: [], fiori: 0, esito: null, visto: 0, scelto: -1, di: (x.primo + x.n) % 2 }); salva(); x.n ? passaA({ i: x.di, poi: 'prep1', segreto: 1 }) : vai('prep1'); }
 function nuova(modo) { const m = modo === 'vivaio' ? ['a', 'b', 'c', 'g', 'x'] : ['a', 'b', 'c', 'x']; S.g = { modo, n: 0, primo: caso(2), pt: [0, 0], punti: 0, mazzi: [m, m.slice()], tolto: null }; manche(); }
 
 /* ---------- schermate ---------- */
 V.home = () => `<h1>Attenti al cactus!</h1><p>Fiori e spine sotto i coperchi. Quanti ne scopri senza pungerti?</p>${tastiHome()}`;
 const prepara = i => `<h2>${chi(i)}, metti in fila i tuoi vasi</h2><p>${g().tolto?.chi === i ? 'Hai perso un vaso: guarda quali ti restano. ' : ''}Entreranno in gioco da sinistra a destra. Tocca due vasi per scambiarli.</p>${b('copri', 'Copri tutto', '', i)}`;
 V.prep1 = () => prepara(g().di);
-V.cambio = () => `<h2>Ora ${chi(altro(g().di))}</h2><p>I primi vasi sono coperti. Passa il telefono.</p>${b('tocca', 'Tocca a me')}`;
+V.cambio = () => `${telA(altro(g().di))}<p>I primi vasi sono coperti. ${chi(g().di)} non deve guardare.</p>${b('tocca', 'Apri')}`;
 V.prep2 = () => prepara(altro(g().di));
 V.gioco = () => { const x = g(), i = x.di, o = x.off[altro(i)], tot = inFila(), puo = x.giu[i] < x.file[i].length;
   if (o) return `<div class="grossa">${chi(altro(i))} scommette su ${quanti(o, 'fiore', 'fiori')}</div><p>${chi(i)}, ci credi o rilanci?</p>${passo(o + 1, tot)}<div class="due">${b('punta', `Io ${x.sel}`, 'sec')}${b('vedo', 'Fammi vedere')}</div>`;
@@ -35,7 +35,7 @@ V.fine = () => { const x = g();
 const img = (n, c) => `<img class="${c}" src="img/${n}.webp" alt="">`;
 const vaso = (i, k, t, cl) => `<button class="vaso ${cl}" data-a="apri" data-v="${i}-${k}" aria-label="Vaso ${k + 1}">${img(FIG[t], 'd')}${img(i ? 'copri_b' : 'copri_a', 'c')}</button>`;
 const el = v => $(`.vaso[data-v="${v}"]`);
-function disponi() { const x = g(), f = S.f, s = $('.serra'); s.className = 'serra';
+function disponi() { const x = g(), f = fScena(), s = $('.serra'); s.className = 'serra';
   if (!x || f === 'home' || f === 'fine') { const v = x && f === 'fine' ? x.vinto : -1; s.classList.add('una'); s.innerHTML = `<div class="ripiano">${(f === 'fine' ? (v < 0 ? ['a', 'x', 'b'] : ['c', 'a', 'b', 'g']) : ['a', 'x', 'c']).map((t, k) => vaso(k % 2, k, t, f === 'home' && k === 1 ? '' : 'aperto')).join('')}</div>`; return; }
   if (squadra()) { const m = f === 'memo1' ? x.di : f === 'memo2' ? altro(x.di) : -1; s.innerHTML = [0, 1].map(r => `<div class="ripiano sei">${x.vasi.slice(r * 6, r * 6 + 6).map((t, k) => { const n = r * 6 + k, su = x.aperti.includes(n) || (f === 'esito') || (m >= 0 && x.guarda && x.visti[m].includes(n)); return vaso(r, n, t, (su ? 'aperto' : f === 'scava' ? 'toccabile' : '') + (f === 'esito' && !x.aperti.includes(n) ? ' mai' : '')); }).join('')}</div>`).join(''); return; }
   if (f === 'prep1' || f === 'prep2') { const i = f === 'prep1' ? x.di : altro(x.di); s.classList.add('una'); s.innerHTML = `<div class="ripiano r${i}">${x.file[i].map((t, k) => vaso(i, k, t, 'aperto' + (x.scelto === k ? ' scelto' : ''))).join('')}</div>`; return; }
@@ -71,7 +71,7 @@ Object.assign(A, {
   aggiungi: () => { const x = g(); x.nuovo = x.di + '-' + x.giu[x.di]; x.giu[x.di]++; x.di = altro(x.di); x.sel = 1; vai('gioco'); },
   punta: () => { const x = g(); x.off[x.di] = x.sel; if (x.sel >= inFila()) { x.di = altro(x.di); return mostra(); } x.di = altro(x.di); x.sel++; vai('gioco'); },
   vedo: () => mostra(),
-  apri: v => { const x = g(), [i, k] = v.split('-').map(Number), f = S.f; if (occupato) return;
+  apri: v => { const x = g(), [i, k] = v.split('-').map(Number), f = fScena(); if (occupato) return;
     if (f === 'prep1' || f === 'prep2') { const w = f === 'prep1' ? x.di : altro(x.di); if (x.scelto < 0) { x.scelto = k; el(v).classList.add('scelto'); return; } const a = x.scelto; x.scelto = -1; if (a !== k) { [x.file[w][a], x.file[w][k]] = [x.file[w][k], x.file[w][a]]; } salva(); const d = el(w + '-' + a).offsetLeft - el(w + '-' + k).offsetLeft; disponi(); if (a !== k) { muovi($('.d', el(w + '-' + k)), [{ transform: `translateX(${d}px)` }, { transform: 'none' }], 320); muovi($('.d', el(w + '-' + a)), [{ transform: `translateX(${-d}px)` }, { transform: 'none' }], 320); } return; }
     if (f === 'scava') return scava(k);
     if (f !== 'svela' || quale(i, k) || k >= x.giu[i]) return; if (i !== x.chi && nMie()) return scuoti($('#carta'), 3);
@@ -85,7 +85,7 @@ Object.assign(A, {
 });
 const esci0 = A.aCasa; A.aCasa = () => { if (S.g) S.g.guarda = 0; esci0(); };
 
-parti({ ch: 'cactus', titoloPrep: 'Che cosa hai piantato?', via: 'Entriamo nella serra', colori: ['#d9446f', '#ffd166', '#1b8a8f', '#7a49cc', '#ffffff'], inizio: 'gioco', copri: { prep1: 'prep1', prep2: 'cambio' },
+parti({ ch: 'cactus', titoloPrep: 'Che cosa hai piantato?', via: 'Entriamo nella serra', colori: ['#d9446f', '#ffd166', '#1b8a8f', '#7a49cc', '#ffffff'], primo: (x, f) => ({ i: x.di, segreto: f === 'prep1' }), inizio: 'gioco', copri: { prep1: 'prep1', prep2: 'cambio' },
   modi: [['classica', 'Classica', 'In sfida: tre fiori e un cactus a testa. Scommetti su quanti fiori scopri.'], ['vivaio', 'Col girasole', 'In sfida: un vaso in più. Il girasole vale due fiori.'], ['domande', 'Domande spinose', 'In sfida: prima di aprire un vaso altrui, una domanda. Si può mentire.'], ['insieme', 'Giardinieri', 'In squadra: ognuno vede metà dei cactus per pochi secondi, poi si scava insieme.']],
   lib: () => ({ usate: [], quota: 2, sec: 5, record: 0 }), nuova, scena,
   opzioni: l => l.modo === 'insieme' ? `<section><h3>Tempo per guardare</h3>${seg('sec', [[3, '3 secondi'], [5, '5 secondi'], [8, '8 secondi']], l.sec)}</section>` : `<section><h3>Punti per vincere</h3>${seg('quota', [[1, '1 punto'], [2, '2 punti'], [3, '3 punti']], l.quota)}</section>`,

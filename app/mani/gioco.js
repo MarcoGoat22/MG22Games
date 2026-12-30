@@ -55,7 +55,7 @@ async function scena(f, calmo, k) {
 }
 A.quota = v => imposta(l => l.quota = +v);
 const fg = (ids, cl) => { let s = 7; const R = () => (s = s * 16807 % 2147483647) / 2147483647; return `<div class="piatto ${cl || ''}">${ids.map((id, k) => { const a = k * 2 * Math.PI / (ids.length - 1); return cibo({ id, x: k ? 50 + 31 * Math.cos(a) : 50, y: k ? 50 + 31 * Math.sin(a) : 50, s: 28, g: R() * 50 - 25 }); }).join('')}</div>`; };
-parti({ ch: 'giulemani', titoloPrep: 'Tutti a tavola', via: 'Apparecchiate', colori: ['#e5352b', '#ffffff', '#2f7dd1', '#ffc93c', '#4fae4a'], inizio: 'gioca', copri: {},
+parti({ ch: 'giulemani', titoloPrep: 'Tutti a tavola', via: 'Apparecchiate', colori: ['#e5352b', '#ffffff', '#2f7dd1', '#ffc93c', '#4fae4a'], primo: () => null, inizio: 'gioca', copri: {},
   modi: [['uguale', 'Quello uguale', 'In sfida: su ogni piatto ci sono sei cibi, uno solo è in tutti e due. Chi lo tocca prima fa punto.'], ['campana', 'Sotto la campana', 'In sfida: guardate il piatto, la campana scende e un cibo cambia. Chi trova quello nuovo?'], ['insieme', 'Cena a due', 'In squadra: un minuto per trovare più cibi uguali possibile, ma dovete toccarli tutti e due.']],
   opzioni: l => l.modo === 'insieme' ? '' : `<section><h3>Si vince a</h3>${seg('quota', [[5, '5 punti'], [7, '7 punti'], [10, '10 punti']], l.quota || 7)}</section>`,
   lib: () => ({ record: 0, quota: 7 }), nuova, scena,

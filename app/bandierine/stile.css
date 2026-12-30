@@ -1,0 +1,28 @@
+:root{color-scheme:light;--titoli:"Bowlby One",Impact,sans-serif;--peso:400;--testo:Karla,system-ui,sans-serif;--fondo:#5cc9de;--ink:#0b3350;--tenue:#114a66;--campo:#a4e4ee;--carta:#fff4d6;--carta-ink:#0b3350;--fuoco:#e5343a;--tondo:#fff4d6;--tondo-ink:#0b3350;--tasto:#e5343a;--tasto-ink:#fff;--tasto-sotto:#9b2327;--tasto2:#0b3350;--tasto2-ink:#fff;--tasto2-sotto:#08263c;--fig:#5cc9de;--premio:#0b3350;--premio-ink:#fff;}
+#carta .tenue{color:#4b6675}
+h1{font-size:clamp(38px,11.500vw,54px)}h2{font-size:clamp(23px,6.400vw,29px)}.modi b,.premio b{font-size:18px}
+#scena{background:#5cc9de}
+.lato{align-content:stretch;grid-template-rows:1fr auto;padding:14px 14px 16px;gap:8px}
+.lato.giu{background:#ffe3a1;padding-top:26px}.lato.su{background:#5cc9de;padding-top:26px}
+#app[data-f=vota] .lato.su{padding-bottom:62px}
+.onda{position:absolute;left:0;right:0;top:50%;height:22px;translate:0 -50%;z-index:2;pointer-events:none;width:100%}
+.dom{align-self:center;display:grid;gap:4px;text-align:center}
+.dom small{font-size:16px;font-weight:500}
+.dom b{font:400 clamp(19px,5.600vw,25px)/1.14 var(--titoli);text-wrap:balance;hyphens:manual}
+.dom b.lun{font-size:clamp(17px,5vw,21px)}
+.bb{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.bb button{position:relative;height:104px;border-radius:18px;background:#fff4d6;color:#0b3350;overflow:hidden;box-shadow:0 4px 0 #0b335033;transition:scale .1s,opacity .2s}
+.bb button:active{scale:.96}
+.bb svg{position:absolute;inset:4px 0 0;width:100%;height:100%}
+.lato.fatto .bb button{opacity:.4}
+.lato.vista .bb button{opacity:.35}.lato.vista .bb .mia{opacity:1;box-shadow:0 0 0 4px #0b3350}
+.bb i{position:absolute;bottom:5px;font:700 14px/1 var(--testo);font-style:normal;background:#0b3350;color:#fff;border-radius:9px;padding:4px 8px;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;z-index:1}
+.bb i.p0{left:5px}.bb i.p1{right:5px}
+.att{position:absolute;left:14px;right:14px;height:104px;bottom:16px;display:grid;place-items:center;font:400 24px/1 var(--titoli);pointer-events:none}
+#app[data-f=vota] .lato.su .att{bottom:62px}
+.es{font:400 clamp(24px,7vw,31px)/1.05 var(--titoli)}
+.avan{min-height:50px;border-radius:14px;background:#0b3350;color:#fff;font-weight:700;font-size:18px;width:100%}
+.sven{transform-origin:22% 50%;animation:sven 1.600s ease-in-out infinite alternate}@keyframes sven{to{transform:skewY(5deg) scaleX(.95)}}
+.disc{display:grid;gap:5px;text-align:left;max-height:26vh;overflow:auto}.disc span{background:#ffe3a1;border-radius:9px;padding:6px 10px;line-height:1.2;font-size:16px}
+.fig .bb{position:absolute;inset:auto 14px 24px;width:auto}
+.fig .dom{position:absolute;inset:14px 14px 134px;align-content:center;color:#0b3350}

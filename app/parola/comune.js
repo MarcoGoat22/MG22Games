@@ -50,17 +50,35 @@ const seg = (a, vv, att) => `<div class="seg">${vv.map(([v, t]) => `<button data
 const campiNomi = () => `<section><h3>Chi gioca</h3>${[0, 1].map(i => `<div class="persona"><input type="text" id="n${i}" data-n="${i}" value="${esc(L().nomi[i])}" placeholder="${C.nomi[i]}" maxlength="12" autocomplete="off" autocapitalize="words" enterkeyhint="done" aria-label="Nome della persona ${i + 1}"></div>`).join('')}</section>`;
 const X = '<svg viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></svg>';
 
+/* ---------- chi comincia e a chi va il telefono (chiesto il 30/12) ----------
+   telA(i): icona e titolo da mettere in una schermata «passa il telefono»; alla prima della partita dice «Comincia…». Il tasto accanto si chiama sempre «Apri».
+   passaA({ i, poi, nota, segreto }): mostra in qualunque momento la schermata «Prendi il telefono, …», poi col tasto Apri va a «poi». i: null = tutti e due, telefono in mezzo. segreto: l'altra persona non deve guardare.
+   C.primo(S.g, schermata) dice chi comincia (0, 1, null oppure { i, nota, segreto }): la schermata compare da sola prima della prima. Se dà undefined, la prima schermata usa già telA(). */
+const ICOTEL = '<svg class="telef" viewBox="0 0 48 48" aria-hidden="true"><g><rect x="15" y="7" width="18" height="34" rx="4.500"/><path d="M22 36.500h4"/></g><path d="M8 17q-3 7 0 14M40 17q3 7 0 14"/></svg>';
+const telA = i => ICOTEL + (S.g?.ini ? `<h2>Comincia ${esc(nome(i))}</h2><p class="tele">Prendi il telefono, ${esc(nome(i))}.</p>` : `<h2>Prendi il telefono, ${esc(nome(i))}</h2>`);
+const fScena = () => S.f === 'apri' ? 'home' : S.f; // mentre si passa il telefono la scena è quella iniziale: usare questa e non S.f nei disegni
+let nasce = 0; // vero dal tasto che avvia la partita fino alla prima schermata
+const passaA = p => { S.g.apre = p; vai('apri'); };
+V.apri = () => { const p = S.g.apre; return { t: p.i == null ? `${ICOTEL}<h2>Si comincia insieme</h2><p>${p.nota || 'Mettete il telefono in mezzo a voi.'}</p>` : `${telA(p.i)}${p.nota || p.segreto ? `<p>${p.nota || `${esc(nome(1 - p.i))} non deve guardare.`}</p>` : ''}`, b: b('apriTel', 'Apri') }; };
+A.apriTel = () => vai(S.g.apre.poi);
+function primaDi(f) { // la schermata da mostrare al posto di f
+  if (!S.g || !V[f] || f === 'home') return f;
+  if (nasce) { nasce = 0; S.g.ini = f; const p = C.primo?.(S.g, f); if (p === undefined) return f; S.g.apre = { poi: f, ...(p === null || typeof p === 'number' ? { i: p } : p) }; return S.g.ini = 'apri'; }
+  if (S.g.ini && (f !== S.g.ini || S.f === f)) S.g.ini = 0;
+  return f;
+}
+
 function disegna(calmo) {
   const f = S.f, piena = !!P[f];
-  $('#esci').hidden = f === 'home'; $('#segna').textContent = S.g && V[f] && f !== 'home' ? C.segna(f) : '';
-  prep.hidden = !piena; $('#palco').inert = piena; document.body.dataset.f = f;
+  $('#esci').hidden = f === 'home'; $('#segna').textContent = S.g && V[f] && f !== 'home' && f !== 'apri' ? C.segna(f) : '';
+  prep.hidden = !piena; $('#palco').inert = piena; document.body.dataset.f = f === 'apri' ? 'home' : f;
   if (piena) return pagina(f);
   const v = V[f]();
   testo.className = v.cl || ''; testo.innerHTML = v.t; if (!calmo) { void testo.offsetWidth; testo.classList.add('entra'); }
-  base.innerHTML = v.b; C.scena(f, calmo);
+  base.innerHTML = v.b; C.scena(f === 'apri' ? 'home' : f, calmo);
 }
 function pagina(f, fermo) { const y = prep.querySelector('.scorri')?.scrollTop || 0; prep.classList.toggle('fermo', !!fermo); prep.innerHTML = P[f](); if (fermo) prep.querySelector('.scorri').scrollTop = y; }
-function vai(f, calmo) { S.f = f; salva(); disegna(calmo); }
+function vai(f, calmo) { S.f = f = primaDi(f); salva(); disegna(calmo); }
 const imposta = f => { f(L()); salva(true); pagina('prep', true); };
 
 /* ---------- fogli ---------- */

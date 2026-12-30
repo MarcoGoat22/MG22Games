@@ -12,7 +12,7 @@ function parole() { // il giro (un turno a testa) decide quanto sono difficili
   return giro < 2 ? [prendi('facili')] : giro < 4 ? [prendi('medie')] : giro < 5 ? [prendi('difficili')] : [prendi('facili'), prendi('medie')];
 }
 function turno() { const x = g(); x.n++; x.arg = pesca('argomenti', ARGOMENTI); x.p = parole(); x.trovate = 0; x.prove = 0; x.muta = 0; salva(true); vai('passa'); }
-function inizia() { S.g = { da: caso(2), n: 0, pt: [0, 0], meta: L().meta, conta: [[0, 0], [0, 0]] }; turno(); }
+function inizia() { nasce = 1; S.g = { da: caso(2), n: 0, pt: [0, 0], meta: L().meta, conta: [[0, 0], [0, 0]] }; turno(); }
 const due = () => g().p.length > 1, tentativi = () => g().p.length + 1;
 function chiudiTurno() { // ogni parola trovata va a chi ascolta, ogni parola passata a chi parla
   const x = g(), n = x.p.length, sue = x.muta ? 0 : n - x.trovate; x.sue = sue; x.pt[x.da] += sue; x.pt[1 - x.da] += n - sue; x.conta[x.da][0] += n; x.conta[x.da][1] += sue;
@@ -21,7 +21,7 @@ function chiudiTurno() { // ogni parola trovata va a chi ascolta, ogni parola pa
 
 /* ---------- schermate ---------- */
 V.home = () => ({ cl: 'home', t: '<h1>La parola infilata</h1><p>Parla di qualsiasi cosa e nascondi nel discorso una parola che non c\'entra niente.</p>', b: S.g ? b('riprendi', 'Riprendi') + b('prep', 'Nuova partita', 'sec') : b('prep', 'Gioca') + b('regole', 'Come si gioca', 'sec') });
-V.passa = () => ({ t: `<h2>Parla ${da()}</h2><p class="tenue">Prendi il telefono. ${altro()} non guarda.</p>`, b: b('leggi', 'Leggi di nascosto') });
+V.passa = () => ({ t: `${telA(g().da)}<p class="tenue">Parli tu. ${altro()} non deve guardare.</p>`, b: b('leggi', 'Apri') });
 V.segreto = () => ({ t: `<p>Parla di</p><h2>${esc(g().arg)}</h2><p>e infila ${due() ? 'queste due parole' : 'questa parola'} senza farti scoprire.</p>`, b: `<div class="due">${b('cambia', 'Cambia', 'sec')}${b('parla', 'Comincio')}</div>` });
 V.parla = () => ({ t: `<p>${da()} parla di</p><h2>${esc(g().arg)}</h2><p class="tenue" id="nn">Butta lì anche altre cose strane, per confondere.</p>`, b: b('finito', 'Ho finito') });
 V.detta = () => ({ t: `<h2>${due() ? 'Le hai dette tutte e due?' : 'L\'hai detta?'}</h2><p class="tenue">Rispondi sul serio, ${da()}.</p>`, b: `<div class="due">${b('muta', 'No', 'sec')}${b('sidetta', 'Sì')}</div>` });

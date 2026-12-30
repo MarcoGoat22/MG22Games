@@ -24,7 +24,7 @@ V.passa = () => `<h2>${luogo()[0]}</h2>${legge()}<p class="tenue">${g().motivo}<
 V.riempi = () => { const x = g(), n = x.dentro.length;
   return `<p class="su"><b>Scegline quattro.</b> Lecite 1 punto, vietate 3.</p><div class="griglia">${x.scelta.map(o => `<button data-a="metti" data-v="${o}" ${pr(x.dentro.includes(o))} class="${vietato(o) ? 'no' : ''}">${icona(o)}<span>${OGG[o][0]}</span>${vietato(o) ? '<i>Vietato</i>' : ''}</button>`).join('')}</div>
   ${x.modo === 'mancia' ? `<div class="mancia"><span>Mancia nascosta nel passaporto</span>${seg('mancia', [[0, '0'], [1, '1'], [2, '2'], [3, '3']], x.mancia)}</div>` : ''}${b('chiusa', n < 4 ? `Ancora ${4 - n}` : 'Chiudi la valigia', '', '', n < 4)}`; };
-V.consegna = () => `<h2>Il telefono a ${chi(dog())}</h2><p>Adesso sei la dogana di ${luogo()[0]}. Interroga ${chi(viagg())}, usa un arnese, poi decidi.</p>${b('controlla', 'Mi metto il cappello')}`;
+V.consegna = () => `${telA(dog())}<p>Adesso sei la dogana di ${luogo()[0]}. Interroga ${chi(viagg())}, usa un arnese, poi decidi.</p>${b('controlla', 'Apri')}`;
 const ARNESI = { spia: ['Spiraglio', 'Vedi una cosa'], scossa: ['Scossa', 'Senti un rumore'], cane: ['Cane', 'Fiuta i divieti'] };
 const FIG = { spia: '<svg viewBox="0 0 32 32"><path d="M3 16c5-8 21-8 26 0-5 8-21 8-26 0Z"/><circle cx="16" cy="16" r="4.500"/></svg>', scossa: '<svg viewBox="0 0 32 32"><rect x="8" y="12" width="16" height="12" rx="2"/><path d="M13 12V9h6v3M4 13v9M28 13v9"/></svg>', cane: '<svg viewBox="0 0 32 32"><path d="M9 10c-5 0-5 10-1 10M23 10c5 0 5 10 1 10M9 11c3-4 11-4 14 0v9c0 7-14 7-14 0Z"/><path d="M14 19h4l-2 2.500Z"/></svg>' };
 const detto = x => x.mossa === 'spia' ? `Dallo spiraglio si vede: <b>${OGG[x.visto][0]}</b>.` : x.mossa === 'scossa' ? `Scuoti e ascolti: <b>${SUONI[OGG[x.visto][2]]}</b>` : x.mossa === 'cane' ? (x.dentro.filter(vietato).length > 1 ? 'Il cane ringhia: <b>almeno due cose vietate</b>.' : 'Il cane è tranquillo: <b>al massimo una cosa vietata</b>.') : '';
@@ -92,7 +92,7 @@ Object.assign(A, {
 function chiudiPartita() { const x = g(); if (x.vinto != null) return vai('fine'); x.vinto = squadra() ? (x.errori < MAX ? 2 : -1) : x.pt[0] === x.pt[1] ? -1 : x.pt[0] > x.pt[1] ? 0 : 1; if (x.vinto >= 0) vittoria(x.vinto); vai('fine'); }
 
 const fig = (dentro, cl = '') => `<div class="figura ${cl}">${dentro}</div>`, I = n => `<img src="img/${n}.webp" alt="">`;
-parti({ ch: 'dogana', titoloPrep: 'Biglietti, prego', via: 'In carrozza', colori: ['#d9534a', '#e8b23a', '#2f8a7d', '#fbf2dc', '#3f6fa8'], inizio: 'passa', copri: { riempi: 'passa', controlla: 'consegna', cvedi: 'cpassa' },
+parti({ ch: 'dogana', titoloPrep: 'Biglietti, prego', via: 'In carrozza', colori: ['#d9534a', '#e8b23a', '#2f8a7d', '#fbf2dc', '#3f6fa8'], primo: () => viagg(), inizio: 'passa', copri: { riempi: 'passa', controlla: 'consegna', cvedi: 'cpassa' },
   modi: [['sfida', 'Contrabbandieri', 'La sfida classica: a turno uno passa, l\'altra persona controlla.'], ['mancia', 'Con la mancia', 'Come sopra, ma puoi infilare qualche moneta nel passaporto.'], ['complici', 'Complici', 'In squadra contro il doganiere: una parola sola per dire che cosa c\'è in valigia.']],
   lib: () => ({ tot: 6 }), opzioni: l => l.modo === 'complici' ? '' : `<section><h3>Confini da passare</h3>${seg('tot', [[4, '4'], [6, '6'], [8, '8']], l.tot)}</section>`,
   regole: [
