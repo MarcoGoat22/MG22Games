@@ -48,4 +48,5 @@ parti({ ch: 'chideidue', titoloPrep: 'Sedetevi di fronte', via: 'Telefono in mez
   regole: [{ fig: F_(faccia(0) + faccia(1)), t: 'Uno di fronte all\'altro', p: 'Mettete il telefono in mezzo, sul tavolo o sul letto. Ognuno legge dalla sua parte. Il gatto è chi ha scritto il nome per primo, il cane chi l\'ha scritto dopo.' }, { fig: F_(`<div class="op fac" style="background:#f6d3cd">${faccia(0)}Lui o lei</div><div class="op fac" style="background:#d3daf3">${faccia(1)}O tu?</div>`), t: 'Insieme', p: 'Leggete, pensateci e toccate nello stesso momento. Le risposte si vedono solo quando avete toccato tutti e due.' }, { fig: F_(faccia(0, 'felice') + faccia(1, 'felice')), t: 'E poi si parla', p: 'Se la risposta è uguale, bene. Se è diversa, prima di andare avanti ognuno spiega perché: è la parte più bella.' }],
   monta: () => { scenaEl.innerHTML = '<div class="tutto2" style="position:absolute;inset:0"></div>'; },
   segna: f => { const x = g(); return !x || f === 'fine' ? '' : sq() ? `<span>D'accordo <b>${x.giuste}</b></span>` : punteggio(x.punti[0], x.punti[1], -1); } });
+self.STANZA_GESTI = { get occ() { return occ; }, set occ(x) { occ = x; } };
 }

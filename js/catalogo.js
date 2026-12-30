@@ -1537,6 +1537,98 @@ const CATALOGO = [
     ],
     "dal": "2026-12-30",
     "url": "app/catenaregole/"
+   },
+   {
+    "id": "dipiudimeno",
+    "tinta": "#ff5fa2",
+    "nome": "Di più o di meno",
+    "come": "Higher Lower",
+    "dice": "Pesa, costa, corre di più? Incassa o rischia",
+    "testo": "Pesa di più un ippopotamo o una Fiat Panda? Costa di più un divano o un impianto dal dentista? Confronti veri, uno dopo l'altro: incassi i punti o rischi ancora?",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 5,
+    "voglia": [
+     "pensare",
+     "sfida"
+    ],
+    "dal": "2026-12-30",
+    "url": "app/dipiudimeno/"
+   },
+   {
+    "id": "ilpiuvicino",
+    "tinta": "#e0322b",
+    "nome": "Il più vicino",
+    "come": "Jetish",
+    "dice": "Trova qualcosa di 300 chili: vince il più vicino",
+    "testo": "Trova qualcosa che pesi 300 chili. O un paese con 10 milioni di abitanti. Ognuno scrive la sua di nascosto, poi si guarda il bersaglio: vince chi ci va più vicino.",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 6,
+    "voglia": [
+     "pensare",
+     "sfida"
+    ],
+    "dal": "2026-12-30",
+    "url": "app/ilpiuvicino/"
+   },
+   {
+    "id": "verainventata",
+    "tinta": "#c8102e",
+    "nome": "Vera o inventata?",
+    "dice": "Notizie assurde: è successa davvero o l'hai inventata?",
+    "testo": "Un esercito che perde contro gli emù, un orso promosso caporale: è successo davvero? Leggete la notizia senza ridere e fate cadere l'altro nel tranello.",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 10,
+    "voglia": [
+     "bluff",
+     "ridere"
+    ],
+    "dal": "2026-12-30",
+    "url": "app/verainventata/"
+   },
+   {
+    "id": "loghiamemoria",
+    "tinta": "#2f9e5b",
+    "nome": "Loghi a memoria",
+    "dice": "Rifai a memoria un logo famoso, poi arriva il vero",
+    "testo": "Li vedi ogni giorno, ma sapresti disegnarli? Uno alla volta rifate a memoria un logo famoso, poi arriva quello vero e il telefono dice quanto ci siete andati vicino.",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 6,
+    "voglia": [
+     "ridere",
+     "sfida"
+    ],
+    "dal": "2026-12-30",
+    "url": "app/loghiamemoria/"
+   },
+   {
+    "id": "chisono",
+    "tinta": "#e8501f",
+    "nome": "Chi sono?",
+    "dice": "Indovina il personaggio solo dalle sue categorie",
+    "testo": "Nati a Zanzibar, amanti dei gatti, disegnatori di loghi: chi è? Le categorie escono una alla volta, dalla più vaga alla più precisa. Prima indovinate, più vale.",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 10,
+    "voglia": [
+     "pensare",
+     "sfida"
+    ],
+    "dal": "2026-12-30",
+    "url": "app/chisono/"
    }
   ]
  },

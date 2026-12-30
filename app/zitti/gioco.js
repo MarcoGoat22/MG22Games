@@ -45,4 +45,5 @@ parti({ ch: 'zitti', titoloPrep: 'Silenzio in sala', via: 'Shhh', colori: ['#e83
   lib: () => ({ record: {}, modo: 'classica' }), nuova, scena, opzioni: () => '',
   regole: [{ fig: F_('<div class="nn"><b>17</b><b>64</b></div>'), t: 'Numeri segreti', p: 'Ognuno guarda di nascosto i suoi numeri, da 1 a 100. Poi il telefono va in mezzo, piatto, e non si parla più: né gesti né facce.' }, { fig: F_(disco('17', '')), t: 'Posa al momento giusto', p: 'Insieme dovete posarli tutti dal più basso al più alto. Hai un 80? Aspetta. Hai un 5? Subito. Non ci sono turni: si sente.' }, { fig: F_(disco('64', 'c\'era un 41', 'err')), t: 'Se sbagliate', p: 'Se l\'altra persona aveva un numero più basso perdete una vita. Se ne scordi uno, copri il telefono con la mano e tieni premuto Rivedi.' }],
   monta: () => { scenaEl.innerHTML = '<div class="on"></div><div class="tt"></div>'; const x = S.g; if (x && x.fase === 'conta') { x.fase = 'pronti'; x.r = [null, null]; } if (x?.msg) x.msg = null; }, segna: () => '' });
+self.STANZA_GESTI = { get occ() { return occ; }, set occ(x) { occ = x; } };
 }
