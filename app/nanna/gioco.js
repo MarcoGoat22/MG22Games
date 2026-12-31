@@ -13,14 +13,20 @@ V.gioco = () => { const x = g(), t = `<h2>Tocca a ${chi(x.di)}</h2>`; if (!x.d) 
 V.fine = () => { const x = g(); if (ins()) return `<h2>${x.vinto === 2 ? 'Tutta la via dorme!' : 'Qualcuno è ancora sveglio'}</h2><p>${x.vinto === 2 ? `Tre palazzi al buio${x.ril ? `, e vi avanzano ${quanti(x.ril, 'ninna nanna', 'ninne nanne')}` : ''}.` : `Palazzo ${x.pal + 1} di 3, con ${quanti(x.ap.length, 'finestra accesa', 'finestre accese')}.`}</p>${x.vinto === 2 ? premio() : ''}${tastiFine()}`; return `<h2>${x.vinto === -2 ? 'Pari, e tutti a letto' : `Vince ${chi(x.vinto)}!`}</h2>${com() ? `<p>${x.ap.length ? `${chi(altro(x.vinto))} non poteva più spegnere niente.` : 'Ha spento l\'ultima finestra.'}</p>` : `${punteggio(...x.pt)}<p>Vince chi lascia meno luci accese.</p>`}${premio()}${tastiFine()}`; };
 
 /* chi abita dietro le finestre: sagome semplici */
-const O = '#7a3b24', ABI = [
-  `<path d="M8 60V38q0-8 7-8V18l7 7h8l7-7v14q8 2 8 12v16z" fill="${O}"/><path d="M46 58q12-4 8-20" stroke="${O}" stroke-width="5" fill="none"/>`,
-  `<circle cx="26" cy="26" r="12" fill="${O}"/><path d="M6 60q0-22 20-22t20 22z" fill="${O}"/><path d="M12 26q0-16 14-16t14 16l-4-6H16z" fill="#a85a35"/>`,
-  `<path d="M14 60h24l-4-18H18z" fill="${O}"/><path d="M26 42V22M26 30q-14 0-14-14 14 0 14 14M26 26q0-14 14-16 0 16-14 16" stroke="#3f7d5c" stroke-width="4" fill="#3f7d5c"/>`,
-  `<circle cx="28" cy="24" r="11" fill="${O}"/><circle cx="28" cy="10" r="6" fill="${O}"/><path d="M8 60q0-22 20-22t20 22z" fill="#a83f55"/>`,
-  `<path d="M10 60V44h34v16z" fill="${O}"/><path d="M14 44V30h12v14M28 44V26h12v18" fill="#a85a35"/><path d="M12 34h16" stroke="#fff4d6" stroke-width="3"/>`,
-  `<path d="M12 60V40q0-10 12-10h6q12 0 12 10v20z" fill="${O}"/><circle cx="27" cy="24" r="13" fill="${O}"/><path d="M14 20q-6 2-5 14M40 20q6 2 5 14" stroke="${O}" stroke-width="7" fill="none" stroke-linecap="round"/>`];
-const fin = (n, on, sel, ok) => `<button class="fi ${on ? '' : 'giu'} ${sel ? 'sel' : ''} ${ok ? 'ok' : ''}" data-n="${n}" ${on ? '' : 'disabled'} aria-label="finestra ${n}${on ? '' : ', spenta'}"><svg viewBox="0 0 56 60" aria-hidden="true">${ABI[(n * 5 + 1) % 6]}</svg><b>${n}</b></button>`;
+const O = '#160b07', f_ = d => `<path d="${d}" fill="${O}"/>`, l_ = (d, w = 3) => `<path d="${d}" stroke="${O}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`, ABI = [
+  f_('M10 60V38q0-7 6-9l-1-13 7 6h8l7-6-1 13q8 3 8 13v18z') + l_('M44 58q11-6 5-22', 4) + `<path d="M22 25l3 2M33 25l-3 2" stroke="#ffd98a" stroke-width="2"/>`,
+  f_('M26 14a11 11 0 1 1-.1 22 11 11 0 0 1 .1-22zM26 5a6 6 0 1 1-.1 12 6 6 0 0 1 .1-12zM4 60q2-22 22-22t22 22z') + l_('M36 26l8 2M44 60V34q8-10 9 2', 2.4),
+  f_('M13 60h26l-4-17H17z') + l_('M26 44V16', 3) + f_('M26 34Q8 34 7 19q17 0 19 15zM26 28q0-17 17-19 1 17-17 19zM26 20q-9-4-6-16 9 5 6 16z'),
+  f_('M20 32a8 8 0 1 1-.1 16 8 8 0 0 1 .1-16zM8 62q0-14 12-14t12 14z') + l_('M29 52l9-10V26', 2) + f_('M38 3q10 0 10 12t-10 13q-10-2-10-13t10-12z'),
+  f_('M6 60V50h40v10zM10 49V39h34v10zM8 38V29h30v9zM22 28q-6-6-5-14l5 5h6l5-5q1 8-5 14z'),
+  f_('M8 60q0-19 18-19t18 19zM26 19a10 11 0 1 1-.1 22 10 11 0 0 1 .1-22zM8 21h36v-4H36L34 4H18l-2 13H8z') + l_('M35 34l10 2v-4', 2.6),
+  f_('M22 14a9 10 0 1 1-.1 20 9 10 0 0 1 .1-20zM6 60q0-24 16-24t16 24z') + l_('M10 34l34-8', 2) + f_('M26 34q8-8 15-3 7 5 2 11-7 5-13 0-5-3-4-8z'),
+  f_('M10 60V44h32v16zM14 42q0-10 12-10t12 10zM26 23q5 5 0 9-5-4 0-9z') + l_('M18 30v-8M34 30v-8', 2.4) + f_('M18 14q4 4 0 8-4-4 0-8zM34 14q4 4 0 8-4-4 0-8zM26 15q4 4 0 8-4-4 0-8z'),
+  f_('M12 60V42q0-9 8-10-7-8-2-18 3 6 8 6t8-6q5 10-2 18 8 1 8 10v18z') + l_('M16 22L6 16M36 22l10-6', 3) + `<circle cx="22" cy="26" r="2" fill="#ffd98a"/><circle cx="31" cy="26" r="2" fill="#ffd98a"/>`,
+  f_('M14 60q0-20 12-22t12 22zM26 16a9 10 0 1 1-.1 20 9 10 0 0 1 .1-20zM17 26q-5 20-9 26 10 0 12-14zM35 26q5 20 9 26-10 0-12-14z') + l_('M38 48l9-16M44 28l7 6', 3),
+  l_('M26 60V34M14 60l12-14 12 14', 3) + f_('M6 30l34-16 5 8L10 38z') + f_('M46 10l6 10-6 3-5-10z'),
+  f_('M8 60q-2-16 12-18-2-6 4-9l-2-9 7 6 7-4 1 9q8 4 6 12l-9 1q6 6 4 12z') + `<circle cx="33" cy="36" r="1.900" fill="#ffd98a"/>`];
+const fin = (n, on, sel, ok) => `<button class="fi ${on ? '' : 'giu'} ${sel ? 'sel' : ''} ${ok ? 'ok' : ''}" data-n="${n}" ${on ? '' : 'disabled'} aria-label="finestra ${n}${on ? '' : ', spenta'}"><svg viewBox="0 0 56 60" aria-hidden="true">${ABI[n - 1]}</svg><b>${n}</b></button>`;
 const PIP = [[], [4], [0, 8], [0, 4, 8], [0, 2, 6, 8], [0, 2, 4, 6, 8], [0, 2, 3, 5, 6, 8]], dado = v => `<span class="d" aria-label="dado ${v}">${Array.from({ length: 9 }, (_, i) => PIP[v].includes(i) ? `<i style="grid-area:${Math.floor(i / 3) + 1}/${i % 3 + 1}"></i>` : '').join('')}</span>`;
 const buone = x => x.d ? new Set(modi_(x.ap, tot()).filter(l => x.sel.every(n => l.includes(n))).flat()) : new Set();
 function tavolo() { const x = g(), f = fScena(), casa = !x || f === 'home', ap = casa ? [1, 3, 5, 6, 8] : x.ap, N = casa ? 9 : x.N, bu = casa || f !== 'gioco' ? new Set() : ins() && x.ril && blocco() ? new Set(x.ap) : buone(x), tn = casa ? 0 : ins() ? x.pal : com() ? 2 : x.di; scenaEl.classList.toggle('casa', casa); $('.st').innerHTML = `<div class="pal b${tn}" style="--r:${N / 3}">${tutte(N).map(n => fin(n, ap.includes(n), !casa && x.sel.includes(n), bu.has(n) && !x.sel.includes(n))).join('')}</div>${casa ? '' : `<div class="tv">${x.d ? x.d.map(dado).join('') + `<em>${tot()}</em>` : dado(6) + dado(3)}</div>`}`; if (!casa && !x.d) $$('.tv .d').forEach(e => e.style.opacity = .25); }
@@ -38,7 +44,7 @@ function chiudi_(v) { const x = g(); x.vinto = v; if (v >= 0) vittoria(v); else 
 Object.assign(A, { tira: v => tira(+v), spegni: () => spegni(), basta: () => { const x = g(); ins() ? chiudi_(-1) : com() ? chiudi_(altro(x.di)) : passa_(false); } });
 
 const F_ = h => `<div class="f">${h}</div>`;
-parti({ ch: 'nanna', titoloPrep: 'Si fa tardi', via: 'Buonanotte', colori: ['#ffcf5a', '#ff6f91', '#7cb6a7', '#f3efff'], primo: x => x.di, inizio: 'gioco', copri: {},
+parti({ ch: 'nanna', titoloPrep: 'Si fa tardi', via: 'Buonanotte', colori: ['#ffcf6b', '#160b07', '#a5e8d4', '#ff9a3c'], primo: x => x.di, inizio: 'gioco', copri: {},
   modi: [['classica', 'Classica', 'In sfida: tre giri a testa, vince chi lascia meno luci.'], ['stesso', 'Stesso palazzo', 'In sfida: un tiro a testa, perde chi resta bloccato.'], ['dodici', 'Palazzo alto', 'In sfida: dodici finestre, due giri a testa.'], ['via', 'Tutta la via', 'In squadra: tre palazzi da spegnere e cinque ninne nanne per gli insonni.']],
   lib: () => ({ record: 0, modo: 'classica' }), nuova, scena, opzioni: () => '',
   regole: [{ fig: F_(dado(5) + dado(3)), t: 'Tira i dadi', p: 'Somma i due dadi: qui fa otto. Quando restano solo finestre dal 6 in giù puoi tirare anche un dado solo.' }, { fig: F_(fin(1, false) + fin(2, true, true) + fin(6, true, true)), t: 'Spegni le finestre', p: 'Scegli finestre accese che facciano la stessa somma: per otto va bene l\'8, oppure 2 e 6, oppure 1, 3 e 4. Poi tiri ancora.' }, { fig: F_(fin(4, true) + fin(9, true)), t: 'Quando non si può', p: 'Se nessuna somma torna, il turno finisce e le luci rimaste sono i tuoi punti: qui tredici. Vince chi ne ha meno.' }],
