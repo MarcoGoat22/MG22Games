@@ -1,0 +1,20 @@
+:root{color-scheme:light;--titoli:"Grenze Gotisch",Georgia,serif;--peso:800;--testo:Vollkorn,Georgia,serif;--fondo:#2d62a3;--ink:#fff3d3;--tenue:#cfe0f2;--campo:#234f86;--carta:#fbe9bd;--carta-ink:#17130d;--fuoco:#17130d;--tondo:#fbe9bd;--tondo-ink:#17130d;--tasto:#d3331f;--tasto-ink:#ffffff;--tasto-sotto:#8f2215;--tasto2:#efcf80;--tasto2-ink:#fff;--tasto2-sotto:#b39b60;--fig:#2d62a3;--premio:#efcf80;--premio-ink:#fff;}
+#carta .tenue{color:#6b5a35}
+body{font-size:18px}h1{font-size:clamp(66px,20vw,88px);line-height:.8;letter-spacing:-.02em}h2{font-size:clamp(32px,9.200vw,41px);line-height:.95}.modi b,.premio b{font-size:24px;line-height:1}.pag h3{font-size:19px}
+#carta{border-radius:0;border-top:4px solid #17130d}.b,#carta .b{border:3px solid #17130d;border-radius:4px;box-shadow:none}.b.sec,#carta .b.sec{color:#17130d}.modi button,.seg,.seg button,input[type=text],.fig{border-radius:4px!important}.modi button{border:3px solid #17130d}
+#scena{container-type:size}
+.tar{position:absolute;inset:54px 12px 12px;background:#fbe9bd;border:4px solid #17130d;box-shadow:inset 0 0 0 5px #fbe9bd,inset 0 0 0 8px #17130d;color:#17130d;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;padding:16px 16px 13px;overflow:hidden}
+.tar .chi{font:800 25px/1 var(--titoli);text-align:center}
+.tar .fus{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;font:900 27px/1 var(--testo)}
+.sl{width:min(27cqw,106px);aspect-ratio:1/1.180;border:3px solid #17130d;background:#fff6dc;display:grid;place-content:center;justify-items:center;text-align:center;gap:3px;font:700 15px/1.04 var(--testo);padding:4px;overflow:hidden;hyphens:auto}.sl i{font:normal clamp(30px,9.500vw,42px)/1.1 "Apple Color Emoji","Noto Color Emoji",sans-serif}
+.sl.vu{border-style:dashed;background:none}.sl.ri{background:#f3c02c}.sl.no{background:#c9b98d}
+.tar .dic{font-size:17px;line-height:1.2;font-weight:500;text-align:center;min-height:42px;display:grid;align-content:center;text-wrap:balance}
+.tar .dic b{font-weight:900}
+.cer{display:flex;gap:8px}.cer input{flex:1;min-width:0}.cer button{background:#efcf80;border:3px solid #17130d;border-radius:4px;padding:0 12px;font-weight:700;font-size:16px;min-height:46px;color:#17130d}
+.tav{height:clamp(150px,29dvh,270px);overflow-y:auto;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:2px 4px}
+.tav button{background:#fff6dc;border:2px solid #17130d;border-radius:4px;color:#17130d;font-weight:700;font-size:16px;line-height:1.05;padding:5px 10px 5px 7px;min-height:44px;display:inline-flex;align-items:center;gap:6px}.tav i,.obb i{font:normal 23px/1 "Apple Color Emoji","Noto Color Emoji",sans-serif}.tav .es{background:#e6d3a0;border-color:#a08c58;color:#6b5a35}.tav [aria-pressed=true]{background:#d3331f;color:#fff}.tav .nu{background:#f3c02c}
+.link2{display:flex;justify-content:center;gap:22px}
+.barra{background:#17130d44;border-radius:0}.barra i{background:#d3331f}
+.fig .tar{inset:12px}.fig .sl{width:70px}.fig .tar .dic{min-height:0}
+#carta .tenue{color:#6b5a35}
+.sl.lu{font-size:13.500px}.sl.lu i{font-size:27px}

@@ -1629,6 +1629,78 @@ const CATALOGO = [
     ],
     "dal": "2026-12-30",
     "url": "app/chisono/"
+   },
+   {
+    "id": "alchimia2",
+    "tinta": "#2d62a3",
+    "nome": "Alchimia",
+    "dice": "Unisci acqua, fuoco, terra e aria: 662 cose da scoprire",
+    "testo": "Acqua, fuoco, terra e aria: unite due cose e ne nasce una terza. Con pazienza si arriva alla carbonara, a Godzilla e alla nonna arrabbiata. Ce ne sono 662.",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 10,
+    "voglia": [
+     "pensare",
+     "calma"
+    ],
+    "dal": "2026-12-31",
+    "url": "app/alchimia2/"
+   },
+   {
+    "id": "passwordimpossibile",
+    "tinta": "#ffb52e",
+    "nome": "La password impossibile",
+    "dice": "Una password con regole sempre più assurde",
+    "testo": "Basta una password di cinque caratteri. Con un numero. E un formaggio. E la somma delle cifre che fa trenta. Chi si arrende per primo resta fuori dal computer.",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 10,
+    "voglia": [
+     "pensare",
+     "ridere"
+    ],
+    "dal": "2026-12-31",
+    "url": "app/passwordimpossibile/"
+   },
+   {
+    "id": "identikit",
+    "tinta": "#34373a",
+    "nome": "Identikit",
+    "dice": "Descrivi il colpevole, l'altro lo ricostruisce e lo cerca",
+    "testo": "Hai visto il colpevole per dieci secondi. Adesso descrivilo: naso storto, baffoni, un cerotto. L'altro compone l'identikit e poi lo cerca tra nove facce sospette.",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 10,
+    "voglia": [
+     "parlare",
+     "ridere"
+    ],
+    "dal": "2026-12-31",
+    "url": "app/identikit/"
+   },
+   {
+    "id": "telefonoassurdo",
+    "tinta": "#c81d8a",
+    "nome": "Il telefono assurdo",
+    "dice": "Monta il telefono più brutto: l'altro capisce a che serve",
+    "testo": "Ruote, baffi, una moka e un paracadute: montate il telefono più brutto di sempre. L'altro deve capire a che cosa serve, oppure comprarlo in trentasei comode rate.",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 12,
+    "voglia": [
+     "ridere",
+     "parlare"
+    ],
+    "dal": "2026-12-31",
+    "url": "app/telefonoassurdo/"
    }
   ]
  },
