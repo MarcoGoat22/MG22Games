@@ -123,5 +123,121 @@ gem2|H|gem|Guten Tag! Noi abbiamo portato birra, salsicce e un orario preciso de
 |B|m>30|Le ho dedicato un panino. Prosciutto, due facce di formaggio e pane raffermo.|Lo assaggio|g+8 n+3|Lo vieto|g-10 d+4 n+3
 |R|m>32|Scrivo la sua biografia. Il titolo provvisorio è «Boh».|Mi piace|g+7 n+4|Ci vuole più eroismo|c-6 g+4 n+3
 |S|m>40|Mancano pochi mesi alle elezioni. Vuole promettere qualcosa?|La verità|g-6 n+9|La luna|g+14 c-8 n-5
-|O|m>44|Se vince ancora, emigro. Ho già scelto le tende.|Le porto le valigie|n+8 g-4|Resti, mi mancherebbe|g+7 n+3`.trim().split('\n').map((r, i) => { const [id, w, co, t, a, ea, b, eb] = r.split('|'), ef = s => { const o = { m: {}, su: [], giu: [], poi: 0 }; for (const x of s.split(' ')) { if (x[0] === '+') o.su.push(x.slice(1)); else if (x[0] === '-') o.giu.push(x.slice(1)); else if (x[0] === '>') o.poi = x.slice(1); else o.m[x[0]] = +x.slice(1); } return o; }; return { k: id || 'c' + i, w, co, t, a, b, ea: ef(ea), eb: ef(eb) }; });
+|O|m>44|Se vince ancora, emigro. Ho già scelto le tende.|Le porto le valigie|n+8 g-4|Resti, mi mancherebbe|g+7 n+3
+|V||Ho fermato un cavallo in divieto di sosta. Non aveva il disco orario.|Lascialo andare|g+6 c-2|Multa al cavallo|c+7 g-9 n+2
+|V||Le strisce pedonali sono sbiadite. Sembrano un consiglio.|Riverniciale|c-7 d+7|Un consiglio basta|c+4 d-7
+|V||Mi serve una bicicletta di servizio. Quella di adesso ha il cestino con i fiori.|Tieni i fiori|n+4 d+3|Bici nuova|c-7 d+4 g+2
+|V|m>10|Ho multato me stesso per eccesso di zelo. Pago in due rate?|Sei perdonato|n+4 c-2|Rata unica|c+5 n-4 g+2
+|V||C'è un gregge in tangenziale. Rispetta la precedenza, devo dire.|Fallo spostare|n-5 d+4|Scortalo tu|g+9 c-2
+|V||I bambini giocano a pallone contro il cartello «vietato giocare a pallone».|Sequestra il pallone|d+3 g-12|Togli il cartello|g+5 d-5
+|P||Il confessionale scricchiola. Si sentono i peccati fino in piazza.|Olio e silenzio|c-4 g-5 n+4|Aggiungiamo le sedie|g+8 d-6
+|P||Vorrei un impianto nuovo in chiesa. L'ultima predica è finita sulla radio dei taxi.|Predica più corta|n+6 g+2|Impianto nuovo|c-8 g+4 d+2
+|P||La pesca di beneficenza ha solo premi dell'anno scorso. Anzi, gli stessi pesci.|Metto io i premi|c-6 g+8|È la tradizione|g-7 d+4
+|P||In oratorio si è rotto il calciobalilla. Ci giocavo solo io, ma si è rotto.|Si aggiusta|c-4 g+4 n+3|Meno gioco, più orto|g-7 d+7
+|P|m>14|Per la processione ci manca un portatore. Lei è robusto, dalla parte sinistra.|Porto il santo|g+7 n-9|Porto l'acqua|g+2 n+4
+|A||Ho calcolato che chiudendo i giorni pari risparmiamo la metà.|E quelli dispari?|n+4 g+2 c-4|Proviamo|c+13 g-17 d-3
+|A||Propongo un monumento all'assessore ignoto. Io poserei.|Proposta respinta|g+3 n-4|Piccolo, di gesso|d-8 c-3 n+6
+|A||Ho perso le chiavi della città. Quelle simboliche. Erano anche quelle del garage.|Rifacciamole|c-5 d+5|Cercale tu|n+5 g-5
+|A||Mettiamo il tornello all'ingresso del paese? Un euro a testa, i cani gratis.|No, siamo ospitali|g+4 c-4|Tornello sia|c+16 g-16 d-4
+|A|m>18|Mi hanno invitato in televisione a parlare di lei. Che cosa dico?|Il meno possibile|n+5 g-5|La verità, Brando|g+3 n-10
+|S||Il telefono squilla da stamattina. Ho risposto: era la segreteria telefonica. La nostra.|Staccalo|n+8 g-9|Rispondi sempre|g+7 n-8
+|S||C'è una fila lunghissima allo sportello. In fondo c'è una signora che pensava fosse il pane.|Più impiegati|c-9 g+9|Diamo anche il pane|c-4 g+10 d-4
+|S||L'archivio è allagato. Le pratiche più urgenti galleggiano.|Si salva tutto|c-8 n-5 d+6|Si salva chi galleggia|n+8 g-7 c+4
+|S||Le ho preparato il discorso. Undici pagine. Il pubblico sta in piedi.|Lo leggo tutto|g-11 d+7 n-3|Dico «buffet»|g+11 c-3
+|S|m>9|Ha un'ora libera giovedì. È un errore, ma ormai c'è.|La uso per dormire|n+13 g-11|Ricevo i cittadini|g+8 n-8
+|S||È arrivata la fattura della carta. Costa più di quello che ci scriviamo.|Tutto al computer|c+9 g-8 n-3|Fogli scritti piccoli|c+4 n-6 g+2
+|G||Ho progettato una fontana che va in salita. L'acqua non è d'accordo.|Una fontana normale|c-6 d+9|Convinci l'acqua|c-10 g+5 n-4
+|G||La scala del municipio ha un gradino in più. Cade gente importante.|Toglilo|c-6 d+3 g+2|Cartello «inchino»|g+6 d-5
+|G||Servono i dossi davanti alla scuola. Li farei a forma di dorso di balena.|Dossi normali|c-5 d+5|Balene|c-7 g+10 d-2
+|G||Il parcheggio nuovo ha posto per nove auto. O per dieci, se si vogliono bene.|Nove bastano|d+4 g-5|Dieci strette|c+9 g+2 d-7
+|G|m>16|Vorrei rifare la piazza in discesa. Così la pioggia se ne va. Anche i tavolini.|In piano|d+5 n+3 g-5|In discesa|c-9 d-6 g+8
+|B||La macchina del caffè è in sciopero. Io la capisco.|Ne compriamo una|c-7 g+7|Tè per tutti|g-10 n-3 c+4
+|B||Vorrei fare l'alba in piazza con la musica. Una volta sola. A settimana.|A mezzanotte a letto|n+6 g-9|Musica|g+10 n-9
+|B||Hanno inventato un cocktail con il suo nome. È amaro e dura cinque anni.|Lo assaggio|g+6 n+4 d-4|Cambiate la ricetta|g-5 d+3
+|B||Un cliente non esce dal 2003. Posso intestargli il tavolo?|Fallo uscire|g-5 d+4|Diamogli la residenza|g+6 c+3 d-3
+|B|m>12|La partita è sul maxischermo del bar o su quello del Comune?|Nel tuo bar|g+4 c-3 n+3|In municipio|g+9 d-10
+|O||Chiedo la parola. La tengo per tre ore. Ho portato il cuscino.|Ti ascolto|n-11 g+3|Spegni il microfono|n+7 g-14
+|O||Ho contato le buche: sono duecentoquattro. Una l'ho chiamata come lei.|Le chiudiamo|c-10 d+8 g+2|Quale mi somiglia?|n+6 g+2 d-7
+|O||La mozione contro di lei è pronta. Manca solo il motivo.|Te lo suggerisco|g+7 n-6|Aspetto fuori|n+6 g-4
+|O|m>20|Ho votato a favore per sbaglio. Mi si è incastrata la mano.|Grazie lo stesso|g+2 n+6|Rifacciamo il voto|n-7 g+5 d+3
+|O||Il suo discorso di ieri era il mio di tre anni fa. Con gli stessi errori.|Un omaggio|n+4 g-6|Mi scuso|g+4 n-6
+|N||La corriera non si ferma davanti a casa mia. Davanti si ferma la mia vicina.|Una fermata in più|c-6 g+3|Parlerò con la vicina|n-7 g+3
+|N||Ho lavorato a maglia una sciarpa per la statua. È venuta lunga undici metri.|Bella, la mettiamo|g+7 d-5|Meglio per il ponte|g+6 d+4 c-2 n-4
+|N||Giovanotto, sta mangiando? La vedo sciupato. Le ho portato le lasagne.|Una porzione|n+7 g+3|Tutta la teglia|n+13 d-4 g+2 c-1
+|N||Al telefono un tale mi vendeva la luce. Io ce l'ho già. Gli ho venduto la mia.|Avvisiamo tutti|g+7 c-4|La assumo|c+10 g+3 d-5
+|N|m>17|Il torneo di carte del centro anziani è finito a borsettate. Serve un arbitro.|Arbitro io|n-10 g+7|Vietiamo le borsette|d+6 g-7
+|R||Ho una domanda scomoda. La faccio seduto, che è più comodo.|Risposta breve|n+4 g-6|Risposta lunga|g+6 n-8
+|R||Il giornale non esce se non succede niente. Può inciampare?|Con garbo|g+7 d-6 n-3|Non inciampo|d+5 g-6 n+2
+|R||Abbiamo sbagliato la didascalia: sotto la sua foto c'è scritto «zucca da record».|Rettifica|n+3 g-4 d+4|Grazie per il record|g+9 d-5
+|R|m>15|Un sondaggio dice che il cittadino medio non sa chi è lei. Lei lo sapeva?|Manifesti ovunque|c-8 g+5 d-4|Meglio così|n+10 g-8
+|K||Abbiamo perso la palla nel cortile del municipio. Anche la seconda. Anche la terza.|Le restituisco|g+5 n-4|Giochiamo insieme|g+8 n+4 d-8
+|K||Vorremmo votare anche noi. Abbiamo già deciso: gelato obbligatorio.|Siete piccoli|g-8 d+4|Gelato il lunedì|c-7 g+12
+|K||La campanella della scuola suona da sola. Noi non c'entriamo. Quasi.|Chi è stato?|d+6 g-7|Uscita anticipata|g+8 d-7 n+3
+|K||Possiamo dipingere i bidoni? Uno lo facciamo a forma di preside.|Solo i bidoni verdi|d+3 g+2 c-3|Anche il preside|g+10 d-6
+|M||Ho finito il cemento. È la prima volta che piango in un ufficio pubblico.|Un fazzoletto|n+3 d+6 c-4|Ne ordiniamo altro|c-7 g+2 d-6 n+5
+|M||Un centro commerciale nel bosco: le radici le lasciamo, sotto i carrelli.|Il bosco resta|d+10 g+4 c-6|Via libera|c+19 d-17 g-4
+|M||Le rifaccio il municipio gratis. Poi parliamo di quella collina.|La collina no|d+6 c-5|Quale collina?|c+15 d-15 g-7
+|M|m>15|Asfaltiamo il fiume? Così smette di fare rumore.|Mai|d+8 g+4 c-5|Solo un tratto|c+14 d-15 n+4
+|C|m>6|Miao? Miao.|Fuori dall'archivio|d+5 g-7|È tuo, l'archivio|n+7 d-6
+|C|m>24|Miao. (Ha portato un topo. È il mouse del suo computer.)|Restituiscilo|n-4 d+2|Bravo micio|n+8 g+3 c-4
+|D||Abbiamo suonato al funerale e al matrimonio. Lo stesso pezzo. Hanno pianto tutti e due.|Un pezzo a testa|c-3 g+6|Funziona, tenetelo|g+4 n+2 d-4
+|D||La grancassa non passa più dalla porta. È cresciuta lei o è calata la porta.|Allargate la porta|c-8 g+6|Suonate fuori|g+7 n-6
+|D||Per il concorso ci servono le divise nuove. Quelle di adesso sono di tre bande diverse.|Divise nuove|c-10 d+8 g+2|Tre bande, tre colori|g+6 d-6
+|D|m>14|Il maestro ha perso la bacchetta. Dirige con un grissino, ma lo mangia.|Compriamo una bacchetta|c-4 d+5|Più grissini|g+6 c-2 n+3 d-3
+|F||La mia capra ha vinto il concorso di bellezza. Vuole una stretta di mano ufficiale.|Una stretta veloce|g+8 d-3|Mando un messo|g-5 d+4
+|F||Il profumo del letame disturba i turisti. A me disturba il profumo dei turisti.|Concimi solo di notte|g-11 c+7 d+3|È aria di campagna|g+8 c-7
+|F||Ho un pomodoro con la sua faccia. Lo vendo o lo mangio?|Lo comprerei io|c-4 n+4 g+3|Metti in insalata|g+4 n-5
+|F||La grandine ha bucato le zucche. Però adesso sono pronte per Halloween.|Un aiuto ai campi|c-10 g+7|Mercatino delle zucche|c+6 g+2 d-5
+|F|m>18|Le galline fanno meno uova. Dicono che è la situazione politica.|Parlo alle galline|n-5 g+8|Colpa dell'opposizione|n+5 g-6
+|I||Vorrei sposarmi per finta nella sua piazza. Con trecento invitati veri.|Le finte nozze no|d+4 c-3 g+2|Affittiamo la piazza|c+15 g-9 d-5
+|I||Il borgo è bellissimo, ma si potrebbe spostare un po' più vicino al tramonto?|No|n+3 c-4 g+2|Orologio avanti|c+10 g-10 d-3
+|I||Ho assaggiato il piatto tipico in diretta. Era la decorazione del tavolo.|Menu con le figure|c-5 g+2 d+2|Da oggi è tipico|c+12 g+3 d-8
+|I|m>13|Le presto la mia luce ad anello. Così nei video sembra riposato.|Resto stanco|g+3 n-4|Accendi|g+5 n+5 d-8
+|E||LA REGIONE COMUNICA: il modulo 12 va compilato in tre copie. Le copie vanno compilate.|Compiliamo|n-11 c+10|Una copia, tre firme|n+3 c-5 g+2
+|E||LA REGIONE COMUNICA: da oggi il lunedì conta come festivo. Solo sul sito.|Lavoriamo lo stesso|n-9 d+3 c+5|Festa|g+9 n+6 c-8
+|E||LA REGIONE COMUNICA: il vostro fiume risulta in ritardo con i pagamenti.|Paga il Comune|c-8 d+5|Il fiume farà ricorso|n-8 g+5
+|E|m>12|LA REGIONE COMUNICA: vince il premio «Borgo fiorito» chi pianta almeno un fiore.|Un fiore solo|c+5 d+3 g-5|Diecimila gerani|c-12 d+13 g+2
+|T||Il citofono del municipio risponde da solo. È più educato di prima.|Riparalo|c-2 d+4|Assumiamolo|g+5 c+3 n+3 d-4
+|T||Ho messo i sensori ai lampioni: si accendono quando passa un gatto.|Anche per le persone|c-7 g+6|Bravi gatti|n+5 g+2 d-5
+|T||Ho collegato la fontana alla musica. Però sa soltanto la marcia nuziale.|Staccala|d+4 g-4 c+3|Che bello|g+8 n-4 c-2
+|T|m>19|La colonnina per le auto elettriche carica i telefoni. Le auto le scarica.|Sostituiscila|c-7 d+3|Ricarica telefoni|g+6 c+6 d-7
+|X||Ho trovato un'anfora sotto il bar. Dentro c'era uno scontrino. Romano.|In museo|c-5 d+9|In vetrina al bar|g+5 c+6 d-6
+|X||Il quercione della piazza ha seicento anni e chiede tranquillità. In un certo senso.|Recinto e silenzio|d+9 g-7 c-2|Festa di compleanno|g+6 d-5 c-2
+|X||Il dialetto locale ha undici parole per dire «dopo». Nessuna per «subito».|Un vocabolario|c-5 g+5 d+3|Non traduciamo|n+5 c+2 g+2
+|X|m>21|Dalle mie ricerche risulta che questo paese è stato fondato per sbaglio.|Segreto|n+5 d+2 g-4|Festa dello sbaglio|g+6 c+5 d-7
+|H|m>12|La vostra corriera è arrivata puntuale. Io ho pianto. Era quella di ieri.|Rifacciamo gli orari|c-7 g+6 d+2|Benvenuto da noi|g+5 n+4 d-4
+|H|m>20|A casa mia la raccolta ha sette bidoni. Qui ne vedo uno, e dentro c'è un signore.|Sette bidoni|c-8 d+13 g-6|Il signore sta bene|g+6 d-7
+bib1|S|m>5|In biblioteca manca un libro. È quello su come si trovano i libri.|Compriamolo|c-4 d+2 g+2|Cerchiamolo bene|n-6 +libro >bib2
+bib2|K|libro|Il libro ce l'ha la nonna Ines da quarant'anni. Dice che non l'ha ancora finito.|Lo renda subito|d+6 g-12 -libro|Le proroghiamo il prestito|g+9 d-3 -libro
+fant1|V|m>9|Di notte in municipio si accende una luce. Ho mandato una pattuglia. Cioè sono andato io.|Lascia perdere|n-6 c+5|Che cosa hai visto?|n-5 g+2 +fant >fant2
+fant2|S|fant|Il fantasma del municipio è il sindaco del 1910. Vuole finire una riunione.|Chiamiamo il don|g+2 c-2 -fant|Lo facciamo parlare|n-7 g+5 >fant3
+fant3|P|fant|Ho parlato col fantasma. Dice che il bilancio del 1910 tornava. Il suo no.|Visite notturne a pagamento|c+15 d-6 n-4 -fant|Consulente a titolo gratuito|c+8 n-6 d+5 -fant
+fes1|B|m>8|Il paese qui accanto fa la Sagra del Raviolo. Con la nostra ricetta.|Lasciamo stare|n+5 g-10|Facciamo la nostra|c-6 g+4 +sagra >fes2
+fes2|N|sagra|Per la sagra ho impastato da sola duemila ravioli. Il ripieno è un segreto. Anche per me.|Assaggiamo prima|n-6 g+2 >fes3|Ci fidiamo|g+6 d-3 >fes3
+fes3|R|sagra|Alla sagra sono venuti in ventimila. Ne avevamo previsti sessanta.|Chiudiamo le strade|g-10 d+6 c+6 -sagra|Raviolo a metà|c+17 g+3 d-12 -sagra
+tun1|G|m>11|Scavando un parcheggio ho trovato una galleria. Va verso il paese vicino. In discesa.|Tappala|c-5 d+5|Vediamo dove porta|n-4 g+4 +tunnel >tun2
+tun2|T|tunnel|La galleria finisce nella cantina del sindaco vicino. Ha un ottimo rosso.|Torna subito su|d+4 g-4 -tunnel|Un brindisi diplomatico|n+9 g+5 >tun3
+tun3|H|tunnel|Ho fatto il giro della galleria con la guida. La guida ero io.|Galleria turistica|c+13 d-5 g+2 -tunnel|Resti un segreto|n+7 c-2 -tunnel
+|V|m>5|Hanno rubato il cartello «zona sorvegliata». Mentre la sorvegliavo.|Cartello nuovo|c-3 d+5|Tu va' a riposare|n+5 g+2 d-5
+|S||Il distributore del corridoio dà il resto in caramelle. Il bilancio pure.|Ripariamo il bilancio|c+10 n-9|Caramelle|n+7 g+2 c-3
+|A||Ho invitato un ministro. Ha confermato un suo sosia.|Annulliamo|g-7 d+4 c+4|Tappeto rosso|g+8 c-7 d+2
+|B||Il gelato al gusto «Comune» è pronto: si scioglie prima di arrivare al cliente.|Cambia ricetta|g+2 c-2|Ne prendo due|n+5 g+4 c-4
+|N||Le poste mi hanno consegnato una lettera del 1974. Era una multa. La pago?|Condonata|g+7 c-2|Con gli interessi|c+8 g-13
+|K||Per la recita ci manca un albero. Lei sta fermo benissimo.|Faccio l'albero|g+11 n-4 d-3|Ho una riunione|g-7 n+3
+|F||Lo spaventapasseri ha preso più voti di Brando al comitato agricolo.|Si rivota|g-6 n-3 d+2|Complimenti a lui|g+6 n+3 d-3
+|D||Il triangolo si è esibito da solo per quaranta minuti. Un trionfo. Dice lui.|Bis|g+5 n-7|Una medaglia|c-3 g+5 n+4
+|O||Le propongo un confronto pubblico. In piazza, a pari sgabello.|Accetto|g+5 n-8|Lo sgabello è rotto|n+4 g-11
+|R||Pubblichiamo gli stipendi del Comune. Il suo l'hanno preso per un refuso.|Pubblicate|g+7 n-4|Un anno di abbonamento|c-5 n+6
+|I||Il tuo cane può diventare famoso. Come, non hai un cane? Allora il gatto.|Il gatto non si tocca|n+5 g+2 c-2|Calendario del gatto|c+12 g+2 d-5
+|P||Ho benedetto i trattori, le moto e un tagliaerba. Adesso c'è la fila dei monopattini.|Benedizione generale|g+5 n+2 c-2|Solo su appuntamento|d+5 g-5
+|X|m>8|Ho analizzato l'aria del paese: pulita, con note di soffritto.|La vendiamo in barattolo|c+11 d-6 g-5|Più alberi ancora|c-7 d+10
+|T||Il cancello automatico si apre solo se gli si parla con dolcezza.|Un telecomando|c-6 d+4 n+2|Ti prego, cancello|g+5 n-6
+|M||Ho una betoniera che fa anche il gelato. Non chieda in che ordine.|Chiudila|d+5 g-5 c-2|Un cono, grazie|g+7 d-7 c+6
+|G|m>13|La panchina più lunga del mondo: attraversa il paese e due salotti.|Più corta|c-5 g+5 d+4|Fino al mare|c-11 g+8 d-3
+|E|m>22|LA REGIONE COMUNICA: siete stati scelti per provare il silenzio obbligatorio.|Obbediamo|n+9 g-14 c+7|Con la banda|g+10 c-6 n-3
+|V|m>27|Ho sognato una giornata senza multe. Mi sono svegliato sudato.|Proviamoci|g+10 c-9 n+3|Era un incubo|c+10 g-8
+|S|m>30|Ho trovato il suo primo discorso. Prometteva una sola cosa: di essere breve.|Lo rileggo|n-5 g+4|Lo archiviamo|n+4 g-4
+|N|m>33|Quando smette di fare il sindaco, viene a potarmi le rose? Il posto è sicuro.|Volentieri|n+9 g+2|Prima finisco qui|g+4 n-5
+|K|m>35|Abbiamo scritto un tema su di lei. Titolo: «Una persona con tante carte».|Bellissimo|g+6 n+4|Il voto?|n-3 d+4 g+2
+|B|m>38|Se vince ancora le intitolo il tavolino all'angolo. Quello che balla.|Un onore|g+3 n+6|Prima aggiustalo|d+5 c-2`.trim().split('\n').map((r, i) => { const [id, w, co, t, a, ea, b, eb] = r.split('|'), ef = s => { const o = { m: {}, su: [], giu: [], poi: 0 }; for (const x of s.split(' ')) { if (x[0] === '+') o.su.push(x.slice(1)); else if (x[0] === '-') o.giu.push(x.slice(1)); else if (x[0] === '>') o.poi = x.slice(1); else o.m[x[0]] = +x.slice(1); } return o; }; return { k: id || 'c' + i, w, co, t, a, b, ea: ef(ea), eb: ef(eb) }; });
 if (typeof module !== 'undefined') module.exports = CARTE;
