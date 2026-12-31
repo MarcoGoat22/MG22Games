@@ -20,12 +20,22 @@ h1{font:400 clamp(27px,7vw,36px)/1.05 "Gilda Display",Georgia,serif;margin:0;whi
 /* il ripiano: il gatto ci dorme sopra, i tasti ci stanno dentro */
 #attrezzi{display:flex;gap:6px;margin:0 8px 14px;padding:9px;border-radius:10px;background:var(--noce-ch);border-top:4px solid #96705a;box-shadow:0 4px 0 var(--noce-sc),0 9px 12px #1c100a66}
 #attrezzi button{flex:1 1 auto;min-height:58px;padding:6px 5px 5px;border-radius:9px;background:var(--noce-sc);color:var(--carta);white-space:nowrap;font-size:14px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}#attrezzi svg{width:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}#attrezzi button:active{transform:translateY(1px)}
-#attrezzi [data-f=pesca]{background:var(--ottone);color:var(--ink);font-weight:600}
+#attrezzi [data-f=torneo]{background:var(--ottone);color:var(--ink);font-weight:600}
 
 /* la striscia delle sezioni */
-#salta{position:sticky;top:0;z-index:3;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 6px;padding:6px 14px 8px;background:var(--noce)}#salta::-webkit-scrollbar{display:none}
-#salta button{flex:none;min-height:44px;padding:0 14px;border-radius:9px;color:#e9d6c0;white-space:nowrap;font-size:15px}#salta button[aria-current]{background:var(--noce-ch);color:#fff6ea;font-weight:600}
-.vano{scroll-margin-top:66px}
+#rotaia{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:6px;margin:0 0 6px;padding:6px 0 8px 14px;background:var(--noce)}
+#salta{flex:1;position:relative;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-right:14px}#salta::-webkit-scrollbar{display:none}
+#salta button{flex:none;min-height:44px;padding:0 13px;border-radius:9px;color:#e9d6c0;white-space:nowrap;font-size:15px}#salta button[aria-current]{background:var(--noce-ch);color:#fff6ea;font-weight:600}
+#filtra{flex:none;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 13px 0 11px;border-radius:9px;background:var(--noce-sc);color:var(--carta);font-size:15px;white-space:nowrap}#filtra svg{width:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}#filtra.acceso{background:var(--ottone);color:var(--ink);font-weight:600}
+#filtri{margin:0 14px 10px}#filtri.aperto{background:var(--carta);border-radius:12px;padding:15px 14px 12px}#filtri p{margin:0 2px 12px}
+.gettoni{display:flex;flex-wrap:wrap;gap:8px}.gettoni button{min-height:44px;padding:0 14px;border-radius:10px;background:#eadcc6;font-size:16px}.gettoni button[aria-pressed=true]{background:var(--noce);color:var(--carta)}.gettoni small{font-size:14px;opacity:.8;margin-left:3px;font-variant-numeric:tabular-nums}.gettoni b{font-weight:400;font-size:21px;line-height:1;margin-left:8px;vertical-align:-1px}
+#filtri:not(.aperto) .gettoni button{background:var(--noce-ch);color:#fff6ea}
+.sotto{display:flex;align-items:center;gap:18px;margin-top:14px}.mostra{min-height:48px;padding:0 26px;border-radius:11px;background:var(--ottone);font-weight:600;box-shadow:0 3px 0 var(--ottone-sc)}
+.cima{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;margin:-8px 0 6px;padding-left:12px}.cima .tutti{flex:none;min-height:44px;padding:0 12px;font-size:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--ottone-sc)}.cima>span{padding-right:12px;font-size:15px}
+.gruppetto{margin-top:20px;padding-top:12px;border-top:1px solid #a8947c}.gruppetto h3{margin:0;font:600 17px/1.2 Figtree,sans-serif}.gruppetto .cima{margin:0 0 6px}
+.sceglie{display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 20px;border-radius:12px;background:var(--noce);color:var(--carta);font-weight:600}.sceglie svg{width:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.vano>.sceglie{margin:0 12px 18px;width:calc(100% - 24px);max-width:340px}
+.trovati{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--carta);grid-column:1/-1}.trovati p{margin:0}.trovati .sceglie{background:var(--noce-sc)}
+.nessuno{padding:22px 18px}.nessuno p{margin:0 0 6px}
 
 /* il mobile coi cassetti */
 [data-vista=mobile] main{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(100px,132px);gap:9px;align-content:start;flex:0 0 auto;margin:0 8px 16px;padding:10px;background:#2b1a13;border-radius:12px;box-shadow:0 2px 0 var(--noce-ch)}
@@ -50,7 +60,6 @@ body.tirato{overflow:hidden}
 
 main{flex:1;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:0 14px 20px;align-content:start}
 .vano{background:var(--panno);border-radius:12px;padding:16px 8px 14px;box-shadow:inset 0 9px 9px -4px #2a190f73,inset 5px 0 7px -4px #2a190f40,inset -2px 0 4px -2px #2a190f33,0 2px 0 var(--noce-ch)}
-.vano h2{margin:0 0 11px 12px}
 h2{font:400 21px/1.1 "Gilda Display",Georgia,serif;margin:0}
 .linguette{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:-12px -12px 20px;padding:4px 12px}.linguette::-webkit-scrollbar{display:none}.linguette button{flex:none;min-height:44px;padding:0 14px;border-radius:8px;background:var(--panno-sc);white-space:nowrap}.linguette button[aria-pressed=true]{background:var(--noce);color:var(--carta)}
 .icone{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 2px}
@@ -143,8 +152,8 @@ body.dentro{overflow:hidden;background:var(--noce-sc)}
   [data-vista=mobile] main{grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-flow:row;grid-auto-rows:minmax(128px,150px);gap:12px;margin:0 26px 26px;padding:14px}.buco,.buco:last-child:nth-child(odd){grid-column:span var(--s)}.cartellino{font-size:22px}
   .fodera{padding:42px 26px 40px;min-height:320px}.fodera .icone,#vani .vano.largo .icone{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}.foglio{margin:auto;border-radius:18px;height:min(100% - 60px,820px)}
   main{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;gap:16px;padding:0 26px 28px}
-  #salta{padding:6px 26px 10px}
-  .vano{padding:24px 16px 24px}.vano.largo{grid-column:1/-1}.vano.largo .icone{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+  #rotaia{padding:6px 0 10px 26px}#filtri{margin:0 26px 12px}
+  .vano{padding:20px 16px 22px}.vano.largo{grid-column:1/-1}.vano.largo .icone{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
   .icona{font-size:14px}.icona svg{width:76px}h2{font-size:23px}
 }
 @media(hover:hover){.cass:hover{transform:translateY(3px) scale(1.015)}.icona:hover svg{transform:translateY(-4px)}.icona:active svg{transform:scale(.93)}}
@@ -157,9 +166,19 @@ body.dentro{overflow:hidden;background:var(--noce-sc)}
 .finestrella h2{font-size:26px;text-wrap:balance;overflow-wrap:break-word}.finestrella p{margin:0}.finestrella .come{margin-top:4px;font-size:16px;font-weight:600;color:#7a4f1d}
 .finestrella .testo{margin:14px 0 16px;font-size:17px;line-height:1.42;text-wrap:pretty}
 .tasti{display:flex;gap:6px}.tasti .gioca{flex:1;display:grid;place-items:center;min-height:52px;border-radius:13px;background:var(--ottone);font-weight:600;font-size:18px;box-shadow:0 3px 0 var(--ottone-sc)}.tasti .gioca:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ottone-sc)}.tasti button{min-height:52px;padding:0 18px;font-size:16px}
-/* la pagina di una sezione, nella vista con tutto in vista */
-[data-vista=aperti] #tiretto{justify-content:flex-start;overflow:hidden}[data-vista=aperti] .velo{background:var(--noce)}
-[data-vista=aperti] .frontale{order:-1;position:relative;left:auto;bottom:auto;flex:none;z-index:1;width:100%;height:calc(58px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 12px 0;border-radius:0;background:var(--noce-sc);box-shadow:none;color:var(--carta);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:16px}
-[data-vista=aperti] .frontale strong{font:400 22px/1.1 "Gilda Display",Georgia,serif}[data-vista=aperti] .frontale .quanti{position:static;transform:none;justify-self:end;font-size:14px;opacity:.85}
-.indietro{display:flex;align-items:center;gap:3px;justify-self:start}.indietro svg{width:21px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-[data-vista=aperti] .fodera{flex:1;width:min(100%,1040px);max-height:none;min-height:0;margin:0;border-width:9px 9px 0;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+
+/* il torneo */
+#f-torneo .corpo{display:flex;flex-direction:column}#f-torneo .corpo>*{flex:none}
+.modo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.modo button{min-height:62px;border-radius:13px;background:#eadcc6;font-weight:600;font-size:18px}.modo button[aria-pressed=true]{background:var(--noce);color:var(--carta)}
+.coppia{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tabellone{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;text-align:center;background:var(--noce);color:var(--carta);border-radius:16px;padding:16px 10px 14px}.tabellone span{display:block;font-size:18px;font-weight:600;overflow-wrap:anywhere;line-height:1.2}.tabellone b{display:block;font:400 76px/1 "Gilda Display",Georgia,serif;font-variant-numeric:lining-nums tabular-nums}.tabellone i{align-self:end;font:400 40px/1.7 "Gilda Display",Georgia,serif;opacity:.6}.tabellone .avanti b{color:var(--ottone)}
+.tappe{list-style:none;display:flex;gap:5px;margin:12px 0 18px;padding:0}.tappe li{flex:1;height:8px;border-radius:4px;background:var(--panno-sc)}.tappe .fatta{background:var(--ottone-sc)}.tappe .adesso{background:var(--noce)}
+.prossimo{text-align:center}.prossimo>svg{width:112px;border-radius:26px;display:block;margin:0 auto 12px;box-shadow:0 1px 1px #2a190f55,0 6px 12px #2a190f4d}.prossimo h3{font-size:29px;margin:0 0 4px}.prossimo p{margin:0 auto 4px;max-width:36ch}.prossimo .modalita{font-weight:600}.prossimo .grosso{margin-top:16px}
+.chivince{display:grid;gap:10px;margin-top:16px}.chivince button{min-height:58px;border-radius:13px;background:#eadcc6;font-weight:600;font-size:18px;overflow-wrap:anywhere;padding:6px 14px}.chivince button[aria-pressed=true]{background:var(--noce);color:var(--carta)}.chivince .pari{background:none;box-shadow:inset 0 0 0 2px var(--panno-sc);font-weight:500}.chivince .largo{grid-column:1/-1}
+.coppia.chivince,.chivince.molti{grid-template-columns:1fr 1fr}
+.righe{display:flex;flex-wrap:wrap;gap:0 22px;justify-content:center;margin-top:6px}
+.elenco{list-style:none;margin:0;padding:0}.elenco li{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:62px;border-top:1px solid var(--panno-sc)}.elenco svg{width:46px;border-radius:23%;display:block}.elenco li.fatto svg{opacity:.55}.elenco small{display:block;font-size:14px;opacity:.85}.elenco button{min-height:44px;padding:0 6px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--ottone-sc);font-size:15px}
+.tipi{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:0 -20px 14px;padding:2px 20px}.tipi::-webkit-scrollbar{display:none}.tipi button{flex:none;min-height:44px;padding:0 14px;border-radius:10px;background:#eadcc6}.tipi button[aria-pressed=true]{background:var(--noce);color:var(--carta)}
+.pezzi{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:16px 4px;padding-bottom:20px}.pezzi button{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:13px;line-height:1.2;padding:2px}.pezzi svg{width:64px;border-radius:23%;display:block}.pezzi button[aria-pressed=true] svg{outline:4px solid var(--noce);outline-offset:2px}.pezzi b{position:absolute;top:-6px;right:calc(50% - 42px);min-width:27px;height:27px;border-radius:14px;display:grid;place-items:center;background:var(--noce);color:var(--carta);font-size:15px}
+.fondo{position:sticky;bottom:calc(-28px - env(safe-area-inset-bottom,0px));margin:auto -20px calc(-28px - env(safe-area-inset-bottom,0px));padding:12px 20px calc(18px + env(safe-area-inset-bottom,0px));background:var(--carta);border-top:1px solid var(--panno-sc)}.fondo p{margin:0 0 8px}.fondo .grosso{margin:0}
+#f-torneo .mezzo{text-align:center;margin-bottom:0}

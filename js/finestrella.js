@@ -42,7 +42,7 @@
   addEventListener('hashchange', () => { if (d.open) d.close(); });
   let largo0 = innerWidth; addEventListener('resize', () => { if (innerWidth !== largo0) { largo0 = innerWidth; if (d.open) d.close(); } });
   document.addEventListener('click', ev => {
-    const i = ev.target.closest('.icona[data-id]'); if (!i || ev.metaKey || ev.ctrlKey || ev.shiftKey || app.get(i.dataset.id)?.gruppo.id === 'utili') return;
+    const i = ev.target.closest('.icona[data-id]:not(.grosso)'); if (!i || ev.metaKey || ev.ctrlKey || ev.shiftKey || app.get(i.dataset.id)?.gruppo.id === 'utili') return;
     ev.preventDefault(); ev.stopPropagation(); apri(i);
   }, true);
 }
