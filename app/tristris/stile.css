@@ -1,11 +1,24 @@
-:root{color-scheme:light;--titoli:"Reem Kufi","Futura",sans-serif;--peso:700;--testo:"Reem Kufi","Futura",system-ui,sans-serif;
---fondo:#e9e2d0;--ink:#123f46;--tenue:#4f6d70;--campo:#d8cfb8;--carta:#123f46;--carta-ink:#f5efe0;--fuoco:#e2643b;--tondo:#123f46;--tondo-ink:#f5efe0;
---tasto:#e2643b;--tasto-ink:#fff;--tasto-sotto:#93351a;--tasto2:#e9c98a;--tasto2-ink:#123f46;--tasto2-sotto:#ab8a4b;--fig:#d9d0b9;--premio:#e2643b;--premio-ink:#fff}
-body{font-weight:500;line-height:1.4;font-size:18px}h1{font-size:clamp(50px,15vw,72px);line-height:.98}.b{font-weight:700}#carta .tenue{color:#a9c1bf}#segna b{flex:none;font-size:18px}
-#carta{border-radius:0;border-top:12px solid;border-image:repeating-linear-gradient(135deg,#e2643b 0 9px,#e9c98a 9px 18px,#2c8f8a 18px 27px,#f5efe0 27px 36px) 12}
-#scena{overflow:clip;isolation:isolate;container-type:size;background:radial-gradient(circle at 0 0,#0000 15px,#cfc5ab 16px 18px,#0000 19px) 0 0/38px 38px,radial-gradient(circle at 38px 38px,#0000 15px,#cfc5ab 16px 18px,#0000 19px) 0 0/38px 38px,#e9e2d0}
-.gt{position:absolute;left:50%;top:calc(50% + 24px);translate:-50% -50%;--w:min(calc(100cqw - 16px),calc(100cqh - 68px));width:var(--w);height:var(--w);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:calc(var(--w)*.024);background:#123f46;padding:calc(var(--w)*.024);border-radius:6px;box-shadow:0 6px 0 #0b2a2f}.casa .gt{top:50%;--w:min(calc(100cqw - 90px),calc(100cqh - 30px))}
-.pi{position:relative;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:2px;background:#8fa8a3;padding:2px;transition:background .2s}.pi.at{background:#e9a03b;box-shadow:0 0 0 calc(var(--w)*.013) #f7b84c}.pi.off .ce{background:#d9d3c2}
-.ce{border:0;padding:0;background:#f5efe0;display:grid;place-items:center;min-width:0;min-height:0;touch-action:manipulation}.at .ce{background:#fffaf0}.ce svg,.gr svg{width:84%;height:auto;display:block}.ce.ul{background:#ffe3a6}
-.gr{position:absolute;inset:0;display:grid;place-items:center;background:#e9e2d0f0;z-index:2}.gr svg{width:88%}.gr.g0{background:#f6d3c2f2}.gr.g1{background:#bfe0dbf2}.gr.pp{background:#cfc5abf0;font:700 15px/1.1 var(--testo);color:#4f6d70}
-.f{position:absolute;inset:0}.f .gt{top:50%;--w:138px}
+/* stile: lavagna di scuola, gesso e legno */
+:root{color-scheme:dark;--titoli:"Cabin Sketch","Chalkboard SE",cursive;--peso:700;--testo:"Patrick Hand","Chalkboard SE",cursive;
+--fondo:#24403a;--ink:#f4f1e4;--tenue:#b9cdc2;--campo:#315249;--carta:#1d342f;--carta-ink:#f4f1e4;--fuoco:#ffe58a;--tondo:#1d342f;--tondo-ink:#f4f1e4;
+--tasto:#ffe58a;--tasto-ink:#24332d;--tasto-sotto:#a98f3b;--tasto2:#f4f1e4;--tasto2-ink:#24332d;--tasto2-sotto:#93a199;--fig:#2b4a42;--premio:#ffd9c2;--premio-ink:#4a2413;--velo:rgba(12,24,21,.72)}
+body{font-weight:400;line-height:1.3;font-size:20px}h1{font-size:clamp(50px,15.500vw,76px);line-height:.95}h3{font-size:20px}.b{font-weight:400;font-size:22px;border-radius:14px 10px 16px 9px/10px 15px 9px 14px}#carta .tenue{color:#b9cdc2}#segna b{flex:none;font:700 20px/1 var(--testo)}#segna span{font-weight:400;font-size:18px}.modi small{font-size:17px}.link{font-weight:400}
+#carta,.foglio{border-radius:0;border-top:14px solid #a4703f;border-image:linear-gradient(#d09a62 0 3px,#a4703f 3px 10px,#6b4423 10px) 14}
+/* i gessetti sul bordo della lavagna */
+#carta::before{content:"";position:absolute;right:26px;top:-1px;width:74px;height:9px;background:linear-gradient(90deg,#ffd9c2 0 30px,#0000 30px 40px,#bfe6ff 40px 74px);border-radius:0 0 5px 5px;opacity:.95}
+#carta{overflow:visible auto}
+#scena,.reg .fig{background:radial-gradient(ellipse 60% 30% at 22% 24%,#ffffff17,#0000),radial-gradient(ellipse 70% 24% at 84% 62%,#ffffff12,#0000),radial-gradient(ellipse 46% 20% at 40% 92%,#ffffff14,#0000),repeating-linear-gradient(96deg,#ffffff05 0 3px,#0000 3px 11px),#2b4a42}
+#scena{overflow:clip;isolation:isolate;container-type:size;box-shadow:inset 0 9px 0 #a4703f,inset 0 12px 0 #6b4423,inset 9px 0 0 #a4703f,inset 12px 0 0 #6b4423,inset -9px 0 0 #a4703f,inset -12px 0 0 #6b4423}
+.gt{position:absolute;left:50%;top:calc(50% + 28px);translate:-50% -50%;--w:min(calc(100cqw - 36px),calc(100cqh - 76px));width:var(--w);height:var(--w);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr)}.casa .gt{top:calc(50% + 8px);--w:min(calc(100cqw - 90px),calc(100cqh - 54px))}
+.rg,.vv{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.rg .t,.rg .gn{stroke-width:3.600}.gn{stroke-width:.55;opacity:.8}.rg .gn{stroke-width:.7}.vv{z-index:4}.vv path{fill:none;stroke:#ffe58a;stroke-width:9;stroke-linecap:round;opacity:.92}
+.pi{position:relative;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);margin:calc(var(--w)*.022);border-radius:12px;transition:background .25s,box-shadow .25s,opacity .25s}
+.pi.at{background:#ffe58a1f;box-shadow:0 0 0 2.500px #ffe58acc,0 0 18px #ffe58a40}.pi.off{opacity:.62}.pi:has(.gr){opacity:1}
+.ce{border:0;padding:0;background:none;display:grid;place-items:center;min-width:0;min-height:0;touch-action:manipulation}
+/* righe sottili delle griglie piccole */
+.ce:not(:nth-child(3n)){border-right:1.700px solid #f4f1e47a}.ce:nth-child(-n+6){border-bottom:1.700px solid #f4f1e47a}.at .ce:not(:nth-child(3n)){border-right-color:#ffe58ab0}.at .ce:nth-child(-n+6){border-bottom-color:#ffe58ab0}
+.ce svg,.gr svg{width:86%;height:auto;display:block}.ce.ul{background:#ffffff24;border-radius:8px}
+/* riquadro vinto: passata di cancellino e segno grande */
+.gr{position:absolute;inset:-3%;display:grid;place-items:center;z-index:2;border-radius:16px;background:radial-gradient(ellipse 90% 40% at 40% 28%,#8ba79b66,#0000),radial-gradient(ellipse 90% 40% at 60% 74%,#8ba79b55,#0000),#3b5b52}.gr svg{width:92%}.gr .t{stroke-width:5.400}.gr.pp{font:700 22px/1 var(--titoli);color:#dfe8dc}
+.po{position:absolute;width:3px;height:3px;border-radius:50%;background:#f4f1e4;z-index:5;pointer-events:none}
+.f{position:absolute;inset:0}.f .gt{top:50%;--w:min(200px,28vh)}
+.modi button,.presi button{border:2px solid #f4f1e455;background:#2b4a42}.modi [aria-pressed=true]{border-color:#ffe58a}
