@@ -1206,43 +1206,6 @@ const CATALOGO = [
     "url": "app/classificabuio/"
    },
    {
-    "id": "bandierine",
-    "tinta": "#5cc9de",
-    "nome": "Bandierine",
-    "come": "Red flag, green flag",
-    "dice": "Bandiera rossa o verde? Voto segreto, poi si scopre",
-    "testo": "Gioco di domande. Leggete come si comporta qualcuno e votate di nascosto: bandiera rossa, che fa scappare, o verde, che piace?",
-    "gio": [
-     2,
-     2
-    ],
-    "min": 6,
-    "voglia": [
-     "parlare",
-     "ridere"
-    ],
-    "dal": "2026-12-30",
-    "url": "app/bandierine/"
-   },
-   {
-    "id": "schiena",
-    "tinta": "#0f5f55",
-    "nome": "Sulla schiena",
-    "dice": "Un dito disegna sulla schiena, l'altro lo rifà qui",
-    "testo": "Gioco tenero di disegno. Uno disegna col dito sulla schiena dell'altro, che prova a rifare sul telefono quello che ha sentito.",
-    "gio": [
-     2,
-     2
-    ],
-    "min": 8,
-    "voglia": [
-     "ridere",
-     "calma"
-    ],
-    "dal": "2026-12-30",
-    "url": "app/schiena/"
-   },
-   {
     "id": "iltram",
     "tinta": "#ff9db5",
     "nome": "Il tram",
@@ -1701,6 +1664,61 @@ const CATALOGO = [
     ],
     "dal": "2026-12-31",
     "url": "app/telefonoassurdo/"
+   },
+   {
+    "id": "restooscappo",
+    "tinta": "#e8112d",
+    "nome": "Resto o scappo",
+    "dice": "Una persona perfetta, ma... Resti o scappi?",
+    "testo": "Cucina benissimo, ti ascolta davvero, ma si trasforma in capra a mezzanotte. Decidete di nascosto se restare o scappare, e vedete quanto vi conoscete.",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 7,
+    "voglia": [
+     "ridere",
+     "parlare"
+    ],
+    "dal": "2026-12-31",
+    "url": "app/restooscappo/"
+   },
+   {
+    "id": "bandierine",
+    "tinta": "#5cc9de",
+    "nome": "Bandierine",
+    "come": "Red flag, green flag",
+    "dice": "Bandiera rossa o verde? Voto segreto, poi si scopre",
+    "testo": "Gioco di domande. Leggete come si comporta qualcuno e votate di nascosto: bandiera rossa, che fa scappare, o verde, che piace?",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 6,
+    "voglia": [
+     "parlare",
+     "ridere"
+    ],
+    "dal": "2026-12-30",
+    "url": "app/bandierine/"
+   },
+   {
+    "id": "schiena",
+    "tinta": "#0f5f55",
+    "nome": "Sulla schiena",
+    "dice": "Un dito disegna sulla schiena, l'altro lo rifà qui",
+    "testo": "Gioco tenero di disegno. Uno disegna col dito sulla schiena dell'altro, che prova a rifare sul telefono quello che ha sentito.",
+    "gio": [
+     2,
+     2
+    ],
+    "min": 8,
+    "voglia": [
+     "ridere",
+     "calma"
+    ],
+    "dal": "2026-12-30",
+    "url": "app/schiena/"
    }
   ]
  },

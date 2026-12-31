@@ -14,6 +14,7 @@ const B = (() => {
   /* ---------- salvataggio: S.lib anche nel proprio account, S.g (partita aperta) solo sul telefono ---------- */
   let C, S, db = null, td = 0;
   function salva(lib) {
+    if (self.STANZA_?.salvata(lib)) return;
     if (lib) S.lib.t = Date.now();
     try { localStorage.setItem(C.chiave, JSON.stringify(S)); } catch {}
     if (lib && db) { clearTimeout(td); td = setTimeout(() => db.set(copia(S.lib)).catch(() => {}), 900); }
@@ -38,8 +39,8 @@ const B = (() => {
 
   /* ---------- pagina ---------- */
   let cambio = 0;
-  function disegna(fermo) { const p = $('#pagina'), y = $('.v')?.scrollTop || 0; document.body.dataset.f = S.f; p.innerHTML = C.viste[S.f](); if (fermo) { $('.v', p)?.classList.add('fermo'); if ($('.v')) $('.v').scrollTop = y; } $('#esci').hidden = S.f === 'home'; C.dopo?.[S.f]?.(fermo); }
-  function vai(f) { chiudi(); S.f = f; cambio = Date.now(); salva(); disegna(); }
+  function disegna(fermo) { const p = $('#pagina'), y = $('.v')?.scrollTop || 0; document.body.dataset.f = S.f; p.innerHTML = C.viste[S.f](); if (fermo) { $('.v', p)?.classList.add('fermo'); if ($('.v')) $('.v').scrollTop = y; } $('#esci').hidden = S.f === 'home'; C.dopo?.[S.f]?.(fermo); self.STANZA_?.disegnato(); }
+  function vai(f) { if (self.STANZA_?.ferma()) return; chiudi(); S.f = f; cambio = Date.now(); salva(); disegna(); }
   let tv = 0, torna = null;
   function apri(h) { clearTimeout(tv); const v = $('#velo'); if (v.hidden) torna = document.activeElement; v.className = v.hidden ? '' : 'gia'; v.innerHTML = `<div class="foglio" role="dialog" aria-modal="true">${h}</div>`; v.hidden = false; v.querySelector('button')?.focus({ preventScroll: true }); }
   function chiudi() { const v = $('#velo'); if (v.hidden) return; v.className = 'via'; clearTimeout(tv); tv = setTimeout(() => { v.hidden = true; v.innerHTML = ''; }, 170); torna?.isConnected && torna.focus({ preventScroll: true }); }
@@ -77,5 +78,5 @@ const B = (() => {
   }
   // vibrazione breve, dove il telefono la permette
   const vibra = n => { try { navigator.vibrate?.(n); } catch {} };
-  return { $, $$, esc, piatto, semi, mischia, uno, giorno, oggi, suono, avvia, salva, disegna, vai, apri, chiudi, dico, b, seg, livelli, nomi, campiNomi, prima, segna, st, vibra, X, IND, get S() { return S; }, get acceso() { return acceso; }, get ac() { return ac; } };
+  return { $, $$, esc, piatto, semi, mischia, uno, giorno, oggi, suono, avvia, salva, disegna, vai, apri, chiudi, dico, b, seg, livelli, nomi, campiNomi, prima, segna, st, vibra, X, IND, get S() { return S; }, set S(x) { S = x; }, get C() { return C; }, get acceso() { return acceso; }, get ac() { return ac; } };
 })();

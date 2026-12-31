@@ -1,0 +1,16 @@
+:root{color-scheme:light;--titoli:"Bangers",Impact,sans-serif;--peso:400;--testo:"Comic Neue","Comic Sans MS",sans-serif;--fondo:#ffd91a;--ink:#111111;--tenue:#5a4a00;--campo:#fff3a8;--carta:#ffffff;--carta-ink:#111111;--fuoco:#111111;--tondo:#ffffff;--tondo-ink:#111111;--tasto:#e8112d;--tasto-ink:#ffffff;--tasto-sotto:#9d0b1e;--tasto2:#19a7e0;--tasto2-ink:#fff;--tasto2-sotto:#127da8;--fig:#19a7e0;--premio:#19a7e0;--premio-ink:#fff;}
+#carta .tenue{color:#575757}
+body{font-size:19px;font-weight:700}h1{font-size:clamp(60px,18vw,80px);line-height:.86;letter-spacing:.01em}h2{font-size:clamp(33px,9.800vw,43px);line-height:.98;letter-spacing:.02em}
+#app h1{color:#e8112d;-webkit-text-stroke:7px #111;paint-order:stroke fill}
+#carta{border-radius:0;border-top:6px solid #111}.b{border-radius:0;border:4px solid #111;box-shadow:5px 5px 0 #111;font-family:var(--titoli);font-weight:400;font-size:27px;letter-spacing:.03em}.b:active{transform:translate(4px,4px);box-shadow:1px 1px 0 #111}
+#scena{background:#19a7e0 radial-gradient(#0d6fa8 27%,#0000 30%) 0 0/15px 15px;container-type:size;overflow:hidden}
+.pers{position:absolute;left:0;right:0;bottom:0;height:62%}.pers svg{width:100%;height:100%;display:block}
+.dida{position:absolute;left:12px;right:74px;top:58px;background:#ffd91a;border:4px solid #111;padding:6px 11px 7px;font-weight:700;font-size:17px;line-height:1.16;transform:rotate(-1deg)}
+.fum{position:absolute;left:14px;right:14px;top:144px;background:#fff;border:4px solid #111;border-radius:30px;padding:13px 17px 15px;text-align:center;font:400 clamp(24px,7.300vw,31px)/1.06 var(--titoli);letter-spacing:.015em;text-wrap:balance;z-index:2}.fum i{font-style:normal;color:#e8112d}.fum::after{content:"";position:absolute;left:50%;bottom:-23px;width:34px;height:24px;background:linear-gradient(to bottom right,#fff 44%,#111 45% 57%,#0000 58%)}
+.fum.lun{font-size:clamp(21px,6.300vw,27px)}
+.rs{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rs button{border:4px solid #111;box-shadow:5px 5px 0 #111;min-height:78px;font:400 36px/1 var(--titoli);letter-spacing:.03em;color:#fff;background:#0f8a43}.rs button+button{background:#e8112d}.rs button:active{transform:translate(4px,4px);box-shadow:1px 1px 0 #111}
+.bot{position:absolute;z-index:3;width:43cqw;max-width:210px;bottom:-1%}.bot svg{width:100%;display:block;overflow:visible}.bot.p0{left:0}.bot.p1{right:0}
+.man{display:grid;gap:8px}.man button{border:4px solid #111;background:#ffd91a;color:#111;min-height:56px;padding:6px 12px 7px;font-weight:700;font-size:18px;line-height:1.1;text-align:left;box-shadow:4px 4px 0 #111}
+.fig .dida{top:14px;right:14px}.fig .fum{top:12px}.fig{color:#111}.fig .fum{font-size:25px}
+.fig.rs,.fig .rs{position:absolute;inset:auto 24px 60px}
+.chips button{border-radius:0}

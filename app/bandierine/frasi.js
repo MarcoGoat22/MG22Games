@@ -27,6 +27,44 @@ si ricorda un dettaglio che avevi detto di sfuggita
 guarda il telefono sotto il tavolo
 propone un pigiama party come prima uscita
 piange al cinema senza vergognarsi
+propone una passeggiata invece della cena
+arriva col casco in mano e ne ha uno per te
+ti chiede quanto guadagni prima del dolce
+porta un gioco da tavolo al primo appuntamento
+ha già letto il menù a casa
+ti dice che somigli a sua cugina
+ti accompagna fino al portone
+cambia locale tre volte prima di sedersi
+beve solo acqua e ti guarda bere
+propone il karaoke la prima sera
+conosce tutti i camerieri per nome
+ti fa una lista di domande preparate
+arriva con la camicia ancora con l'etichetta
+ti manda la posizione in tempo reale mentre arriva
+sceglie il posto più caro e poi dice «facciamo a metà»
+ti porta a mangiare un panino sul mare
+ti presta la giacca senza che tu chieda
+dimentica il portafoglio, ma torna a prenderlo
+ti bacia dopo cinque minuti
+aspetta il quinto appuntamento per baciarti
+racconta barzellette per rompere il silenzio
+lascia lunghi silenzi e sorride
+ti fa scegliere la musica in macchina
+ti porta in un museo e legge tutti i cartelli
+dice «di solito non esco con persone come te»
+paga di nascosto mentre sei in bagno
+chiede una foto insieme prima di salutarvi
+ti propone subito un secondo appuntamento
+parla molto male del suo lavoro
+parla solo del suo lavoro
+si presenta in tuta
+si presenta in abito elegante per un gelato
+porta un regalino fatto a mano
+ti chiede se vuoi figli prima dell'antipasto
+ammette subito di avere una gran paura
+sbaglia il tuo nome, una volta sola
+fa amicizia col tavolo accanto
+ti confessa che ha seguito i consigli della sorella
 # In coppia
 vuole sapere sempre dove sei
 controlla quando sei stato online
@@ -64,6 +102,48 @@ non vuole foto insieme sui social
 pubblica ogni cosa che fate
 ti difende sempre in pubblico
 ti chiede consiglio su tutto
+ti lascia bigliettini in giro per casa
+ti chiede «a che pensi?» dieci volte al giorno
+si ingelosisce del tuo collega
+si ingelosisce del tuo cane
+ti dice sempre la verità sui vestiti
+ti dice che stai bene anche quando non è vero
+vuole fare la pace subito, anche alle due di notte
+ha bisogno di un giorno di silenzio dopo una lite
+piange durante le discussioni
+ride durante le discussioni
+organizza sorprese che non vuoi
+non vuole festeggiare San Valentino
+festeggia San Valentino per una settimana
+ti prende in giro davanti agli amici
+ti tiene la mano mentre guida
+vuole un viaggio senza di te ogni anno
+non fa mai niente senza di te
+ti lascia l'ultima parola
+vuole sempre avere l'ultima parola
+ti chiede il permesso per uscire
+non ti presenta ai suoi amici dopo sei mesi
+ti presenta a tutta la famiglia dopo una settimana
+ricorda il nome di tutti i tuoi amici
+confonde i nomi dei tuoi amici
+ti fa ascoltare le sue canzoni preferite, tutte
+resta in piedi ad aspettarti quando esci
+tiene in agenda le vostre serate
+ti chiama con il nome dell'ex, una volta
+dice «ne parliamo dopo» e poi non ne parla
+ti massaggia i piedi guardando la televisione
+vuole vedere le ricevute delle tue spese
+divide tutte le spese con un'applicazione
+non divide mai niente, tanto «è uguale»
+ti fa le foto quando non te ne accorgi
+ti copia il modo di parlare
+programma la vostra vita fino alla pensione
+vive alla giornata e non prenota mai niente
+ti difende anche quando hai torto
+ti dà torto davanti a tutti
+imita la tua firma alla perfezione
+ti scrive una lettera a ogni compleanno
+ti sveglia per dirti che ha fatto un brutto sogno
 # A tavola
 mette il ketchup sulla pasta
 spezza gli spaghetti
@@ -90,6 +170,46 @@ fa la scarpetta anche al ristorante stellato
 mette lo zucchero nel sugo
 pesa tutto quello che mangia
 prepara il caffè per tutti e due
+mette il parmigiano sul pesce
+mangia la mozzarella col cucchiaino
+taglia tutta la carne prima di cominciare
+mangia prima il dolce
+vuole sempre assaggiare dal tuo piatto
+non ti fa mai assaggiare dal suo
+prende sempre il menù bambini
+ordina per ultimo e fa aspettare tutti
+cambia idea dopo che il cameriere è andato via
+conta le calorie, anche le tue
+beve il latte dal cartone
+mangia la pasta scotta e la preferisce
+mangia la pasta quasi cruda e la chiama al dente
+mette il peperoncino ovunque
+odia l'aglio e lo sente a distanza
+mangia le lenticchie a colazione
+cena alle sette in punto
+cena alle undici di sera
+mangia l'insalata con le mani
+beve la birra a pranzo ogni giorno
+fa il pane in casa
+porta il pranzo della mamma in ufficio
+conserva gli avanzi per una settimana
+butta il cibo il giorno della scadenza
+mangia lo yogurt scaduto «perché è ancora buono»
+mette la pasta nell'acqua fredda
+prende il caffè con quattro cucchiaini di zucchero
+giudica chi mette lo zucchero nel caffè
+mangia la crosta della pizza e lascia il centro
+sbatte il piatto se la cena è in ritardo
+apparecchia bene anche quando siete in due
+mangia davanti al computer
+si alza da tavola prima che tu abbia finito
+fa il brindisi a ogni bicchiere
+fa rumore quando beve la minestra
+usa lo stuzzicadenti a tavola
+ringrazia sempre chi ha cucinato
+segue le ricette al grammo
+non segue mai le ricette e viene sempre buono
+non segue mai le ricette e non viene mai buono
 # In casa
 lascia i calzini in giro
 fa il letto ogni mattina
@@ -120,6 +240,47 @@ usa il tuo spazzolino se non trova il suo
 fa docce di quaranta minuti
 aggiusta tutto da sé
 chiama il papà per cambiare una lampadina
+ha sempre la casa in ordine perfetto
+spolvera prima che arrivi chi pulisce
+lascia i piatti in ammollo per due giorni
+ha solo due bicchieri, e uno è scheggiato
+ha una stanza solo per i videogiochi
+ha una stanza solo per le scarpe
+tiene le tapparelle sempre abbassate
+vuole le scarpe fuori dalla porta
+cammina in casa con le scarpe
+accende incenso in ogni stanza
+ha un serpente come animale domestico
+ha un coniglio libero per casa
+compra piante e le fa morire
+ha quaranta piante e tutte hanno un nome
+lascia i capelli nella doccia
+lascia le ante sempre aperte
+fa asciugare i panni sulle sedie
+tiene i soldi in una scatola di biscotti
+conserva tutti gli scontrini
+conserva tutte le scatole vuote
+ha ancora la cameretta delle elementari
+vive coi genitori a trentacinque anni
+vive in un monolocale perfetto
+ha tre televisori
+non ha la televisione
+ha più di mille libri e li ha letti
+ha più di mille libri e non li ha letti
+dorme col ventilatore anche d'inverno
+dorme coi calzini
+occupa tutto il letto
+si alza la notte per mangiare
+lascia le luci accese in tutte le stanze
+spegne la luce anche se ci sei tu nella stanza
+fa entrare gli ospiti solo se avvisano
+apre a tutti, anche alle dieci di sera
+passa la domenica a pulire
+passa la domenica sul divano
+ripara le cose col nastro adesivo
+chiama il tecnico e poi lo guarda lavorare
+decora la casa per ogni festa
+smonta l'albero di Natale a marzo
 # Al telefono
 risponde solo con un pollice
 manda vocali di sette minuti
@@ -144,6 +305,44 @@ ti ha salvato in rubrica con un cuore
 legge i messaggi da sopra la tua spalla
 ti lascia sbloccare il suo telefono
 chiama invece di scrivere
+cambia la foto profilo ogni settimana
+non ha una foto profilo
+scrive messaggi lunghissimi e pieni di virgole
+manda dieci messaggi al posto di uno
+risponde «ahah» a tutto
+risponde solo la sera, a tutti insieme
+ti lascia un cuore invece di rispondere
+usa il telefono mentre parli
+spegne il telefono alle dieci di sera
+porta il telefono anche in doccia
+ha lo schermo rotto da due anni
+cambia telefono ogni anno
+ha ancora un telefono coi tasti
+manda la foto di ogni gatto che incontra
+mette i vostri messaggi negli screenshot agli amici
+crea un gruppo per ogni cosa
+esce dai gruppi senza dire niente
+non esce mai dai gruppi e non scrive mai
+commenta con faccine che non c'entrano
+registra vocali mentre cammina nel vento
+telefona invece di suonare al citofono
+risponde anche al cinema
+controlla la tua ultima connessione
+condivide la sua posizione con te, sempre
+condivide la posizione anche con la mamma
+ha due telefoni e ne nasconde uno
+gira lo schermo quando ti avvicini
+ti manda canzoni al posto dei messaggi
+ti manda ricette alle sette di mattina
+scrive tutto in dialetto
+corregge gli errori nei tuoi messaggi
+non corregge mai i suoi errori
+ha la suoneria al massimo in ufficio
+parla al telefono solo camminando
+salva tutti i vostri vocali
+cancella i messaggi dopo averli mandati
+passa due ore a guardare video prima di dormire
+ha un profilo per il cane
 # Abitudini
 corregge gli altri quando parlano
 arriva sempre in anticipo di un'ora
@@ -182,6 +381,59 @@ fa finta di conoscere ogni canzone
 legge i termini e le condizioni
 ha paura delle farfalle
 bacia il cane sulla bocca
+arriva sempre quando il film è già cominciato
+vuole vedere tutti i titoli di coda
+si addormenta ovunque, anche in piedi
+fa la doccia tre volte al giorno
+fa la doccia un giorno sì e uno no
+mette troppo profumo
+non mette mai la crema solare
+si abbronza anche a marzo
+fa il bagno al mare a gennaio
+non entra in acqua se è sotto i ventisei gradi
+corre alle cinque di mattina
+dice sempre «da lunedì comincio»
+parcheggia sempre in doppia fila
+guida pianissimo e canta
+lascia passare tutti agli incroci
+non chiede mai indicazioni
+chiede indicazioni anche se conosce la strada
+fa la valigia tre settimane prima
+fa la valigia dieci minuti prima
+porta cinque valigie per un weekend
+viaggia solo con lo zaino
+arriva in aeroporto quattro ore prima
+fischia per chiamare il cameriere
+parla coi tassisti di politica
+dà sempre qualcosa a chi suona per strada
+raccoglie la spazzatura degli altri in spiaggia
+butta la gomma da masticare per terra
+fuma solo quando è in compagnia
+legge tre libri insieme
+guarda solo film doppiati
+guarda solo film in lingua originale
+sa a memoria tutte le canzoni dei cartoni
+compra tutto in offerta
+compra solo marche famose
+restituisce metà di quello che compra
+chiede lo sconto ovunque
+tiene un elenco di tutto quello che ha speso
+fa beneficenza e non lo dice
+fa beneficenza e lo dice a tutti
+dice le bugie piccole per gentilezza
+non sa dire bugie nemmeno piccole
+piange di gioia a ogni matrimonio
+si commuove quando vince l'Italia
+urla alla televisione durante le partite
+non sa perdere a carte
+bara a carte e lo ammette
+spiega le regole dei giochi per quaranta minuti
+si offende se perde
+fa vincere sempre i bambini
+non fa vincere mai i bambini
+ha un tatuaggio di cui si pente
+decide tutto con una lista di pro e contro
+chiede sempre il parere di dieci persone
 # Assurde
 tiene un diario dei tuoi starnuti
 ha dato un nome all'aspirapolvere
@@ -210,4 +462,50 @@ indossa il costume sotto i vestiti, non si sa mai
 risponde alla televisione
 cammina senza pestare le righe
 ha una canzone per lavarsi i denti
+saluta il frigorifero quando lo apre
+ha un cappello per ogni umore
+dorme con una mano fuori dal letto, «per sicurezza»
+fa le presentazioni tra i suoi peluche e gli ospiti
+porta a spasso il gatto col guinzaglio
+porta a spasso una tartaruga
+ha un nemico giurato, ed è un gabbiano
+mette gli occhiali per ascoltare meglio
+parla coi cartelli stradali
+sceglie il posto in treno annusando l'aria
+fa il minuto di silenzio per il gelato caduto
+ha scritto un testamento per le sue piante
+crede di essere invisibile quando chiude gli occhi
+ringrazia il bancomat
+chiede scusa ai mobili quando ci sbatte contro
+tiene una patata portafortuna in tasca
+si allena per quando arriveranno gli alieni
+imita tutte le suonerie con la bocca
+ha un inno personale e lo canta sotto la doccia
+fa il giro dell'isolato se incontra un gatto nero
+conosce per nome tutte le papere del parco
+si pettina prima delle telefonate
+colleziona sassi «con una faccia simpatica»
+ha un quaderno di insulti mai usati
+si veste a tema per guardare i film
+fa le gare di velocità con gli sconosciuti, senza dirlo
+commenta la sua vita come un documentario
+mette il burro cacao prima di litigare
+dà del lei al suo cane
+fa annunci da capotreno in macchina
+porta sempre un cucchiaio, non si sa mai
+ha imparato a memoria un discorso di un film e lo usa
+batte le mani per accendere le luci, che non funzionano così
+tiene un posto a tavola per il fantasma di casa
+festeggia il compleanno della macchina
+si inventa la vita dei passanti
+mangia le lettere della pastina in ordine alfabetico
+fa finta di non parlare italiano coi venditori
+ha paura che i manichini si muovano
+sfida i bambini a chi ride per ultimo
+misura le giornate in caffè
+porta il lutto per le serie finite
+ha una mossa di karate e nessun'altra
+nasconde caramelle per ritrovarle tra un anno
+fa votare agli amici il suo taglio di capelli
+scrive recensioni delle panchine
 `.trim().split('\n').reduce((a, r) => { r[0] === '#' ? (a.gr.push(r.slice(2)), a.push([])) : a.at(-1).push(r); return a; }, Object.assign([], { gr: [] }));
