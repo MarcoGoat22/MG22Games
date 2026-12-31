@@ -216,6 +216,76 @@ const COSE = `
 🎬|Il regista di questo gioco
 🚋|Un altro tram, vuoto
 🚃|Un altro tram, pieno di persone gentili
+🧑‍🎄|Chi ha montato l'albero in novembre
+🪥|Il tuo spazzolino, usato da un altro
+🧊|Chi mette il ghiaccio nel vino
+🚪|Chi non chiude mai la porta
+🎧|Le tue cuffie, finalmente sciolte
+🧇|La prima cialda, quella venuta male
+🍌|Una banana sola, molto fotogenica
+🥔|Una patata a forma di cuore
+🧅|Chi piange per la cipolla e per tutto il resto
+🐕|Un bassotto lunghissimo
+🐩|Un barboncino appena pettinato
+🦢|Un cigno di cattivo umore
+🦚|Un pavone che si specchia
+🐂|Un toro in un negozio di cristalli
+🦩|Un fenicottero su una gamba sola
+🦭|Una foca che applaude
+🐋|Una balena, e nessuno sa come sia arrivata qui
+🦇|Un pipistrello che vuole solo dormire
+🕷️|Un ragno che ha appena finito la tela
+🐞|Una coccinella portafortuna
+🦫|Un castoro che stava sistemando il binario
+🦨|Una puzzola che si sente sola
+🐺|Un lupo che ha smesso di essere cattivo
+🐭|Il topo che sa dov'è il formaggio
+🧑‍🚒|La squadra che spegne le candeline
+🧑‍🔬|Uno scienziato a un minuto dalla scoperta
+🧑‍⚖️|Il giudice della tua ultima multa
+🤵|Lo sposo che ha perso gli anelli
+👩‍🍳|Una pasticciera con il vassoio pieno
+🧑‍🎤|La cover band del paese
+🥸|Un signore con i baffi finti
+🤹|Un giocoliere con sei piatti in aria
+🏇|Un fantino senza cavallo
+🤺|Due spadaccini a metà duello
+🏄|Un surfista lontanissimo dal mare
+⛷️|Uno sciatore ad agosto
+🧗|Uno scalatore che chiede indicazioni
+🎤|Il cantante della tua doccia: tu
+📻|La radio del nonno
+☎️|L'ultima cabina telefonica
+📼|La videocassetta del tuo primo saggio
+🕹️|La sala giochi della tua infanzia
+🗺️|Una mappa del tesoro vera
+🧭|Una guida turistica che si è persa
+🎫|Il controllore, senza biglietto
+🚕|Un tassista che conosce una scorciatoia
+🚁|Un elicottero appena parcheggiato
+🛶|Una canoa sul binario sbagliato
+🎻|Un'orchestra intera, meno il triangolo
+🔔|Il suonatore di triangolo
+🥘|La paella per venti persone
+🍯|Un vasetto di miele e il suo orso
+🍉|L'ultima anguria dell'estate
+🌰|Il castagnaro all'angolo
+🧉|Un barista che ricorda il tuo solito
+🍾|Lo spumante aperto a mezzanotte e un minuto
+🎆|Tutti i fuochi d'artificio di Capodanno
+🪅|Una pignatta piena di caramelle
+💐|Un fioraio il quattordici febbraio
+💋|Il tuo primo bacio, in carne e ossa
+💔|L'ex di tutti e due
+👵|Tua suocera, che saluta
+🧑‍🦰|Il parrucchiere che ha capito che cosa volevi
+🧼|La saponetta scivolosa dell'albergo
+🪟|Chi ha appena pulito tutti i vetri
+🧹|Una strega senza benzina
+🗝️|Un fabbro chiuso fuori casa
+🧮|Il tuo saldo in banca
+🧬|Un tuo clone, venuto un po' peggio
+🫖|Un'inglese durante il tè delle cinque
 `.trim().split('\n').map(r => r.split('|'));
 const CASI = `
 Il tram sta per investire cinque persone. Se tiri la leva ne investe una.|👥|Cinque persone|🧍|Una persona
@@ -321,4 +391,64 @@ Il tram ti regala un cavallo in salotto. O un salotto in una stalla.|🐴|Cavall
 Il tram ti lascia un amico sincero e antipatico. O uno simpatico e bugiardo.|🪨|Sincero e antipatico|🎭|Simpatico e bugiardo
 Il tram ti fa sudare senape. O piangere aceto.|🌭|Sudare senape|🥗|Piangere aceto
 Il tram ti fa brillare al buio. O fischiare quando respiri.|💡|Brillare al buio|🎵|Fischiare respirando
+Il tram toglie il divano di casa. O il tavolo della cucina.|🛋️|Addio divano|🍽️|Addio tavolo
+Il tram ti fa mangiare solo cibo bollente. O solo cibo gelato.|🔥|Sempre bollente|🧊|Sempre gelato
+Il tram fa sapere a tutti il tuo voto alla maturità. O il tuo stipendio.|🎓|Il voto|💶|Lo stipendio
+Il tram ti toglie il mignolo del piede. O un dente, ma uno in fondo.|🦶|Il mignolo|🦷|Il dente
+Il tram ti regala un maggiordomo antipatico. O un cuoco bravissimo che spia.|🤵|Il maggiordomo antipatico|👨‍🍳|Il cuoco spione
+Il tram ti fa vivere accanto a un aeroporto. O sopra una discoteca.|🛫|Accanto all'aeroporto|🪩|Sopra la discoteca
+Il tram ti fa indossare sempre scarpe strette. O sempre calzini bagnati.|👞|Scarpe strette|🧦|Calzini bagnati
+Il tram porta via la tua serie preferita. O la tua canzone preferita.|📺|La serie|🎵|La canzone
+Il tram ti lascia senza specchi. O senza orologi.|🪞|Addio specchi|⏰|Addio orologi
+Il tram ti dà una memoria perfetta. O il dono di dimenticare quando vuoi.|🐘|Ricordi tutto|🫧|Dimentichi quando vuoi
+Il tram ti fa parlare ogni lingua, ma male. O una sola, ma da poeta.|🌍|Tutte, male|✒️|Una, benissimo
+Il tram ti fa rinascere gatto. O cane.|🐈|Gatto|🐕|Cane
+Il tram investe il wi-fi di casa. O la macchina del caffè.|📶|Il wi-fi|☕|La macchina del caffè
+Il tram ti fa dormire ogni notte in un letto diverso. O per sempre in un'amaca.|🛏️|Un letto diverso ogni notte|🏝️|Sempre in amaca
+Il tram fa ridere tutti quando sei serio. O fa stare tutti seri quando scherzi.|😆|Ridono quando sei serio|😐|Nessuno ride alle battute
+Il tram ti fa piovere addosso solo a te. O ti segue un raggio di sole che acceca gli altri.|🌧️|La nuvola personale|☀️|Il sole che acceca
+Il tram ti fa rivedere un caro ricordo. Se tiri la leva ti mostra un minuto del futuro.|📽️|Un ricordo bello|🔮|Un minuto di futuro
+Il tram ti toglie i saluti. O gli abbracci.|👋|Addio saluti|🤗|Addio abbracci
+Il tram fa litigare due tuoi amici. O fa litigare te con uno sconosciuto molto grosso.|🗯️|Due amici|🏋️|Tu e lo sconosciuto
+Il tram travolge il buffet del matrimonio. O il fotografo del matrimonio.|🥂|Il buffet|📷|Il fotografo
+Il tram ti fa pagare tutto il doppio. O aspettare tutto il doppio.|💸|Il doppio dei soldi|⏳|Il doppio del tempo
+Il tram ti toglie il sale. O lo zucchero.|🧂|Addio sale|🍬|Addio zucchero
+Il tram cancella un esame che hai superato. O te ne regala uno, ma in una materia inutile.|📝|Un esame in meno|🏺|Un esame inutile in più
+Il tram ti fa inseguire da una papera per sempre. O da un avvocato per un anno.|🦆|La papera, per sempre|💼|L'avvocato, un anno
+Il tram fa sparire tutte le password. O tutte le ricevute.|🔐|Addio password|🧾|Addio ricevute
+Il tram ti fa trovare sempre parcheggio. Se tiri la leva trovi sempre bel tempo.|🅿️|Sempre parcheggio|🌤️|Sempre bel tempo
+Il tram ti fa vincere un milione, ma lo sanno tutti i parenti. O centomila euro, in segreto.|👨‍👩‍👧‍👦|Un milione, con parenti|🤐|Centomila, in segreto
+Il tram investe il pupazzo di un bambino. O il gelato di un altro bambino.|🧸|Il pupazzo|🍦|Il gelato
+Il tram ti rende bravissimo in uno sport che odi. O scarso in quello che ami.|🏐|Bravo in quello che odi|⚽|Scarso in quello che ami
+Il tram ti fa sempre finire la carta igienica. O sempre finire la batteria.|🧻|Senza carta|🔋|Senza batteria
+Il tram ti fa vivere in un film romantico. O in un film comico.|💕|Film romantico|🤡|Film comico
+Il tram ti fa vivere in un musical. O in un film muto.|🎶|Un musical|🎞️|Un film muto
+Il tram ti toglie il venerdì sera. O la domenica mattina.|🍻|Addio venerdì sera|🥐|Addio domenica mattina
+Il tram porta via la nonna degli altri. O le lasagne della tua.|👵|La nonna degli altri|🍝|Le lasagne della tua
+Il tram ti fa cadere tutti i capelli. O te li fa diventare verdi.|👨‍🦲|Niente capelli|🥦|Capelli verdi
+Il tram manda il tuo ultimo messaggio a tutta la rubrica. O al tuo capo.|📤|A tutta la rubrica|🧑‍💼|Solo al capo
+Il tram fa scoppiare tutti i palloncini di una festa. O le bolle di sapone di un bambino.|🎈|I palloncini|🫧|Le bolle di sapone
+Il tram ti assegna una colonna sonora. La tua è una tuba. O un violino triste.|🎺|La tuba|🎻|Il violino triste
+Il tram ti fa crescere di venti centimetri. O ti toglie venti anni di ricordi.|📏|Venti centimetri in più|🧠|Venti anni di ricordi in meno
+Il tram investe la tua squadra del cuore. O la porta in finale e la fa perdere ai rigori.|🚋|La squadra, adesso|🥅|La finale persa ai rigori
+Il tram fa sparire i semafori. O le rotonde.|🚦|Addio semafori|🔄|Addio rotonde
+Il tram ti fa scegliere un solo profumo per la vita. Pane caldo o pioggia d'estate.|🍞|Pane caldo|🌦️|Pioggia d'estate
+Il tram ti condanna a spiegare sempre le barzellette. O a non capirne mai una.|🗨️|Spiegarle sempre|🤔|Non capirle mai
+Il tram ti fa abitare con dieci gatti. O con un musicista alle prime armi.|🐈|Dieci gatti|🎷|Un musicista alle prime armi
+Il tram travolge la prima volta che vi siete visti. O la prossima volta che vi vedrete.|🌅|La prima volta|🌄|La prossima volta
+Il tram ti lascia sempre l'ultimo pezzo di pizza, ma freddo. O il primo, ma piccolo.|🍕|L'ultimo, freddo|🔪|Il primo, piccolo
+Il tram fa diventare vere tutte le favole. O tutte le tue bugie.|📖|Tutte le favole|🤥|Tutte le tue bugie
+Il tram ti fa starnutire coriandoli. O tossire bolle di sapone.|🎊|Coriandoli|🫧|Bolle di sapone
+Il tram ti fa sedere per sempre accanto a chi mastica. O a chi tira su col naso.|🍿|Chi mastica|🤧|Chi tira su col naso
+Il tram si porta via tutte le scuse che usi. O tutte quelle che usa l'altra persona.|🙊|Le tue scuse|🙉|Le sue scuse
+Il tram ti chiude in un museo per una notte. O in un supermercato.|🏛️|Il museo|🛒|Il supermercato
+Il tram fa apparire un nuovo colore. Se tiri la leva appare un nuovo gusto di gelato.|🌈|Un nuovo colore|🍨|Un nuovo gusto
+Il tram ti fa rispondere a ogni domanda con «dipende». O con «assolutamente sì».|🤷|Dipende|👍|Assolutamente sì
+Il tram ti toglie il Carnevale. O Halloween.|🎭|Addio Carnevale|🎃|Addio Halloween
+Il tram ti fa scambiare vita con il tuo animale. O con tuo nonno a vent'anni.|🐾|Con l'animale|🕰️|Con il nonno giovane
+Il tram ti porta alla fermata sbagliata, ma bellissima. O a quella giusta, sotto la grandine.|🌅|Sbagliata e bellissima|🌨️|Giusta, con la grandine
+Il tram investe un robot che scrive poesie. O un poeta che ripara robot.|🤖|Il robot poeta|🧑‍🔧|Il poeta meccanico
+Il tram ti lascia un solo vestito, bellissimo. O cento, tutti larghi.|👗|Uno bellissimo|👕|Cento, larghi
+Il tram fa sparire l'aglio. O la cipolla.|🧄|Addio aglio|🧅|Addio cipolla
+Il tram ti fa sempre arrivare primo, ma da solo. O ultimo, ma in compagnia.|🥇|Primo e solo|🎉|Ultimo in compagnia
 `.trim().split('\n').map(r => r.split('|'));

@@ -36,6 +36,21 @@ Cose che si usano una volta l'anno
 Cose che si fanno in macchina
 Cose che si fanno in coda
 Cose che si fanno di nascosto
+Cose che stanno in un armadio
+Cose che stanno sul balcone
+Cose che si fanno in bagno
+Cose che si dicono appena svegli
+Cose che si dimenticano di comprare
+Cose che si montano da soli
+Cose che si stirano
+Cose che si appendono
+Cose che si ricaricano
+Cose che si comprano e non si usano
+Cose che servono per pulire
+Cose che si trovano in una cassetta degli attrezzi
+Cose che si fanno la sera del venerdì
+Cose che si portano in campeggio
+Cose che si portano in ospedale
 # Mangiare
 Ingredienti della pizza
 Primi piatti
@@ -72,6 +87,21 @@ Marche di biscotti e merendine
 Cose da portare a un picnic
 Cose che si grattugiano
 Insaccati e salumi
+Cose che si mangiano allo stadio
+Cose che si mangiano in spiaggia
+Tipi di carne
+Dolci di Carnevale
+Tipi di biscotti
+Cose che si mettono nell'insalata
+Cose che si mangiano a merenda
+Cose che si spalmano
+Cose che si cuociono alla brace
+Cose che si bevono calde
+Cose che si mangiano solo d'estate
+Cose che si mangiano solo d'inverno
+Frutta secca e semi
+Piatti che sa fare chiunque
+Cose che si mangiano in due dallo stesso piatto
 # Animali e natura
 Animali della fattoria
 Animali della savana
@@ -101,6 +131,21 @@ Cose che si trovano in fondo al mare
 Fenomeni del tempo
 Animali che dormono molto
 Cose che profumano in natura
+Animali della foresta
+Animali del deserto
+Animali con le corna
+Animali col guscio
+Animali lenti
+Animali velocissimi
+Animali che si mangiano
+Animali estinti
+Animali che vivono al freddo
+Frutti che crescono sugli alberi
+Fiori da regalare
+Cose che si raccolgono
+Cose che si trovano in un giardino
+Cose che cadono dal cielo
+Cose che si vedono solo di notte
 # Mondo
 Capitali d'Europa
 Paesi dell'Africa
@@ -134,6 +179,21 @@ Cose tipiche della Francia
 Cose tipiche del Giappone
 Cose tipiche dell'America
 Province del Centro Italia
+Capitali fuori dall'Europa
+Città francesi e spagnole
+Isole italiane
+Laghi
+Mari e oceani
+Paesi con la bandiera a strisce
+Cose tipiche della Spagna
+Cose tipiche dell'Inghilterra
+Cose tipiche del Messico
+Cose tipiche della Sicilia
+Cose tipiche di Venezia
+Posti dove si dorme
+Posti dove si va da bambini
+Posti dove non si può parlare al telefono
+Città con una squadra di calcio famosa
 # Persone e lavoro
 Mestieri
 Mestieri con la divisa
@@ -171,6 +231,26 @@ Cose che fanno arrossire
 Cose che fanno arrabbiare
 Cose che fanno ridere
 Cose che fanno piangere
+Mestieri all'aperto
+Mestieri pericolosi
+Mestieri che volevamo fare da piccoli
+Mestieri dove si sta in piedi
+Mestieri che cominciano per P
+Nomi di nonne
+Nomi di nonni
+Nomi stranieri
+Cose che si fanno dal parrucchiere
+Cose che si fanno dal dottore
+Cose che si fanno in spiaggia
+Cose che dicono i professori
+Cose che si dicono a un neonato
+Cose che si dicono in ascensore
+Cose che si mettono in testa
+Cose che si mettono ai piedi
+Cose che si mettono al collo
+Cose che si fanno con gli occhi
+Cose che si fanno con i piedi
+Cose che si fanno per farsi belli
 # Film, musica, giochi
 Film Disney
 Film d'azione
@@ -208,6 +288,24 @@ Videogiochi
 Giochi da cortile
 Personaggi dei Simpson
 Personaggi di Harry Potter
+Film italiani
+Film di Natale
+Film di fantascienza
+Commedie
+Canzoni d'amore
+Canzoni dell'estate
+Canzoni di Natale
+Personaggi Disney
+Cattivi delle fiabe
+Animali famosi dei film
+Sport olimpici
+Sport invernali
+Sport in cui si suda molto
+Cose che servono per giocare a calcio
+Cose che ci sono in un concerto
+Libri famosi
+Giochi che si fanno in macchina
+Cose che ci sono in un parco giochi
 # Colori e forme
 Cose rosse
 Cose gialle
@@ -245,6 +343,24 @@ Cose vecchie
 Cose che esistono da meno di trent'anni
 Cose che si sciolgono
 Cose che volano ma non sono animali
+Cose viola
+Cose marroni
+Cose grigie
+Cose dorate
+Cose a pois o a macchie
+Cose triangolari
+Cose a forma di cuore
+Cose con le punte
+Cose con la corda o il filo
+Cose che si allungano
+Cose che scivolano
+Cose che cambiano colore
+Cose che hanno i numeri sopra
+Cose che hanno le lettere sopra
+Cose che hanno i denti
+Cose che hanno gli occhi ma non vedono
+Cose che hanno le gambe ma non camminano
+Cose più alte di una casa
 # Un po' strane
 Cose da non dire al primo appuntamento
 Cose da non portare a un matrimonio
@@ -285,4 +401,33 @@ Parole che iniziano con la Q
 Parole straniere che usiamo ogni giorno
 Parole che piacciono ai bambini
 Parole che fanno ridere solo a dirle
+Cose che un cane pensa di te
+Cose che si trovano nella borsa di una strega
+Cose che si trovano nella tana di un drago
+Cose da non fare in aereo
+Cose da non regalare alla suocera
+Cose da non dire al capo
+Cose da non mettere in lavatrice
+Cose da non cercare su internet
+Cose che portano via troppo tempo
+Cose che fanno finta di essere facili
+Motivi per cui è finito il gelato
+Motivi per saltare la palestra
+Nomi da dare a un robot
+Nomi da dare a un ristorante
+Nomi da dare a un gatto
+Superpoteri
+Desideri da chiedere a un genio
+Cose che si fanno quando si è innamorati
+Cose che si fanno quando ci si annoia
+Cose che si fanno a Capodanno
+Cose che si trovano in un film di spie
+Cose che farebbe un gatto se avesse le mani
+Cose che si dicono quando si perde
+Cose che si dicono quando si vince
+Parole che iniziano con la H
+Parole che iniziano con la U
+Parole che finiscono in -etto
+Parole di tre lettere
+Parole che si dicono solo in vacanza
 `.trim().split('\n').reduce((a, r) => { if (r[0] === '#') a.gr.push(r.slice(2)); else a.push({ k: r, g: a.gr.length - 1 }); return a; }, Object.assign([], { gr: [] }));

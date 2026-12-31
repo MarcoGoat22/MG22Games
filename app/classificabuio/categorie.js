@@ -51,6 +51,21 @@ Cose strane da mangiare|la meno terribile|lumache,rane,grilli,trippa,cervello fr
 Cose da gustare a Pasqua|la più buona|colomba,uovo al latte,uovo fondente,agnello,casatiello,pastiera,uova sode,pizza di Pasqua,torta pasqualina,fiadoni,salame,lasagne,ovetti
 Merende di scuola|la migliore|panino al salame,pizzetta,cracker,merendina,focaccia,frutta,tarallucci,schiacciatina,succo,yogurt da bere,barretta,patatine,tramezzino della macchinetta
 Cose da ordinare al bar|la migliore|cornetto vuoto,cornetto alla crema,bombolone,toast,tramezzino,spremuta,caffè e acqua,pasta di mandorle,pizzetta calda,cappuccino,crostatina,maritozzo,cioccolata con panna
+Gnocchi e ripieni|i più buoni|gnocchi alla sorrentina,gnocchi al gorgonzola,ravioli ricotta e spinaci,cappelletti in brodo,cannelloni,tortelli di zucca,agnolotti del plin,culurgiones,gnocchi alla romana,canederli,casoncelli,gnocchi al ragù,panzerotti di pasta al forno
+Cose da farcire|la migliore|focaccia,piadina,rosetta,ciabatta,tigella,crescentina,toast,panino al latte,cornetto salato,pita,arepa,friselle,pane carasau
+Pizze strane|la più accettabile|con la patatina,con la nutella,con l'ananas,col kebab,con i frutti di mare,con le uova,con la pera e il gorgonzola,con i carciofi,col radicchio,con la zucca,con i fichi e il crudo,col pistacchio,con le fragole
+Abbinamenti azzardati|il più buono|prosciutto e melone,formaggio e miele,patatine e gelato,fichi e salame,cioccolato e peperoncino,pane e cioccolata,pere e pecorino,burro d'arachidi e marmellata,salmone e arancia,fragole e aceto balsamico,popcorn e cioccolato,mela e formaggio
+Cose croccanti|la più soddisfacente|patatine,crosta del pane,pollo fritto,sedano,granella di nocciole,cono del gelato,bruschetta,torrone,nachos,caramello bruciato,crosta delle lasagne,cereali,mela verde
+Parti del pasto|la più importante|antipasto,primo,secondo,contorno,dolce,caffè,ammazzacaffè,pane,vino,frutta,bis,scarpetta
+Cose da ordinare a domicilio|la migliore|pizza,sushi,hamburger,poke,cinese,kebab,indiano,gelato,pollo fritto,piadina,messicano,insalatona
+Menù del bambino|il migliore|cotoletta e patatine,pasta in bianco,pasta al pomodoro,pizza wurstel,bastoncini di pesce,polpette,hamburger,gnocchi al burro,sofficini,crocchette di pollo,tortellini con la panna,frittata
+Dolci abruzzesi e del sud|il più buono|bocconotti,ferratelle,parrozzo,cicerchiata,confetti,cassata,cannoli,pasticciotto,babà,zeppole,pastiera,sfogliatella,mostaccioli
+Errori in cucina|il più perdonabile|pasta scotta,troppo sale,pizza bruciata sotto,caffè senza polvere,torta sgonfia,sugo attaccato,riso colloso,carne dura,uovo troppo cotto,dolce con il sale,arrosto crudo,frittata rotta
+Frasi al ristorante|la più bella|offre la casa,oggi c'è il tartufo,il dolce lo dividiamo,c'è posto fuori,arriva subito,ancora un po' di vino,lo chef consiglia,porto due cucchiaini,il conto è già pagato,le patatine sono finite,la cucina sta chiudendo,c'è da aspettare un'ora
+Panini del fast food|il più buono|doppio cheeseburger,pollo croccante,bacon e cheddar,pesce impanato,vegetariano,triplo hamburger,cheeseburger semplice,pulled pork,col guacamole,con l'uovo,piccante,con gli anelli di cipolla
+Merende dell'estate|la migliore|anguria fredda,ghiacciolo,granita con la brioche,pesca,gelato,cocco fresco,focaccia in spiaggia,macedonia,yogurt gelato,pizzetta del bar,panino con la mortadella,frappè
+Cose da tenere sempre in frigo|la più importante|uova,latte,parmigiano,acqua fresca,burro,prosciutto,yogurt,insalata,birra,maionese,limoni,avanzi,marmellata
+Attrezzi da cucina|il più utile|moka,padella antiaderente,mestolo,grattugia,apribottiglie,pelapatate,friggitrice ad aria,forno a microonde,robot da cucina,mattarello,frullatore,bilancia,scolapasta
 # Viaggi
 Città italiane|la più bella|Roma,Firenze,Venezia,Napoli,Bologna,Torino,Palermo,Siena,Verona,Lecce,Genova,Milano,Matera,Trieste,Perugia
 Città europee|la più bella|Parigi,Londra,Barcellona,Amsterdam,Lisbona,Praga,Vienna,Berlino,Atene,Budapest,Madrid,Copenaghen,Dublino,Siviglia,Istanbul
@@ -78,6 +93,18 @@ Cose da fare in autostrada|la migliore|cantare,dormire,mangiare un panino,contar
 Cose dell'autogrill|la migliore|panino caldo,caffè,toblerone gigante,bagno pulito,orsetti gommosi,peluche,salumi da portare a casa,cd in offerta,giornale,occhiali da sole,patatine,sgranchirsi le gambe,acqua fresca
 Viaggi da sogno in due|il più romantico|Parigi,Venezia,Maldive,Santorini,gita in vigna,treno panoramico,crociera sul Nilo,baita con la neve,Kyoto in primavera,road trip americano,terme in Toscana,aurora in Norvegia,weekend in un castello
 Parchi divertimento|quello dove andare|Gardaland,Disneyland,Mirabilandia,Cinecittà World,Rainbow Magicland,Leolandia,Europa-Park,PortAventura,Aqualandia,Zoomarine,Etnaland,Legoland,Italia in Miniatura
+Capitali|la più bella|Roma,Parigi,Londra,Madrid,Lisbona,Berlino,Vienna,Praga,Atene,Amsterdam,Budapest,Copenaghen,Dublino,Stoccolma
+Città italiane d'arte|la più bella|Firenze,Venezia,Siena,Verona,Lecce,Matera,Pisa,Perugia,Ravenna,Urbino,Mantova,Orvieto,Assisi,Lucca
+Spiagge famose|la più bella|Cala Goloritzé,Scala dei Turchi,Tropea,Cala Mariolu,Baia delle Zagare,Spiaggia dei Conigli,La Pelosa,San Vito Lo Capo,Copacabana,Navagio,Maya Bay,Punta Cana
+Viaggi avventurosi|il più bello|giro d'Islanda in macchina,safari in Kenya,cammino di Santiago,Transiberiana,deserto del Sahara,Patagonia,Route 66,trekking in Nepal,giro del Giappone in treno,crociera sul Nilo,aurora boreale in Norvegia,Amazzonia,Australia in camper
+Posti in aereo|il migliore|finestrino davanti,finestrino sull'ala,corridoio davanti,corridoio in fondo,uscita di emergenza,prima classe,posto centrale,vicino al bagno,ultima fila,accanto a chi dorme,accanto a un neonato,accanto a chi parla sempre
+Cose da fare in aeroporto|la migliore|guardare gli aerei,fare colazione,provare profumi,dormire sulle sedie,girare per i negozi,leggere,guardare la gente,comprare il cuscino da viaggio,mangiare senza guardare l'ora,cercare una presa,controllare il gate cento volte,scrivere a casa
+Tipi di vacanza|il migliore|mare,montagna,città d'arte,crociera,campeggio,villaggio turistico,viaggio in macchina,agriturismo,terme,viaggio zaino in spalla,casa dei nonni,divano di casa,isola deserta
+Vacanze in Italia|la migliore|Costiera Amalfitana,Salento,Dolomiti,Cinque Terre,Toscana in campagna,Sicilia in macchina,Sardegna,Riviera Romagnola,Lago di Garda,Umbria,Abruzzo tra mare e monti,Isole Eolie,Langhe
+Posti da vedere una volta nella vita|il primo|piramidi,Machu Picchu,Grande Muraglia,Grand Canyon,Taj Mahal,Petra,Santorini,cascate del Niagara,Colosseo,Venezia di notte,Kyoto coi ciliegi,Angkor Wat,Polo Nord
+Compagni di volo|il migliore|chi dorme subito,chi offre caramelle,chi racconta la sua vita,chi ha paura e ti stringe il braccio,chi applaude all'atterraggio,chi si alza sempre,bambino curioso,chi legge,chi russa,chi mangia un panino al tonno,chi guarda il tuo film,suora sorridente
+Città del mondo dove mangiare|la migliore|Napoli,Bologna,Tokyo,Bangkok,Palermo,Istanbul,San Sebastián,Città del Messico,Parigi,Roma,New York,Lima,Hanoi
+Giri in Abruzzo|il più bello|trabocchi in bici,Campo Imperatore,lago di Scanno,Rocca Calascio,Pescasseroli,gole del Sagittario,Vasto al tramonto,Sulmona e i confetti,Santo Stefano di Sessanio,grotte di Stiffe,Civitella del Tronto,Pacentro
 # Voi due
 Appuntamenti|il più bello|cena fuori,cinema,picnic,terme,concerto,pizza sul divano,gita al mare,luna park,passeggiata in centro,museo,escape room,lezione di cucina,aperitivo al tramonto,notte in hotel
 Gesti romantici|il più bello|colazione a letto,un bigliettino nascosto,fiori senza motivo,una lettera scritta a mano,un viaggio a sorpresa,un massaggio,cucinare per te,una dedica in pubblico,ascoltarti davvero,venirti a prendere,tenerti la mano,un messaggio al mattino,ballare in cucina
@@ -103,6 +130,21 @@ Cose da dividere in casa|la più difficile|il bagno,l'armadio,il telecomando,le 
 Ruoli in coppia|quello che ti somiglia di più|chi cucina,chi guida,chi organizza,chi fa ridere,chi si preoccupa,chi spende,chi risparmia,chi parla con i vicini,chi monta i mobili,chi ricorda le date,chi sceglie il film,chi si addormenta prima,chi chiede scusa
 Regali fatti a mano|il più bello|sciarpa,torta,album di ricordi,barattolo di bigliettini,quadro,canzone,ricettario,braccialetto,lettera lunga,video,candela,cornice con foto,buoni da riscattare
 Paure da affrontare insieme|la più grande|volare,altezza,ragni,buio,mare profondo,parlare in pubblico,dentista,trasloco,film horror,spazi chiusi,temporali,serpenti,conoscere i parenti
+Cose da fare a letto la domenica|la migliore|dormire,fare colazione,guardare una serie,parlare,coccolarsi,leggere,ascoltare la pioggia,fare progetti,guardare il soffitto,giocare a carte,fare il solletico,rispondere ai messaggi
+Primi momenti di una storia|il più bello|primo sguardo,primo messaggio,primo appuntamento,primo bacio,prima risata,primo viaggio,prima cena a casa,prima foto insieme,prima litigata,primo ti amo,prima notte,prima volta coi genitori
+Luoghi per una dichiarazione|il migliore|spiaggia di notte,terrazza,macchina sotto la pioggia,cucina di casa,treno in partenza,ristorante,stadio,panchina del parco,cima di una montagna,fila al supermercato,ascensore bloccato,ponte
+Modi di fare la pace|il migliore|abbraccio senza parole,scuse vere,cena preparata,battuta al momento giusto,bigliettino,passeggiata,gelato,messaggio lungo,far finta di niente,regalo,solletico,dormirci sopra
+Cose da non dire mai in coppia|la meno grave|sei come tua madre,calmati,te l'avevo detto,fai come vuoi,il mio ex invece,non è niente,sei sempre in ritardo,hai cambiato qualcosa,quanto l'hai pagato,stai esagerando,ero distratto,dopo ne parliamo
+Date da festeggiare|la più importante|anniversario,compleanno,San Valentino,primo bacio,primo viaggio,capodanno,Natale,giorno del trasloco,primo stipendio,adozione del cane,mesiversario,ferragosto
+Cose che fa chi vuole bene|la più bella|ascolta,aspetta,ricorda i dettagli,porta la coperta,tiene l'ultimo pezzo,accompagna in aeroporto,manda la canzone giusta,chiama per sapere come va,dice la verità,fa ridere,non giudica,prepara il caffè
+Matrimoni|il più bello|sulla spiaggia,in un castello,in Comune con pochi amici,in campagna,a Las Vegas,in montagna con la neve,in un borgo,a sorpresa,in giardino da voi,in barca,a tema film,fuga in due senza dirlo
+Cose da matrimonio|la più importante|cibo,musica,vestito,amici,torta,fotografo,posto,anelli,discorsi,viaggio di nozze,fiori,bomboniere
+Case per voi due|la migliore|attico in centro,casa sul mare,baita in montagna,casale in campagna,barca,casa sull'albero,camper,loft,villetta con giardino,monolocale a Parigi,casa dei nonni ristrutturata,faro
+Camere della casa ideale|la prima da avere|cucina enorme,cabina armadio,sala cinema,terrazza,vasca con vista,camino,biblioteca,palestra,giardino,piscina,stanza dei giochi,cantina dei vini,studio per due
+Animali da prendere insieme|il migliore|cane,gatto,due gatti,coniglio,tartaruga,pesci,pappagallo,cavallo,capretta,criceto,riccio,gallina,asino
+Balli da imparare in due|il migliore|tango,salsa,valzer,bachata,rock and roll,liscio,lento,swing,flamenco,samba,merengue,pizzica
+Messaggi da ricevere|il più bello|sono sotto casa,ti penso,ho una sorpresa,ho comprato la pizza,mi manchi,guarda la luna,sto tornando,stasera decidi tu,ho prenotato,com'è andata,ti ho sognato,buonanotte
+Piccoli dispetti|il più divertente|nascondere le chiavi,cambiare la suoneria,mangiare l'ultimo biscotto,rubare la coperta,mani fredde sulla schiena,scrivere sullo specchio,spaventare dietro la porta,cambiare lingua al telefono,mettere il sale nello zucchero,sabotare il cruciverba,scegliere il film noioso,finire l'acqua calda
 # Cinema e TV
 Film d'animazione|il più bello|Il re leone,Toy Story,Alla ricerca di Nemo,Ratatouille,Up,Shrek,Frozen,La sirenetta,Aladdin,Inside Out,Coco,La bella e la bestia,Monsters & Co.,La città incantata,L'era glaciale
 Film famosi|il più bello|Titanic,Il gladiatore,Harry Potter,Il signore degli anelli,Jurassic Park,Forrest Gump,Matrix,Pulp Fiction,Il padrino,Avatar,Star Wars,Ritorno al futuro,La La Land,Inception,Interstellar
@@ -131,6 +173,21 @@ Attori e attrici|il più bravo|Leonardo DiCaprio,Tom Hanks,Meryl Streep,Brad Pit
 Comici e attori italiani|il più bravo|Totò,Massimo Troisi,Roberto Benigni,Carlo Verdone,Alberto Sordi,Paolo Villaggio,Checco Zalone,Paola Cortellesi,Antonio Albanese,Marcello Mastroianni,Anna Magnani,Christian De Sica,Bud Spencer,Pierfrancesco Favino
 Cani, gatti e animali famosi|il più simpatico|Rex,Lassie,Hachiko,Beethoven,Garfield,Gatto Silvestro,Pluto,Scooby-Doo,Snoopy,Babe,Willy il coyote,Bugs Bunny,Free Willy,King Kong
 Coppie famose dei film|la più bella|Jack e Rose,Rhett e Rossella,Edward e Bella,Shrek e Fiona,Sandy e Danny,Romeo e Giulietta,Lilli e il vagabondo,Wall-E ed Eva,Belle e la Bestia,Carl ed Ellie,Topolino e Minnie,Mia e Sebastian,Sam e Molly
+Film di animazione classici|il più bello|Il re leone,La sirenetta,Aladdin,La bella e la bestia,Biancaneve,Cenerentola,Pinocchio,Bambi,Dumbo,Peter Pan,Il libro della giungla,La carica dei 101,Gli Aristogatti
+Film Pixar|il più bello|Toy Story,Alla ricerca di Nemo,Up,Inside Out,Coco,Ratatouille,Wall-E,Monsters & Co.,Gli Incredibili,Cars,Luca,Soul,Ribelle
+Film da piangere|il più commovente|Titanic,Il miglio verde,La vita è bella,Ghost,Le pagine della nostra vita,Hachiko,Up,Il re leone,Forrest Gump,Schindler's List,A Star Is Born,Colpa delle stelle,Io prima di te
+Film romantici|il migliore|Notting Hill,Pretty Woman,Titanic,Dirty Dancing,La La Land,Harry ti presento Sally,Colazione da Tiffany,Ghost,Love Actually,Orgoglio e pregiudizio,Il favoloso mondo di Amélie,50 volte il primo bacio,Ti va di ballare?
+Film di fantascienza|il migliore|Interstellar,Matrix,Blade Runner,E.T.,Ritorno al futuro,Alien,Avatar,Guerre stellari,Inception,Terminator,Jurassic Park,Dune,2001: Odissea nello spazio
+Film di avventura|il migliore|Indiana Jones,I pirati dei Caraibi,Jumanji,La mummia,Il gladiatore,Il Signore degli Anelli,Jurassic Park,I Goonies,Zorro,La storia infinita,Hook,Cast Away
+Film gialli e misteri|il migliore|Seven,Shutter Island,Assassinio sull'Orient Express,Il silenzio degli innocenti,Psycho,La finestra sul cortile,Il sesto senso,Knives Out,Gone Girl,I soliti sospetti,Prisoners,Memento
+Film italiani famosi|il più bello|La vita è bella,Nuovo Cinema Paradiso,La grande bellezza,Il postino,Perfetti sconosciuti,Mediterraneo,Ladri di biciclette,La dolce vita,C'è ancora domani,Tre uomini e una gamba,Amici miei,I soliti ignoti
+Posti dei film dove vivere|il migliore|Hogwarts,la Contea,Narnia,Pandora,la casa di Up,Agrabah,Jurassic Park,la fabbrica di cioccolato,Gotham City,l'isola che non c'è,la casa di Mamma ho perso l'aereo,Arendelle,Wakanda
+Poteri dei maghi|il migliore|volare su una scopa,diventare invisibile,trasformare le persone,far lievitare le cose,parlare coi serpenti,smaterializzarsi,preparare pozioni,vedere il futuro,cancellare i ricordi,aprire ogni porta,evocare un animale,fermare il tempo
+Quiz e giochi in TV|il più bello|Chi vuol essere milionario?,L'eredità,Affari tuoi,La ruota della fortuna,Avanti un altro!,Passaparola,Sarabanda,I soliti ignoti,Reazione a catena,Ciao Darwin,Caduta libera,Ok il prezzo è giusto
+Talent e reality|il più divertente|Amici,X Factor,MasterChef,Grande Fratello,L'isola dei famosi,Ballando con le stelle,Temptation Island,Pechino Express,Bake Off,Italia's Got Talent,4 ristoranti,The Voice
+Momenti di un film|il più bello|inizio,primo bacio,colpo di scena,inseguimento,discorso finale,scontro finale,lieto fine,titoli di coda,scena in cui tutti cantano,addio,ritorno del protagonista,scena dopo i titoli
+Generi di serie|il migliore|commedia,gialla,fantasy,storica,medica,sugli avvocati,adolescenti,zombie,documentario,spaziale,di spie,romantica
+Serie sul posto di lavoro|la migliore|Grey's Anatomy,The Office,Scrubs,Dr. House,E.R.,Brooklyn Nine-Nine,Elite,Glee,Suits,The Resident,Skam Italia,I liceali
 # Musica
 Cantanti italiani|il migliore dal vivo|Vasco Rossi,Tiziano Ferro,Ligabue,Laura Pausini,Jovanotti,Elisa,Cesare Cremonini,Mengoni,Ultimo,Zucchero,Giorgia,Annalisa,Emma,Eros Ramazzotti,Gianna Nannini
 Artisti internazionali|il migliore|Beyoncé,Ed Sheeran,Taylor Swift,Bruno Mars,Adele,Eminem,Rihanna,Coldplay,Lady Gaga,The Weeknd,Shakira,Drake,Billie Eilish,Dua Lipa,Harry Styles
@@ -150,6 +207,17 @@ Canzoni internazionali|la più bella|Imagine,Hey Jude,Billie Jean,Hotel Californ
 Canzoni dei cartoni|la più bella da cantare|Il cerchio della vita,Hakuna Matata,Let It Go,In fondo al mar,Un amico in me,Il mondo è mio,Occhi di gatto,Holly e Benji,Pokémon,Dragon Ball,Lo stretto indispensabile,Supercalifragilistichespiralidoso,Pollon
 Balli|il più bello da saper fare|tango,salsa,bachata,valzer,liscio,hip hop,tip tap,rock and roll,danza classica,flamenco,pizzica,twist,ballo di gruppo,moonwalk
 Feste con musica|la migliore|festival in spiaggia,concerto allo stadio,discoteca,sagra col liscio,jazz in un locale piccolo,opera all'Arena,karaoke tra amici,concerto in piazza,festa in casa,silent disco,falò con la chitarra,rave nel bosco,musica dal vivo al pub
+Canzoni di Battisti|la più bella|Il mio canto libero,Emozioni,La canzone del sole,Acqua azzurra acqua chiara,Una donna per amico,E penso a te,I giardini di marzo,Mi ritorni in mente,Ancora tu,Con il nastro rosa,Non è Francesca,Sì viaggiare
+Canzoni dei Queen|la più bella|Bohemian Rhapsody,We Will Rock You,We Are the Champions,Don't Stop Me Now,Somebody to Love,I Want to Break Free,Radio Ga Ga,Another One Bites the Dust,Under Pressure,Love of My Life,Crazy Little Thing Called Love,The Show Must Go On
+Canzoni dei Beatles|la più bella|Hey Jude,Let It Be,Yesterday,Here Comes the Sun,Come Together,Help!,Twist and Shout,Yellow Submarine,Something,Penny Lane,Eleanor Rigby,Blackbird,All You Need Is Love
+Canzoni di Lucio Dalla e De Gregori|la più bella|Caruso,L'anno che verrà,Attenti al lupo,Com'è profondo il mare,Piazza Grande,4/3/1943,Rimmel,La donna cannone,Generale,Buonanotte fiorellino,Futura,La leva calcistica del '68,Titanic
+Canzoni degli 883|la più bella|Gli anni,Hanno ucciso l'Uomo Ragno,Sei un mito,Come mai,Nord sud ovest est,La regina del Celebrità,Nessun rimpianto,Una canzone d'amore,Tieni il tempo,Rotta per casa di Dio,La dura legge del gol,Grazie mille
+Canzoni da macchina|la migliore|Azzurro,Sì viaggiare,Certe notti,Nel blu dipinto di blu,Don't Stop Believin',Highway to Hell,Gli anni,L'isola che non c'è,Bohemian Rhapsody,La notte vola,Felicità,Maracaibo
+Canzoni da matrimonio|la migliore|A te,Perfect,Il mio canto libero,All of Me,Can't Help Falling in Love,La cura,At Last,Thinking Out Loud,Meraviglioso,What a Wonderful World,Sei nell'anima,L'essenziale
+Artisti da vedere dal vivo|il migliore|Queen,Michael Jackson,Vasco Rossi,Beyoncé,Coldplay,U2,Taylor Swift,Bruce Springsteen,Madonna,Jovanotti,Cesare Cremonini,Ligabue,Elton John
+Dove sentire un concerto|il posto migliore|stadio in prima fila,stadio in tribuna,teatro,spiaggia,piccolo locale,arena antica,piazza del paese,montagna,salotto di casa,palazzetto,parco,dietro le quinte
+Decenni della musica|il migliore|anni Cinquanta,anni Sessanta,anni Settanta,anni Ottanta,anni Novanta,anni Duemila,anni Dieci,anni Venti,Ottocento,Settecento,quello della tua adolescenza,quello dei tuoi genitori
+Opere e musica classica|la più bella|Nessun dorma,La primavera di Vivaldi,Per Elisa,Inno alla gioia,Il lago dei cigni,La cavalcata delle valchirie,Va' pensiero,La donna è mobile,Bolero di Ravel,Lo schiaccianoci,Eine kleine Nachtmusik,Chiaro di luna
 # Sport
 Calciatori di sempre|il più forte|Maradona,Pelé,Messi,Cristiano Ronaldo,Ronaldo il Fenomeno,Zidane,Ronaldinho,Roberto Baggio,Del Piero,Totti,Maldini,Cruijff,Van Basten,Platini,Buffon
 Attaccanti|il più forte|Messi,Cristiano Ronaldo,Mbappé,Haaland,Lewandowski,Ibrahimović,Suárez,Benzema,Salah,Neymar,Eto'o,Shevchenko,Batistuta,Inzaghi,Henry
@@ -177,6 +245,16 @@ Sport strani|il più divertente|curling,lancio del telefonino,hockey sott'acqua,
 Sport invernali|il più bello|sci,snowboard,pattinaggio artistico,hockey,slittino,salto dal trampolino,biathlon,curling,fondo,bob,sci alpinismo,ciaspole,palla di neve
 Piloti e motori|il più grande|Ayrton Senna,Michael Schumacher,Valentino Rossi,Lewis Hamilton,Niki Lauda,Giacomo Agostini,Marc Marquez,Max Verstappen,Gilles Villeneuve,Charles Leclerc,Alain Prost,Casey Stoner,Max Biaggi
 Esercizi in palestra|il meno odioso|squat,plank,tapis roulant,panca,addominali,burpees,trazioni,cyclette,affondi,curl per i bicipiti,vogatore,stretching,flessioni,step
+Allenamenti|il meno faticoso|corsa,nuoto,pilates,yoga,pesi,spinning,crossfit,camminata,boxe,ballo,stretching,padel
+Tennisti|il più forte|Federer,Nadal,Djokovic,Sinner,Alcaraz,Sampras,Agassi,McEnroe,Borg,Panatta,Murray,Serena Williams
+Campioni di basket|il più forte|Michael Jordan,LeBron James,Kobe Bryant,Magic Johnson,Larry Bird,Shaquille O'Neal,Stephen Curry,Tim Duncan,Kareem Abdul-Jabbar,Kevin Durant,Dino Meneghin,Danilo Gallinari
+Gesti tecnici del calcio|il più bello|rovesciata,punizione all'incrocio,tunnel,colpo di tacco,cucchiaio,dribbling,tiro al volo,parata in tuffo,assist di esterno,colpo di testa,sombrero,tackle pulito
+Maglie da calcio|la più bella|Italia azzurra,Brasile gialla,Argentina a strisce,Juventus bianconera,Inter nerazzurra,Milan rossonera,Napoli azzurra,Roma giallorossa,Barcellona blaugrana,Real Madrid bianca,Boca Juniors,Olanda arancione,Pescara biancazzurra
+Partite da vedere dal vivo|la migliore|finale dei Mondiali,finale di Champions,derby di Milano,derby di Roma,Superclásico argentino,Barcellona Real Madrid,partita del Pescara,finale di Wimbledon,Gran Premio di Monza,finale NBA,Olimpiadi,palio di Siena
+Sport da fare in due|il migliore|padel,tennis,ballo,bici,ping pong,bowling,nuoto,trekking,pattinaggio,racchettoni,arrampicata,kayak
+Scuse per non allenarsi|la più credibile|piove,ho mangiato troppo,mi fa male il ginocchio,ho dimenticato le scarpe,comincio lunedì,fa troppo caldo,c'è la partita,ho dormito male,la palestra è chiusa,devo lavorare,non trovo i calzini,mi sono già allenato ieri
+Sport sulla neve e sull'acqua|il più divertente|surf,sci,snowboard,vela,kitesurf,sub,rafting,sci nautico,slittino,canoa,pattinaggio,tuffi
+Circuiti e corse|la più bella|Monza,Mugello,Monte Carlo,Silverstone,Spa,Imola,Suzuka,Giro d'Italia,Tour de France,maratona di New York,Milano Sanremo,24 Ore di Le Mans
 # Animali e natura
 Animali|il più bello|cane,gatto,delfino,leone,panda,koala,cavallo,pinguino,volpe,elefante,lontra,tigre,coniglio,bradipo,capibara
 Razze di cani|la più bella|golden retriever,labrador,bassotto,husky,carlino,barboncino,pastore tedesco,beagle,chihuahua,corgi,dalmata,bulldog francese,border collie,maremmano
@@ -201,6 +279,15 @@ Meteo|il giorno migliore|sole a venticinque gradi,pioggia leggera,neve fitta,ven
 Mesi|il migliore|gennaio,febbraio,marzo,aprile,maggio,giugno,luglio,agosto,settembre,ottobre,novembre,dicembre
 Cose da raccogliere|la più bella|funghi,castagne,conchiglie,more,fiori di campo,olive,uva,sassi strani,ciliegie,stelle alpine,noci,fragoline di bosco,pigne
 Pianeti e cose del cielo|la più affascinante|Saturno,Giove,Marte,Luna,Sole,Venere,Via Lattea,buco nero,cometa,Nettuno,Plutone,stella polare,Terra
+Razze di gatti|la più bella|persiano,siamese,maine coon,certosino,sphynx,bengala,ragdoll,soriano,norvegese,siberiano,british shorthair,abissino
+Animali del bosco|il più bello|volpe,lupo,cervo,scoiattolo,riccio,gufo,cinghiale,orso,tasso,lepre,picchio,capriolo
+Animali buffi|il più simpatico|ornitorinco,capibara,bradipo,lama,pinguino,fenicottero,suricato,axolotl,panda rosso,lontra,struzzo,tapiro,foca
+Dinosauri|il più bello|tirannosauro,triceratopo,brachiosauro,velociraptor,stegosauro,pterodattilo,anchilosauro,spinosauro,diplodoco,allosauro,parasaurolofo,iguanodonte
+Animali in cui rinascere|il migliore|gatto di casa,aquila,delfino,leone,bradipo,cane viziato,tartaruga,cavallo selvaggio,panda,farfalla,lupo,balena,pinguino
+Suoni della natura|il più rilassante|pioggia,onde,ruscello,vento tra le foglie,grilli,uccellini,temporale lontano,fuoco,neve che scricchiola,rane,cicale,cascata
+Tramonti e albe|il più bello|sul mare,in montagna,nel deserto,sulla città,dall'aereo,in campagna,sul lago,sulla neve,dalla terrazza di casa,in macchina,su un'isola,dietro un castello
+Frutti da raccogliere dall'albero|il più buono|ciliegie,fichi,arance,albicocche,mele,pere,pesche,limoni,melograni,noci,prugne,cachi,nespole
+Piante da balcone|la più bella|geranio,basilico,rosmarino,lavanda,gelsomino,petunia,ciclamino,cactus,bouganville,peperoncino,limone in vaso,edera,menta
 # Vita di tutti i giorni
 Cose fastidiose|la più fastidiosa|zanzara di notte,gente che mastica forte,connessione lenta,sveglia alle sei,coda alla posta,calzino bagnato,mignolo contro lo spigolo,vicino col trapano,telefonate dei call center,batteria al due per cento,chi non mette la freccia,pubblicità prima del video,etichetta che gratta,carrello con la ruota storta
 Piccole gioie|la più bella|lenzuola pulite,trovare soldi in tasca,doccia calda,parcheggio sotto casa,togliersi le scarpe,primo sorso di caffè,sedia libera al bar,pacco che arriva,messaggio che aspettavi,sconto alla cassa,semaforo verde,cuscino fresco,finire il lavoro prima
@@ -246,6 +333,24 @@ Lettere dell'alfabeto|la più bella|A,B,E,G,L,M,O,Q,R,S,V,Z,X
 Numeri|il più bello|uno,due,tre,quattro,cinque,sette,otto,nove,dieci,tredici,diciassette,cento,zero
 Nomi da cane|il più bello|Fido,Rex,Luna,Leo,Birba,Zorro,Pippo,Maya,Argo,Kira,Biscotto,Briciola,Otto,Nerone
 Nomi da gatto|il più bello|Micio,Romeo,Minù,Oreo,Silvestro,Neve,Tigre,Nuvola,Pallina,Merlino,Cleopatra,Simba,Fusa,Baffo
+Piccole sconfitte|la meno grave|autobus appena partito,telefono scarico,ombrello dimenticato,macchia sulla camicia,coda sbagliata,password dimenticata,calzino bucato,toast bruciato,sveglia non suonata,parcheggio rubato,gelato caduto,latte finito
+Piccole vittorie|la più bella|parcheggio sotto casa,semafori tutti verdi,soldi trovati in tasca,pasta al dente perfetta,uscire prima dal lavoro,ultimo posto a sedere,cruciverba finito,capelli venuti bene,sconto inaspettato,inbox vuota,sveglia che puoi spegnere,pacco in anticipo
+Pulizie|la meno noiosa|lavare i piatti,passare l'aspirapolvere,spolverare,stirare,pulire il bagno,fare i vetri,cambiare le lenzuola,lavare i pavimenti,svuotare la lavastoviglie,piegare i panni,buttare la spazzatura,pulire il forno
+Tipi di vicino|il migliore|chi porta le torte,chi non si sente mai,chi suona il pianoforte,chi innaffia sul tuo balcone,chi ti riceve i pacchi,chi si lamenta sempre,chi cucina la cipolla,chi fa feste,chi sposta mobili di notte,chi presta gli attrezzi,chi sa tutto di tutti,chi ha dieci gatti
+Tipi di collega|il migliore|chi porta i cornetti,chi fa battute,chi risolve tutto,chi parla poco,chi ruba le penne,chi fa solo riunioni,chi manda mail a mezzanotte,chi copre i tuoi errori,chi si lamenta,chi conosce tutti,chi canta alla scrivania,chi arriva sempre tardi
+Cose da hotel|la più bella|colazione a buffet,letto enorme,accappatoio,vista,vasca,minibar,cioccolatino sul cuscino,saponette,aria condizionata,piscina,carta non disturbare,ciabattine
+Cose che si rompono sempre|la meno grave|cuffie,ombrello,cerniera,occhiali da sole,schermo del telefono,bicchieri,caricatore,ciabatte,lavatrice,tapparella,penna,sandali
+Tasche e borse|l'oggetto più utile|chiavi,fazzoletti,caricatore,burro cacao,gomme da masticare,cuffie,monete,penna,occhiali da sole,cerotti,crema mani,elastico per capelli
+Case automobilistiche|la più bella|Ferrari,Lamborghini,Fiat,Alfa Romeo,Porsche,BMW,Audi,Mercedes,Maserati,Mini,Jeep,Volkswagen,Tesla
+Auto di una volta|la più bella|Fiat 500,Fiat Panda,Vespa e sidecar,Maggiolino,Fiat Uno,Mini Cooper,Alfa Romeo Duetto,Citroën 2CV,Renault 4,Fiat 600,Lancia Delta,Ape Piaggio
+Orari per uscire|il migliore|alle sette di sera,alle nove,a mezzanotte,all'alba,dopo pranzo,alle undici di mattina,alle cinque del pomeriggio,alle due di notte,all'ora dell'aperitivo,appena svegli,appena smette di piovere,mai
+Modi di salutare|il migliore|abbraccio,due baci,stretta di mano,cinque,cenno con la testa,ciao da lontano,inchino,pacca sulla spalla,bacio sulla fronte,saluto con la mano,occhiolino,urlo dal balcone
+Cose che dicono i genitori|la più vera|mettiti la maglia,mangia piano,chiama quando arrivi,non fare tardi,te l'avevo detto,chi c'era?,quando ero giovane io,chiudi la porta,questa casa non è un albergo,hai mangiato?,vai piano,copriti la gola
+Cose di cui fare collezione|la più bella|calamite,vinili,francobolli,cartoline,libri,scarpe,tazze,monete,conchiglie,biglietti del cinema,piante,figurine,sfere di neve
+Corsi da seguire|il migliore|cucina,ceramica,fotografia,chitarra,teatro,lingue,pasticceria,giardinaggio,difesa personale,cucito,degustazione di vini,pittura,falegnameria
+Passatempi|il migliore|leggere,cucinare,videogiochi,puzzle,passeggiare,suonare,disegnare,pescare,giardinaggio,modellismo,cruciverba,uncinetto,guardare serie
+Tipi di libro|il migliore|giallo,romanzo d'amore,fantasy,fumetto,biografia,storico,horror,raccolta di poesie,saggio,libro di cucina,fantascienza,libro per ragazzi
+Tessuti e coperte|il più morbido|pile,cotone,lana,seta,lino,velluto,cashmere,jeans,piumone,flanella,spugna,ciniglia
 # Assurdità
 Superpoteri|il migliore|volare,invisibilità,teletrasporto,leggere nel pensiero,fermare il tempo,forza sovrumana,parlare con gli animali,vedere il futuro,respirare sott'acqua,guarire subito,cambiare aspetto,viaggiare nel tempo,non dover dormire,mangiare senza ingrassare
 Poteri inutili|il più utile|far crescere le unghie a comando,sapere sempre che ore sono,far bollire l'acqua con lo sguardo,parlare con i piccioni,trovare parcheggio il martedì,non perdere mai un calzino,indovinare il peso delle angurie,asciugarsi in un secondo,far starnutire gli altri,aprire ogni barattolo,cambiare colore ai semafori,annusare le bugie,fischiare in dodici lingue
@@ -275,6 +380,18 @@ Modi di diventare ricchi|il migliore|inventare un'app,trovare un tesoro,vincere 
 Scuse per il ritardo|la più credibile|traffico,sveglia rotta,treno,gatto sulle ginocchia,rapimento alieno,chiavi perse,gomma a terra,ascensore bloccato,mi hai detto le nove,una papera sulla strada,ho sbagliato giorno,ho salvato un bambino,ero già in ritardo ieri
 Personaggi a cena|il più interessante|Leonardo da Vinci,Cleopatra,Napoleone,Einstein,Babbo Natale,Sherlock Holmes,Garibaldi,Dante,un pirata,Marilyn Monroe,Giulio Cesare,Dracula,Mozart
 Catastrofi buffe|la meno grave|pioggia di polpette,piccioni che comandano,tutti parlano in rima,niente gravità il martedì,mare di gelatina,gatti alti due metri,sedie che scappano,tutto odora di cipolla,gli specchi rispondono,le scarpe si scambiano,le nuvole cadono,i semafori cantano,il sole fa le pause
+Cose da gridare in biblioteca|la più bella|tombola!,ho finito!,chi ha preso il mio panino?,buon compleanno!,al ladro!,silenzio!,gol!,è pronto!,sorpresa!,mi sposo!,ho ragione io!,vi voglio bene!
+Cambiamenti di sé per un giorno|il migliore|diventare altissimi,avere la coda,parlare ogni lingua,avere quattro braccia,essere famosi,tornare bambini,essere invisibili,cambiare voce,avere le ali,non sentire la fatica,avere la barba lunga,diventare un gatto
+Cose da far cadere da una torre|la più spettacolare|anguria,gelatina gigante,pianoforte,palloni colorati,sacco di farina,televisore,torta nuziale,mille palline,secchio di vernice,cuscino di piume,armadio,uovo gigante
+Armi contro un gigante|la più efficace|solletico,torta avvelenata,ninna nanna,biglia sotto il piede,complimento,specchio,fionda,cane minuscolo,contratto illeggibile,peperoncino,indovinello,multa
+Cibi con cui costruire una casa|il migliore|pan di zenzero,torrone,lasagne,pane carasau,cioccolata,formaggio,wafer,grissini,pizza,marshmallow,biscotti secchi,parmigiano
+Oggetti che dovrebbero parlare|il più utile|frigorifero,specchio,macchina,bilancia,letto,telefono scarico,scarpe,porta di casa,pianta,ombrello,calzino perso,forno
+Oggetti che è meglio che stiano zitti|il peggiore da sentire|bilancia,water,materasso,carta di credito,specchio del bagno,diario,sveglia,frigorifero di notte,sedile della macchina,pentola,telefono,pattumiera
+Premi inutili|il più ambito|miglior parcheggio,più calzini spaiati,sbadiglio dell'anno,peggior barzelletta,ritardo più lungo,miglior pisolino,più bella scusa,pianta sopravvissuta,starnuto più forte,più veloce a dire no,miglior faccia al risveglio,più tasche piene
+Feste da inventare|la migliore|festa del pisolino,giorno senza riunioni,giornata del bis,festa dei calzini,notte dei desideri,giorno dello scambio di vestiti,festa del cane,giorno del silenzio,sagra dell'avanzo,festa del complimento,giorno in cui si mangia il dolce prima,giornata del divano
+Domande a un oracolo|la più utile|chi vincerà la partita,dove sono le chiavi,quando smette di piovere,che cosa mangiamo stasera,che numeri escono,chi ha finito il latte,se esistono gli alieni,quanto vivrò,che cosa pensa il gatto,chi ha ragione,dove andremo in vacanza,che film guardare
+Statue in tuo onore|la migliore|a cavallo,sul divano,con la pizza in mano,che dorme,in posa da supereroe,con il gatto,di ghiaccio,di cioccolato,alta cento metri,che balla,con un errore nel nome,che cerca le chiavi
+Sfide contro un bambino di cinque anni|la più difficile da vincere|memory,corsa,discussione,nascondino,resistere al sonno,mangiare verdure,disegno,saltare sul letto,fare domande,imitare animali,gara di urla,costruzioni
 # Ricordi e infanzia
 Giochi del cortile|il più bello|nascondino,palla avvelenata,campana,un due tre stella,rubabandiera,strega comanda color,mosca cieca,salto della corda,biglie,guardie e ladri,elastico,lupo mangia frutta,quattro cantoni
 Giochi da tavolo|il migliore|Monopoly,Risiko,Cluedo,Scarabeo,Uno,Forza 4,dama,scacchi,Tombola,Pictionary,Gioco dell'oca,Indovina chi,Jenga,Trivial Pursuit
@@ -299,6 +416,14 @@ Bugie da bambini|la più furba|ho mal di pancia,ho già lavato i denti,è stato 
 Cose di scuola|la più bella|astuccio nuovo,zaino,diario con le dediche,odore di libri nuovi,lavagna,banco vicino alla finestra,compagno di banco,gessetti colorati,macchinetta,laboratorio,biblioteca,palestra,penna cancellabile
 Gite scolastiche|la più bella|parco acquatico,Roma,zoo,fattoria didattica,Parigi,museo egizio,Pompei,planetario,settimana bianca,Praga,fabbrica di cioccolato,Venezia,acquario di Genova
 Giochi da spiaggia e da festa|il più bello|nascondino,gavettoni,bandiera genovese,tiro alla fune,sedie musicali,mosca cieca,ruba il fazzoletto,limbo,caccia al tesoro,gara di tuffi,twister,telefono senza fili,schiaffo del soldato
+Cose nello zaino di scuola|la più preziosa|merenda,astuccio nuovo,diario,figurine,penna a quattro colori,gomma profumata,bigliettini,tablet,quaderno a quadretti,libro coperto male,elastici,compasso
+Giochi elettronici di una volta|il più bello|Game Boy,Tamagotchi,Nintendo 64,Play Station,Commodore 64,Sega Mega Drive,sapientino,grillo parlante,Super Nintendo,Snake sul telefono,flipper,macchinetta radiocomandata
+Cose che facevi in macchina da piccolo|la più bella|contare le macchine rosse,dormire,cantare,chiedere quanto manca,disegnare sul vetro,litigare per il posto,mangiare biscotti,giocare con le targhe,guardare la luna che ti segue,leggere e star male,fare le facce agli altri,abbracciare il pupazzo
+Pupazzi e bambole|il più bello|orsacchiotto,Barbie,Cicciobello,Action Man,Furby,Trudi,Big Jim,Playmobil,Polly Pocket,Gormiti,Bratz,coniglio di pezza,Puffi
+Cose da nonni|la più bella|monetina di nascosto,caramelle nella scatola,storie di una volta,pranzo infinito,orto,copriletto fatto a mano,siesta,carte dopo cena,vecchie foto,odore di sugo,sedia a dondolo,consigli non richiesti
+Attività al centro estivo|la più bella|piscina,caccia al tesoro,calcio,gavettoni,laboratorio di pasta di sale,spettacolo finale,gita,canti,pranzo al sacco,palla avvelenata,braccialetti,riposino
+Personaggi delle favole|il più simpatico|Cappuccetto Rosso,Pinocchio,Biancaneve,Cenerentola,il lupo cattivo,il gatto con gli stivali,Pollicino,la strega di Hansel e Gretel,la fata turchina,il principe ranocchio,la Sirenetta,Barbablù
+Primi giorni|il più emozionante|di scuola,di vacanza,di lavoro,di università,in una casa nuova,con la patente,al mare,di neve,con il cane,di fidanzamento,in palestra,dell'anno
 # Estate e inverno
 Cose da spiaggia|la più importante|crema solare,ombrellone,materassino,racchettoni,libro,cruciverba,panino,borsa frigo,occhiali da sole,musica,maschera e boccaglio,sdraio,carte da gioco,telo grande
 Attività al mare|la più bella|dormire,nuotare,passeggiare sulla riva,castelli di sabbia,beach volley,leggere,andare in pedalò,snorkeling,mangiare,tuffarsi dagli scogli,cercare conchiglie,guardare la gente,giocare a carte
@@ -320,4 +445,28 @@ Vestiti d'inverno|il più bello|cappotto,maglione a collo alto,sciarpa lunga,gua
 Vestiti d'estate|il più bello|vestito leggero,camicia di lino,costume,pantaloncini,infradito,canottiera,cappello di paglia,copricostume,gonna lunga,camicia a fiori,bermuda,sandali,maglietta bianca
 Addobbi di Natale|il più bello|albero vero,luci calde,palline rosse,presepe,puntale a stella,ghirlanda,calze al camino,candele,vischio,Babbo Natale sul balcone,neve finta,renna luminosa,tovaglia rossa
 Sagre|quella dove andare subito|dell'arrosticino,della porchetta,del pesce fritto,della castagna,del tartufo,dell'uva,della polenta,del fungo,della ciliegia,dello gnocco,della birra,del peperoncino,della salsiccia
+Rumori d'estate|il più bello|cicale,onde,ventilatore,bicchieri al bar,musica in lontananza,fuochi d'artificio,bambini in piscina,campanella del gelato,grilli di notte,racchettoni,motorino che passa,temporale improvviso
+Cose del primo freddo|la più bella|coperta sul divano,cioccolata calda,castagne,foglie secche,maglione preferito,camino,minestrone,luci di Natale,naso rosso,vetri appannati,vin brulé,buio alle cinque
+Serate d'estate|la migliore|falò in spiaggia,cinema all'aperto,gelato in giro,cena in terrazza,concerto in piazza,stelle cadenti,sagra di paese,bagno di notte,partita a carte fuori,luna park,passeggiata sul lungomare,anguria con gli amici
+Serate d'inverno|la migliore|film sotto la coperta,giochi da tavolo,cena con la zuppa,mercatini di Natale,pattinaggio sul ghiaccio,teatro,cinema,raclette con gli amici,libro e tisana,bagno caldo,tombola,passeggiata sulla neve
+Regali di Natale|il più bello|viaggio,libro,pigiama,profumo,biglietti per un concerto,gioco da tavolo,sciarpa,gioiello,telefono,buono spa,calzini buffi,cesto di cibo,cosa fatta a mano
+Cose della tombola|la più bella|fare ambo,fare tombola,sbagliare numero,smorfia napoletana,usare i fagioli,panariello che gira,cartella fortunata,nonna che bara,premi strani,novanta la paura,discussioni sulla cinquina,tombolino
+Dolci di Natale nel mondo|il più buono|panettone,pandoro,struffoli,tronchetto,pan di zenzero,Stollen,torrone,panforte,pudding,roccocò,calcionetti,tartufini
+Rimedi contro il caldo|il migliore|ventilatore,aria condizionata,doccia fredda,granita,dormire sul pavimento,mare,montagna,ventaglio,anguria,persiane chiuse,piedi nell'acqua,centro commerciale
+Rimedi contro il raffreddore|il migliore|brodo,tè con miele,dormire,doccia calda,spremuta,coperta,film a letto,inalazioni,coccole,latte caldo,passeggiata,lamentarsi
+# Storia e libri
+Epoche storiche|la più affascinante|antico Egitto,antica Roma,antica Grecia,Medioevo,Rinascimento,Settecento,Belle Époque,anni Venti,anni Sessanta,preistoria,Vichinghi,Far West,età dei pirati
+Personaggi storici a cena|il più interessante|Leonardo da Vinci,Cleopatra,Napoleone,Giulio Cesare,Dante,Einstein,Mozart,Galileo,Caterina de' Medici,Garibaldi,Frida Kahlo,Colombo,Gandhi
+Invenzioni antiche|la più importante|ruota,scrittura,fuoco controllato,stampa,bussola,vetro,aratro,carta,polvere da sparo,orologio,acquedotto,ombrello,occhiali
+Libri famosi|il più bello|Il piccolo principe,I promessi sposi,La Divina Commedia,1984,Il nome della rosa,Harry Potter,Il Signore degli Anelli,Orgoglio e pregiudizio,Don Chisciotte,L'isola del tesoro,Dracula,Il barone rampante,Se questo è un uomo
+Libri per ragazzi|il più bello|Pinocchio,Cuore,La fabbrica di cioccolato,Harry Potter,Il giro del mondo in ottanta giorni,Alice nel paese delle meraviglie,Il libro della giungla,Matilde,Piccole donne,Peter Pan,Geronimo Stilton,Le cronache di Narnia
+Fumetti|il più bello|Topolino,Dylan Dog,Tex,Diabolik,Asterix,Lupo Alberto,One Piece,Dragon Ball,Peanuts,Mafalda,Batman,Corto Maltese,L'Uomo Ragno
+Quadri famosi|il più bello|La Gioconda,Notte stellata,L'urlo,La nascita di Venere,Il bacio di Klimt,La ragazza col turbante,Guernica,Le ninfee,L'ultima cena,La persistenza della memoria,La grande onda,I girasoli,Las Meninas
+Divinità antiche|la più interessante|Zeus,Atena,Afrodite,Apollo,Poseidone,Ade,Dioniso,Ermes,Artemide,Thor,Odino,Anubi,Iside
+Eroi e viaggi mitici|il più bello|viaggio di Ulisse,fatiche di Ercole,Teseo e il minotauro,Orfeo ed Euridice,Icaro,Perseo e Medusa,Giasone e il vello d'oro,guerra di Troia,Enea,Prometeo,Re Mida,Amore e Psiche
+Modi di dire|il più bello|in bocca al lupo,acqua in bocca,avere le mani bucate,non vedo l'ora,cadere dalle nuvole,prendere due piccioni con una fava,costare un occhio della testa,essere al verde,toccare ferro,fare il passo più lungo della gamba,piove sul bagnato,dormire sugli allori
+Proverbi|il più vero|chi dorme non piglia pesci,chi va piano va sano e va lontano,l'abito non fa il monaco,meglio tardi che mai,chi semina raccoglie,chi trova un amico trova un tesoro,non tutto il male viene per nuocere,l'appetito vien mangiando,il lupo perde il pelo ma non il vizio,ride bene chi ride ultimo,chi fa da sé fa per tre,quando il gatto non c'è i topi ballano
+Parole italiane|la più bella|mamma,amore,libertà,meriggiare,sussurro,farfalla,nostalgia,abbraccio,luce,gioia,magari,cielo,casa,ciao
+Parole buffe|la più buffa|pantofola,cincischiare,sgabuzzino,ciabatta,zuzzurellone,bislacco,sbirulino,perepepè,gnocco,ghirigoro,scaramanzia,cocomero,zigzag
+Lavori del passato|il più affascinante|pirata,cavaliere,scriba egizio,gladiatore,alchimista,esploratore,giullare,corsaro,maniscalco,guardiano del faro,cercatore d'oro,copista,spazzacamino
 `.trim().split('\n').reduce((a, r) => { if (r[0] === '#') a.gr.push(r.slice(2)); else if (r) { const [t, c, v] = r.split('|'); a.push({ g: a.gr.length - 1, t, c, v: v.split(',') }); } return a; }, Object.assign([], { gr: [] }));

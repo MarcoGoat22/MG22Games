@@ -261,4 +261,162 @@ Un punto della casa
 Un veicolo da lavoro
 Una cosa che si trova dal parrucchiere
 Una cosa che si trova in un bar
-Una cosa che si trova sul comodino`.split('\n');
+Una cosa che si trova sul comodino
+Una cosa che si trova in lavanderia
+Una cosa che si trova in cantina
+Una cosa che si trova in un museo
+Una cosa che si trova in teatro
+Una cosa che si trova in biblioteca
+Una cosa che si trova in banca
+Una cosa che si trova in un cantiere
+Una cosa che si trova in una fattoria
+Una cosa che si trova in un porto
+Una cosa che si trova in hotel
+Una cosa che si trova in un parco
+Una cosa che si trova nello zaino
+Una cosa che si trova nella giungla
+Una cosa che si trova nel deserto
+Una cosa che si trova al Polo Nord
+Una cosa che si trova su una nave
+Una cosa che si trova in un laboratorio
+Una cosa che si trova in una pasticceria
+Una cosa che si trova in una ferramenta
+Una cosa che si trova in cartoleria
+Una cosa di Pasqua
+Una cosa da campeggio
+Una cosa da spiaggia
+Una cosa da cavalieri
+Una cosa da astronauti
+Una cosa da detective
+Una cosa da chef
+Una cosa da studenti
+Una cosa da innamorati
+Una cosa da turisti
+Una cosa da parrucchieri
+Una cosa da medici
+Una cosa da vampiri
+Una cosa da pigri
+Una cosa da sportivi
+Una cosa che si mangia a colazione
+Una cosa che si mangia fritta
+Una cosa che si mangia col cucchiaio
+Una cosa che si beve calda
+Una cosa che si trova nel frigo
+Una cosa che si trova in un'insalata
+Un antipasto
+Un secondo piatto
+Un cocktail
+Un frutto esotico
+Un piatto straniero
+Un piatto della tua regione
+Un animale della savana
+Un animale del bosco
+Un animale che vola
+Un animale che nuota
+Un animale con le corna
+Un animale che dorme molto
+Un paese dell'Africa
+Un paese dell'Asia
+Un paese dell'America
+Una città americana
+Una città che comincia per M
+Una provincia italiana
+Un quartiere, una via o una piazza famosa
+Un gruppo musicale
+Un regista o una regista
+Uno scrittore o una scrittrice
+Un inventore o un esploratore
+Un personaggio di un videogioco
+Un cattivo dei film
+Un dio o un eroe antico
+Un titolo di libro, di una parola sola
+Un programma televisivo, di una parola sola
+Un verbo che si fa allo stadio
+Un verbo che si fa dormendo
+Un verbo che si fa ballando
+Un verbo che si fa al mare
+Un verbo che si fa al computer
+Un verbo che fa rumore
+Un aggettivo per un amico
+Un aggettivo per un gelato
+Un aggettivo per un mostro
+Un aggettivo per un vestito
+Un aggettivo per un gatto
+Un aggettivo per un viaggio
+Una parola che finisce in mente
+Una parola che finisce in aggio
+Una parola che finisce in ismo
+Una parola che finisce in oso
+Una parola che finisce in etto
+Una parola che finisce in one
+Una parola che finisce in ura
+Una parola che finisce in ale
+Una parola che comincia per S e una consonante
+Una parola che comincia per F
+Una parola che comincia per G
+Una parola che comincia per M
+Una parola che comincia per O
+Una parola che comincia per V
+Una parola che comincia per contro
+Una parola che comincia per dis
+Una parola che comincia per bi
+Una parola che comincia per auto
+Una parola con dentro gli
+Una parola con dentro gn
+Una parola con dentro sci
+Una parola con tre volte la stessa lettera
+Una parola con una doppia zeta
+Una parola con la Q
+Una parola senza la R
+Una parola senza la S
+Una parola con dentro un cibo
+Una parola con dentro una parte del corpo
+Una parola con l'accento finale
+Una parola al plurale
+Una parola che si dice a scuola
+Una parola che si dice in tribunale
+Una parola che si dice al ristorante
+Una parola che si dice a un matrimonio
+Una parola della medicina
+Una parola del giardinaggio
+Una parola della guerra o dei castelli
+Una parola del circo
+Una parola del traffico
+Una parola della posta
+Una parola del teatro
+Una parola della scuola
+Una cosa invisibile
+Una cosa magica
+Una cosa noiosa
+Una cosa romantica
+Una cosa proibita
+Una cosa che si promette
+Una cosa che si nasconde
+Una cosa che si aspetta
+Una cosa che si dimentica
+Una cosa che si sogna
+Una cosa che si costruisce
+Una cosa che si appende
+Una cosa che si spalma
+Una cosa che si indossa in testa
+Una cosa che si indossa ai piedi
+Una cosa che si lancia
+Una cosa che si affitta
+Una cosa che si vince
+Una cosa che si firma
+Una cosa che si scioglie
+Una cosa che si gratta
+Una cosa che brilla
+Una cosa che gira
+Una cosa che scoppia
+Una cosa che pesa molto
+Una cosa più vecchia di te
+Una cosa che fa il gatto
+Una cosa che fa il vento
+Una cosa di stoffa
+Una cosa di gomma
+Una cosa di pietra
+Una cosa a forma di anello
+Una cosa blu
+Una cosa nera
+Una cosa marrone`.split('\n');
