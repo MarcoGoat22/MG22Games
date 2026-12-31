@@ -11,7 +11,7 @@ const CASSETTO = (() => {
   // ---------- che cosa c'è: nuovi arrivi, preferiti, gruppi ----------
   const visti = new Set(leggi('cassetto-visti', [])), OGGI = Date.now();
   const nuovo = a => !!a.dal && !visti.has(a.id) && OGGI - Date.parse(a.dal) < 21 * 864e5;
-  const freschi = new Set([...app.values()].filter(nuovo).map(a => a.id)), prima = l => { const n = a => a.primo ? 0 : freschi.has(a.id) ? 1 : 2; return l.toSorted((a, b) => n(a) - n(b)); }; // i nuovi davanti; l'ordine non cambia finché la pagina è aperta
+  const freschi = new Set([...app.values()].filter(nuovo).map(a => a.id)), prima = l => { const n = a => a.primo ? 0 : freschi.has(a.id) ? 1 : 2; return l.toSorted((a, b) => n(a) - n(b) || (n(a) === 1 ? b.dal.localeCompare(a.dal) : 0)); }; // i nuovi davanti, gli ultimi arrivati per primi; l'ordine non cambia finché la pagina è aperta
   let cari = leggi('cassetto-preferiti', []).filter(id => app.has(id));
   const gruppi = () => [...(cari.length ? [{ id: 'preferiti', nome: 'Preferiti', app: cari.map(id => app.get(id)) }] : []), ...CATALOGO.filter(g => g.app.length).map(g => ({ ...g, app: prima(g.app) }))];
   const quanti = g => { const n = g.app.length, s = ['utili', 'relax', 'preferiti'].includes(g.id); return n + (n === 1 ? (s ? ' app' : ' gioco') : s ? ' app' : ' giochi'); };
