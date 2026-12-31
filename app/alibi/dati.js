@@ -9,7 +9,45 @@ const REATI = [
   ['pesce', 'Il pesce rosso del commissario è stato liberato nella fontana. Sembra felice.', 'durante il turno di notte'], ['pesce', 'Nell\'acquario del dentista sono comparsi dei pesci di plastica. Quelli veri sono in vacanza.', 'mercoledì, a orario chiuso'],
   ['salame', 'Il salame della sagra pesava dodici chili. Ora ne pesa quattro.', 'tra un liscio e l\'altro'], ['salame', 'Un salame è stato trovato nella cassetta delle lettere del club vegano.', 'la notte tra venerdì e sabato'],
   ['chitarra', 'Tutte le chitarre della spiaggia sono state scordate. Nessuno ha più suonato i soliti quattro accordi.', 'una notte di agosto'], ['chitarra', 'Qualcuno ha fatto una serenata alla finestra sbagliata. Per tre ore.', 'dopo mezzanotte'],
-  ['tacchi', 'Al matrimonio è sparita una scarpa della sposa. E il testimone ride da solo.', 'prima del taglio della torta'], ['tacchi', 'Una scarpa col tacco è stata trovata dentro la torta di compleanno del capo.', 'venerdì, in ufficio']
+  ['tacchi', 'Al matrimonio è sparita una scarpa della sposa. E il testimone ride da solo.', 'prima del taglio della torta'], ['tacchi', 'Una scarpa col tacco è stata trovata dentro la torta di compleanno del capo.', 'venerdì, in ufficio'],
+['panettone', 'Al mercatino di Natale tutti i panettoni sono stati svuotati e richiusi con cura.', 'prima dell\'apertura'],
+['panettone', 'Il panettone gigante della piazza ha una porta sul retro. Dentro, una sedia e un cuscino.', 'una settimana prima di Natale'],
+['panettone', 'Qualcuno ha scambiato il panettone del pasticcere con un pandoro. Lui non parla più.', 'tra il brindisi e il dolce'],
+['panettone', 'Un panettone di marmo è comparso in vetrina. Tre persone ci hanno rimesso un dente.', 'il giorno di Santo Stefano'],
+['gnomo', 'Uno gnomo da giardino è stato eletto rappresentante di condominio. Con nove voti.', 'durante la riunione di giovedì'],
+['gnomo', 'Quaranta gnomi sono comparsi sul campo da calcio, schierati in difesa.', 'la notte prima della partita'],
+['gnomo', 'Uno gnomo è stato fotografato sul traghetto, sul treno e in funivia. Senza biglietto.', 'durante il ponte di primavera'],
+['quadro', 'Nel ritratto del fondatore adesso il cane guarda da un\'altra parte.', 'tra la chiusura e l\'inaugurazione'],
+['quadro', 'Alla mostra qualcuno ha appeso la propria lista della spesa. L\'hanno venduta.', 'sabato, all\'ora dell\'aperitivo'],
+['quadro', 'Tutti i quadri della galleria sono stati raddrizzati. Uno doveva stare storto.', 'nella pausa pranzo'],
+['quadro', 'La natura morta ha un frutto in meno ogni giorno. Restano due pere.', 'da lunedì a venerdì'],
+['coppa', 'Il campione ha alzato la coppa e gli è caduta addosso una cascata di ceci.', 'durante la premiazione'],
+['coppa', 'La coppa della gara di torte è stata vinta da una torta comprata al supermercato.', 'domenica, a fine sagra'],
+['coppa', 'Sulla coppa del torneo di bocce il nome del vincitore è stato grattato via. E riscritto male.', 'nella notte dopo la finale'],
+['coppa', 'La coppa è tornata al circolo da sola, dopo undici anni. Con un biglietto di scuse.', 'un mattino di nebbia'],
+['bici', 'Tutte le biciclette del paese hanno il sellino abbassato. I più alti non si danno pace.', 'martedì, prima delle sei'],
+['bici', 'Il tandem degli sposi è stato segato a metà. Loro dicono: finalmente.', 'il giorno dell\'anniversario'],
+['bici', 'Alla bicicletta del vigile hanno messo le rotelle e un campanello a forma di papera.', 'mentre lui dirigeva il traffico'],
+['bici', 'Una bicicletta è stata parcheggiata nel salotto del sindaco, al quarto piano.', 'durante il telegiornale della sera'],
+['parrucca', 'Il giudice ha letto la sentenza con una parrucca rosa. Se n\'è accorto alla fine.', 'alla prima udienza del mattino'],
+['parrucca', 'Al museo delle cere tutti i personaggi si sono scambiati i capelli.', 'nella notte dei musei aperti'],
+['parrucca', 'Il cane della contessa è tornato dalla passeggiata con la permanente.', 'mercoledì pomeriggio'],
+['parrucca', 'Dal negozio di parrucche ne è sparita una sola. È la più brutta, e nessuno capisce.', 'poco prima di Carnevale'],
+['pesce', 'Nella piscina comunale è comparsa una carpa. Ha la tessera annuale.', 'all\'alba di sabato'],
+['pesce', 'Il pescivendolo ha trovato il banco pieno di pesci di cioccolato.', 'il primo di aprile'],
+['pesce', 'Il pesce più grande della gara era cucito. Con filo da pesca, almeno.', 'al momento della pesata'],
+['pesce', 'Qualcuno ha dato lezioni di nuoto al pesce rosso della scuola. C\'è pure il diploma.', 'durante la ricreazione'],
+['salame', 'Il salame del nonno è stato sostituito con un ferma porta. Lui ne ha mangiato metà.', 'una domenica, prima di pranzo'],
+['salame', 'Alla gara di taglio qualcuno ha usato un righello. È uno scandalo.', 'nel pieno della festa del paese'],
+['salame', 'Il macellaio ha ricevuto una richiesta di riscatto. Scritta con le etichette dei prosciutti.', 'lunedì, giorno di chiusura'],
+['chitarra', 'Il gruppo del liceo ha vinto il concorso. Peccato che suonasse un registratore.', 'alla festa di fine anno'],
+['chitarra', 'Dentro la chitarra del maestro abita un riccio. Qualcuno gli ha fatto il letto.', 'durante le vacanze'],
+['chitarra', 'Una chitarra ha suonato tutta la notte dal campanile. Sempre la stessa canzone.', 'tra mezzanotte e le sette'],
+['chitarra', 'La chitarra della rockstar è stata restituita accordata. Lui dice che così non è più rock.', 'dopo il concerto di luglio'],
+['tacchi', 'Il direttore ha camminato tutto il giorno con un tacco più alto dell\'altro. Girava in tondo.', 'giovedì, in sede'],
+['tacchi', 'Alla sfilata tutte le scarpe erano due sinistre. Il pubblico ha applaudito.', 'dieci minuti prima dell\'inizio'],
+['tacchi', 'Una scarpa di cristallo è stata trovata sulle scale. È un quarantasei.', 'a mezzanotte in punto'],
+['tacchi', 'Qualcuno ha ballato sul pianoforte del conservatorio. Ha lasciato le impronte, e un bel ritmo.', 'la sera del saggio']
 ];
 // Alibi: [dove dicono di essere stati, domande adatte al posto]
 const ALIBI = [
@@ -30,10 +68,43 @@ const ALIBI = [
   ['in un negozio di mobili', ['Che mobile avete comprato?', 'Su che cosa avete litigato?', 'Quanto siete rimasti dentro?', 'Che cosa avete mangiato?', 'Come lo avete portato a casa?', 'Quante viti sono avanzate?']],
   ['allo zoo', ['Quale animale avete visto per primo?', 'Che cosa ha fatto la scimmia?', 'Chi ha avuto paura, e di che cosa?', 'Che gelato avete preso?', 'Quale gabbia era vuota?', 'Che foto avete fatto?']],
   ['in palestra', ['Che attrezzo avete usato?', 'Chi si è fermato per primo?', 'Che musica c\'era?', 'Di che colore era la vostra maglietta?', 'Com\'era l\'istruttore?', 'Che cosa avete mangiato appena usciti?']],
-  ['a pescare', ['Quanti pesci avete preso?', 'Che esca avete usato?', 'Chi è caduto in acqua?', 'A che ora siete arrivati?', 'Di che cosa avete parlato?', 'Che cosa avete pescato che non era un pesce?']]
+  ['a pescare', ['Quanti pesci avete preso?', 'Che esca avete usato?', 'Chi è caduto in acqua?', 'A che ora siete arrivati?', 'Di che cosa avete parlato?', 'Che cosa avete pescato che non era un pesce?']],
+['a teatro', ['Che spettacolo era?', 'Dove eravate seduti?', 'Chi ha tossito tutto il tempo?', 'Com\'era vestito il protagonista?', 'Che cosa avete fatto nell\'intervallo?', 'Avete applaudito alla fine?']],
+['in discoteca', ['Che cosa avete ballato?', 'Chi vi ha fatto entrare?', 'Che cosa avete lasciato al guardaroba?', 'Com\'era il DJ?', 'Chi si è fatto male ballando?', 'A che ora siete usciti?']],
+['al supermercato', ['Che cosa c\'era nel carrello?', 'In che corsia vi siete persi?', 'Che offerta avete preso?', 'Che cosa avete scordato?', 'Com\'era la cassiera?', 'Chi ha portato le buste?']],
+['a pranzo dalla nonna', ['Che cosa ha cucinato?', 'Chi ha fatto il bis?', 'Che cosa vi ha dato da portare a casa?', 'Di quale parente avete parlato?', 'Che cosa davano in televisione?', 'Dove vi siete addormentati?']],
+['allo stadio', ['Chi giocava?', 'Come è finita la partita?', 'Che cosa avete gridato all\'arbitro?', 'Che panino avete mangiato?', 'Chi sedeva davanti a voi?', 'Avevate una sciarpa? Di che colore?']],
+['al bowling', ['Chi ha vinto?', 'Che numero di scarpe avete preso?', 'Di che colore era la vostra palla?', 'Chi è scivolato?', 'Quanti strike avete fatto?', 'Che cosa avete bevuto?']],
+['a una festa di compleanno', ['Quanti anni compiva il festeggiato?', 'Che regalo avete portato?', 'Com\'era la torta?', 'Chi non conoscevate?', 'Che musica c\'era?', 'Che cosa si è rotto?']],
+['in un agriturismo', ['Che animali c\'erano?', 'Che cosa avete assaggiato?', 'Chi ha pestato qualcosa di sbagliato?', 'Come si chiamava il cane?', 'Che cosa avete comprato da portare via?', 'Com\'era il proprietario?']],
+['su una barca a vela', ['Chi stava al timone?', 'Che cosa è caduto in mare?', 'Dove avete gettato l\'ancora?', 'Chi è stato male?', 'Che pesci avete visto?', 'Di che colore erano le vele?']],
+['a sciare', ['Chi è caduto più volte?', 'Che pista avete fatto?', 'Che cosa avete mangiato al rifugio?', 'Com\'era la neve?', 'Con chi eravate in seggiovia?', 'Che cosa avete perso sulla pista?']],
+['in biblioteca', ['Che libro cercavate?', 'Chi ha fatto rumore?', 'Che cosa ha detto la bibliotecaria?', 'Chi era seduto vicino a voi?', 'Che cosa avete trovato tra le pagine?', 'Avete preso qualcosa in prestito?']],
+['dal parrucchiere', ['Che taglio avete chiesto?', 'E che taglio vi hanno fatto?', 'Di chi si sparlava?', 'Che rivista avete letto?', 'Quanto avete aspettato?', 'Com\'era lo shampoo?']],
+['in sala d\'attesa dal dentista', ['Chi doveva entrare per primo?', 'Che rumore si sentiva?', 'Che giornale c\'era sul tavolino?', 'Chi aveva più paura?', 'Quanto avete aspettato?', 'Che cosa ha detto il dentista?']],
+['in un parco avventura', ['Chi è rimasto appeso?', 'Di che colore era il casco?', 'Che percorso avete scelto?', 'Che cosa è caduto dalle tasche?', 'Come si chiamava l\'istruttore?', 'Chi ha urlato più forte?']],
+['a una degustazione di vini', ['Quanti vini avete assaggiato?', 'Che profumo avete detto di sentire?', 'Quale avete comprato?', 'Che cosa c\'era da mangiare?', 'Chi ha rovesciato il bicchiere?', 'Chi guidava al ritorno?']],
+['all\'acquario', ['Quale vasca vi è piaciuta di più?', 'Che cosa faceva il polpo?', 'Avete visto gli squali? Quanti?', 'Che cosa avete comprato all\'uscita?', 'Chi ha bussato sul vetro?', 'Quanto c\'era di fila?']],
+['a un mercatino dell\'usato', ['Che cosa avete comprato?', 'Quanto avete trattato sul prezzo?', 'Qual era la cosa più brutta?', 'Chi era il venditore più strano?', 'Che cosa avete rotto?', 'Dove l\'avete messo, poi?']],
+['in un castello', ['Com\'era la guida?', 'Che fantasma ci abita?', 'Quanti gradini aveva la torre?', 'Che cosa non si poteva toccare?', 'Chi si è perso?', 'Che cosa si vedeva dall\'alto?']],
+['a una fiera di paese', ['Che cosa si festeggiava?', 'Che cosa avete mangiato?', 'Che premio avete vinto alla pesca?', 'Com\'era l\'orchestra?', 'Chi avete incontrato?', 'Con chi avete ballato?']],
+['in un\'escape room', ['Che storia raccontava la stanza?', 'Chi ha trovato la chiave?', 'Quanti minuti mancavano?', 'Che indizio non avete capito?', 'Chi ha perso la calma?', 'Siete usciti in tempo?']],
+['all\'ospedale a trovare un amico', ['Che cosa si era rotto l\'amico?', 'Che cosa gli avete portato?', 'Chi c\'era nel letto accanto?', 'Che cosa ha detto l\'infermiera?', 'Avete preso l\'ascensore giusto?', 'Che cosa avete mangiato alle macchinette?']],
+['in un vigneto, a vendemmiare', ['Quante cassette avete riempito?', 'Chi ha mangiato più uva?', 'Che animale avete trovato tra le foglie?', 'Che cosa vi hanno dato per pranzo?', 'Chi si è tagliato?', 'Di che colore era l\'uva?']],
+['a una mostra canina', ['Quale cane ha vinto?', 'Quale doveva vincere?', 'Chi è stato leccato?', 'Come si chiamava il cane più piccolo?', 'Che cosa ha combinato il bassotto?', 'Quale padrone somigliava di più al suo cane?']],
+['in tenda in giardino', ['Di chi era il giardino?', 'Chi è rientrato in casa per primo?', 'Che rumore vi ha svegliati?', 'Che storia di paura avete raccontato?', 'Che cosa avevate da mangiare?', 'Ha piovuto?']],
+['a un corso di ballo', ['Che ballo avete imparato?', 'Chi pestava i piedi?', 'Come si chiamava l\'insegnante?', 'Di che colore erano le scarpe?', 'Chi contava ad alta voce?', 'Avete cambiato compagno?']],
+['a fare un trasloco', ['Di chi era il trasloco?', 'A che piano?', 'Che cosa si è rotto?', 'Qual era la scatola più pesante?', 'Che cosa non passava dalla porta?', 'Come vi hanno ringraziato?']],
+['al laghetto a dare il pane alle papere', ['Quante papere c\'erano?', 'Qual era la più prepotente?', 'Che tipo di pane avevate?', 'Chi vi ha sgridati?', 'Chi è scivolato nel fango?', 'Che cosa avete fatto dopo?']]
 ];
 const COMUNI = {
-  tranquillo: ['Che tempo faceva?', 'A che ora siete arrivati?', 'Come ci siete andati?', 'Chi guidava?', 'Chi ha avuto l\'idea?', 'Com\'era vestito il tuo complice?', 'Chi avete incontrato per caso?', 'Qual è stato il momento più bello?', 'Che cosa avete dimenticato lì?', 'Perché siete andati via?', 'Chi ha telefonato mentre eravate lì?', 'Di che cosa avete discusso?', 'Quanto avete speso in tutto?', 'Che cosa ti ha detto appena siete usciti?', 'Dove avete parcheggiato?'],
-  pungente: ['Quale bugia avete raccontato, quella sera?', 'Chi dei due ha bevuto di più?', 'Di chi avete parlato male?', 'Che cosa ha fatto di imbarazzante il tuo complice?', 'Chi avete finto di non vedere?', 'Chi ha provato a non pagare?', 'Chi dei due ha guardato di più il telefono?', 'Con chi ha flirtato il tuo complice?', 'Che cosa vi siete promessi di non dire a nessuno?', 'Chi dei due mentirebbe meglio alla polizia?', 'Che scusa avete usato per andarvene?', 'Quale difetto del tuo complice è saltato fuori?']
+  tranquillo: ['Che tempo faceva?', 'A che ora siete arrivati?', 'Come ci siete andati?', 'Chi guidava?', 'Chi ha avuto l\'idea?', 'Com\'era vestito il tuo complice?', 'Chi avete incontrato per caso?', 'Qual è stato il momento più bello?', 'Che cosa avete dimenticato lì?', 'Perché siete andati via?', 'Chi ha telefonato mentre eravate lì?', 'Di che cosa avete discusso?', 'Quanto avete speso in tutto?', 'Che cosa ti ha detto appena siete usciti?', 'Dove avete parcheggiato?',
+'Di che colore era la cosa più vicina a voi?', 'Che odore c\'era?', 'Che cosa avevi in mano?', 'Che scarpe avevi ai piedi?', 'Chi è arrivato per primo?', 'Quante persone c\'erano?', 'Che cosa avete sentito dire da un estraneo?', 'Avete fatto una foto? Che cosa si vede?', 'Chi dei due aveva freddo?', 'Che cosa avete mangiato per ultimo?', 'Che cosa avete raccolto da terra?', 'Quale canzone avete sentito?', 'Avete incontrato un animale? Quale?', 'Chi vi ha visti e può confermare?', 'Che cosa vi ha fatto ridere?', 'Avete aspettato qualcuno? Chi?', 'Che cosa si è rotto?', 'Dov\'era il bagno?', 'Come avete pagato?', 'Che cosa avete fatto l\'ora prima?', 'Che cosa avete fatto subito dopo?', 'Chi dei due guardava l\'orologio?', 'Che cosa avevi in tasca?', 'Di che colore era la porta d\'ingresso?', 'Tornereste nello stesso posto?', 'Che cosa avete promesso di rifare?', 'Chi si è sporcato, e di che cosa?'
+],
+  pungente: ['Quale bugia avete raccontato, quella sera?', 'Chi dei due ha bevuto di più?', 'Di chi avete parlato male?', 'Che cosa ha fatto di imbarazzante il tuo complice?', 'Chi avete finto di non vedere?', 'Chi ha provato a non pagare?', 'Chi dei due ha guardato di più il telefono?', 'Con chi ha flirtato il tuo complice?', 'Che cosa vi siete promessi di non dire a nessuno?', 'Chi dei due mentirebbe meglio alla polizia?', 'Che scusa avete usato per andarvene?', 'Quale difetto del tuo complice è saltato fuori?',
+'Chi dei due ha fatto la figura peggiore?', 'Quale parolaccia è volata?', 'Chi dei due ha fatto finta di conoscere qualcuno?', 'Che cosa avete portato via senza chiedere?', 'Chi dei due ha pianto, e perché?', 'Quale messaggio non doveva arrivare?', 'Chi avete criticato dalla testa ai piedi?', 'Quale promessa avete già infranto?', 'Chi dei due ha barato?', 'Che cosa non direste mai a vostra madre di quella sera?', 'Con chi avete litigato?', 'Chi dei due voleva andarsene subito?', 'Quale figuraccia vi tenete per voi?', 'Chi dei due ha rovinato tutto?', 'A chi avete dato un nome falso?', 'Se vi separo, chi parla per primo?'
+]
 };
-const PROMEMORIA = ['Chi ha avuto l\'idea?', 'A che ora?', 'Che cosa avete mangiato?', 'Chi ha pagato?', 'Com\'eravate vestiti?', 'Chi avete incontrato?', 'Che cosa è andato storto?', 'Come siete tornati?'];
+const PROMEMORIA = ['Chi ha avuto l\'idea?', 'A che ora?', 'Che cosa avete mangiato?', 'Chi ha pagato?', 'Com\'eravate vestiti?', 'Chi avete incontrato?', 'Che cosa è andato storto?', 'Come siete tornati?',
+'Che tempo faceva?', 'Chi guidava?', 'Quanto avete speso?', 'Dove eravate seduti?', 'Che musica c\'era?', 'Che cosa avete dimenticato?', 'Chi si è lamentato?', 'Che cosa vi ha fatto ridere?', 'Chi vi ha visti?', 'Quanto siete rimasti?', 'Che animale avete visto?', 'Che cosa avete comprato?'
+];
